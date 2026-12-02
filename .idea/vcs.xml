@@ -19,6 +19,7 @@
     <mapping directory="$PROJECT_DIR$/experiments/opt_skeleton" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/experiments/password-entropy" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/experiments/pastaponics" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/experiments/quadratic_volumes" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/experiments/slingshot-field" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/experiments/text-block" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/numbers/NAM" vcs="Git" />

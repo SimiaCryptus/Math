@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+     "il:cli": "node quadratics/irrational_lattice/tools/cli.mjs",
+     "il:research": "node quadratics/irrational_lattice/tools/run-research-agenda.mjs",
      "manifest:strip-pitch": "node scripts/strip-pitch.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.web.json",
     "typecheck:watch": "tsc -p tsconfig.json --watch",

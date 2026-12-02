@@ -48,3 +48,7 @@ split-report.json
 *.jpg
 /pnpm-lock.yaml
 /pnpm-workspace.yaml
+ca/pid-ca/results/
+quadratics/irrational_lattice/results/
+experiments/magnet-lattice/results/
+

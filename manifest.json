@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-11-02T02:07:09.245Z",
+    "generatedAt": "2026-11-03T12:07:47.272Z",
     "counts": {
-        "lab": 24,
+        "lab": 25,
         "essay": 6,
         "labs": 8
     },
@@ -945,6 +945,26 @@
             "dir": "optimization/QQN/qqn-jax",
             "source": "optimization/QQN/qqn-jax/entry.json",
             "section": "labs"
+        },
+        {
+            "id": "quadratic_volumes",
+            "title": "Quadratic Volumes",
+            "pitch": "Exploring volumes defined by quadratic equations.",
+            "category": "lab",
+            "href": "index.html",
+            "readme": "README.md",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/quadratic-volumes.git",
+                "branch": "main",
+                "commit": "23fc622a406855b8a258aba6f2a2652dfb330e82",
+                "path": "experiments/quadratic_volumes",
+                "submodule": true
+            },
+            "dir": "experiments/quadratic_volumes",
+            "source": "experiments/quadratic_volumes/entry.json",
+            "section": "featured",
+            "icon": "QV"
         },
         {
             "id": "slingshot-field",
