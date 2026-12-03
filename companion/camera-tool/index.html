@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Laser-Damage Camera Correction, Laboratories, pwa, camera, image-processing, computer-vision, sensor-repair, laser-damage, offline, javascript, webrtc, canvas" />
+    <meta name="description" content="An offline, installable PWA that profiles a camera sensor to find dead, stuck, hot and noisy pixels — including whole laser-burn patches — then infills the damage from healthy neighbours so a wounded sensor keeps taking clean photos. Everything runs on-device; no frame ever leaves the browser." />
+    <title>Laser-Damage Camera Correction — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/camera-tool/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Laser-Damage Camera Correction — Mathematical Explorations" />
+    <meta property="og:description" content="An offline, installable PWA that profiles a camera sensor to find dead, stuck, hot and noisy pixels — including whole laser-burn patches — then infills the damage from healthy neighbours so a wounded sensor keeps taking clean photos. Everything runs on-device; no frame ever leaves the browser." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/camera-tool/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Laser-Damage Camera Correction — Mathematical Explorations" />
+    <meta name="twitter:description" content="An offline, installable PWA that profiles a camera sensor to find dead, stuck, hot and noisy pixels — including whole laser-burn patches — then infills the damage from healthy neighbours so a wounded sensor keeps taking clean photos. Everything runs on-device; no frame ever leaves the browser." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Laser-Damage Camera Correction","description":"An offline, installable PWA that profiles a camera sensor to find dead, stuck, hot and noisy pixels — including whole laser-burn patches — then infills the damage from healthy neighbours so a wounded sensor keeps taking clean photos. Everything runs on-device; no frame ever leaves the browser.","url":"https://math.cognotik.com/companion/camera-tool/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/camera-tool/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Laser-Damage Camera Correction","item":"https://math.cognotik.com/companion/camera-tool/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Laser-Damage Camera Correction</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="camera-tool">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">·</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Laser-Damage Camera Correction</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/camera-tool/index.html" aria-label="Open Laser-Damage Camera Correction">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">pwa</span><span class="entry-badge">camera</span><span class="entry-badge">image-processing</span><span class="entry-badge">computer-vision</span><span class="entry-badge">sensor-repair</span><span class="entry-badge">laser-damage</span><span class="entry-badge">offline</span><span class="entry-badge">javascript</span><span class="entry-badge">webrtc</span><span class="entry-badge">canvas</span><a class="modal-source" href="https://github.com/Simiacryptus/camera-tool" target="_blank" rel="noopener">Simiacryptus/camera-tool @ 62f6b38 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/camera-tool/index.html" data-share-title="Laser-Damage Camera Correction" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcamera-tool%2Findex.html&amp;text=Laser-Damage%20Camera%20Correction%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Laser-Damage Camera Correction on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Laser-Damage%20Camera%20Correction%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcamera-tool%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Laser-Damage Camera Correction on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcamera-tool%2Findex.html&amp;title=Laser-Damage%20Camera%20Correction%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Laser-Damage Camera Correction on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcamera-tool%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Laser-Damage Camera Correction on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Laser-Damage%20Camera%20Correction%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcamera-tool%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Laser-Damage Camera Correction on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">An offline, installable PWA that profiles a camera sensor to find dead, stuck, hot and noisy pixels — including whole laser-burn patches — then infills the damage from healthy neighbours so a wounded sensor keeps taking clean photos. Everything runs on-device; no frame ever leaves the browser.</div>
+      <h1>Laser-Damage Camera Correction: Giving Damaged Sensors a Second Life</h1>
+<h2>The Problem, in Everyday Terms</h2>
+<p>A digital camera sensor is a grid of millions of tiny light detectors —
+one per pixel. Under normal wear, or after a bright laser strikes the
+sensor, some of those detectors stop behaving:</p>
+<ul>
+<li><strong>Dead pixels</strong> — detectors that read black no matter how much light
+arrives; think of a light bulb that simply won&#39;t turn on.</li>
+<li><strong>Stuck pixels</strong> — detectors frozen at one value, always bright or
+always the same color, ignoring the scene entirely.</li>
+<li><strong>Hot pixels</strong> — detectors that glow far brighter than they should,
+especially visible in dark photos as stray sparkles.</li>
+<li><strong>Noisy pixels</strong> — detectors that flicker unpredictably, out of step
+with their calm neighbors.</li>
+</ul>
+<p>A laser is particularly cruel here because it can wipe out a whole
+<em>contiguous patch</em> of neighboring detectors at once — a small burn scar on
+the sensor — rather than a lone speck. That clustering is part of what
+makes the problem interesting, and part of what makes it hard.</p>
+<h2>The Core Idea</h2>
+<p>The tool works in two acts, and the split matters.</p>
+<h3>Act One — Profiling the Camera</h3>
+<p>First, you teach the app about <em>your specific</em> camera&#39;s injuries. It walks
+you through capturing a short sequence of frames under a few different
+conditions:</p>
+<ol>
+<li><strong>Dark frames</strong> (lens covered) — the best way to catch pixels that glow
+when they shouldn&#39;t.</li>
+<li><strong>Bright, even frames</strong> (point at a uniform surface) — the best way to
+catch pixels that stay dark when they should light up.</li>
+<li><strong>Mixed scenes</strong> — to confirm which pixels simply never respond to the
+world changing around them.</li>
+</ol>
+<p>As the frames stream in, the app keeps running statistics for every single
+pixel — its average, its swing between brightest and darkest, its
+variability. From these it builds a <strong>defect map</strong>: a list of which pixels
+are broken, how they&#39;re broken, and a <em>confidence score</em> saying how sure it
+is. Each suspect pixel earns its place on the map only if the evidence is
+strong enough, which keeps healthy pixels from being falsely accused.</p>
+<h3>Act Two — Correcting Your Photos</h3>
+<p>Once the map exists, the second act is repair. Whenever the camera captures
+an image, the app looks up each flagged pixel and <em>infills</em> it — it
+reconstructs the missing value by borrowing from the healthy pixels nearby.
+A simple average of good neighbors works well for lone defects; larger
+burn scars need the tool to reach further outward, since a defect&#39;s
+immediate neighbors may themselves be damaged.</p>
+<p>In short: profile once, then let the camera quietly fix itself on every
+shot thereafter.</p>
+<h2>Walking Through the Interface</h2>
+<p>The app is designed to feel like a guided wizard rather than a control
+panel, so you never need to understand the statistics underneath.</p>
+<ul>
+<li><strong>Camera selection &amp; live preview</strong> — pick which camera to use and see
+what it sees, right in the browser.</li>
+<li><strong>The profiling wizard</strong> — plain prompts (&quot;Cover the lens&quot;, &quot;Point at a
+bright even surface&quot;, &quot;Capturing dark frames… 12 of 30&quot;), a progress bar,
+and a running count of defects discovered.</li>
+<li><strong>A defect overlay</strong> — the detected broken pixels are highlighted
+directly on top of the live image, so the damage becomes visible instead
+of abstract.</li>
+<li><strong>Adjustable sensitivity</strong> — sliders let you tune how aggressive the
+detection is and re-run it instantly, without recapturing anything.</li>
+<li><strong>A before/after capture view</strong> (as the project matures) — toggle
+between the raw and corrected image to judge the repair for yourself.</li>
+</ul>
+<h2>Why This Is Interesting</h2>
+<p>A few things drew me to this project, and I suspect they&#39;re what make it
+worth a look:</p>
+<ul>
+<li><strong>It runs entirely on your device.</strong> No photos are uploaded, nothing
+touches a server, and it works offline once loaded. Your images — and
+your camera&#39;s quirks — stay private.</li>
+<li><strong>It&#39;s installable like an app</strong> but is really just a web page; there&#39;s
+nothing to compile and nothing to trust beyond the browser you already
+have.</li>
+<li><strong>It treats &quot;broken&quot; hardware as recoverable.</strong> There is something
+genuinely satisfying about reclaiming a camera that would otherwise be
+thrown away — repair over replacement, done in software.</li>
+<li><strong>The math is intuitive, not intimidating.</strong> The whole approach rests on
+a simple premise: a pixel that disagrees with both its neighbors and its
+own past behavior is probably broken, and a broken pixel can be estimated
+from the healthy ones around it.</li>
+</ul>
+<p>I&#39;ll be honest about the limits, because they&#39;re part of the story. The
+browser hands us only 8-bit brightness values, so the very faintest hot
+pixels in dark frames can be hard to distinguish from ordinary noise; this
+is a known constraint I&#39;m continuing to investigate. Profiling also asks a
+little patience from you up front — the more frames you capture, the more
+trustworthy the map.</p>
+<h2>Who Might Find This Useful</h2>
+<ul>
+<li><strong>Anyone with a laser-damaged camera</strong> — the original motivation:
+phones, webcams, or lab cameras that took a hit and now show persistent
+specks or dead spots.</li>
+<li><strong>Photographers and videographers</strong> fighting hot pixels in long-exposure
+or low-light work, who want a repeatable fix rather than manual retouching.</li>
+<li><strong>Researchers and lab technicians</strong> working around optics benches where
+stray laser light is an occupational hazard for imaging equipment.</li>
+<li><strong>Tinkerers and the repair-minded</strong> who would rather rehabilitate a
+damaged sensor than replace it — and who enjoy seeing the invisible
+damage made visible.</li>
+<li><strong>The merely curious</strong>, who want to peek at how a camera actually breaks
+and how software can compensate.</li>
+</ul>
+<h2>Where It&#39;s Headed</h2>
+<p>Today the tool can profile a camera and visualize its defects; the
+roadmap adds saving and sharing profiles, applying corrections to
+full-resolution stills, and eventually real-time corrected preview using
+the graphics hardware. I&#39;m building it in the open and would genuinely
+welcome feedback from anyone who tries it on a camera of their own.</p>
+<p>More soon, I hope — and if you have a damaged camera gathering dust, I&#39;d
+love to hear how it fares. Enjoy!</p>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

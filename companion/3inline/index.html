@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="No-Three-in-Line Explorer, Laboratories" />
+    <meta name="description" content="An interactive laboratory for the classic no-three-in-line problem: place ~2n points on an n×n grid so no three are collinear along any rational slope. Solve it by hand with instant collinearity feedback, or watch an entropic simulated-annealing solver with parabola warm starts, sublattice…" />
+    <title>No-Three-in-Line Explorer — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/3inline/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="No-Three-in-Line Explorer — Mathematical Explorations" />
+    <meta property="og:description" content="An interactive laboratory for the classic no-three-in-line problem: place ~2n points on an n×n grid so no three are collinear along any rational slope. Solve it by hand with instant collinearity feedback, or watch an entropic simulated-annealing solver with parabola warm starts, sublattice…" />
+    <meta property="og:url" content="https://math.cognotik.com/companion/3inline/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="No-Three-in-Line Explorer — Mathematical Explorations" />
+    <meta name="twitter:description" content="An interactive laboratory for the classic no-three-in-line problem: place ~2n points on an n×n grid so no three are collinear along any rational slope. Solve it by hand with instant collinearity feedback, or watch an entropic simulated-annealing solver with parabola warm starts, sublattice…" />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"No-Three-in-Line Explorer","description":"An interactive laboratory for the classic no-three-in-line problem: place ~2n points on an n×n grid so no three are collinear along any rational slope. Solve it by hand with instant collinearity feedback, or watch an entropic simulated-annealing solver with parabola warm starts, sublattice…","url":"https://math.cognotik.com/companion/3inline/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/3inline/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"No-Three-in-Line Explorer","item":"https://math.cognotik.com/companion/3inline/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>No-Three-in-Line Explorer</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="3inline">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">3L</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">No-Three-in-Line Explorer</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/3inline/index.html" aria-label="Open the No-Three-in-Line Explorer lab">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">Featured</span><a class="modal-source" href="https://github.com/Simiacryptus/3inline" target="_blank" rel="noopener">Simiacryptus/3inline @ e6a2887 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/3inline/index.html" data-share-title="No-Three-in-Line Explorer" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2F3inline%2Findex.html&amp;text=No-Three-in-Line%20Explorer%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share No-Three-in-Line Explorer on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=No-Three-in-Line%20Explorer%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2F3inline%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share No-Three-in-Line Explorer on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2F3inline%2Findex.html&amp;title=No-Three-in-Line%20Explorer%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share No-Three-in-Line Explorer on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2F3inline%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share No-Three-in-Line Explorer on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=No-Three-in-Line%20Explorer%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2F3inline%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share No-Three-in-Line Explorer on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">An interactive laboratory for the classic no-three-in-line problem: place ~2n points on an n×n grid so no three are collinear along any rational slope. Solve it by hand with instant collinearity feedback, or watch an entropic simulated-annealing solver with parabola warm starts, sublattice mutations, and a tabu list search for dense configurations — all powered by an incremental line index for fast O(k) move checks.</div>
+      <h1>No-Three-in-Line Lab</h1>
+<p>An interactive, browser-based playground for one
+of my favorite deceptively-simple puzzles in geometry — the <strong>no-three-in-line
+problem</strong> — rather than solve it the usual combinatorial way, it watches
+points drift, jostle, and settle across a grid in real time, driven by a kind
+of physics you can reshape with a handful of sliders.</p>
+<h2>The Puzzle in One Breath</h2>
+<p>Picture a square grid of dots, like a checkerboard&#39;s intersections. The
+challenge: place as many points as you can so that <strong>no three of them ever
+line up straight</strong>. Not just the obvious rows, columns, and diagonals — <em>any</em>
+line at all, however oddly angled, is forbidden the moment a third point falls
+on it.</p>
+<p>It sounds easy until you try it. Two points always define a line, and every
+new point you add threatens to become the third on some line you hadn&#39;t even
+noticed. The constraints reach across the whole board, coupling distant
+corners in ways that make the puzzle genuinely hard.</p>
+<h2>A Little Background</h2>
+<p>Mathematicians have studied this since the early twentieth century, and much
+of it remains open. For an n×n grid you can never do better than <strong>2n</strong>
+points (each column can hold at most two), and that ceiling is actually
+reachable for grids up to around 46 on a side, with scattered results beyond.
+For large grids, though, nobody knows the true answer — and there&#39;s a
+long-standing conjecture that you eventually <em>can&#39;t</em> quite reach 2n, with the
+achievable density settling near 1.87·n instead. In short: a puzzle simple
+enough to explain to a child, yet stubborn enough to resist a clean solution.</p>
+<h2>The Idea: Let the Points Move</h2>
+<p>Here is the twist that makes this project fun to watch. Instead of testing
+discrete arrangements one by one, the Lab <strong>lets the points float freely</strong> and
+gives them something like a personality:</p>
+<ul>
+<li>Points feel a gentle pull toward the grid&#39;s integer positions, as if the
+lattice were slightly magnetic.</li>
+<li>Whenever three points threaten to become collinear, a <strong>repulsive force</strong>
+builds — mild when they&#39;re merely close, and rising sharply as they line up
+exactly. (The math measures the angle each triangle of points makes; a
+flattening triangle means a near-collinearity, and the penalty climbs.)</li>
+<li>An optional spacing force keeps points from piling on top of one another.</li>
+</ul>
+<p>Add these up and you get an <strong>energy landscape</strong> — a hilly terrain where the
+valleys correspond to good, valid configurations. The optimizer simply rolls
+the whole arrangement downhill, and you watch it happen. It&#39;s a physical
+intuition standing in for a combinatorial search; the points &quot;feel&quot; the
+frustration of an over-crowded line before it ever becomes a hard violation.</p>
+<p>There&#39;s also a <strong>3D mode</strong>, where the grid becomes a cube and the same rules
+play out in three dimensions — drag to orbit the camera, scroll to zoom.</p>
+<h2>What You&#39;ll See On Screen</h2>
+<p>The canvas shows the live arrangement as it evolves. In 2D, the tracked lines
+are tinted by how crowded they are:</p>
+<ul>
+<li>🔵 <strong>blue</strong> — under-populated, still inviting another point;</li>
+<li>🟢 <strong>green</strong> — just right, holding exactly two;</li>
+<li>🔴 <strong>red</strong> — over-crowded, a brewing violation.</li>
+</ul>
+<p>A small panel of metrics tracks the running energy, the current point count
+that survives a strict validity check, and the <strong>best valid</strong> configuration
+found so far this run.</p>
+<p>You steer the process with sliders that reshape the landscape as it runs:
+how strongly the grid pulls, how aggressively near-collinearity is punished,
+how much points repel, and how much random &quot;entropic&quot; jitter is injected to
+shake the arrangement out of shallow dead-ends. You can also <strong>drag points</strong>
+yourself to nudge the search — it politely pauses while you do — and hit
+<strong>Restart</strong> to reroll the random starting positions, since the landscape is
+bumpy and every run tells a slightly different story.</p>
+<h2>Why It&#39;s Interesting</h2>
+<p>A few reasons I keep coming back to it:</p>
+<ol>
+<li><strong>It makes an abstract constraint tangible.</strong> Collinearity is an
+all-or-nothing algebraic fact, yet here it becomes a smooth, visible force
+you can feel through the animation.</li>
+<li><strong>It&#39;s a case study in continuous relaxation</strong> — turning a discrete,
+combinatorial problem into a continuous one that gradient methods can
+explore. That trick shows up all over modern optimization and machine
+learning, and this puzzle is a wonderfully visual place to see it work.</li>
+<li><strong>The landscape is honestly frustrating</strong>, in the technical sense: full of
+local minima, long-range coupling, and near-solutions that aren&#39;t quite
+valid. Watching it struggle and occasionally break through is oddly
+compelling.
+This puzzle sits alongside a family of related &quot;geometric attractor&quot; labs that
+share the same recipe — scatter points, define an energy, flow downhill. The
+<strong>Geometric Entropy Lab</strong> plays the <em>continuous</em> analogue of Erdős&#39;s
+distinct-distance problem; the <strong>Dihedral Attractors</strong> lab climbs to
+curvature-defined energies; and the <strong>Constrained Mesh Enclosure Lab</strong> adds an
+exact collision wall. If you enjoy the physics-style framing here, those are
+natural next stops.</li>
+</ol>
+<p>I&#39;ll be candid: this is an exploratory playground, not a record-setting
+solver — the continuous approach usually lands near, not at, the known optima,
+and that gap is itself part of what makes it interesting to poke at.</p>
+<h2>Who Might Enjoy This</h2>
+<ul>
+<li><strong>The mathematically curious</strong>, who want to <em>see</em> a famous open problem
+breathe rather than read about it.</li>
+<li><strong>Students and educators</strong> looking for an intuitive, hands-on illustration
+of optimization, energy landscapes, and how continuous methods attack
+discrete problems.</li>
+<li><strong>Puzzle and recreational-math enthusiasts</strong>, who can simply play — dragging
+points, tuning forces, and racing their own best score.</li>
+<li><strong>Anyone interested in how &quot;physics-style&quot; thinking</strong> (potential wells,
+forces, annealing) can be borrowed to tackle problems that look purely
+combinatorial.</li>
+</ul>
+<p>No installation, no setup — just open it in a modern browser, press <strong>Play</strong>,
+and watch the points negotiate their way toward a solution.</p>
+<p>Enjoy, and I&#39;d love to hear what configurations you discover!</p>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

@@ -24,7 +24,8 @@ let scene = null;
 try {
   scene = await createScene($('viewport'));
 } catch (e) {
-  $('viewport').innerHTML = `<p class="error" style="padding:16px">3D view unavailable: ${e.message}</p>`;
+  $('viewport').innerHTML =
+    `<p class="error" style="padding:16px">3D view unavailable: ${e.message}</p>`;
 }
 
 const download = (name, text) => {
@@ -35,19 +36,24 @@ const download = (name, text) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
-const tween = (ms, f) => new Promise((res) => {
-  const t0 = performance.now();
-  const step = (now) => {
-    const t = Math.min(1, (now - t0) / ms);
-    f(t);
-    if (t < 1) requestAnimationFrame(step); else res();
-  };
-  requestAnimationFrame(step);
-});
+const tween = (ms, f) =>
+  new Promise((res) => {
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / ms);
+      f(t);
+      if (t < 1) requestAnimationFrame(step);
+      else res();
+    };
+    requestAnimationFrame(step);
+  });
 
 const panel = bindPanel(store, {
   async onSlice() {
-    if (store.state.sliced) { store.set({ sliced: false }); return; }
+    if (store.state.sliced) {
+      store.set({ sliced: false });
+      return;
+    }
     scene?.setExplode(0);
     await tween(1400, (t) => scene?.setKnife(t));
     ui.explode = 1;
@@ -55,12 +61,21 @@ const panel = bindPanel(store, {
     await tween(600, (t) => scene?.setExplode(t));
     store.set({ sliced: true });
   },
-  onExplode(v) { ui.explode = v; scene?.setExplode(v); },
-  onXray(b) { ui.xray = b; scene?.setXray(b); },
+  onExplode(v) {
+    ui.explode = v;
+    scene?.setExplode(v);
+  },
+  onXray(b) {
+    ui.xray = b;
+    scene?.setXray(b);
+  },
   onAdvanced(b) {
     ui.advanced = b;
     document.body.classList.toggle('advanced', b);
-    if (current) { drawReadout(); if (b) scheduleFraming(req); }
+    if (current) {
+      drawReadout();
+      if (b) scheduleFraming(req);
+    }
   },
   onShare() {
     navigator.clipboard?.writeText(location.href);
@@ -86,7 +101,11 @@ function drawReadout() {
     panel.setError(e.message);
   }
   renderReadout($('readout'), a, {
-    colors: PALETTE, framings, cascade: casc, advanced: ui.advanced, backend: scene?.backend ?? 'none',
+    colors: PALETTE,
+    framings,
+    cascade: casc,
+    advanced: ui.advanced,
+    backend: scene?.backend ?? 'none',
   });
 }
 
@@ -129,7 +148,9 @@ async function refresh() {
 
 if (scene) {
   let down = null;
-  scene.canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+  scene.canvas.addEventListener('pointerdown', (e) => {
+    down = [e.clientX, e.clientY];
+  });
   scene.canvas.addEventListener('pointerup', (e) => {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
     const hit = scene.pick(e);
@@ -142,7 +163,8 @@ window.addEventListener('keydown', (e) => {
   if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z') return;
   if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
   e.preventDefault();
-  if (e.shiftKey) store.redo(); else store.undo();
+  if (e.shiftKey) store.redo();
+  else store.undo();
 });
 
 store.subscribe(refresh);

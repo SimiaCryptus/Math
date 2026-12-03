@@ -13,9 +13,11 @@ export function areaAverage(lin, k0, k1, Kp, out = new Float64Array(Kp)) {
   devAssert(W > 0, 'empty band reached the resampler');
   const step = W / Kp;
   for (let p = 0; p < Kp; p++) {
-    const a = k0 + p * step, b = a + step;
+    const a = k0 + p * step,
+      b = a + step;
     let acc = 0;
-    const i0 = Math.floor(a), i1 = Math.ceil(b);
+    const i0 = Math.floor(a),
+      i1 = Math.ceil(b);
     for (let k = i0; k < i1; k++) {
       const cov = Math.min(b, k + 1) - Math.max(a, k);
       if (cov <= 0) continue;
@@ -45,7 +47,7 @@ export function slotsEnergy(slots, width) {
 // reconstructed band energy matches the decoded band energy exactly.
 export function expandNN(slots, width, targetEnergy, out = new Float64Array(width)) {
   const Kp = slots.length;
-  for (let k = 0; k < width; k++) out[k] = slots[Math.min(Kp - 1, Math.floor(k * Kp / width))];
+  for (let k = 0; k < width; k++) out[k] = slots[Math.min(Kp - 1, Math.floor((k * Kp) / width))];
   let e = 0;
   for (let k = 0; k < width; k++) e += out[k] * out[k];
   if (e > 0 && targetEnergy > 0) {

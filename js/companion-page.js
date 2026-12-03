@@ -1,0 +1,117 @@
+/* ============================================================
+   js/companion-page.js
+   Progressive enhancement for build-time generated standalone
+   project landing pages (companion/<id>/index.html).
+   Wires Overview / Paper Draft tabs, ?tab=paper deep-linking,
+   Share strip actions, MathJax/Mermaid typesetting, and
+   back-to-top scrolling using the shared js/project-view.js.
+   ============================================================ */
+
+import {
+  handleShareAction,
+  injectNativeShareButton,
+  typesetElement,
+  wireTablistKeys,
+} from './project-view.js';
+
+function boot() {
+  const shareEl = document.getElementById('projectShare');
+  const tabsEl = document.getElementById('projectTabs');
+  const panels = Array.from(document.querySelectorAll('.project-panel[data-panel]'));
+  const toTop = document.getElementById('backToTop');
+
+  // Share strip: inject native share button when supported and wire copy/share clicks.
+  if (shareEl) {
+    injectNativeShareButton(shareEl);
+    shareEl.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-share]');
+      if (!btn) return;
+      const baseUrl = shareEl.dataset.shareUrl || window.location.href;
+      const activeTab = new URLSearchParams(window.location.search).get('tab');
+      const url =
+        activeTab === 'paper' && !baseUrl.includes('tab=paper')
+          ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}tab=paper`
+          : baseUrl;
+      handleShareAction(btn, {
+        title: shareEl.dataset.shareTitle || document.title,
+        subtitle: shareEl.dataset.shareSubtitle || '',
+        url,
+      });
+    });
+  }
+
+  // Tabbed Overview / Paper Draft switching.
+  function activateTab(key, { push = false } = {}) {
+    const hasRequested = panels.some((p) => p.dataset.panel === key);
+    const active = hasRequested ? key : 'overview';
+
+    if (tabsEl) {
+      for (const btn of tabsEl.querySelectorAll('.modal-tab')) {
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === active));
+      }
+    }
+
+    let activePanel = null;
+    for (const panel of panels) {
+      const show = panel.dataset.panel === active;
+      panel.hidden = !show;
+      if (show) activePanel = panel;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (active === 'paper') params.set('tab', 'paper');
+    else params.delete('tab');
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+    if (nextUrl !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      if (push) history.pushState({ tab: active }, '', nextUrl);
+      else history.replaceState({ tab: active }, '', nextUrl);
+    }
+
+    if (activePanel) typesetElement(activePanel);
+  }
+
+  if (tabsEl && panels.length > 1) {
+    tabsEl.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.modal-tab');
+      if (!btn) return;
+      activateTab(btn.dataset.tab, { push: true });
+    });
+    wireTablistKeys(tabsEl);
+
+    window.addEventListener('popstate', () => {
+      const wanted = new URLSearchParams(window.location.search).get('tab');
+      activateTab(wanted === 'paper' ? 'paper' : 'overview', { push: false });
+    });
+  }
+
+  // Apply initial tab from URL (?tab=paper) and typeset active panel.
+  const initialTab = new URLSearchParams(window.location.search).get('tab');
+  if (panels.length) {
+    activateTab(initialTab === 'paper' ? 'paper' : 'overview', { push: false });
+    // If MathJax loads asynchronously after DOMContentLoaded, typeset once ready.
+    const mjScript = document.getElementById('MathJax-script');
+    if (mjScript) {
+      mjScript.addEventListener('load', () => {
+        const visible = panels.find((p) => !p.hidden);
+        if (visible) typesetElement(visible);
+      });
+    }
+  }
+
+  // Back-to-top button.
+  if (toTop) {
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener(
+      'scroll',
+      () => toTop.classList.toggle('is-visible', window.scrollY > 600),
+      { passive: true }
+    );
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot, { once: true });
+} else {
+  boot();
+}

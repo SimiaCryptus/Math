@@ -14,21 +14,32 @@ export function analyze(st) {
     const tau = permOfWord(totalWord, n);
     const cyc = cycles(tau);
     const compOf = [];
-    cyc.forEach((c, ci) => c.forEach((s) => { compOf[s] = ci; }));
+    cyc.forEach((c, ci) =>
+      c.forEach((s) => {
+        compOf[s] = ci;
+      })
+    );
     const nf = normalForm(totalWord, n);
     const reduced = freeReduce(totalWord);
     return {
-      n, m, intWord, totalWord,
+      n,
+      m,
+      intWord,
+      totalWord,
       totalStr: formatWord(totalWord),
       reducedLength: reduced.length,
-      tau, cycles: cyc, compOf, k: cyc.length,
+      tau,
+      cycles: cyc,
+      compOf,
+      k: cyc.length,
       tauStr: formatCycles(cyc),
       cycleType: cycleType(cyc),
       sign: sign(tau),
       pure: isIdentity(tau),
       intPure: isIdentity(permOfWord(intWord, n)),
       orientable: m % 2 === 0,
-      nf, nfStr: formatNF(nf),
+      nf,
+      nfStr: formatNF(nf),
       cuts: parseCuts(st.cuts || ''),
     };
   } catch (e) {

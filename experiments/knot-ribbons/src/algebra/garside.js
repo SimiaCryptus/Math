@@ -54,7 +54,10 @@ export function normalForm(word, n) {
         const Ai = inverse(A);
         let mv = -1;
         for (let i = 0; i + 1 < n; i++) {
-          if (B[i] > B[i + 1] && Ai[i] < Ai[i + 1]) { mv = i; break; }
+          if (B[i] > B[i + 1] && Ai[i] < Ai[i + 1]) {
+            mv = i;
+            break;
+          }
         }
         if (mv < 0) break;
         const s = swapFn(mv);

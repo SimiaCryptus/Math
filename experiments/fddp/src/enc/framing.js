@@ -22,10 +22,11 @@ export function padLane(x, Mpad, policy) {
   const out = new Float64Array(Mpad);
   out.set(x);
   switch (policy) {
-    case PAD.ZERO: break;
+    case PAD.ZERO:
+      break;
     case PAD.REFLECT:
       for (let i = x.length; i < Mpad; i++) {
-        const s = 2 * x.length - 2 - i;             // mirror about the terminal sample, excluding it
+        const s = 2 * x.length - 2 - i; // mirror about the terminal sample, excluding it
         out[i] = s >= 0 ? x[s] : 0;
       }
       break;
@@ -33,9 +34,13 @@ export function padLane(x, Mpad, policy) {
       for (let i = x.length; i < Mpad; i++) out[i] = x[i % x.length];
       break;
     case PAD.DROP:
-      fail('FDDP_E_PARAM', 'PAD_DROP never extends the lane; frameGeometry must be consulted first');
+      fail(
+        'FDDP_E_PARAM',
+        'PAD_DROP never extends the lane; frameGeometry must be consulted first'
+      );
       break;
-    default: fail('FDDP_E_PARAM', `pad policy ${policy} unsupported`);
+    default:
+      fail('FDDP_E_PARAM', `pad policy ${policy} unsupported`);
   }
   return out;
 }

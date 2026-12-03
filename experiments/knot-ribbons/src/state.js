@@ -11,7 +11,10 @@ export const PRESETS = [
   { name: 'Figure-eight', state: { n: 3, word: '(s1 s2^-1)^2', m: 0, cuts: '' } },
   { name: 'Twisted hyperbolic', state: { n: 3, word: '(s1 s2^-1)^2', m: 1, cuts: '' } },
   { name: 'Cascade: trefoil → bisect', state: { n: 2, word: '', m: 3, cuts: '2:' } },
-  { name: 'Cascade: 3-cycle engine', state: { n: 3, word: '(s1 s2^-1)^2', m: 0, cuts: '3: s1 s2' } },
+  {
+    name: 'Cascade: 3-cycle engine',
+    state: { n: 3, word: '(s1 s2^-1)^2', m: 0, cuts: '3: s1 s2' },
+  },
 ];
 
 export function sanitize(s) {
@@ -33,8 +36,12 @@ export class Store {
     this.future = [];
     this.subs = [];
   }
-  subscribe(f) { this.subs.push(f); }
-  emit() { for (const f of this.subs) f(this.state); }
+  subscribe(f) {
+    this.subs.push(f);
+  }
+  emit() {
+    for (const f of this.subs) f(this.state);
+  }
   set(patch, { record = true } = {}) {
     const next = sanitize({ ...this.state, ...patch });
     if (JSON.stringify(next) === JSON.stringify(this.state)) return;

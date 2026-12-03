@@ -9,7 +9,7 @@ export function canonicalizeImage(imageData, background = 255) {
   const rgb = new Uint8Array(width * height * 3);
   for (let i = 0, s = 0, d = 0; i < width * height; i++, s += 4, d += 3) {
     const a = data[s + 3] / 255;
-    rgb[d]     = Math.round(data[s]     * a + background * (1 - a));
+    rgb[d] = Math.round(data[s] * a + background * (1 - a));
     rgb[d + 1] = Math.round(data[s + 1] * a + background * (1 - a));
     rgb[d + 2] = Math.round(data[s + 2] * a + background * (1 - a));
   }
@@ -24,14 +24,17 @@ export function canonicalizeBytes(bytes) {
 // §7.2 PAD_REFLECT, 2-D: mirror about the terminal sample, EXCLUDING it.
 export function padReflectRGB(rgb, w, h, wp, hp) {
   const out = new Uint8Array(wp * hp * 3);
-  const rx = (x) => x < w ? x : Math.max(0, 2 * w - 2 - x);
-  const ry = (y) => y < h ? y : Math.max(0, 2 * h - 2 - y);
+  const rx = (x) => (x < w ? x : Math.max(0, 2 * w - 2 - x));
+  const ry = (y) => (y < h ? y : Math.max(0, 2 * h - 2 - y));
   for (let y = 0; y < hp; y++) {
     const sy = ry(y);
     for (let x = 0; x < wp; x++) {
       const sx = rx(x);
-      const s = (sy * w + sx) * 3, d = (y * wp + x) * 3;
-      out[d] = rgb[s]; out[d + 1] = rgb[s + 1]; out[d + 2] = rgb[s + 2];
+      const s = (sy * w + sx) * 3,
+        d = (y * wp + x) * 3;
+      out[d] = rgb[s];
+      out[d + 1] = rgb[s + 1];
+      out[d + 2] = rgb[s + 2];
     }
   }
   return out;

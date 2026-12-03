@@ -29,12 +29,15 @@ export class NormState {
     this.seen = new Uint8Array(n);
   }
 
-  _idx(coord, c) { return (coord.l * this.eps.J + coord.j) * this.eps.C + c; }
+  _idx(coord, c) {
+    return (coord.l * this.eps.J + coord.j) * this.eps.C + c;
+  }
 
   // Raw (mean, scale) for a tile. State-only modes ignore `tile`.
   _stats(tile, coord) {
     switch (this.mode) {
-      case NORM_MODE.NONE: return { mean: 0, scale: 1 };
+      case NORM_MODE.NONE:
+        return { mean: 0, scale: 1 };
       case NORM_MODE.PEAK: {
         let m = 0;
         for (const v of tile) m = Math.max(m, Math.abs(v));
@@ -55,7 +58,8 @@ export class NormState {
         const i0 = this._idx(coord, 0);
         return { mean: this.mu[i0], scale: Math.sqrt(Math.max(this.var[i0], 1e-24)) };
       }
-      default: fail('FDDP_E_PARAM', `normalization mode 0x${this.mode.toString(16)} unsupported`);
+      default:
+        fail('FDDP_E_PARAM', `normalization mode 0x${this.mode.toString(16)} unsupported`);
     }
   }
 
@@ -75,7 +79,10 @@ export class NormState {
     const out = new Float64Array(tile.length);
     if (this.mode === NORM_MODE.NONE) out.set(tile);
     else for (let i = 0; i < tile.length; i++) out[i] = (tile[i] - t.mean) / t.scale;
-    return { tile: out, side: { mean: t.mean, logScale: t.logScale, validFrac: 255, flags: 0, cohere: 0 } };
+    return {
+      tile: out,
+      side: { mean: t.mean, logScale: t.logScale, validFrac: 255, flags: 0, cohere: 0 },
+    };
   }
 
   // §11.1: "MUST be applied *after* the patch is encoded, never before, so that
@@ -95,7 +102,10 @@ export class NormState {
 
   denormalize(u, side) {
     const out = new Float64Array(u.length);
-    if (this.mode === NORM_MODE.NONE) { out.set(u); return out; }
+    if (this.mode === NORM_MODE.NONE) {
+      out.set(u);
+      return out;
+    }
     const scale = Math.pow(2, side.logScale);
     for (let i = 0; i < u.length; i++) out[i] = u[i] * scale + side.mean;
     return out;

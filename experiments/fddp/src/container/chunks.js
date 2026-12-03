@@ -8,10 +8,23 @@ export const SIGNATURE = Uint8Array.from([0x46, 0x44, 0x44, 0x50, 0x0d, 0x0a, 0x
 // critical" contradicts §15.4's table for XTRA and STAT (both uppercase, both
 // listed ancillary). We resolve by NAME for registered types and by the BIT
 // RULE for unregistered ones, and log the ambiguity.
-const REGISTERED = new Map(Object.entries({
-  FHDR: true, LANE: true, XFRM: true, BAND: true, CHAN: true, NORM: true,
-  QUAN: true, POSI: false, SEGS: false, DATA: true, STAT: false, XTRA: false, IEND: true,
-}));
+const REGISTERED = new Map(
+  Object.entries({
+    FHDR: true,
+    LANE: true,
+    XFRM: true,
+    BAND: true,
+    CHAN: true,
+    NORM: true,
+    QUAN: true,
+    POSI: false,
+    SEGS: false,
+    DATA: true,
+    STAT: false,
+    XTRA: false,
+    IEND: true,
+  })
+);
 
 export function isCritical(type) {
   if (REGISTERED.has(type)) return REGISTERED.get(type);
@@ -19,14 +32,18 @@ export function isCritical(type) {
 }
 
 export class ChunkWriter {
-  constructor() { this.parts = []; this.length = SIGNATURE.length; this.parts.push(SIGNATURE); }
+  constructor() {
+    this.parts = [];
+    this.length = SIGNATURE.length;
+    this.parts.push(SIGNATURE);
+  }
   push(type, payload) {
     if (payload.length > LIMITS.MAX_CHUNK) fail('FDDP_E_PARAM', `chunk ${type} exceeds MAX_CHUNK`);
     const head = new Uint8Array(8);
     const dv = new DataView(head.buffer);
     dv.setUint32(0, payload.length, true);
     for (let i = 0; i < 4; i++) head[4 + i] = type.charCodeAt(i);
-    const crc = crc32cParts([head.subarray(4, 8), payload]);   // §15.3: type||payload
+    const crc = crc32cParts([head.subarray(4, 8), payload]); // §15.3: type||payload
     const tail = new Uint8Array(4);
     new DataView(tail.buffer).setUint32(0, crc, true);
     this.parts.push(head, payload, tail);
@@ -35,7 +52,10 @@ export class ChunkWriter {
   finish() {
     const out = new Uint8Array(this.length);
     let o = 0;
-    for (const p of this.parts) { out.set(p, o); o += p.length; }
+    for (const p of this.parts) {
+      out.set(p, o);
+      o += p.length;
+    }
     return out;
   }
 }
@@ -51,7 +71,8 @@ export function* parseChunks(bytes) {
     // §18.1: validate every length field against the remaining bytes BEFORE
     // allocating anything at all.
     if (len > LIMITS.MAX_CHUNK) fail('FDDP_E_PARAM', `chunk length ${len} > MAX_CHUNK`);
-    if (p + 12 + len > bytes.length) fail('FDDP_E_TRUNCATED', `chunk claims ${len} bytes, container has fewer`);
+    if (p + 12 + len > bytes.length)
+      fail('FDDP_E_TRUNCATED', `chunk claims ${len} bytes, container has fewer`);
     const type = String.fromCharCode(bytes[p + 4], bytes[p + 5], bytes[p + 6], bytes[p + 7]);
     const payload = bytes.subarray(p + 8, p + 8 + len);
     const crc = dv.getUint32(p + 8 + len, true);

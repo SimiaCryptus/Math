@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="The Prime Sieve as a Stack of Orthogonal Periodic Fields, Laboratories" />
+    <meta name="description" content="An interactive essay on the periodic machinery underneath the primes: each prime emits an orthogonal exclusion field, their stacked product has primorial period, and CRT independence makes density multiplicative, entropy additive, and spectral support disjoint." />
+    <title>The Prime Sieve as a Stack of Orthogonal Periodic Fields — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/primegen/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="The Prime Sieve as a Stack of Orthogonal Periodic Fields — Mathematical Explorations" />
+    <meta property="og:description" content="An interactive essay on the periodic machinery underneath the primes: each prime emits an orthogonal exclusion field, their stacked product has primorial period, and CRT independence makes density multiplicative, entropy additive, and spectral support disjoint." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/primegen/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Prime Sieve as a Stack of Orthogonal Periodic Fields — Mathematical Explorations" />
+    <meta name="twitter:description" content="An interactive essay on the periodic machinery underneath the primes: each prime emits an orthogonal exclusion field, their stacked product has primorial period, and CRT independence makes density multiplicative, entropy additive, and spectral support disjoint." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The Prime Sieve as a Stack of Orthogonal Periodic Fields","description":"An interactive essay on the periodic machinery underneath the primes: each prime emits an orthogonal exclusion field, their stacked product has primorial period, and CRT independence makes density multiplicative, entropy additive, and spectral support disjoint.","url":"https://math.cognotik.com/companion/primegen/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/primegen/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"The Prime Sieve as a Stack of Orthogonal Periodic Fields","item":"https://math.cognotik.com/companion/primegen/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>The Prime Sieve as a Stack of Orthogonal Periodic Fields</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="primegen">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">PF</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">The Prime Sieve as a Stack of Orthogonal Periodic Fields</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../numbers/primegen/index.html" aria-label="Open the Prime Sieve as a Stack of Orthogonal Periodic Fields lab">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">Featured</span><span class="entry-badge is-paper">paper</span><a class="modal-source" href="https://github.com/Simiacryptus/primegen" target="_blank" rel="noopener">Simiacryptus/primegen @ 6de3fc2 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/primegen/index.html" data-share-title="The Prime Sieve as a Stack of Orthogonal Periodic Fields" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fprimegen%2Findex.html&amp;text=The%20Prime%20Sieve%20as%20a%20Stack%20of%20Orthogonal%20Periodic%20Fields%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share The Prime Sieve as a Stack of Orthogonal Periodic Fields on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=The%20Prime%20Sieve%20as%20a%20Stack%20of%20Orthogonal%20Periodic%20Fields%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fprimegen%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share The Prime Sieve as a Stack of Orthogonal Periodic Fields on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fprimegen%2Findex.html&amp;title=The%20Prime%20Sieve%20as%20a%20Stack%20of%20Orthogonal%20Periodic%20Fields%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share The Prime Sieve as a Stack of Orthogonal Periodic Fields on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fprimegen%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share The Prime Sieve as a Stack of Orthogonal Periodic Fields on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=The%20Prime%20Sieve%20as%20a%20Stack%20of%20Orthogonal%20Periodic%20Fields%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fprimegen%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share The Prime Sieve as a Stack of Orthogonal Periodic Fields on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      <div class="modal-tabs" id="projectTabs" role="tablist" aria-label="Project documents"><button type="button" class="modal-tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button><button type="button" class="modal-tab" role="tab" id="tab-paper" data-tab="paper" aria-controls="panel-paper" aria-selected="false">Paper Draft</button></div>
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">An interactive essay on the periodic machinery underneath the primes: each prime emits an orthogonal exclusion field, their stacked product has primorial period, and CRT independence makes density multiplicative, entropy additive, and spectral support disjoint.</div>
+      <h1>The Prime Sieve as a Stack of Orthogonal Periodic Fields</h1>
+<p>I recently finished building an interactive page around the oldest nontrivial algorithm in mathematics, and the thing that kept surprising me is how much structure appears once you stop treating the sieve as a procedure and start treating it as an object. The page is not a library, not a benchmark, and not a new prime-finding tool; it is an interactive essay, intended for anyone who wants to see the periodic machinery underneath the primes rather than simply enumerate them.</p>
+<h2>What You Are Looking At</h2>
+<p>The central idea is that every prime <em>p</em> emits a perfectly periodic exclusion field <em>M<sub>p</sub></em> that kills exactly the multiples of <em>p</em>. When you stack the first <em>k</em> of these fields together, their combined period is the primorial</p>
+<div style="text-align:center"><em>L<sub>k</sub> = p<sub>1</sub> p<sub>2</sub> ··· p<sub>k</sub></em>.</div>
+
+<p>The sieve is the pointwise product of the individual masks. The crucial part, and the part the visualization makes explicit, is that the genuinely new information contributed by prime <em>p<sub>k</sub></em> is not its raw periodic field; it is the subset of multiples that no smaller prime would have killed anyway. I call that subset <em>C<sub>k</sub></em>, the orthogonal component of <em>p<sub>k</sub></em>.</p>
+<p>Because the primes are coprime, the Chinese Remainder Theorem turns each position into an independent tuple of residues — one coordinate per prime. From that single fact, several properties fall out cleanly: survivor density updates as a multiplicative attenuation, joint entropy of the per-prime indicators is exactly additive, and the finite Fourier decomposition of the sieve acquires a neat spectral anatomy.</p>
+<h2>The Interface at a Glance</h2>
+<p>The page is organized around a set of linked panels; almost every control feeds into more than one view, which is deliberate — the point is to build intuition by cross-reference rather than by reading a single plot.</p>
+<ul>
+<li><p><strong>Prime-by-prime components</strong> — Clicking a prime highlights its raw field <em>M<sub>p</sub></em>, the newly killed set <em>C<sub>k</sub></em>, and the survivors that remain at that stage. This is the heart of the orthogonality idea; a smaller prime may create a dead cell, but each dead cell has exactly one owner.</p>
+</li>
+<li><p><strong>Sieve stack in position space</strong> — A row per prime shows the full periodic field faintly and the orthogonal contribution brightly, with the bottom row giving the survivors. I think of this as the particle picture: primes are discrete, irregular holes in the integer line.</p>
+</li>
+<li><p><strong>Prime spectrum in frequency space</strong> — Each prime contributes a comb of nonzero harmonics at rational frequencies <em>m/p</em>, with amplitude <em>1/p</em>; distinct primes occupy disjoint nonzero spectral support, while all share a single DC component. This is the wave picture, and it is the most unexpected part of the project. Multiplication in position space becomes convolution in frequency space, but the CRT-dual indexing keeps the per-prime supports cleanly separated.</p>
+</li>
+<li><p><strong>Interference field</strong> — The divisibility indicator <em>[p | n]</em> is literally a sum of cosines per prime. Summing a few harmonics from each basis prime produces a signal whose ripples sharpen into spikes at composites as you add more primes; the remaining exact zeros are the survivors.</p>
+</li>
+<li><p><strong>Density and entropy flows</strong> — The survivor density follows the Mertens product, while the joint entropy of the independent per-prime indicators grows additively; the per-prime entropy increment <em>H(p<sub>k</sub>)</em> decays like <em>log p<sub>k</sub> / p<sub>k</sub></em>. The visualization lets you watch both flows move as the basis changes.</p>
+</li>
+<li><p><strong>CRT product structure</strong> — A small canvas plots two coordinates of the product space <em>ℤ/L<sub>k</sub>ℤ ≅ ∏ ℤ/p<sub>i</sub>ℤ</em>, making the independence of the residue coordinates concrete.</p>
+</li>
+<li><p><strong>Survivor gaps</strong> — A histogram of gaps among wheel survivors in the selected window gives a local view of how interference between small primes bunches the remaining positions.</p>
+</li>
+</ul>
+<h2>A Brief Background</h2>
+<p>Eratosthenes&#39; sieve is usually stated as a crossing-out recipe. That statement is complete, but it buries the fact that the combined pattern is exactly periodic at every stage, with a period that grows as the primorial of the primes already included. This periodicity is not an approximation; a block of length <em>L<sub>k</sub></em> repeats forever until a larger prime is installed to break the symmetry.</p>
+<p>The pieces of this view are not new. The Mertens product for survivor density, the CRT factorization of the residue lattice, and Fourier expansions tied to divisibility all have long histories; wheel factorization in practical sieving is essentially the compact periodic representation described here. What the project attempts is a synthesis — to put the pieces in one place, link them through the same orthogonal-field language, and let the reader adjust the basis interactively.</p>
+<h2>Why This Is Interesting</h2>
+<p>The most useful thing here is not faster computation; it is conceptual unification. Four apparently different facts become one mechanism:</p>
+<ul>
+<li>Density is multiplicative because each independent filter attenuates whatever survives before it; <em>ρ<sub>k</sub> = ρ<sub>k−1</sub>(1 − 1/p<sub>k</sub>)</em>.</li>
+<li>Entropy is additive because the CRT coordinates are independent; the joint entropy is exactly the sum of the marginal <em>H(p<sub>k</sub>)</em>.</li>
+<li>Spectral supports are disjoint except at DC because each prime&#39;s native harmonic comb occupies a different set of nonzero frequencies.</li>
+<li>Prime gaps can be read as interference patterns: a large gap is a run of constructive destructive alignment among small-prime waves; a twin prime is a place where the waves fail to align.</li>
+</ul>
+<p>There is also something pleasantly honest about the display: it shows the primes as exceptions in an expanding periodic lattice, not as random points that merely happen to survive a messy procedure. Each new prime is a break in the current symmetry, but it immediately becomes a fresh generator of the next, larger symmetry.</p>
+<h2>Who Might Find It Useful</h2>
+<ul>
+<li>Students and educators in number theory: the page gives a direct visual handle for CRT, Mertens&#39; product, and the periodicity of the sieve.</li>
+<li>People interested in Fourier analysis or signal processing: it is a concrete discrete spectrum built from rational frequencies, without the usual abstraction of a continuous transform.</li>
+<li>Information-theory-curious learners: the additive entropy decomposition is an exact toy model of how independent coordinates compress into a structured pattern.</li>
+<li>Visual thinkers who already know the usual prime-generation algorithms and want to see the underlying lattice rather than another benchmark.</li>
+</ul>
+<p>It is probably not the page for someone who needs a production prime generator; standard segmented sieves remain the right tool for bulk enumeration. The value here is architectural, and for that it is aimed at the reader who wants to understand rather than to optimize.</p>
+<h2>Honest Caveats</h2>
+<p>The visualization is a pedagogical object; it does not claim to compute primes faster than a segmented sieve, and the compact representation it reveals is essentially wheel factorization. The frequencies are rational points of <em>ℚ/ℤ</em>, not zeta zeros, and the underlying dynamical system is a zero-entropy profinite odometer; those are categorically different from the transcendental spectral objects that appear in Riemann Hypothesis-adjacent heuristics. In other words, the page is a clean way to see the periodic order of the primes, but it is not a secret path to the fine pseudorandomness of the primes.</p>
+<h2>More Soon</h2>
+<p>I&#39;m curious whether this framing helps others see the primes as less random and more like an expanding lattice with predictable, locally broken symmetries. If the wave picture clicks for you, or if you find a control that should behave differently, I&#39;d love to hear about it.</p>
+
+    </article>
+      <article class="modal-body project-panel" id="panel-paper" data-panel="paper" role="tabpanel" aria-labelledby="tab-paper" hidden>
+      <h1>The Orthogonal Stream Prime Generator</h1>
+<p>**An unbounded prime generator built from disjoint composite streams, one per prime, each advanced in O (1) time and O (</p>
+<ol>
+<li>state.**</li>
+</ol>
+<hr>
+<h2>Abstract</h2>
+<p>We describe a prime generator that never allocates an array proportional to its output range and never performs a
+divisibility test. Instead, each known prime <code>p</code> owns an infinite, strictly increasing <em>stream</em> of composites — exactly
+those integers whose smallest prime factor is <code>p</code>. Because ownership is by smallest prime factor, the streams are
+pairwise disjoint: they <em>partition</em> the composites. Generating primes then reduces to merging streams and reading off
+the integers that no stream claims.</p>
+<p>The construction has two forms. The <strong>exact</strong> form (Algorithm A) touches every composite exactly once — the
+information-theoretic optimum for any method that must certify each composite — but the number of simultaneously live
+streams grows superlinearly in <code>√N</code>. The <strong>wheeled</strong> form (Algorithm B) fixes a small wheel modulus <code>W</code>, relaxes each
+stream&#39;s multiplier set to the <code>W</code>-coprime integers, and thereby achieves genuinely O (1) advancement with O (1) state
+per prime, <code>π(√N)</code> total records, unbounded operation with no global limit, and O (1) random-access restart — hence
+exact segment parallelism. The price is a bounded, measurable amount of duplicate work: each composite is claimed by
+<code>ω_{&gt;p_w}(m)</code> streams rather than one, empirically a factor of ≈2–2.5.</p>
+<p>Algorithm B is the recommended construction. Algorithm A is retained because it is the mathematically pure object and
+because its one-touch property is a machine-checkable certificate of the underlying partition. Every <em>structural</em> claim
+A third form (<strong>Algorithm C</strong>, §4C) refines Algorithm B along the <em>exponent spine</em>: it indexes streams by <code>(p, e)</code> and
+owns <code>m</code> through its min-factor normal form <code>m = p^e·r</code> with <code>p = spf(m)</code>, <code>e = v_p(m)</code> and <code>r</code> coprime to every prime
+<code>≤ p</code>. Its touch count equals B&#39;s to within <code>Θ(N^{2/3}/log N)</code>, its claimant sets are strictly smaller, and it emits
+<code>(spf(m), v_p(m), m/p^e)</code> for every composite it rejects — a streaming min-factor oracle rather than a bare primality
+decision. It is specified and analysed in <code>min_factor.md</code>.
+in this paper — the partition, the phase separation, causality, the wheel successor specification, Algorithm A&#39;s stream
+tree, and Algorithm B&#39;s coverage, soundness, emit rule, queue invariant and duplicate accounting — is formalised and
+machine-checked in Lean 4 / Mathlib (<code>lean/</code>, <code>sorry</code>-free). Every <em>cost</em>
+claim is measurement, and is flagged as such. §9 gives the full claim → theorem table. A companion note (<code>fractal.md</code>)
+reads the same object from the outside: the wheel lattices <code>S_k</code> mod the primorials obey an exact recursion whose
+deleted set is an affine copy of the previous stage, so the construction is a genuine Moran/IFS one — and that deletion
+set <em>is</em> <code>Θ_p = p·A_p</code>. §2.5 states the recursion and, more usefully, states where its self-similarity breaks.
+<strong>Document map.</strong> This is the primary specification. <code>algorithm.md</code> is the full normative construction, with proofs and
+an executable reference implementation; <code>generator.md</code> is the architectural narrative; <code>observation.md</code> works the
+per-prime multiplier sets <code>A_p</code> in detail; <code>idea.md</code> is the spectral/entropy reading; <code>fractal.md</code> is the lattice
+reading; <code>min_factor.md</code> specifies Algorithm C, the exponent-spine refinement and its min-factor output; <code>theory.md</code> is
+the statement-by-statement inventory, with status, dependency graph and prior art. All seven describe one object and
+use one vocabulary.</p>
+<hr>
+<h2>1. Motivation: what a generator should not need</h2>
+<p>A sieve of Eratosthenes needs a bit array over the range it is sieving. A trial-division generator needs no array but
+pays <code>π(√n)</code> divisions per candidate. Both are answering a <em>decision</em> question (&quot;is <code>n</code> composite?&quot;) when the structure
+of the problem offers a <em>construction</em> question (&quot;what is the next composite each prime is responsible for?&quot;).</p>
+<p>The construction question has a clean answer, and answering it yields a generator that is:</p>
+<ul>
+<li><strong>array-free</strong> in the range sense: state is proportional to <code>π(√n)</code>, not to <code>n</code>;</li>
+<li><strong>division-free</strong>: the inner loop is one table lookup, one multiplication, one comparison;</li>
+<li><strong>unbounded</strong>: no limit <code>N</code> is supplied or needed;</li>
+<li><strong>incremental</strong>: each prime is emitted the moment it is decided, in order;</li>
+<li><strong>orthogonal</strong>: work is partitioned across primes with no shared mutable state, so it parallelises.</li>
+</ul>
+<hr>
+<h2>2. Ownership: the structural core</h2>
+<h3>2.1 The partition</h3>
+<p>Write <code>spf(m)</code> for the smallest prime factor of <code>m &gt; 1</code>. Every composite has exactly one smallest prime factor, so the
+sets</p>
+<pre><code>Θ_p = { m composite : spf(m) = p }
+</code></pre>
+<p>are pairwise disjoint and their union is the set of all composites. Call this <strong>orthogonality</strong>: <code>p</code> is <em>responsible</em>
+for <code>Θ_p</code> and for nothing else.</p>
+<h3>2.2 What a stream actually is</h3>
+<p>Let <code>P_{&lt;p} = ∏_{q&lt;p} q</code> be the primorial below <code>p</code>, and call <code>m</code> <strong><code>p</code>-rough</strong> if no prime <code>&lt; p</code> divides it,
+equivalently <code>gcd(m, P_{&lt;p}) = 1</code>. Then</p>
+<blockquote>
+<p><strong>Claim O1 (ownership).</strong> For every prime <code>p</code>,
+<code>Θ_p = p · A_p</code> where <code>A_p = { a ≥ p : gcd(a, P_{&lt;p}) = 1 }</code>,
+and <code>a ↦ pa</code> is a bijection <code>A_p → Θ_p</code>.</p>
+<p><em>Status: <strong>machine-checked</strong> — <code>Primegen.theta_eq_image</code> (<code>lean/Primegen/Ownership.lean</code>);
+disjointness and the partition are <code>theta_disjoint</code> and <code>exists_unique_owner</code>.</em></p>
+</blockquote>
+<p>So a stream is <em>a prime times a wheel</em>. <code>A_p</code> is not a list of primes: membership in <code>A_p</code> depends only on
+<code>a mod P_{&lt;p}</code>, so <code>A_p ∪ {1}</code> is periodic with <code>φ(P_{&lt;p}) = ∏_{q&lt;p}(q−1)</code> residues per period, and it is infinite.</p>
+<p>Two immediate structural facts organise everything below.</p>
+<blockquote>
+<p><strong>Claim O2 (phase separation).</strong> If <code>a ∈ A_p</code> and <code>a &lt; p²</code> then <code>a</code> is prime.</p>
+<p><em>Status: <strong>machine-checked</strong> — <code>Primegen.prime_of_rough_of_lt_sq</code>; the companion fact
+<code>min Θ_p = p²</code> is <code>sq_mem_theta</code> / <code>sq_le_of_mem_theta</code>.</em></p>
+</blockquote>
+<p>Hence the multipliers of <code>p</code> split into a <strong>prime phase</strong> — the primes in <code>[p, p²)</code>, where advancing the stream is a
+single index increment into the already-materialised prime array — and a <strong>rough phase</strong> at and above <code>p²</code>, where
+composite multipliers such as <code>p²</code>, <code>p·p&#39;</code>, <code>p&#39;²</code> appear. In particular <code>min Θ_p = p²</code> always, not merely typically, and
+the rough phase only matters for primes with <code>p³ ≤ N</code>, i.e. <code>p ≤ N^{1/3}</code>.</p>
+<blockquote>
+<p><strong>Claim O3 (multiplier count).</strong> The number of elements of <code>Θ_p</code> below <code>X</code> is <code>Φ(X/p, p) − 1</code>, where <code>Φ(x,y)</code> counts
+<code>y</code>-rough integers <code>≤ x</code>; asymptotically <code>≈ ω(u)·X/(p log p)</code> with Buchstab <code>ω</code>. Summing over <code>p ≤ √X</code> must recover
+<code>X − π(X) − 1</code>.</p>
+<p><em>Status: not formalised — a cost estimate, not a structural claim.</em></p>
+</blockquote>
+<h3>2.3 The primitive, and why it is the whole problem</h3>
+<p>Define <code>NextRough(p, y) = min{ a p-rough : a &gt; y }</code>. Then the only primitive the generator needs is</p>
+<pre><code>NextOwnedComposite(p, x) = p · NextRough(p, max(p−1, ⌊x/p⌋)) .
+</code></pre>
+<p>There is no other formula to find: <em>the generator is a merge of wheel successor functions.</em> Everything interesting is
+the cost of that successor.</p>
+<blockquote>
+<p><strong>Claim C1 (causality).</strong> Suppose all primes <code>&lt; n</code> are known, the scan is at <code>n</code>, and <code>n = pa ∈ Θ_p</code>. Then
+<code>a ≤ n/2</code>, and the next multiplier <code>a&#39; = NextRough(p, a)</code> satisfies <code>a&#39; &lt; n</code>; <code>a&#39;</code> is determined by the
+multiplicative structure of integers <code>&lt; n</code> only.</p>
+<p><em>Status: <strong>machine-checked</strong> — <code>Primegen.causality</code> (existence of a <code>p</code>-rough <code>a&#39; ∈ (a, p·a)</code>, via Mathlib&#39;s
+Bertrand) and <code>Primegen.mult_le_half</code>.</em></p>
+</blockquote>
+<p>Claim C1 is what makes the whole design realisable as an <em>online stream</em>: no step ever requires knowledge of an integer
+<code>≥ n</code>. The generator is self-hosting — its own output supplies every multiplier it will ever need, always strictly in
+advance.</p>
+<h3>2.4 The unavoidable trade</h3>
+<p>Deciding <code>a ∈ A_p</code> is deciding <code>gcd(a, P_{&lt;p}) = 1</code>, a function of <code>a mod P_{&lt;p}</code> alone. Tabulating it costs
+<code>Θ(P_{&lt;p}) = e^{(1+o(1))p}</code> space; not tabulating it costs <code>Θ(π(p))</code> trial divisions. So:</p>
+<blockquote>
+<p><strong>Conjecture X1 (obstruction).</strong> There is no algorithm computing <code>NextRough(p, y)</code> in O (1) time and
+<code>poly(log p, log y)</code> space given only the primes <code>&lt; p</code>.</p>
+<p>Evidence: no known roughness oracle beats trial division, and by Jacobsthal-type lower bounds the gap to the next
+rough number can be <code>≫ p log p log log log p / (log log p)²</code>, so &quot;scan and test&quot; is superlinear in <code>p</code> in the worst
+case.</p>
+</blockquote>
+<p>Conjecture X1 says a fixed-size table serves only finitely many primes. Past that boundary one must either <strong>derive</strong>
+rough multipliers from other streams (exact — Algorithm A, §3) or <strong>relax</strong> the multiplier set to a fixed tabulated
+wheel (inexact but bounded — Algorithm B, §4). These are the only two options, and they are the two algorithms.</p>
+<h3>2.5 The lattice reading: primes as holes</h3>
+<p>The same partition, viewed modulo the primorials, is a self-generating lattice. Let <code>P_k = p_1⋯p_k</code> and</p>
+<pre><code>S_k = { r mod P_k : gcd(r, P_k) = 1 }        (|S_k| = φ(P_k),  κ_k = φ(P_k)/P_k ~ e^{−γ}/log p_k)
+</code></pre>
+<p><code>S_k</code> is exactly the wheel of §4.2 at <code>W = P_k</code>. Its <strong>holes</strong> — elements <code>&gt; 1</code> lifted to ℤ — begin with <code>p_{k+1}</code>:
+the lattice names its own successor, which is Claim C1 seen from the outside.</p>
+<blockquote>
+<p><strong>Claim F1 (lattice recursion).</strong> For every <code>k ≥ 0</code>, with <code>p = p_{k+1}</code> and all sets taken mod <code>P_{k+1} = p·P_k</code>,</p>
+<pre><code>S_{k+1} = ( ⋃_{j=0}^{p−1} (S_k + j·P_k) ) \ p·S_k
+</code></pre>
+<p>— tile the previous lattice <code>p</code> times, then delete one <em>dilated copy of it</em>. Counting:
+<code>pφ(P_k) − φ(P_k) = φ(P_{k+1})</code>.</p>
+<p>_Status: routine (CRT + counting); not yet formalised. Its algorithmic content <strong>is</strong> machine-checked: the deleted
+set is <code>Θ_p = p·A_p</code> read mod <code>P_{k+1}</code>—<code>Primegen.theta*eq_image</code>.*
+Three consequences matter here.</p>
+</blockquote>
+<ol>
+<li><strong>The stream decomposition and the fractal decomposition are the same theorem.</strong> &quot;Prime times a wheel&quot; (§2.2) and
+&quot;affine copy of the previous stage&quot; (F1) are two readings of one identity.</li>
+<li><strong>The construction is a Moran/IFS construction</strong> with <code>p_{k+1} − 1</code> children per parent and contraction ratio
+<code>1/p_{k+1}</code> — but with a <em>non-constant, unbounded</em> ratio sequence: zooming proceeds by primorials, i.e. doubly
+exponentially.</li>
+<li><strong>A wheel sieve is this recursion, materialised.</strong> Pritchard&#39;s wheel-extension step <em>is</em> F1. A wheel sieve at fixed
+depth <code>w</code> stops the recursion there, stores the stage, and hands every deeper stage to a marking pass over the
+range; Algorithm B stops it there, stores the stage, and hands the deeper stages to <code>O(1)</code>-state streams that reuse
+the depth-<code>w</code> template. §6.1 works this out, and it is why the <code>O(N / log log N)</code> row of §6 is not the comparison it
+appears to be.</li>
+</ol>
+<blockquote>
+<p><strong>Claim F2 (dimension is the wrong invariant).</strong> Rescaling stage <code>k</code> to <code>[0,1]</code> gives <code>φ(P_k)</code> intervals of length
+<code>1/P_k</code>. Lebesgue measure is <code>κ_k → 0</code>, so the limit set is null; but box dimension is
+<code>lim_k log φ(P_k)/log P_k = 1 + lim_k log κ_k / log P_k = 1</code>, since <code>log κ_k ~ −log log p_k</code> while <code>log P_k ~ p_k</code>.</p>
+<p><em>Status: routine given Mertens + PNT; not formalised.</em>
+So the object is measure-zero and dimension-one: &quot;fractal&quot; here means <em>hierarchical self-generation with affine
+deletion sets</em>, not <em>non-integer dimension</em>. The informative invariants are the deletion ratios <code>1/p_k</code>, the density
+<code>κ_k</code>, and the Buchstab oscillation <code>ω(u)</code> of Claim O3 — not a dimension estimate.
+The slogan &quot;the holes are the next primes&quot; is true in exactly one window, and that window is Claim O2 again:
+<strong>Claim F3 (= O2, restated).</strong> With <code>p = p_{k+1}</code>, every hole <code>h</code> of <code>S_k</code> with <code>p ≤ h &lt; p²</code> is prime; holes <code>≥ p²</code>
+are only <em>candidates</em> (<code>p²</code>, <code>p·p_{k+2}</code>, <code>p_{k+2}²</code>, …). Hence stage <code>k</code> certifies primes precisely on
+<code>[p_{k+1}, p_{k+1}²)</code>, and stage <code>k</code> closes the window <code>[p_k², p_{k+1}²)</code>.</p>
+<p><em>Status: <strong>machine-checked</strong> — <code>Primegen.prime_of_rough_of_lt_sq</code>.</em>
+The first failure is small and explicit: <code>121 = 11² ∈ S_4</code> and <code>121 &lt; P_4 = 210</code>, so the mod-210 lattice already has a
+composite hole inside its first period. For <code>k ≤ 3</code> it does not (<code>P_k ≤ p_{k+1}²</code> iff <code>p_{k+1} ≤ 7</code>). Note also that
+the ratio changes at every stage: there is <em>no</em> fixed <code>x ↦ λx</code> fixing the limit object, so claims of log-periodicity
+in
+prime statistics do not follow from F1 and must be measured, not asserted.
+Finally, Conjecture X1 has a one-line lattice statement: <strong>stage <code>k</code> cannot be tabulated in <code>poly(k)</code> space</strong>, because
+its period is <code>P_k = e^{(1+o(1))p_k}</code>. The lattice is cheap to <em>generate</em> and expensive to <em>store</em> — which is why the
+generator streams it instead of tabulating it. See <code>fractal.md</code> for the worked stages and the full discussion.</p>
+</blockquote>
+<h3>2.6 The exponent refinement: min-factor normal form</h3>
+<p>Claim O1 splits <code>m</code> at its smallest prime factor <strong>once</strong>. Splitting there <em>repeatedly</em> — i.e. taking the full <code>p</code>-adic
+valuation — refines the same partition one step further, at no mathematical cost, and it is that refinement which
+Algorithm C streams. Write</p>
+<pre><code>B_p = { r ≥ 1 : q prime, q ∣ r ⟹ q &gt; p }        (the monoid generated by the primes &gt; p;  B_p = {1} ⊎ R_{&gt;p})
+</code></pre>
+<blockquote>
+<p><strong>Claim M1 (min-factor normal form).</strong> Every <code>n &gt; 1</code> is <strong>uniquely</strong> <code>n = p^e·r</code> with <code>p</code> prime, <code>e ≥ 1</code>, <code>r ∈ B_p</code>,
+and then <code>p = spf(n)</code>, <code>e = v_p(n)</code>, <code>r = n/p^e</code>. Hence
+<code>A_p = (B_p \ {1}) ⊎ ⨄_{e≥1} p^e·B_p</code> and <code>Θ_p = (⨄_{e≥1} p^e·B_p) \ {p}</code>.</p>
+<p><em>Status: unique factorisation, re-bracketed; not yet formalised — Open Problem 11.</em>
+<strong>Claim M2 (cone recursion).</strong> <code>B_p = {1} ⊎ ⨄_{q&gt;p prime} q·B_q</code>. So the multiplier cloud of <code>p</code> is <em>generated by the
+clouds of the larger primes</em>: coprimality is a consequence of where one enters the factor tree, not a precondition
+tested on the way in. <em>Status: routine; not formalised.</em>
+<strong>Claim M3 (strict phase separation).</strong> If <code>r ∈ B_p</code> and <code>1 &lt; r &lt; (p+1)²</code> then <code>r</code> is prime. Hence a composite
+multiplier in layer <code>(p,e)</code> forces the emitted value <code>≥ p^{e+2}</code>: layer <code>e</code> has a rough phase below <code>N</code> only for
+<code>p ≤ N^{1/(e+2)}</code>. <em>Status: the argument of <code>prime_of_rough_of_lt_sq</code>, one step stricter.</em>
+Three warnings, since this reframing is easy to over-read. It does <strong>not</strong> remove coprime sets: deciding <code>r ∈ B_p</code> is
+deciding <code>gcd(r, P_{≤p}) = 1</code>, so Conjecture X1 applies verbatim with <code>P_{≤p}</code> for <code>P_{&lt;p}</code>. And it does <strong>not</strong> change
+the partition of §2.1 — summing the layers of <code>p</code> re-assembles <code>p·A_p = Θ_p</code>. What it changes is the <em>index</em>, and with
+it the output: see §4C.
+Finally, M3 is a statement about the <strong>exact</strong> cloud <code>B_p</code> and does <strong>not</strong> survive the relaxation that Algorithm C
+actually runs on: <code>B̃_p</code> (§4C.1) is a <code>W</code>-coprime wheel containing composites — <code>49 = 7² ∈ B̃_11</code> at <code>W = 30</code>, giving
+<code>11·49 = 539 = 7²·11 &lt; 11³</code> — so a layer&#39;s multipliers below <code>p²</code> are not primes, advancement is a wheel step rather
+than a prime-index increment, and <code>r ≥ p</code> does not force <code>spf(r) &gt; p</code>. See <code>min_factor.md</code> Remark M-R.</p>
+</blockquote>
+<hr>
+<h2>3. Algorithm A — the exact one-touch generator</h2>
+<p>Algorithm A is included because it realises the partition of §2.1 with zero redundancy, which makes it both the
+theoretical reference point and a self-test for the whole framework.</p>
+<h3>3.1 Recursing on the multiplier</h3>
+<p>Instead of splitting off the <em>smallest</em> prime factor, split off the largest. For <code>b ≥ 2</code> define</p>
+<pre><code>Σ_b = { b·q : q prime, q ≥ P(b) }        (P(b) = largest prime factor of b)
+</code></pre>
+<blockquote>
+<p><strong>Claim A1 (stream tree).</strong> <code>{Σ_b}_{b≥2}</code> partitions the composites; each <code>Σ_b</code> is increasing; its successor
+operation is &quot;advance one index in the prime array&quot;.</p>
+<p><em>Status: <strong>machine-checked</strong> — <code>AlgA.exists_unique_split</code> (<code>lean/Primegen/AlgorithmA.lean</code>): every composite is
+<code>b·q</code> with <code>b ≥ 2</code>, <code>q</code> prime, <code>P(b) ≤ q</code>, for exactly one pair. Disjointness is <code>AlgA.sigma_disjoint</code>. This
+uniqueness is the mathematical content of the <code>pops == composites</code> certificate of §3.4.</em></p>
+</blockquote>
+<p>This is the same partition as §2.1 read from the other end: <code>Θ_p = p·{primes ≥ p} ⊎ ⨄_{p&#39;≥p} p·Θ_{p&#39;}</code>. The composite
+bases <code>b</code> are precisely the delegates that supply the rough, composite multipliers that Conjecture X1 forbids us from
+tabulating. The recursion replaces the roughness oracle entirely — no divisibility, no gcd, no marking.</p>
+<h3>3.2 Lazy creation</h3>
+<p>Creating one child base per emitted composite costs <code>Θ(N)</code> memory. Instead each stream carries two cursors: an <strong>emit
+cursor</strong> producing <code>b·p_c</code>, and a <strong>spawn cursor</strong> creating the child base <code>b·p_s</code> at the moment the value <code>b·p_s²</code> is
+reached. Since <code>p_s² &gt; p_s</code>, spawn triggers always lie beyond the corresponding emission; and a spawn trigger <em>is</em> the
+first element of the new child stream, so the trigger event consumes a composite and no work is wasted.</p>
+<h3>3.3 Sketch</h3>
+<pre><code>A(N):
+  primes := [] ; Q := empty min-queue keyed by value ; n := 2
+  while n &lt;= N:
+      if Q empty or min_key(Q) &gt; n:
+          emit n ; i := len(primes) ; primes.append(n)
+          if n*n   &lt;= N:  push EMIT (n*n,   n, i)
+          if n*n*n &lt;= N:  push SPAWN(n*n*n, n, i)
+      else:
+          (v, kind, b, k) := pop_min(Q)            # v = n, exactly one such record
+          if kind = EMIT:
+              push EMIT(b*primes[k+1], b, k+1)                if in range
+          else:
+              q := primes[k] ; child := b*q                   # new base, P(child) = q
+              push EMIT (child*primes[k+1], child, k+1)       if in range
+              push SPAWN(child*q*q,        child, k)          if in range
+              push SPAWN(b*primes[k+1]^2,  b,     k+1)        if in range
+      n := n + 1
+</code></pre>
+<p>No marking array, no divisibility test, no square root, no <code>while p*p &lt;= n</code> loop. Every step is one multiplication and
+one comparison.</p>
+<h3>3.4 Properties (claims)</h3>
+<blockquote>
+<p><strong>Claim A2 (correctness).</strong> <code>A(N)</code> emits precisely the primes <code>≤ N</code> in increasing order, and pops exactly one queue
+record per composite in <code>[4, N]</code>. <em>TODO: induction on <code>n</code> using Claim A1 for uniqueness of <code>(b,q)</code>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claim A3 (causality).</strong> Every <code>primes[j]</code> accessed while processing <code>n</code> satisfies <code>primes[j] &lt; n</code>. _Sketch: in the
+emit branch <code>p_k ≤ n/2</code> so <code>p_{k+1} &lt; n</code>by Bertrand; in the spawn branch<code>p*k ≤ √(n/2)</code>. TODO.*</p>
+</blockquote>
+<p>The identity <code>pops == composites</code> is a machine-checkable certificate of exact orthogonality: it fails immediately if any
+composite is claimed twice or missed. It is the reason to keep Algorithm A around.</p>
+<h3>3.5 Cost, and why it is not the production choice</h3>
+<ul>
+<li><strong>Touches:</strong> exactly <code>N − π(N) − 1</code> pops. Optimal.</li>
+<li><strong>Time:</strong> <code>O(N log S(N))</code> with a binary heap; <code>O(N)</code> amortised with the bucket queue of §5.</li>
+<li><strong>Live streams:</strong> <code>S(N) = π(√N) + #{ b ≥ 2 : b·P(b) ≤ N }</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Conjecture A4.</strong> <code>S(N) = N^{θ+o(1)}</code> with <code>θ ≈ 0.75</code>. A Dickman saddle-point estimate maximises near <code>β ≈ 0.6</code>;
+measure before trusting the exponent.</p>
+</blockquote>
+<p>Sublinear, but decisively worse than <code>π(√N)</code> — that is the price of exactness under Conjecture X1. Worse, Algorithm A is
+<strong>not segment-parallel</strong>: the set of live bases at an arbitrary <code>X</code> cannot be reconstructed in <code>o(X)</code> work, so a segment
+cannot be started in isolation.</p>
+<p>A wheeled variant (emit <code>p_1..p_w</code> directly, step over <code>W</code>-coprime candidates, build bases only from primes <code>&gt; p_w</code>)
+suppresses the smooth bases that dominate <code>S(N)</code> and reduces it by roughly an order of magnitude at <code>w = 6</code>.</p>
+<blockquote>
+<p><strong>Open.</strong> Is the exponent of the wheeled variant driven below <code>1/2</code>? If so, Algorithm A becomes competitive on memory
+as well as touches.</p>
+</blockquote>
+<hr>
+<h2>4. Algorithm B — the wheeled streaming generator</h2>
+<p>This is the recommended construction.</p>
+<h3>4.1 Design</h3>
+<p>Fix <code>w</code> and <code>W = p_1⋯p_w</code> (e.g. <code>w=6</code>, <code>W=30030</code>, <code>κ_W = φ(W)/W = 0.1918</code>; or <code>w=7</code>, <code>W=510510</code>, <code>κ_W = 0.1795</code>).</p>
+<ol>
+<li><strong>Candidates</strong> <code>n</code> run over <code>W</code>-coprime integers only. The streams of <code>p_1..p_w</code> are <em>structurally absent</em>: their
+composites are never candidates. The wheel is not an optimisation bolted on; it is the first <code>w</code> streams materialised
+as a table.</li>
+<li><strong>For <code>p &gt; p_w</code></strong>, replace the exact multiplier set <code>A_p</code> by the tabulated relaxation
+<code>Ã_p = { a ≥ p : gcd(a, W) = 1 } ⊇ A_p</code>. Stream of <code>p</code> is <code>p·Ã_p</code>, head <code>p²</code>.</li>
+<li><strong>Advancement</strong> is <code>a += step[a % W]; v = p*a</code> — one gather, one multiply. Genuinely O (1) time, O (1) state per
+prime (<code>p</code> and <code>a</code>, two words).</li>
+</ol>
+<p>The relaxation is the whole trick: instead of asking each prime for its <em>own</em> wheel (primorial space), every prime
+borrows the <em>same</em> wheel. Streams then over-claim slightly — <code>p·a</code> may have a prime factor between <code>p_w</code> and <code>p</code> — so
+they are no longer disjoint, and the consuming loop must drain <em>all</em> records equal to <code>n</code>, not just one. That is the
+entire cost, and §4.4 bounds it.</p>
+<h3>4.2 Wheel tables</h3>
+<pre><code>spokes  = sorted { r ∈ [0,W) : gcd(r,W) = 1 }               # spokes[0] = 1
+step[r] = (least spoke &gt; r, wrapping to r&#39; + W) − r          for r ∈ [0,W)
+gte[r]  = (least spoke ≥ r, wrapping likewise) − r           for r ∈ [0,W)
+
+next_coprime(x)    = x + step[x mod W]      # strictly greater
+next_coprime_ge(x) = x + gte[x mod W]       # greater or equal — used for segment restart
+</code></pre>
+<p>Both tables are built in one backward pass over <code>[0,W)</code>. The first <code>W</code>-coprime integer <code>&gt; 1</code> is <code>p_{w+1}</code>.</p>
+<h3>4.3 The generator</h3>
+<pre><code>B():                                     # unbounded; no N anywhere
+  emit p_1 ... p_w
+  primes := []          # primes &gt; p_w, in order
+  Q      := empty       # records (value, p, a) keyed by value = p*a
+  act    := 0           # index of next stream to activate
+  n      := p_{w+1}
+  loop forever:
+      # deferred activation: a stream enters exactly when its head p² is reached
+      while act &lt; len(primes) and primes[act]^2 &lt;= n:
+          p := primes[act] ; act := act + 1
+          push (p*p, p, p)
+
+      if Q empty or min_key(Q) &gt; n:
+          emit n ; primes.append(n)
+      else:
+          while Q nonempty and min_key(Q) = n:      # ≥1 owner: duplicates expected
+              (v, p, a) := pop_min(Q)
+              a := next_coprime(a)
+              push (p*a, p, a)
+
+      n := next_coprime(n)
+</code></pre>
+<p>Deferred activation is what bounds the state: a prime contributes nothing below <code>p²</code>, so inserting its stream only at
+<code>n = p²</code> keeps the queue at <code>π(√n)</code> records forever, with no global limit and no pre-pass.</p>
+<h3>4.4 Claims</h3>
+<blockquote>
+<p><strong>Claim B1 (coverage).</strong> If <code>m</code> is a <code>W</code>-coprime composite then <code>p = spf(m) &gt; p_w</code>, <code>a = m/p</code> is <code>W</code>-coprime and
+<code>a ≥ p</code>; hence <code>m</code> is a value of the stream of <code>p</code>. <em>Status: <strong>machine-checked</strong> — <code>AlgB.coverage</code>
+(<code>lean/Primegen/AlgorithmB.lean</code>).</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claim B2 (no early claims).</strong> Every key in <code>Q</code> is <code>≥ n</code>, and every key is a <code>W</code>-coprime composite <code>≥ p²</code> for its
+owner. <em>Status: <strong>machine-checked</strong> as an invariant: the <code>ahead</code> field of <code>AlgB.Inv</code> is preserved by
+<code>AlgB.inv_step</code> (which also proves activation fires exactly at <code>n = p²</code>), and the head bound is
+<code>AlgB.sq_le_of_claims</code>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claim B3 (correctness).</strong> <code>B()</code> emits exactly the primes, in increasing order, forever. <em>Sketch: by B2 the minimum
+key never precedes <code>n</code>; by B1 a composite candidate is claimed; all keys are composite so a prime candidate is not.</em></p>
+<p><em>Status: the per-candidate decision is <strong>machine-checked</strong> — <code>AlgB.emit_iff</code>: under the queue invariant, <code>n</code> is
+prime iff no record&#39;s key equals <code>n</code>; with <code>AlgB.inv_init</code> (empty queue is valid at the start) and
+<code>AlgB.inv_step</code> (one turn of the loop preserves the invariant). The outer induction &quot;the emitted prefix is exactly
+the primes below <code>n</code>&quot; is not yet formalised; see <code>lean/README.md</code>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claim B4 (state).</strong> Advancement performs no prime lookups at all; activation reads <code>primes[act]</code> with
+<code>primes[act] ≤ √n</code>. Algorithm B is a genuine online stream with O (1) state per prime.</p>
+<p><em>Status: <strong>structural in the formalisation</strong> — <code>AlgB.Rec</code> carries exactly <code>(p, a)</code>, two words, and <code>AlgB.advance</code>
+is a function of the record alone (it takes no prime list); only <code>AlgB.activate</code> sees <code>primes</code>. The bound
+<code>primes[act] ≤ √n</code> is the activation condition <code>p*p ≤ n</code> in <code>AlgB.Inv.complete</code>.</em>
+<strong>Claim B5 (duplicate accounting).</strong> For a <code>W</code>-coprime composite <code>m</code>, the set of streams that claim <code>m</code> is exactly
+<code>{ p prime : p ∣ m, p² ≤ m }</code>; the primes <code>≤ p_w</code> are excluded automatically. <em>Status: <strong>machine-checked</strong> —
+<code>AlgB.claims_iff</code> and <code>AlgB.mem_claimants</code>. This is the identity the <code>ln ln</code> estimate of §4.5 sums.</em></p>
+</blockquote>
+<h3>4.5 The honest cost: duplicate accounting</h3>
+<p>A <code>W</code>-coprime composite <code>m</code> is popped once for each prime factor <code>p | m</code> with <code>p_w &lt; p ≤ √m</code> — that is <code>ω_{&gt;p_w}(m)</code>
+times. Total queue operations to <code>N</code>:</p>
+<pre><code>ops(N) = Σ_{p_w &lt; p ≤ √N} #{ a W-coprime : p ≤ a ≤ N/p }
+       ≈ κ_W · N · Σ_{p_w &lt; p ≤ √N} 1/p
+       = κ_W · N · ( ln ln √N − ln ln p_w + o(1) ) .
+</code></pre>
+<p>At <code>w = 6</code> (<code>p_w = 13</code>) and <code>N = 10¹²</code>: <code>κ_W = 0.1918</code>, <code>ln ln √N ≈ 3.32</code>, <code>ln ln 13 ≈ 0.94</code>, so <code>ops ≈ 0.46·N</code>, against
+the one-touch ideal <code>κ_W·N − π(N) ≈ 0.19·N</code>. <strong>≈2.4× more touches than Algorithm A, in exchange for
+<code>π(√N) = 78 498</code> records instead of ~10⁹.</strong> Raising <code>w</code> shrinks both <code>κ_W</code> and the <code>ln ln</code> span at the cost of a
+<code>Θ(W)</code>-byte table; <code>w ∈ {6,7,8}</code> is the practical range.</p>
+<p>The formula is worth reading twice, because it is where the design pays for Conjecture X1 and the payment is only a
+<code>ln ln</code> factor. Exactness costs <code>N^{0.75}</code> memory; near-exactness costs <code>ln ln √N − ln ln p_w</code> touches. The second is
+obviously the better bargain.</p>
+<p>In the lattice language of §2.5 the accounting has a sharper description. Algorithm A
+follows the recursion F1 to every stage: prime <code>p</code> deletes <code>p·S_{k(p)}</code>, the copies stay disjoint (they are indexed by
+smallest prime factor), and each composite is touched once — at the cost of <code>N^{0.75}</code> live copies. <strong>Algorithm B
+truncates the refinement at depth <code>w</code> and then applies the depth-<code>w</code> template at every subsequent scale:</strong> each
+<code>p &gt; p_w</code> deletes <code>p·S_w ⊇ p·S_{k(p)}</code>, an over-large copy, so the deleted sets overlap and <code>m</code> is claimed <code>ω_{&gt;p_w}(m)</code> times — which is
+exactly the claimant set of Claim B5. The factor <code>ln ln √N − ln ln p_w</code> <em>is</em> the accumulated error of that truncation,
+and the fact that it grows only like <code>ln ln</code> is the quantitative statement that the lattice refines very slowly. That is
+Mertens, again, and it is the whole reason the trade is worth taking.</p>
+<h3>4.6 Cost summary</h3>
+<ul>
+<li><p><strong>Time:</strong> <code>O(ops(N) · log π(√N))</code> with a binary heap; <code>O(ops(N)) = O(κ_W N log log N)</code> with the bucket queue of §5.</p>
+</li>
+<li><p><strong>Memory:</strong> <code>π(√N)</code> records (16 bytes each suffices past <code>2⁶³</code>) + <code>2W</code> bytes of tables + one segment. At <code>N = 10¹⁸</code>:
+<code>π(10⁹) ≈ 5.08 × 10⁷</code> records.</p>
+</li>
+<li><p><strong>Random-access restart.</strong> For a segment beginning at <code>X</code>, the state of stream <code>p</code> is recomputed in O (1):</p>
+<pre><code>a₀ = max( p, next_coprime_ge(⌈X/p⌉) ),   v = p·a₀ .
+</code></pre>
+<p>Segments are therefore fully independent: Algorithm B parallelises exactly like a segmented sieve while keeping
+<code>π(√N)</code> state — a property Algorithm A lacks entirely.</p>
+</li>
+</ul>
+<h2>4C. Algorithm C — the exponent-spine generator</h2>
+<p>Algorithm C is Algorithm B re-indexed by Claim M1: streams are <strong>layers</strong> <code>(p, e)</code> rather than primes <code>p</code>. It is
+specified in full, with proofs, costs and the reference implementation, in <code>min_factor.md</code>; this section is the
+summary, and §6 carries its row.</p>
+<h3>4C.1 Design</h3>
+<p>Same wheel <code>W</code>, same candidate scan, same deferred activation. For <code>p &gt; p_w</code> replace the exact cloud <code>B_p</code> by</p>
+<pre><code>B̃_p = {1} ∪ { r ≥ p : gcd(r, W) = 1, p ∤ r }  ⊇  B_p ,
+</code></pre>
+<p>and let layer <code>(p, e)</code> be the stream <code>p^e·B̃_p</code>, minus the single non-composite element <code>p</code>. Both retained constraints
+matter: <code>r ≥ p</code> prevents a layer from claiming numbers whose smallest factor is <code>r</code>, and <code>p ∤ r</code> keeps the layers of one
+prime disjoint from each other (without it a prime power <code>p^k</code> is claimed <code>k</code> times — the naive reading of the idea, and
+the one that costs). Note what <code>r ≥ p</code> does <em>not</em> buy: <code>B̃_p</code> is a wheel and not a prime list, so it contains every
+<code>W</code>-coprime composite <code>≥ p</code> whose factors all exceed <code>p_w</code>, and <code>spf(r) &gt; p</code> can fail — layer <code>(11,1)</code> at <code>W = 30</code>
+takes <code>r = 49</code> and emits <code>539 = 7²·11</code>, owned by <code>7</code>. Claim M3 therefore does not transfer, and C over-claims exactly
+as B does; that is what Claim M10 counts (<code>min_factor.md</code> Remark M-R). <code>p ∤ r</code> is enforced by a <strong>skip cursor</strong>: one extra word holding a multiple of <code>p</code>, advanced by
+<code>+p</code>, which adds strictly less than one increment per advance for every <code>p &gt; p_w ≥ 13</code>. Heads are <code>p^e</code> for <code>e ≥ 2</code> and
+<code>p·r₁(p)</code> for <code>e = 1</code>, all <code>≥ p²</code>, so activation still fires exactly at <code>n = p²</code>; a layer&#39;s cloud is opened by the pop
+of its own spine element <code>p^e</code>, so no global <code>N</code> decides how many layers a prime gets.</p>
+<h3>4C.2 Claims</h3>
+<blockquote>
+<p><strong>M6 (coverage).</strong> Every <code>W</code>-coprime composite <code>m</code> is a value of layer <code>(p, e)</code> with <code>p = spf(m)</code>, <code>e = v_p(m)</code>.
+<strong>M7 (soundness).</strong> Every key is a <code>W</code>-coprime composite. <strong>M8 (no early claims).</strong> Every key is <code>≥ n</code> and <code>≥ p²</code>.
+<strong>M9 (decision rule).</strong> <code>n</code> is prime iff no key equals <code>n</code>; <code>C()</code> emits exactly the primes, forever.</p>
+<p><em>Status: proved in <code>min_factor.md</code> §6; not machine-checked. They are the exact analogues of <code>AlgB.coverage</code>,
+<code>AlgB.not_prime_of_claims</code>, <code>AlgB.Inv.ahead</code> and <code>AlgB.emit_iff</code>.</em>
+<strong>Claim M10 (duplicate accounting).</strong> For a <code>W</code>-coprime composite <code>m</code>,
+<code>claimants_C(m) = { (p, v_p(m)) : p ∣ m, and ( m = p^{v_p(m)} or m/p^{v_p(m)} ≥ p ) }</code>, one layer per claiming prime,
+and <code>claimants_C(m) ⊆ claimants_B(m) = { p : p ∣ m, p² ≤ m }</code>. Both contain <code>spf(m)</code>. Smallest strict witness at
+<code>W = 30</code>: <code>847 = 7·11²</code> is claimed twice by B (<code>7·121</code>, <code>11·77</code>) and once by C (layer <code>(7,1)</code>, <code>r = 121</code>).
+<strong>Claim M11 (min-factor oracle).</strong> The claimant with the smallest <code>p</code> carries <code>(spf(n), v_p(n), n/p^{v_p})</code>. Every
+rejected candidate is therefore reported in min-factor normal form, at no cost beyond the drain that already happens.</p>
+</blockquote>
+<h3>4C.3 Cost, honestly</h3>
+<p>Summing Claim M10 over layers gives <code>κ_W·N/p</code> per prime — Algorithm B&#39;s figure, since the layers merely partition the
+multiples B handles in one stream. The whole difference is the discarded tail <code>r &lt; p</code>, paid once per layer instead of
+once per prime:</p>
+<pre><code>ops_C(N) = κ_W·N·( ln ln √N − ln ln p_w + o(1) ) − Θ(N^{2/3}/log N) .
+</code></pre>
+<p>At <code>N = 10¹²</code>, <code>w = 6</code>, that gap is <code>≈10⁻⁴·N</code> against <code>ops_B ≈ 0.46·N</code>. <strong>Algorithm C is not a faster prime generator.</strong>
+Memory is <code>2π(√n) + O(n^{1/3})</code> records of four words in the uniform form of <code>min_factor.md</code> §5, and
+<code>(1+o(1))·π(√n)</code> in the thinned form (handle <code>p²</code> inline at activation, gate the rest of the spine on a second
+activation cursor at <code>p³ ≤ n</code>). Random-access restart survives layer by layer, so segment parallelism is exactly B&#39;s.
+The case for Algorithm C is therefore not touch count but <strong>output</strong>: a streaming <code>(spf, v_p, cofactor)</code> oracle — hence
+streaming <code>ω</code>, <code>Ω</code>, <code>μ</code>, radical, prime powers (the spine records <em>are</em> the prime powers, in order) and smooth/rough
+enumeration by layer selection rather than by test. Algorithm B recovers <code>spf</code> (its minimum claimant, since
+<code>spf(m)² ≤ m</code>) but not the valuation; Algorithm A gives the <em>largest</em> prime factor, the harder end to iterate on.
+Read on the lattice (§2.5), Claim M1 says the copy deleted at each stage of F1 is itself an infinite geometric tower
+<code>⨄_{e≥1} p^e·B_p</code> at ratios <code>p^{-e}</code>, and Claim M2 makes the system graph-directed with the primes as nodes — see
+<code>min_factor.md</code> §9, including the warning that no dimension may be read off that grammar.</p>
+<hr>
+<hr>
+<h2>5. Engineering layer</h2>
+<h3>5.1 Bucket priority queue</h3>
+<p>The <code>log</code> factor is removable. Choose a segment length <code>Δ</code> (L1/L2-sized, e.g. <code>2¹⁸</code> candidates) and maintain, per future
+segment index <code>s</code>, a list <code>bucket[s]</code> of stream records whose next value lies in segment <code>s</code>. To process segment <code>s</code>:</p>
+<ol>
+<li>Drain <code>bucket[s]</code>: for each record, mark offset <code>v − X</code> in a <code>Δ</code>-bit segment array, advance the record while it stays
+inside the segment, then append it to <code>bucket[s&#39;]</code> for its new segment.</li>
+<li>Walk the segment&#39;s <code>W</code>-coprime offsets; unmarked ⇒ prime.</li>
+</ol>
+<p>All operations are O (1) amortised and sequential in memory. Cost: <code>+Δ/8</code> bytes for the mark array and one pointer per
+bucket. This reintroduces a <em>segment-sized</em> array — which is the point at which the &quot;array-free&quot; property becomes
+&quot;array-free in the range sense&quot;. If a strictly array-free generator is required, keep the binary heap and accept the
+<code>log</code>.</p>
+<h3>5.2 Numeric hygiene</h3>
+<ul>
+<li>Guard every product before computing it: test <code>p &gt; limit / a</code>, never <code>p*a &gt; limit</code>.</li>
+<li>Algorithm A&#39;s spawn keys are <code>b·p_s²</code>; test <code>b &gt; limit / (p*p)</code> first.</li>
+<li>With <code>N ≤ 2⁶³</code> all keys fit in <code>uint64</code>; beyond that use 128-bit or the division form.</li>
+</ul>
+<h3>5.3 Vectorisation</h3>
+<p>The <em>advance</em> step (<code>a += step[a % W]; v = p*a</code>) is a gather plus a multiply and vectorises across streams. The <em>merge</em>
+does not vectorise as a heap, but does as bucket drains, which are independent scatter-writes into the segment bitmap.
+That is the SIMD-friendly formulation; the heap form is not, and claims to the contrary should be benchmarked rather
+than asserted.</p>
+<hr>
+<h2>6. Comparison</h2>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>touches / time</th>
+<th>working memory</th>
+<th>array over range</th>
+<th>segment-parallel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>trial-division extension</td>
+<td><code>Θ(N π(√N))</code></td>
+<td><code>O(π(√N))</code></td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Eratosthenes, segmented</td>
+<td><code>O(N log log N)</code></td>
+<td><code>O(√N + Δ)</code></td>
+<td>yes (segment)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>wheel sieve (Pritchard) †</td>
+<td><code>O(N / log log N)</code> †</td>
+<td><code>O(√N)</code> compact; <code>Θ(N / log log N)</code> for the quoted bound</td>
+<td>yes</td>
+<td>partly</td>
+</tr>
+<tr>
+<td>priority-queue sieve (naive)</td>
+<td><code>O(N log N log log N)</code></td>
+<td><code>O(π(√N))</code></td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>Algorithm A</strong></td>
+<td><code>N − π(N)</code> touches (<strong>optimal</strong>), <code>×log S</code> or <code>O(1)</code> bucketed</td>
+<td><code>S(N) ≈ N^0.75</code></td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>Algorithm B</strong></td>
+<td><code>κ_W N (ln ln √N − ln ln p_w)</code>, <code>×log π(√N)</code> or <code>O(1)</code> bucketed</td>
+<td><code>O(π(√N) + W)</code></td>
+<td>no (heap) / segment (bucket)</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td><strong>Algorithm C</strong></td>
+<td><code>ops_B(N) − Θ(N^{2/3}/log N)</code>, same leading term</td>
+<td><code>O(π(√N) + W)</code>, 4-word records (thinned spine)</td>
+<td>no (heap) / segment (bucket)</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td>† Read with §6.1. The <code>log log</code> is a Mertens ceiling on the whole wheel family, not a trend; the wheel is a candidate</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>enumerator and not a primality test; the wheel array and its construction are part of the cost; and a fixed wheel is</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>this construction truncated.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Reading: Algorithm A is the only entry that touches each composite exactly once <em>and</em> uses no range-proportional array.
+Algorithm B keeps <code>π(√N)</code> memory and O (1) per-prime state at a small constant factor of redundant touches, and is the
+only variant supporting independent segment restart. Neither is asymptotically better than a good segmented sieve; the
+claim is structural — orthogonal, incremental, array-free, unbounded — not a new complexity class. Caveat on this table:
+nothing in it is machine-checked, and nothing in it is intended to be. The rows are asymptotics about running times; the
+formalisation of §9 covers the objects those asymptotics count (the partition, the streams, the invariant, the claimant
+sets), which is where the contribution actually is. Treat the table as measurement, and measure before quoting it.</p>
+<h3>6.1 The <code>O(N / log log N)</code> row, read honestly</h3>
+<p>That row deserves more scrutiny than the others, both because it is the figure most often quoted <em>against</em>
+constructions like this one, and because — on the reading of §2.5 — it <em>is</em> this construction, materialised and
+truncated. Four points, in order of how badly the short quotation misleads.
+<strong>(a) A wheel is not a primality test; it is a candidate enumerator.</strong> Claim O2/F3 is sharp: the holes of <code>S_k</code> are
+certified prime exactly on <code>[p_{k+1}, p_{k+1}²)</code>, and <code>121 = 11² ∈ S_4</code> with <code>121 &lt; P_4 = 210</code> is the first
+counterexample — the mod-210 wheel already has a composite hole inside its own first period. So wheel membership
+decides primality in one window per stage and nowhere else. To decide all of <code>[2, N]</code> from wheel membership alone one
+needs <code>p_{k+1} &gt; √N</code>, i.e. modulus <code>P_k = e^{(1+o(1))√N} ≫ N</code>: superpolynomially more space than simply writing down
+the answer. Consequently <em>every</em> wheel sieve is a wheel <strong>plus</strong> a composite-removal mechanism, and all of the
+correctness lives in the second component; the wheel contributes density, not truth. Pritchard&#39;s construction is
+non-circular precisely because it respects the window: the prime needed to extend <code>S_k</code> to <code>S_{k+1}</code> is
+<code>p_{k+1} = </code> the least hole <code>&gt; 1</code>, which lies inside the window <code>S_k</code> has already certified. That is Claim C1 read on
+the lattice — the same self-hosting argument this generator runs on. A wheel-based generator that consults a primality
+test <em>outside</em> its window has smuggled in the thing it was supposed to compute; a wheel-based generator that trusts
+holes outside its window is simply wrong.
+<strong>(b) The <code>log log</code> is Mertens, and it is a ceiling rather than a trend.</strong> Touch count is proportional to the candidate
+density <code>κ_k = φ(P_k)/P_k ~ e^{−γ}/log p_k</code>, so <code>O(N / log log N)</code> is attainable only by letting the wheel modulus grow
+with <code>N</code>. The return on space is doubly logarithmic: a reduction factor <code>c</code> in touches demands <code>log p_k ≍ c</code>, i.e.
+<code>P_k = exp exp Θ(c)</code>. Numerically: <code>w = 6</code> gives <code>κ = 0.1918</code> at <code>W = 30 030</code>; <code>w = 8</code> gives <code>κ = 0.1636</code> at
+<code>W = 9 699 690</code> — a 323× larger table for 15% fewer touches — and <em>halving</em> <code>κ</code> to ≈ 0.10 requires primes up to ≈ 274,
+i.e. a modulus of order <code>10^{117}</code>. No member of the wheel family beats <code>log log</code>, so the bound is a ceiling on the
+family, not something to extrapolate; and no storable member beats a small constant. This is the same wall as
+Conjecture X1 and the same wall as §4.5&#39;s <code>ln ln √N − ln ln p_w</code>: <code>φ(P_k)/P_k</code> decays logarithmically while <code>P_k</code> grows
+exponentially in <code>p_k</code>.
+<strong>(c) The table is part of the cost, and at the quoted bound it is range-proportional.</strong> Reaching <code>O(N / log log N)</code>
+requires <code>Θ(N / log log N)</code> words of wheel, built stage by stage at <code>Θ(P_k)</code> each and accessed with no locality;
+Pritchard&#39;s compact variants trade the space back to <code>O(√N)</code> and pay in constants. This is exactly why every production
+sieve uses a small fixed wheel (<code>w = 3..8</code>) rather than an asymptotically growing one: in practice the wheel sieve is
+run in Algorithm B&#39;s regime, not in the regime whose bound is quoted.
+<strong>(d) So a fixed wheel is this construction, truncated.</strong> By §2.5 the wheel-extension step is the lattice recursion F1,
+<code>S_{k+1} = (p tilings of S_k) \ p·S_k</code>, whose deleted set is the stream <code>Θ_p = p·A_p</code>. The three constructions differ
+only in where materialisation stops and generation begins:</p>
+<table>
+<thead>
+<tr>
+<th>construction</th>
+<th>recursion followed to</th>
+<th>deeper stages handled by</th>
+<th>price</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>static wheel sieve, depth <code>w</code></td>
+<td><code>w</code>, materialised</td>
+<td>a marking pass over the range</td>
+<td>array over the range; density gain only, ceiling (b)</td>
+</tr>
+<tr>
+<td>growing wheel sieve</td>
+<td><code>k(N)</code>, materialised</td>
+<td>—</td>
+<td><code>Θ(N / log log N)</code> wheel array, <code>Θ(P_k)</code> build per stage</td>
+</tr>
+<tr>
+<td><strong>Algorithm B</strong></td>
+<td><code>w</code>, materialised</td>
+<td>one <code>O(1)</code>-state stream per prime, depth-<code>w</code> template reused</td>
+<td><code>ω_{&gt;p_w}(m)</code> touches per composite — the <code>ln ln</code> of §4.5</td>
+</tr>
+<tr>
+<td><strong>Algorithm A</strong></td>
+<td>full depth, streamed</td>
+<td>—</td>
+<td><code>S(N) ≈ N^{0.75}</code> live streams</td>
+</tr>
+<tr>
+<td>One recursion, four stopping points. The interesting axis is therefore not the <code>log log</code> in the table above — that is a</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>statement about candidate density, shared by everything in the family — but _the cost of continuing the recursion past</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>the tabulated depth_: an array over the range (wheel sieve), a <code>ln ln</code> duplicate factor (Algorithm B), or <code>N^{0.75}</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>live streams (Algorithm A). Claim B5 and §4.5 are that cost, exactly and in machine-checked form; the wheel-sieve row</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>prices the same quantity by storing it instead.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>7. Open problems</h2>
+<ol>
+<li><strong>Conjecture X1.</strong> No O (1)-time, polylog-space <code>NextRough</code>. This is the pivot of the whole design: it is what forces
+the A/B fork. A proof would settle the architecture; a disproof would give an exact O (1) generator with <code>π(√N)</code>
+memory and make both algorithms obsolete.</li>
+<li><strong>Conjecture A4.</strong> Sharp asymptotics for <code>S(N) = #{ b ≥ 2 : b·P(b) ≤ N }</code>, the memory of Algorithm A. Measure and fit
+before trusting <code>θ ≈ 0.75</code>.</li>
+<li><strong>Wheeled A.</strong> Same question with bases restricted to <code>p_{w+1}</code>-rough. Is the exponent below <code>1/2</code>?</li>
+<li><strong>Hybrid.</strong> Run Algorithm A&#39;s exact streams for <code>p ≤ N^{1/3}</code> — the only regime where composite rough multipliers
+occur — and Algorithm B&#39;s prime-phase index increment for <code>N^{1/3} &lt; p ≤ √N</code>, where Claim O2 guarantees nothing else
+is needed. This should give one-touch behaviour with much smaller <code>S(N)</code>. The accounting is not yet done.</li>
+<li><strong>Optimal <code>w</code></strong> as a function of <code>N</code> and cache size, trading <code>κ_W</code> and the <code>ln ln</code> span against the <code>Θ(W)</code> table.</li>
+<li><strong>Formal band parallelism.</strong> Formalise the segment decomposition of §4.6 and its synchronisation requirements.</li>
+<li><strong>The outer induction.</strong> Formalise &quot;the list emitted by <code>B()</code> is exactly the primes below <code>n</code>&quot;. The per-candidate
+decision (<code>AlgB.emit_iff</code>) and invariant preservation (<code>AlgB.inv_step</code>, <code>AlgB.inv_init</code>) are done; wiring them into a
+loop invariant needs the self-hosting argument (every <code>p ≤ √n&#39;</code> has already been emitted — Claim C1 plus Bertrand,
+both already available as <code>Primegen.causality</code>). This is the obvious next piece of work.</li>
+<li><strong>The <code>φ(P_k) → π</code> transfer.</strong> Sharp form of the transfer in the certified window <code>[p_{k+1}, p_{k+1}²)</code> of Claim F3 —
+i.e. Buchstab <code>ω</code> made effective. This is the same quantity as Claim O3 and the only place in the construction where
+genuinely non-trivial fluctuation lives.</li>
+<li><strong>Log-periodicity, or not.</strong> The Moran ratios <code>1/p_k</code> of Claim F1 are non-constant and unbounded, so no exact scaling
+symmetry survives. Does any <em>approximate</em> log-periodicity show up in prime statistics at primorial scales, or is the
+apparent signal an artefact of binning? Easy to fool oneself here; measure.</li>
+<li><strong>Moran vs. <code>S(N)</code>.</strong> Does the affine-copy picture of §2.5 predict the empirical <code>S(N) ≈ N^{0.75}</code> of Conjecture
+A4 — i.e. is <code>#{b : b·P(b) ≤ N}</code> a Moran-counting quantity in disguise?</li>
+<li><strong>Formalise the exponent refinement.</strong> Claims M1 and M10 (§2.6, §4C): <code>MinFac.normal_form</code>, <code>AlgC.coverage</code>,
+<code>AlgC.claims_iff</code>, and the inclusion <code>claimants_C ⊆ claimants_B</code> — the statement that makes &quot;C is B with a finer
+index&quot; precise. M1 is <code>Nat.factorization</code> / <code>ord_proj</code>–<code>ord_compl</code> in Mathlib terms and should be short.</li>
+<li><strong>Exponent-spine Algorithm A.</strong> Apply the <code>(p, e)</code> index to Algorithm A&#39;s bases, <code>b = p^e·b&#39;</code>. Does run-length
+encoding the spine suppress the smooth bases that dominate <code>S(N)</code>, as the <code>w</code>-wheel of §3.5 does?</li>
+<li><strong>How much factorisation is the min-factor stream worth?</strong> By Claim M4 the cofactor of <code>n</code> is <code>&lt; n</code>, so a bounded
+window of previously-reported normal forms fully factors <code>n</code>. How large a window, as a function of the range, and is
+it ever cheaper than re-running the stream? (The unbounded version is a range-proportional array, which is X1
+again — <code>min_factor.md</code> §2.5.)</li>
+</ol>
+<hr>
+<h2>8. Summary</h2>
+<p>Ownership by smallest prime factor turns composite generation into a partition, and a partition into a merge of
+independent streams. Each stream is a prime times a wheel. The wheel cannot be tabulated per prime — that is primorial —
+so either the streams derive their multipliers from each other (exact, <code>N^{0.75}</code> streams, no parallelism) or they all
+share one small wheel (bounded duplication, <code>π(√N)</code> streams, O (1) state, O (1) restart, exact parallelism).</p>
+<p>The second is the generator: a min-queue of <code>π(√n)</code> records, advanced by a table lookup and a multiply, emitting primes
+forever, with no array over the range, no division, and no limit. Seen from the outside it is one object: the wheel
+lattices <code>S_k</code> refine by <code>S_{k+1} = (p tilings of S_k) \ p·S_k</code>, the deleted set is the stream <code>Θ_p = p·A_p</code>, holes are
+primes exactly on <code>[p_{k+1}, p_{k+1}²)</code>, and Algorithm B is that recursion truncated at depth <code>w</code> — with the truncation
+error paid, in full and only, as a <code>ln ln</code> duplicate factor. And the structural half of all of that is checked by a
+kernel, not by a reader: see §9.
+One further index is free. Splitting at the smallest prime factor <em>with its multiplicity</em> (Claim M1) refines each stream
+into layers <code>p^e·B_p</code>, which costs nothing structurally — on the lattice it is the observation that the deleted Moran
+copy is itself geometric — and turns the generator into a streaming <code>(spf, v_p, cofactor)</code> oracle whose unclaimed
+residue is the primes (§4C, <code>min_factor.md</code>). Touch count is unchanged to four significant figures; what changes is what
+the generator knows about the numbers it rejects.</p>
+<hr>
+<h2>9. Formal companion (Lean 4 / Mathlib)</h2>
+<p><code>lean/</code> contains a <code>sorry</code>-free Lean 4 + Mathlib formalisation of the structural claims — the part of this paper that is
+mathematics rather than measurement. Build with <code>lake exe cache get &amp;&amp; lake build</code> (toolchain
+<code>leanprover/lean4:v4.15.0</code>, Mathlib pinned at the matching tag). Every entry in the table below is checked by the
+kernel; <code>lean/README.md</code> carries the same table plus modelling notes.</p>
+<h3>9.1 Claim → theorem</h3>
+<table>
+<thead>
+<tr>
+<th>paper claim</th>
+<th>Lean name</th>
+<th>file</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O1 ownership <code>Θ_p = p·A_p</code></td>
+<td><code>theta_eq_image</code></td>
+<td><code>Ownership.lean</code></td>
+</tr>
+<tr>
+<td>orthogonality (§2.1 partition)</td>
+<td><code>theta_disjoint</code>, <code>exists_unique_owner</code></td>
+<td><code>Ownership.lean</code></td>
+</tr>
+<tr>
+<td>O2 / F3 phase separation</td>
+<td><code>prime_of_rough_of_lt_sq</code></td>
+<td><code>Ownership.lean</code></td>
+</tr>
+<tr>
+<td><code>min Θ_p = p²</code></td>
+<td><code>sq_mem_theta</code>, <code>sq_le_of_mem_theta</code></td>
+<td><code>Ownership.lean</code></td>
+</tr>
+<tr>
+<td>C1 causality (no lookahead)</td>
+<td><code>causality</code>, <code>mult_le_half</code></td>
+<td><code>Ownership.lean</code></td>
+</tr>
+<tr>
+<td>§4.2 wheel successor spec</td>
+<td><code>Wheel.lt_nextCoprime</code>, <code>Wheel.coprime_nextCoprime</code>, <code>Wheel.nextCoprime_le</code></td>
+<td><code>Wheel.lean</code></td>
+</tr>
+<tr>
+<td>A1 stream tree / one-touch</td>
+<td><code>AlgA.exists_unique_split</code>, <code>AlgA.sigma_disjoint</code></td>
+<td><code>AlgorithmA.lean</code></td>
+</tr>
+<tr>
+<td>B1 coverage</td>
+<td><code>AlgB.coverage</code></td>
+<td><code>AlgorithmB.lean</code></td>
+</tr>
+<tr>
+<td>B3 soundness (keys are composite)</td>
+<td><code>AlgB.not_prime_of_claims</code></td>
+<td><code>AlgorithmB.lean</code></td>
+</tr>
+<tr>
+<td>B2 no early claims, <code>≥ p²</code> heads</td>
+<td><code>AlgB.Inv.ahead</code> (preserved by <code>AlgB.inv_step</code>), <code>AlgB.sq_le_of_claims</code></td>
+<td><code>AlgorithmB.lean</code></td>
+</tr>
+<tr>
+<td>B3 decision rule (kernel)</td>
+<td><code>AlgB.emit_iff</code>, <code>AlgB.prime_iff_forall_not_claims</code></td>
+<td><code>AlgorithmB.lean</code></td>
+</tr>
+<tr>
+<td>deferred activation is complete</td>
+<td><code>AlgB.inv_step</code> (<code>complete</code> field), <code>AlgB.inv_init</code></td>
+<td><code>AlgorithmB.lean</code></td>
+</tr>
+<tr>
+<td>B4 state is <code>(p, a)</code></td>
+<td><code>AlgB.Rec</code>, <code>AlgB.advance</code> (structural: no prime list in scope)</td>
+<td><code>AlgorithmB.lean</code></td>
+</tr>
+<tr>
+<td>B5 duplicate accounting §4.5</td>
+<td><code>AlgB.claims_iff</code>, <code>AlgB.mem_claimants</code></td>
+<td><code>AlgorithmB.lean</code></td>
+</tr>
+</tbody></table>
+<p>Two of these are the paper&#39;s structural content and the rest is scaffolding:</p>
+<ul>
+<li><code>AlgA.exists_unique_split</code> is the <code>pops == composites</code> certificate of §3.4 in mathematical form — <em>exactly one</em>
+pair <code>(b, q)</code> per composite, which is Claim A1 and, mod <code>P_{k+1}</code>, Claim F1&#39;s disjointness.</li>
+<li><code>AlgB.claims_iff</code> says the claimant set of a <code>W</code>-coprime composite <code>m</code> is precisely <code>{p prime : p ∣ m, p² ≤ m}</code>. Every
+duplicate the wheeled relaxation pays for is accounted there; §4.5&#39;s <code>κ_W·N·(ln ln √N − ln ln p_w)</code> is the sum of
+these cardinalities, and <code>Impl.dupStats</code> <code>#eval</code>s it at small scale.</li>
+</ul>
+<p><code>Impl.lean</code> runs the same <code>activate</code> / <code>advance</code> that the proofs are about, with <code>W = 30</code>, so the executable model and
+the verified step are literally the same definitions.</p>
+<h3>9.2 What is deliberately <em>not</em> proved</h3>
+<ul>
+<li><strong>Conjecture X1</strong> (no O (1)-time, polylog-space <code>NextRough</code>) and <strong>Conjecture A4</strong> (<code>S(N) = N^{θ+o(1)}</code>) — open, and
+out of scope for a formalisation.</li>
+<li>All cost statements: <code>ops(N)</code>, <code>O(N log log N)</code>, <code>S(N)</code>, the comparison table of §6. These are asymptotics about
+running times, not statements about the objects defined here.</li>
+<li>The <strong>outer induction</strong> for Algorithm B (&quot;the emitted list equals the primes below <code>n</code>&quot;): the per-candidate decision
+and the invariant preservation are proved, wiring them into a loop invariant is Open Problem 7.</li>
+<li>Algorithm A&#39;s queue mechanics (§3.3), the bucket priority queue (§5.1) and segment restart (§4.6). Restart is a
+one-line consequence of <code>Wheel.nextCoprime_le</code> plus <code>AlgB.Inv.minimal</code>, but the segmented driver is unformalised.</li>
+<li>The lattice recursion F1 and dimension F2 of §2.5 (routine, but not yet written out); their algorithmic content is</li>
+<li><strong>All of Algorithm C</strong> (§4C, <code>min_factor.md</code>): the normal form M1, the cone recursion M2, coverage M6, soundness M7,
+the invariant M8, the decision rule M9, the claimant identity M10 and the oracle M11. Every one of them is the
+analogue of something already checked for Algorithm B, so this is scaffolding work rather than new mathematics; it is
+Open Problem 11, and M10&#39;s inclusion <code>claimants_C ⊆ claimants_B</code> is the piece worth doing first.
+covered by <code>theta_eq_image</code> and <code>prime_of_rough_of_lt_sq</code>.</li>
+</ul>
+<h3>9.3 Modelling notes</h3>
+<ul>
+<li><code>Rough p m</code> is stated in the bounded form <code>∀ q &lt; p, prime q → ¬ q ∣ m</code>, which is decidable and equivalent
+(<code>rough_iff</code>) to &quot;every prime factor is <code>≥ p</code>&quot;.</li>
+<li><code>Wheel.nextCoprime</code> is the <em>specification</em> of §4.2&#39;s <code>step</code> table (least <code>W</code>-coprime integer <code>&gt; x</code>), proved total via
+<code>exists_coprime_gt</code> — the wheel never stalls because the class <code>1 mod W</code> is always coprime to <code>W</code>. The table-driven
+implementation of §4.2 is a refinement of this spec.</li>
+<li>Names track Mathlib at the pinned toolchain; the bridging lemmas (<code>minFac_mul_self_le</code>, <code>Wheel.coprime_mul_add_one</code>)
+were proved from first principles precisely to keep the API surface small.</li>
+</ul>
+<p>The formalisation is therefore a check on the <em>structure</em> — the partition, the relaxation, the invariant — which is
+exactly what §6 says the contribution is, and exactly what §2.5 says the fractal reading is a picture of.
+| Pritchard wheel sieve (see §7.1) | (O(N/\log\log N)) — Mertens ceiling, wheel construction excluded | (O(\sqrt N)) compact; (\Theta(N/\log\log N)) at the quoted bound | yes | partly |</p>
+<h3>7.1 On the &quot;Pritchard wheel sieve&quot; row</h3>
+<p>The (O (N/\log\log N)) entry is the figure most often quoted against this architecture, and the short form of it
+hides three costs and one identification. (Fuller discussion: <code>paper.md</code> §6.1; statement-level status and dependencies:
+<code>theory.md</code> T57–T60.)</p>
+<ol>
+<li><strong>A wheel does not decide primality — it enumerates candidates.</strong> By Lemma 2.3 the holes of the wheel of modulus
+(P*{&lt;p}) are certified prime exactly on ([p, p^2)); the first failure is (121 = 11^2), a hole of the mod-(210)
+wheel _inside its own first period* (Cor. 2.4). Hence a wheel sieve is always <strong>wheel + composite removal</strong>, and all
+of its correctness lives in the second half. Deciding all of ([2,N]) from wheel membership alone would require
+modulus (P*{&lt;\sqrt N} = e^{ (1+o (1))\sqrt N}) — superpolynomially more space than the answer occupies. The
+construction is non-circular only because it respects the window: extending (S_k) requires (p*{k+1}), the least
+hole (&gt;1) (§2.3), which the previous stage has already certified. That is Theorem 2.8 (causality) read on the
+lattice. Use a wheel one step outside its window and it is wrong; consult an external primality test to patch that,
+and you have assumed what you set out to compute.</li>
+<li><strong>The (\log\log) is Mertens, and it is a ceiling on the whole family.</strong> Touches scale with the candidate density
+(\kappa<em>k = \varphi (P_k)/P_k \sim e^{-\gamma}/\log p_k), so the bound is attained only by letting the modulus grow
+with (N). The return on space is doubly logarithmic: (w=6 \Rightarrow \kappa = 0.1918) at (W = 30,030);
+(w=8 \Rightarrow \kappa = 0.1636) at (W = 9,699,690) (a (323\times) table for (15%) fewer touches);
+halving (\kappa) to (\approx 0.10) needs primes up to (\approx 274), i.e. a modulus near (10^{117}). No
+wheel beats (\log\log), and no _storable</em> wheel beats a small constant — which is why real sieves live at
+(w \in {3,\dots,8}), i.e. in Algorithm B&#39;s regime and not in the asymptotic one the row describes.</li>
+<li><strong>The table is part of the cost.</strong> At the quoted bound the wheel array is proportional to the range
+((\Theta (N/\log\log N)) words), built stage by stage at (\Theta (P_k)) each, with no access locality; the compact
+variants trade the space back to (O (\sqrt N)) and pay in constants. Remark 2.9 is the same obstruction seen from
+the per-prime side.</li>
+<li><strong>A fixed wheel is this algorithm, truncated.</strong> The wheel-extension step is exactly the recursion
+(S*{k+1} = (p\text{ tilings of } S_k)\setminus p\cdot S_k) whose deleted set is (\Theta_p = p\cdot A_p)
+(Theorem 2.1; <code>fractal.md</code>). A depth-(w) wheel sieve runs that recursion to depth (w), <strong>stores</strong> the stage, and
+delegates every deeper stage to a marking pass over the range. <strong>Algorithm B</strong> runs it to depth (w), stores the
+stage, and delegates the deeper stages to (O (1))-state streams that reuse the depth-(w) template — paying
+precisely the (\omega*{&gt;p_w}) duplicate factor of §4.5 for the reuse. <strong>Algorithm A</strong> runs it to full depth with no
+template reuse and pays (S (N)\approx N^{0.75}) live streams. One recursion; three choices of where
+materialisation stops and generation begins. That is the axis on which these rows should be compared, and it is a
+space/duplication axis, not a time-complexity axis.</li>
+</ol>
+
+    </article>
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

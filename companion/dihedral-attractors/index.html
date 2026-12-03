@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Dihedral Attractors, Laboratories, geometry, discrete-differential-geometry, dihedral-angles, curvature, triangulation, optimization, gradient-descent, attractors, polyhedra, interactive, visualization, canvas" />
+    <meta name="description" content="Rung 4 of the geometric-energy ladder: sculpt meshes by optimizing functionals over triangulation dihedral angles — flatness, uniform folds, creasing, smoothness, or fold entropy — with points free or pinned to a sphere, torus, or saddle." />
+    <title>Dihedral Attractors — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/dihedral-attractors/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Dihedral Attractors — Mathematical Explorations" />
+    <meta property="og:description" content="Rung 4 of the geometric-energy ladder: sculpt meshes by optimizing functionals over triangulation dihedral angles — flatness, uniform folds, creasing, smoothness, or fold entropy — with points free or pinned to a sphere, torus, or saddle." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/dihedral-attractors/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dihedral Attractors — Mathematical Explorations" />
+    <meta name="twitter:description" content="Rung 4 of the geometric-energy ladder: sculpt meshes by optimizing functionals over triangulation dihedral angles — flatness, uniform folds, creasing, smoothness, or fold entropy — with points free or pinned to a sphere, torus, or saddle." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Dihedral Attractors","description":"Rung 4 of the geometric-energy ladder: sculpt meshes by optimizing functionals over triangulation dihedral angles — flatness, uniform folds, creasing, smoothness, or fold entropy — with points free or pinned to a sphere, torus, or saddle.","url":"https://math.cognotik.com/companion/dihedral-attractors/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/dihedral-attractors/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Dihedral Attractors","item":"https://math.cognotik.com/companion/dihedral-attractors/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Dihedral Attractors</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="dihedral-attractors">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">·</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Dihedral Attractors</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/dihedral/index.html" aria-label="Open Dihedral Attractors">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">geometry</span><span class="entry-badge">discrete-differential-geometry</span><span class="entry-badge">dihedral-angles</span><span class="entry-badge">curvature</span><span class="entry-badge">triangulation</span><span class="entry-badge">optimization</span><span class="entry-badge">gradient-descent</span><span class="entry-badge">attractors</span><span class="entry-badge">polyhedra</span><span class="entry-badge">interactive</span><span class="entry-badge">visualization</span><span class="entry-badge">canvas</span><a class="modal-source" href="https://github.com/Simiacryptus/dihedral" target="_blank" rel="noopener">Simiacryptus/dihedral @ 4c1b848 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/dihedral-attractors/index.html" data-share-title="Dihedral Attractors" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fdihedral-attractors%2Findex.html&amp;text=Dihedral%20Attractors%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Dihedral Attractors on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Dihedral%20Attractors%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fdihedral-attractors%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Dihedral Attractors on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fdihedral-attractors%2Findex.html&amp;title=Dihedral%20Attractors%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Dihedral Attractors on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fdihedral-attractors%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Dihedral Attractors on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Dihedral%20Attractors%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fdihedral-attractors%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Dihedral Attractors on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">Rung 4 of the geometric-energy ladder: sculpt meshes by optimizing functionals over triangulation dihedral angles — flatness, uniform folds, creasing, smoothness, or fold entropy — with points free or pinned to a sphere, torus, or saddle.</div>
+      <h1>Dihedral Attractors: Sculpting Geometry by Optimizing the Angles Between Faces</h1>
+<p>This particular lab reaches for the richest geometric quantity yet — the <strong>dihedral angle</strong>, the fold between two adjacent faces of a mesh.</p>
+<h2>The Big Idea</h2>
+<p>Imagine you have a handful of points floating in space. Now imagine you can
+define a single number — call it an &quot;energy&quot; — that measures something about
+how those points are arranged. If you let the points slowly drift in
+whatever direction lowers that energy, they will eventually settle into a
+special configuration: a low point, an <em>attractor</em>. The fascinating part is
+that these attractors are frequently the most symmetric, orderly shapes the
+space allows — regular polygons, spheres of evenly spaced points, and, in
+this lab, folded surfaces reminiscent of the Platonic solids.</p>
+<p>What makes each experiment in this collection different is <em>which geometric
+ingredient</em> the energy is built from. There&#39;s a natural ladder here, each
+rung coupling more points together and capturing richer structure:</p>
+<ol>
+<li><strong>Point pairs</strong> — the simplest case, where every pair of points pushes or
+pulls on the others by distance alone (think magnets or springs).</li>
+<li><strong>The distribution of distances</strong> — instead of individual forces, you
+treat the whole collection of pairwise distances as a statistical
+distribution and reward <em>diversity</em> among them.</li>
+<li><strong>Triangles</strong> — move from pairs to triplets, scoring the shape of each
+triangle by its interior angles.</li>
+<li><strong>Dihedral angles</strong> — the newest rung, and the subject of this lab.
+Rungs one and two are the province of the <strong>Geometric Entropy Lab</strong> (which
+maximizes the diversity of the <em>distance distribution</em>); the <strong>No-Three-in-Line
+Lab</strong> is a close relative that uses a triangle-angle penalty to forbid
+collinearity. This lab climbs to the top rung, dihedral angles, but shares the
+same solver, the same manifold constraints, and the same underlying
+philosophy with all of them.</li>
+</ol>
+<h2>What&#39;s New Here: The Fold Between Faces</h2>
+<p>A dihedral angle is the angle you&#39;d measure at the crease where two flat
+surfaces meet — like the fold in a piece of paper, or the seam between two
+panels of a soccer ball. To use it, this lab first connects the points into a
+<strong>triangulation</strong> (a mesh of triangles), and then, for every internal edge
+where two triangles share a border, it measures the fold angle between them.</p>
+<p>Why bother reaching all the way up to dihedrals? Because, as it turns out,
+these fold angles are the language geometry uses to talk about <strong>curvature</strong>.
+A flat sheet has no folds; a sharply creased or curved surface has many.
+Optimizing over dihedral angles therefore lets us aim directly at
+curvature-defined targets:</p>
+<ul>
+<li>Rewarding <em>flatness</em> tends to flatten the mesh into developable,
+paper-like surfaces.</li>
+<li>Rewarding <em>equal folds everywhere</em> drives the points toward the regular
+and semi-regular polyhedra — the Platonic and Archimedean solids are
+precisely the shapes whose folds are all identical.</li>
+<li>Rewarding <em>fold diversity</em> (maximizing the variety of angles) produces
+maximally irregular-yet-balanced crinkled structures.</li>
+</ul>
+<p>That last variant is a nice closing of the loop: it&#39;s the same &quot;maximize
+diversity&quot; idea from rung #2, but applied to folds instead of distances.</p>
+<h2>The Interface</h2>
+<p>The lab is meant to be played with, not just read about. In broad strokes,
+the experience works like this:</p>
+<ul>
+<li><strong>Choose your points and your space.</strong> You decide how many points to start
+with, and whether they roam freely or are pinned to a surface — a sphere, a
+torus, a cube, a saddle, or even a custom shape.</li>
+<li><strong>Pick what to reward.</strong> A menu of dihedral &quot;functionals&quot; lets you select
+the goal: flatness, equal folds, crease formation, minimal bending, or
+maximal fold diversity. Each one steers the system toward a different
+family of attractors.</li>
+<li><strong>Watch it flow.</strong> Press go and the points begin their descent, the mesh
+re-knitting itself periodically as the points migrate. You watch order
+emerge in real time as the shape settles into its attractor.</li>
+</ul>
+<p>Under the hood everything is differentiable, which is a technical way of
+saying the system always knows <em>which way is downhill</em> — and it shares its
+solver machinery, its manifold constraints, and its angle-based philosophy
+with the sibling labs, so results feel of a piece with the rest of the
+collection.</p>
+<h2>A Little Background</h2>
+<p>This sits at the intersection of a few well-worn ideas. The
+&quot;spread points evenly on a sphere&quot; problem is a classic (the Thomson
+problem, for the physically inclined); the notion of maximizing distinct
+distances traces back to Erdős; and the study of fold angles as carriers of
+curvature is the heart of <em>discrete differential geometry</em>, the field that
+lets computers do calculus on meshes. What this program contributes is a
+unifying frame — one recipe, four rungs — and, on the top rung, the
+still-underexplored move of optimizing directly over dihedral angles.</p>
+<h2>Why It&#39;s Interesting</h2>
+<p>There&#39;s a genuine sense of surprise in watching high symmetry appear from a
+simple rule and a random start; you&#39;re essentially discovering the &quot;natural
+resting shapes&quot; a space wants to hold. It&#39;s also a compact illustration of a
+profound principle — that much of the order we see in nature, from crystals
+to soap films to viral capsids, arises from exactly this kind of energy
+minimization. Turning an abstract mathematical idea into something you can
+nudge and watch unfold makes that principle tangible in a way equations
+alone rarely do.
+As with the sibling <strong>Geometric Entropy</strong> and <strong>Constrained Mesh</strong> labs, the
+&quot;equal folds everywhere&quot; objective is deliberately degenerate — many
+tessellations satisfy it equally well — so the choice of optimizer again
+leaves its fingerprint on which attractor you land in. Switching between Adam,
+L-BFGS, and QQN is the quickest way to see that effect on curvature-defined
+targets.</p>
+<h2>Who Might Find It Useful</h2>
+<ul>
+<li><strong>The mathematically curious</strong>, who enjoy watching order emerge from
+simple rules and want an intuition for optimization and symmetry.</li>
+<li><strong>Students and educators</strong> looking for a hands-on way to make curvature,
+triangulations, and gradient descent concrete rather than abstract.</li>
+<li><strong>Artists and designers</strong> hunting for algorithmically generated forms —
+the folded, faceted attractors have a real aesthetic appeal.</li>
+<li><strong>Researchers in geometry and machine learning</strong>, for whom this is a small
+but honest sandbox for experimenting with mesh-based energies.</li>
+</ul>
+<p>I&#39;ll be candid: this is an exploratory lab, and not every functional
+produces a clean, recognizable attractor — some settle into messy local
+minima, and the interplay between the moving points and the
+re-computed mesh can be finicky. But that unpredictability is part of the
+charm; there&#39;s always another combination to try. I&#39;m looking forward to
+seeing what shapes people coax out of it. Enjoy!</p>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

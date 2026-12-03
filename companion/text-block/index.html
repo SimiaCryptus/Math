@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Text Block, Laboratories" />
+    <meta name="description" content="A tool for visualizing and interacting with sorted rotations of text strings." />
+    <title>Text Block — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/text-block/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Text Block — Mathematical Explorations" />
+    <meta property="og:description" content="A tool for visualizing and interacting with sorted rotations of text strings." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/text-block/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Text Block — Mathematical Explorations" />
+    <meta name="twitter:description" content="A tool for visualizing and interacting with sorted rotations of text strings." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Text Block","description":"A tool for visualizing and interacting with sorted rotations of text strings.","url":"https://math.cognotik.com/companion/text-block/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/text-block/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Text Block","item":"https://math.cognotik.com/companion/text-block/index.html"}]},{"@type":"VideoObject","name":"Text Block — demonstration","description":"A tool for visualizing and interacting with sorted rotations of text strings.","thumbnailUrl":"https://math.cognotik.com/og-image.png","contentUrl":"https://math.cognotik.com/videos/demo_text_block.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Text Block</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="text-block">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">TB</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Text Block</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/text-block/index.html" aria-label="Open Text Block">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">Featured</span><span class="entry-badge is-media">▶ demo</span><a class="modal-source" href="https://github.com/Simiacryptus/text-block" target="_blank" rel="noopener">Simiacryptus/text-block @ 3cbb12b ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/text-block/index.html" data-share-title="Text Block" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Ftext-block%2Findex.html&amp;text=Text%20Block%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Text Block on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Text%20Block%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Ftext-block%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Text Block on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Ftext-block%2Findex.html&amp;title=Text%20Block%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Text Block on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Ftext-block%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Text Block on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Text%20Block%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Ftext-block%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Text Block on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      <div class="modal-media project-media">
+      <video controls preload="metadata" playsinline aria-label="Text Block demonstration video">
+        <source src="../../videos/demo_text_block.mp4" type="video/mp4" />
+      </video>
+      <div class="project-media-bar"><a class="project-video-link" href="./video.html">Dedicated video page <span class="arrow">→</span></a></div>
+    </div>
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">A tool for visualizing and interacting with sorted rotations of text strings.</div>
+      <h1>Text Block</h1>
+<p><em>A live, glowing look inside the machinery of text compression and search.</em></p>
+<h2>What this is</h2>
+<p>Text Block is a small interactive toy that turns a piece of text into a picture.
+Type any word or sentence into the box, and you&#39;ll see every possible &quot;rotation&quot;
+of that text — the same letters, read starting from each position in turn —
+laid out as rows in a grid and sorted alphabetically. It looks a bit like a
+screensaver from <em>The Matrix</em>, all glowing green monospace characters on a
+black background, but underneath it is a real and famous piece of computer
+science: the <strong>Burrows–Wheeler Transform</strong>, the algorithm at the heart of tools
+like <code>bzip2</code> and a key building block of modern DNA sequence search.</p>
+<p>A companion mode goes a step further. Instead of just sorting the text, it
+<em>learns</em> a small numeric fingerprint — a vector — for every single character
+position in your text, based purely on which characters tend to sit near which
+others in that sorted grid. No dictionaries, no labels, no outside knowledge:
+just the shape of the text talking to itself. Watch it settle in real time, in
+a scatter plot, and you start to see things like vowels drifting toward other
+vowels, or repeated words clumping into visible &quot;tracks.&quot;</p>
+<h2>A little background, gently</h2>
+<p>Take a word, say <code>banana</code>, and imagine wrapping it into a loop so that after
+the last letter you circle back to the first. Now write down every way of
+reading that loop, starting from each letter: <code>banana</code>, <code>ananab</code>, <code>nanaba</code>,
+and so on. If you sort those six rows alphabetically, something surprising
+happens: the <em>last column</em> of the sorted grid — one letter from each row —
+turns out to be a scrambled version of the original text that is often much
+easier to compress, and, remarkably, can be un-scrambled to recover the
+original perfectly. That last column is the Burrows–Wheeler Transform. It&#39;s
+the same idea used in file compression, and a close cousin of it underlies the
+suffix arrays used to search enormous genomes in fractions of a second.</p>
+<p>Text Block lets you <em>see</em> this instead of reading about it. You can watch the
+grid resort itself as you type, drag it sideways to reveal the characters that
+come before as well as after each starting point, and click on any letter to
+trace that one specific occurrence of it as a thread running through every
+row. It turns an abstract algorithm into something you can poke at with a
+mouse.</p>
+<p>The embedding mode pushes the idea further, into the territory of modern
+machine learning. Every position in the grid gets a random starting point in
+space, and then a simple learning process nudges positions that sit near each
+other in the sorted grid to have similar vectors, while a separate rule stops
+everything from collapsing into an identical point. This is a tiny, fully
+visible relative of the techniques used to train word embeddings and modern
+language models — the same basic instinct that &quot;you can tell a lot about a
+character by the company it keeps,&quot; just made small enough to watch happen on
+screen with no black boxes.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><strong>It makes an abstract algorithm tangible.</strong> The Burrows–Wheeler Transform
+is usually explained with tables and formulas. Here, you can type your own
+text, watch it re-sort itself letter by letter, and drag the grid around to
+build an intuition that&#39;s hard to get from a textbook description alone.</li>
+<li><strong>It shows compression and search sharing a root idea.</strong> The same sorted
+structure that makes text compressible is also what makes it searchable in
+genome analysis and full-text search engines. Seeing them come from the
+same picture is satisfying in a way that reading two separate explanations
+isn&#39;t.</li>
+<li><strong>It demystifies &quot;learned representations.&quot;</strong> Vector embeddings are
+everywhere in modern AI, usually as an invisible step buried inside a huge
+model. This project builds one from scratch, in the open, from nothing but
+a single short string of text, so you can watch the vectors move, cluster,
+and settle in real time.</li>
+<li><strong>It rewards curiosity.</strong> Try typing a repeated phrase, a palindrome, or a
+string of the same letter, and see what happens. Small, playful experiments
+like this often reveal the character of an algorithm faster than any amount
+of reading.</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Students or hobbyists learning about data compression, string algorithms,
+or bioinformatics, who want a hands-on way to build intuition rather than
+just following pseudocode.</li>
+<li>Teachers or workshop leaders looking for a visual, explorable demonstration
+of the Burrows–Wheeler Transform or of graph-based embedding techniques.</li>
+<li>People curious about machine learning who have heard the phrase &quot;vector
+embedding&quot; many times and would like to see, concretely and without any
+hidden neural network, what that actually looks like from the inside.</li>
+<li>Anyone who enjoys small, elegant, self-contained interactive toys — this
+one runs entirely in a browser tab, with no installation, no server, and no
+external libraries.</li>
+</ul>
+<h2>A note on scope</h2>
+<p>This is an experiment, not a production tool. It works best on short strings
+(up to a couple hundred characters) so that the grid stays visually readable
+and the learned embeddings stay fast to compute. The point isn&#39;t to process
+large documents — it&#39;s to make a beautiful, small window into how these
+algorithms actually behave, one character at a time.</p>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

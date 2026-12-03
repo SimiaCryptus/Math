@@ -29,10 +29,11 @@ test('V2 — single-tone isolation exposes the (n+½) offset', () => {
 });
 
 test('fast DCT agrees with the O(N²) reference to 1e-12', () => {
-  const rng = xoshiro256ss(0xC0FFEEn);
+  const rng = xoshiro256ss(0xc0ffeen);
   for (const N of [8, 16, 64, 128, 1024]) {
     const x = Float64Array.from(rng.floats(N));
-    const a = dct2Ref(x), b = dct2(x);
+    const a = dct2Ref(x),
+      b = dct2(x);
     for (let k = 0; k < N; k++) assert.ok(Math.abs(a[k] - b[k]) < 1e-11, `N=${N} k=${k}`);
   }
 });
@@ -42,8 +43,12 @@ test('Parseval: ‖DCT(x)‖² = ‖x‖² for the orthonormal transform', () =>
   for (const N of [8, 64, 256, 4096]) {
     const x = Float64Array.from(rng.floats(N));
     const X = dct2(x);
-    let a = 0, b = 0;
-    for (let i = 0; i < N; i++) { a += x[i] * x[i]; b += X[i] * X[i]; }
+    let a = 0,
+      b = 0;
+    for (let i = 0; i < N; i++) {
+      a += x[i] * x[i];
+      b += X[i] * X[i];
+    }
     assert.ok(Math.abs(a - b) / a < 1e-12, `N=${N}: ${a} vs ${b}`);
   }
 });
@@ -85,15 +90,16 @@ test('CRC-32C of "123456789" is 0xE3069283', () => {
 // ---- f16 -----------------------------------------------------------------
 test('f16 round-trips the full 65536-code space', () => {
   for (let h = 0; h < 65536; h++) {
-    const exp = (h >>> 10) & 0x1f, man = h & 0x3ff;
-    if (exp === 0x1f && man) continue;                 // NaN payloads are not preserved
+    const exp = (h >>> 10) & 0x1f,
+      man = h & 0x3ff;
+    if (exp === 0x1f && man) continue; // NaN payloads are not preserved
     assert.equal(toF16(fromF16(h)), h, `code ${h}`);
   }
 });
 
 // ---- Appendix A.1 --------------------------------------------------------
 test('Gear table is generated, not transcribed', () => {
-  assert.equal(GEAR[0], splitmix64(0x9E3779B97F4A7C15n));
+  assert.equal(GEAR[0], splitmix64(0x9e3779b97f4a7c15n));
   assert.equal(GEAR.length, 256);
   assert.notEqual(GEAR[0], GEAR[1]);
 });
@@ -108,28 +114,36 @@ test('§21 worked example: dyadic 16 nominal bands collapse to J=11', () => {
 // ---- §7.4 COLA -----------------------------------------------------------
 test('COLA: canonical pairs pass, non-tiling hops fail with the right code', () => {
   const w = makeWindow(WINDOW.HANN, 64);
-   assert.ok(Math.abs(verifyCola(w, 32, 1).constant - 1) < 1e-12);      // Hann @ N/2 sums to 1
-   assert.ok(Math.abs(verifyCola(w, 16, 1).constant - 2) < 1e-12);      // Hann @ N/4 sums to 2
-   assert.ok(Math.abs(verifyCola(makeWindow(WINDOW.SQRT_HANN, 64), 16, 2).constant - 2) < 1e-12); // WOLA
-   // A hop that does not tile the period (N/3 with N = 64) is a genuine violation.
-   // (Note: periodic Hann with N divisible by 3 DOES satisfy COLA at N/3 -- sum 1.5.)
-   assert.throws(() => verifyCola(w, 21, 1), (e) => e.code === 'FDDP_E_COLA_VIOLATION');
-   assert.throws(() => verifyCola(w, 48, 1), (e) => e.code === 'FDDP_E_COLA_VIOLATION');
-   assert.throws(() => verifyCola(makeWindow(WINDOW.BLACKMAN_HARRIS, 64), 32, 1),
-                 (e) => e.code === 'FDDP_E_COLA_VIOLATION');
-   // REGRESSION: H >= N/2 used to give an empty scan range and a NaN "violation".
+  assert.ok(Math.abs(verifyCola(w, 32, 1).constant - 1) < 1e-12); // Hann @ N/2 sums to 1
+  assert.ok(Math.abs(verifyCola(w, 16, 1).constant - 2) < 1e-12); // Hann @ N/4 sums to 2
+  assert.ok(Math.abs(verifyCola(makeWindow(WINDOW.SQRT_HANN, 64), 16, 2).constant - 2) < 1e-12); // WOLA
+  // A hop that does not tile the period (N/3 with N = 64) is a genuine violation.
+  // (Note: periodic Hann with N divisible by 3 DOES satisfy COLA at N/3 -- sum 1.5.)
+  assert.throws(
+    () => verifyCola(w, 21, 1),
+    (e) => e.code === 'FDDP_E_COLA_VIOLATION'
+  );
+  assert.throws(
+    () => verifyCola(w, 48, 1),
+    (e) => e.code === 'FDDP_E_COLA_VIOLATION'
+  );
+  assert.throws(
+    () => verifyCola(makeWindow(WINDOW.BLACKMAN_HARRIS, 64), 32, 1),
+    (e) => e.code === 'FDDP_E_COLA_VIOLATION'
+  );
+  // REGRESSION: H >= N/2 used to give an empty scan range and a NaN "violation".
   const rect = makeWindow(WINDOW.RECT, 16);
-   assert.equal(verifyCola(rect, 16, 1).constant, 1);        // Profile C: rect @ H = N
-   assert.ok(Math.abs(verifyCola(makeWindow(WINDOW.HANN, 1024), 512, 1).constant - 1) < 1e-12); // Profile A
+  assert.equal(verifyCola(rect, 16, 1).constant, 1); // Profile C: rect @ H = N
+  assert.ok(Math.abs(verifyCola(makeWindow(WINDOW.HANN, 1024), 512, 1).constant - 1) < 1e-12); // Profile A
 });
 
 // ---- §15.6 INT4 packing --------------------------------------------------
 test('INT4 packs LSB-first, low nibble first, zero-padded per patch', () => {
   const q = Int8Array.from([1, 2, -1, 7, -8]);
   const p = packNibbles(q);
-  assert.equal(p.length, 3);                                // 5 nibbles -> 3 octets
-  assert.equal(p[0], 0x21);                                 // low nibble = 1, high = 2
-  assert.equal(p[1], 0x7f);                                 // -1 -> 0xF low, 7 high
-  assert.equal(p[2], 0x08);                                 // -8 -> 0x8, padded with zero
+  assert.equal(p.length, 3); // 5 nibbles -> 3 octets
+  assert.equal(p[0], 0x21); // low nibble = 1, high = 2
+  assert.equal(p[1], 0x7f); // -1 -> 0xF low, 7 high
+  assert.equal(p[2], 0x08); // -8 -> 0x8, padded with zero
   assert.deepEqual(Array.from(unpackNibbles(p, 5)), [1, 2, -1, 7, -8]);
 });

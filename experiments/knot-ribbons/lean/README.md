@@ -72,7 +72,7 @@ lean/
 ### Modules
 
 | Module                                | Purpose                                                                               |
-|---------------------------------------|---------------------------------------------------------------------------------------|
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
 | `Basic.ArtinBraid`                    | Artin generators, braid words, right-action strand tracing (**T1**)                   |
 | `Basic.CycleCalculus`                 | Executable orbit cycle counter, `numCycles`, Figure-Eight Möbius fracture (**T2–T4**) |
 | `Basic.SwitchingLaw`                  | Fundamental Switching Law (`Δk = ±1`) and concrete instances (**T5**)                 |

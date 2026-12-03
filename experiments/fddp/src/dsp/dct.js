@@ -7,8 +7,10 @@ import { devAssert } from '../core/assert.js';
 
 // ---- reference kernel: O(N^2), never deleted, never optimised ----------
 export function dct2Ref(x) {
-  const N = x.length, X = new Float64Array(N);
-  const a0 = Math.sqrt(1 / N), ak = Math.sqrt(2 / N);
+  const N = x.length,
+    X = new Float64Array(N);
+  const a0 = Math.sqrt(1 / N),
+    ak = Math.sqrt(2 / N);
   for (let k = 0; k < N; k++) {
     let s = 0;
     for (let n = 0; n < N; n++) s += x[n] * Math.cos((Math.PI / N) * (n + 0.5) * k);
@@ -18,11 +20,14 @@ export function dct2Ref(x) {
 }
 
 export function dct3Ref(X) {
-  const N = X.length, x = new Float64Array(N);
-  const a0 = Math.sqrt(1 / N), ak = Math.sqrt(2 / N);
+  const N = X.length,
+    x = new Float64Array(N);
+  const a0 = Math.sqrt(1 / N),
+    ak = Math.sqrt(2 / N);
   for (let n = 0; n < N; n++) {
     let s = 0;
-    for (let k = 0; k < N; k++) s += (k === 0 ? a0 : ak) * X[k] * Math.cos((Math.PI / N) * (n + 0.5) * k);
+    for (let k = 0; k < N; k++)
+      s += (k === 0 ? a0 : ak) * X[k] * Math.cos((Math.PI / N) * (n + 0.5) * k);
     x[n] = s;
   }
   return x;
@@ -30,11 +35,13 @@ export function dct3Ref(X) {
 
 // ---- matrix kernel: the one we actually run for 16x16 blocks -----------
 const matCache = new Map();
-export function dctMatrix(N) {                  // row k, column n
+export function dctMatrix(N) {
+  // row k, column n
   let m = matCache.get(N);
   if (m) return m;
   m = new Float64Array(N * N);
-  const a0 = Math.sqrt(1 / N), ak = Math.sqrt(2 / N);
+  const a0 = Math.sqrt(1 / N),
+    ak = Math.sqrt(2 / N);
   for (let k = 0; k < N; k++)
     for (let n = 0; n < N; n++)
       m[k * N + n] = (k === 0 ? a0 : ak) * Math.cos((Math.PI / N) * (n + 0.5) * k);
@@ -47,14 +54,20 @@ export function dctMatrix(N) {                  // row k, column n
 // then C[k] = Re W[k] and C[N-k] = -Im W[k]. Orthonormal factors applied last.
 export function dct2Fast(x) {
   const N = x.length;
-  const re = new Float64Array(N), im = new Float64Array(N);
-  for (let n = 0; n < N >> 1; n++) { re[n] = x[2 * n]; re[N - 1 - n] = x[2 * n + 1]; }
+  const re = new Float64Array(N),
+    im = new Float64Array(N);
+  for (let n = 0; n < N >> 1; n++) {
+    re[n] = x[2 * n];
+    re[N - 1 - n] = x[2 * n + 1];
+  }
   fftInPlace(re, im, false);
   const X = new Float64Array(N);
-  const a0 = Math.sqrt(1 / N), ak = Math.sqrt(2 / N);
+  const a0 = Math.sqrt(1 / N),
+    ak = Math.sqrt(2 / N);
   for (let k = 0; k < N; k++) {
-    const a = -Math.PI * k / (2 * N);
-    const c = Math.cos(a), s = Math.sin(a);
+    const a = (-Math.PI * k) / (2 * N);
+    const c = Math.cos(a),
+      s = Math.sin(a);
     X[k] = (k === 0 ? a0 : ak) * (re[k] * c - im[k] * s);
   }
   return X;
@@ -62,21 +75,28 @@ export function dct2Fast(x) {
 
 export function dct3Fast(X) {
   const N = X.length;
-  const a0 = Math.sqrt(1 / N), ak = Math.sqrt(2 / N);
+  const a0 = Math.sqrt(1 / N),
+    ak = Math.sqrt(2 / N);
   const C = new Float64Array(N + 1);
   for (let k = 0; k < N; k++) C[k] = X[k] / (k === 0 ? a0 : ak);
   C[N] = 0;
-  const re = new Float64Array(N), im = new Float64Array(N);
+  const re = new Float64Array(N),
+    im = new Float64Array(N);
   for (let k = 0; k < N; k++) {
-    const a = Math.PI * k / (2 * N);
-    const c = Math.cos(a), s = Math.sin(a);
-    const cr = C[k], ci = -C[N - k];
+    const a = (Math.PI * k) / (2 * N);
+    const c = Math.cos(a),
+      s = Math.sin(a);
+    const cr = C[k],
+      ci = -C[N - k];
     re[k] = cr * c - ci * s;
     im[k] = cr * s + ci * c;
   }
   fftInPlace(re, im, true);
   const x = new Float64Array(N);
-  for (let n = 0; n < N >> 1; n++) { x[2 * n] = re[n]; x[2 * n + 1] = re[N - 1 - n]; }
+  for (let n = 0; n < N >> 1; n++) {
+    x[2 * n] = re[n];
+    x[2 * n + 1] = re[N - 1 - n];
+  }
   return x;
 }
 
@@ -85,9 +105,11 @@ export function dct3Fast(X) {
 export function dct2(x) {
   const N = x.length;
   if (N <= 64) {
-    const m = dctMatrix(N), X = new Float64Array(N);
+    const m = dctMatrix(N),
+      X = new Float64Array(N);
     for (let k = 0; k < N; k++) {
-      let s = 0, o = k * N;
+      let s = 0,
+        o = k * N;
       for (let n = 0; n < N; n++) s += m[o + n] * x[n];
       X[k] = s;
     }
@@ -99,7 +121,8 @@ export function dct2(x) {
 export function dct3(X) {
   const N = X.length;
   if (N <= 64) {
-    const m = dctMatrix(N), x = new Float64Array(N);
+    const m = dctMatrix(N),
+      x = new Float64Array(N);
     for (let n = 0; n < N; n++) {
       let s = 0;
       for (let k = 0; k < N; k++) s += m[k * N + n] * X[k];
@@ -115,18 +138,22 @@ export function dct3(X) {
 export function dct2d(block, rows, cols, out = new Float64Array(rows * cols), scratch = null) {
   const tmp = scratch || new Float64Array(rows * cols);
   const mr = dctMatrix(cols);
-  for (let r = 0; r < rows; r++) {                       // rows
+  for (let r = 0; r < rows; r++) {
+    // rows
     const ro = r * cols;
     for (let k = 0; k < cols; k++) {
-      let s = 0, mo = k * cols;
+      let s = 0,
+        mo = k * cols;
       for (let n = 0; n < cols; n++) s += mr[mo + n] * block[ro + n];
       tmp[ro + k] = s;
     }
   }
   const mc = dctMatrix(rows);
-  for (let c = 0; c < cols; c++) {                       // columns
+  for (let c = 0; c < cols; c++) {
+    // columns
     for (let k = 0; k < rows; k++) {
-      let s = 0, mo = k * rows;
+      let s = 0,
+        mo = k * rows;
       for (let n = 0; n < rows; n++) s += mc[mo + n] * tmp[n * cols + c];
       out[k * cols + c] = s;
     }

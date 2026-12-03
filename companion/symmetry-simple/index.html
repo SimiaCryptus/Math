@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Space-Color Symmetry, Laboratories" />
+    <meta name="description" content="A pixel canvas where symmetry doesn&#39;t just mirror your strokes — it rewires the diffusion graph. Heat flows along symmetry orbits, producing kaleidoscope dynamics on a quotient-like manifold." />
+    <title>Space-Color Symmetry — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/symmetry-simple/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Space-Color Symmetry — Mathematical Explorations" />
+    <meta property="og:description" content="A pixel canvas where symmetry doesn&#39;t just mirror your strokes — it rewires the diffusion graph. Heat flows along symmetry orbits, producing kaleidoscope dynamics on a quotient-like manifold." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/symmetry-simple/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Space-Color Symmetry — Mathematical Explorations" />
+    <meta name="twitter:description" content="A pixel canvas where symmetry doesn&#39;t just mirror your strokes — it rewires the diffusion graph. Heat flows along symmetry orbits, producing kaleidoscope dynamics on a quotient-like manifold." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Space-Color Symmetry","description":"A pixel canvas where symmetry doesn't just mirror your strokes — it rewires the diffusion graph. Heat flows along symmetry orbits, producing kaleidoscope dynamics on a quotient-like manifold.","url":"https://math.cognotik.com/companion/symmetry-simple/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/symmetry-simple/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Space-Color Symmetry","item":"https://math.cognotik.com/companion/symmetry-simple/index.html"}]},{"@type":"VideoObject","name":"Space-Color Symmetry — demonstration","description":"A pixel canvas where symmetry doesn't just mirror your strokes — it rewires the diffusion graph. Heat flows along symmetry orbits, producing kaleidoscope dynamics on a quotient-like manifold.","thumbnailUrl":"https://math.cognotik.com/og-image.png","contentUrl":"https://math.cognotik.com/videos/Symmetry_Diffusion.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Space-Color Symmetry</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="symmetry-simple">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">SY</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Space-Color Symmetry</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../physics/symmetry_simple/index.html" aria-label="Open Space-Color Symmetry">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">Featured</span><span class="entry-badge is-media">▶ demo</span><a class="modal-source" href="https://github.com/Simiacryptus/symmetry-simple" target="_blank" rel="noopener">Simiacryptus/symmetry-simple @ 0f74841 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/symmetry-simple/index.html" data-share-title="Space-Color Symmetry" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fsymmetry-simple%2Findex.html&amp;text=Space-Color%20Symmetry%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Space-Color Symmetry on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Space-Color%20Symmetry%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fsymmetry-simple%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Space-Color Symmetry on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fsymmetry-simple%2Findex.html&amp;title=Space-Color%20Symmetry%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Space-Color Symmetry on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fsymmetry-simple%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Space-Color Symmetry on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Space-Color%20Symmetry%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fsymmetry-simple%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Space-Color Symmetry on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      <div class="modal-media project-media">
+      <video controls preload="metadata" playsinline aria-label="Space-Color Symmetry demonstration video">
+        <source src="../../videos/Symmetry_Diffusion.mp4" type="video/mp4" />
+      </video>
+      <div class="project-media-bar"><a class="project-video-link" href="./video.html">Dedicated video page <span class="arrow">→</span></a></div>
+    </div>
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">A pixel canvas where symmetry doesn't just mirror your strokes — it rewires the diffusion graph. Heat flows along symmetry orbits, producing kaleidoscope dynamics on a quotient-like manifold.</div>
+      <h1>Symmetry Diffusion</h1>
+<p><strong>Symmetry Diffusion</strong>, a browser-based
+canvas where you paint with symmetry and then watch the colours slowly diffuse across the
+grid, swirling into kaleidoscopic patterns that never quite settle.</p>
+<h2>What It Is</h2>
+<p>Picture a small square of graph paper — anywhere from 32 to 256 cells on a side — where
+every cell is a coloured dot. That grid is the whole world. You paint on it with a brush,
+and two things happen that ordinary paint programs don&#39;t do:</p>
+<ol>
+<li><strong>Everything you draw is mirrored, rotated, and repeated</strong> according to whichever
+symmetries you&#39;ve switched on, so a single dab of colour can bloom into a snowflake, a
+mandala, or a seamless tile.</li>
+<li><strong>The colours slowly bleed into their neighbours</strong>, the way heat spreads through metal
+or a drop of ink disperses in water — except that here the symmetry axes act as extra
+shortcuts, so colour flows along the pattern&#39;s lines of reflection as well as across
+physical space.</li>
+</ol>
+<p>The result is a living pattern: you set up the initial conditions with a few strokes, press
+<strong>Play</strong>, and watch a self-organising kaleidoscope evolve in real time.</p>
+<h2>A Little Background</h2>
+<p>Two very old ideas meet in this project.</p>
+<p>The first is <strong>symmetry</strong>. When mathematicians talk about the symmetry of a shape, they
+mean the set of operations — reflections, rotations, translations — that leave it looking
+unchanged. These operations form what&#39;s called a <em>group</em>, and groups are the language
+behind everything from snowflakes and wallpaper patterns to the structure of crystals and
+the fundamental particles of physics. In this toy, each symmetry switch adds one of those
+operations to the mix; turning several on at once composes them into richer groups, exactly
+as nature does when it grows a six-fold snowflake or a tiled honeycomb.</p>
+<p>The second is <strong>diffusion</strong>, the physics of things spreading out. The same simple rule —
+every point drifts a little toward the average of its neighbours — describes heat moving
+through a rod, smells wafting across a room, and pixels blurring in an image. Left to run
+forever, plain diffusion is relentlessly boring: it smooths everything into a uniform grey.
+The interesting behaviour lives in the transient, the slow journey from structure to
+sameness.</p>
+<h2>Why It&#39;s Interesting</h2>
+<p>Here is the part I find genuinely delightful. On its own, diffusion is a dead end — it
+always converges to flat grey, because each step quietly drains a little variety out of the
+image. So I borrowed a trick from the world of machine learning called <strong>moment-preserving
+renormalisation</strong>: after each diffusion step, the toy measures the average brightness and
+the spread of each colour channel and gently restores them to their original values. The
+fine detail still blurs and rearranges, but the overall vividness is held constant.</p>
+<p>The effect is that the colours never fade. Instead of dying out, the pattern circulates
+indefinitely — mixing, swirling, and reforming like a slow tie-dye that refuses to settle.
+A <strong>Renorm</strong> slider lets you dial this preservation from zero (pure physics; watch it fade
+to grey) to one (perpetual motion), and everything in between. It&#39;s a small, satisfying
+demonstration of how one modest correction can turn a dissipative system into an endlessly
+generative one.
+This &quot;one modest correction rescues a dying system&quot; flavour recurs elsewhere in the
+collection: it is a close cousin of the <em>moment-preserving</em> idea, and it rhymes with the
+<strong>Algebraic Colored Lattice Fields</strong> experiment, where a bounded algebraic perturbation
+rescues a sterile lattice from uniformity without resorting to randomness. Both take a
+structure that &quot;wants&quot; to collapse into sameness and hold it, deliberately, in a
+generative middle ground.</p>
+<p>Layer the symmetry on top of that and you get patterns with the visual grammar of stained
+glass, Islamic tilework, or frost on a window — but alive and flowing rather than frozen.</p>
+<h2>Finding Your Way Around</h2>
+<p>The interface is deliberately simple; everything is a click or a slider away.</p>
+<h3>Drawing</h3>
+<ul>
+<li><strong>Draw / Erase / Fill</strong> — paint with a colour, paint black, or flood a region.</li>
+<li><strong>Brush size</strong> — a 1-to-10-cell radius.</li>
+<li><strong>Colour picker</strong> — a full colour wheel plus eight quick palette swatches.</li>
+</ul>
+<h3>Symmetry</h3>
+<p>A row of toggles you can combine freely:</p>
+<ul>
+<li><strong>Mirror X / Mirror Y</strong> — reflect left-to-right and top-to-bottom.</li>
+<li><strong>Rotation 90° / 60° / 30°</strong> — four-, six-, or twelve-fold rotational symmetry around the
+centre (the snowflake and mandala makers).</li>
+<li><strong>Diagonal Mirror</strong> — reflect across the diagonal.</li>
+<li><strong>Translation X / Y</strong> — wrap the canvas into a seamless tile, so a pattern drawn near one
+edge continues on the opposite side.</li>
+</ul>
+<p>Whatever you switch on shapes both your brushstrokes <em>and</em> the way the colours diffuse.</p>
+<h3>Diffusion</h3>
+<ul>
+<li><strong>Rate</strong> — how quickly colours blend toward their neighbours each step.</li>
+<li><strong>Renorm</strong> — the anti-fade control described above; keep it near 1 for perpetual swirl.</li>
+<li><strong>Neighbourhood</strong> — how far each cell &quot;reaches&quot; when it mixes (tighter or fluffier flow).</li>
+<li><strong>Play / Stop / Step / Speed</strong> — run the simulation, pause it, nudge it one frame, or set
+the pace.</li>
+</ul>
+<h3>Canvas</h3>
+<ul>
+<li><strong>Grid size and Aspect</strong> — from chunky 32-pixel art to a wide 256-cell field.</li>
+<li><strong>Clear / Random</strong> — start from black or from a field of random colour.</li>
+<li><strong>Save PNG</strong> — keep a snapshot you like.</li>
+</ul>
+<h2>Things Worth Trying</h2>
+<p>A few recipes that reliably produce something lovely:</p>
+<ol>
+<li>Switch on <strong>Mirror X + Mirror Y + Rotation 90°</strong>, scribble a few coloured blobs, then
+press <strong>Play</strong> with <strong>Rate ≈ 0.30</strong> and <strong>Renorm = 1.00</strong> — instant kaleidoscope.</li>
+<li>Hit <strong>Random</strong>, then <strong>Play</strong> at high speed for organic, tie-dye textures.</li>
+<li>Turn on <strong>Rotation 60°</strong>, place a single off-centre dot, and grow yourself a snowflake.</li>
+<li>Lower <strong>Renorm</strong> toward zero and watch a busy image melt gracefully into a single tone —
+a surprisingly meditative thing to leave running.</li>
+</ol>
+<h2>Who Might Enjoy It</h2>
+<ul>
+<li><strong>The simply curious</strong>, who want a calming, generative pattern to play with — no
+instructions required, just paint and press Play.</li>
+<li><strong>Teachers and students</strong>, as a hands-on illustration of symmetry groups and the
+heat/diffusion equation; you can <em>see</em> what &quot;converging to the mean&quot; means, and <em>see</em> how
+restoring a couple of statistics prevents it.</li>
+<li><strong>Artists and designers</strong> hunting for seamless tiles, mandalas, or textures they can
+export and reuse.</li>
+<li><strong>Anyone who likes a good idea rendered visible</strong> — the moment-preservation trick, in
+particular, is the kind of small insight that&#39;s much easier to appreciate when it&#39;s
+swirling in front of you than when it&#39;s written as an equation.</li>
+</ul>
+<p>It&#39;s a modest toy, but it was more rewarding to build — and more absorbing to watch — than
+I expected. Open it, draw something, and let it run. Enjoy!</p>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

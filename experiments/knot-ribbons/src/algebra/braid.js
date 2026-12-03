@@ -6,7 +6,11 @@ export function delta(n) {
   return w;
 }
 
-export const inverse = (w) => w.slice().reverse().map((g) => -g);
+export const inverse = (w) =>
+  w
+    .slice()
+    .reverse()
+    .map((g) => -g);
 
 export function pow(w, p) {
   const base = p < 0 ? inverse(w) : w;
@@ -38,8 +42,12 @@ export function parseWord(src, n) {
     .replace(/⁻¹/g, '^-1')
     .replace(/[₀-₉]/g, (c) => String(c.charCodeAt(0) - 0x2080));
   let i = 0;
-  const err = (msg) => { throw new Error(`${msg} (at char ${i + 1})`); };
-  const ws = () => { while (i < s.length && /[\s,·*.]/.test(s[i])) i++; };
+  const err = (msg) => {
+    throw new Error(`${msg} (at char ${i + 1})`);
+  };
+  const ws = () => {
+    while (i < s.length && /[\s,·*.]/.test(s[i])) i++;
+  };
   const num = () => {
     const mt = /^[+-]?\d+/.exec(s.slice(i));
     if (!mt) return null;
@@ -96,10 +104,30 @@ export function parseWord(src, n) {
   return w;
 }
 
-const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+const SUP = {
+  '-': '⁻',
+  0: '⁰',
+  1: '¹',
+  2: '²',
+  3: '³',
+  4: '⁴',
+  5: '⁵',
+  6: '⁶',
+  7: '⁷',
+  8: '⁸',
+  9: '⁹',
+};
 const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉' };
-const sup = (k) => String(k).split('').map((c) => SUP[c]).join('');
-const sub = (k) => String(k).split('').map((c) => SUB[c]).join('');
+const sup = (k) =>
+  String(k)
+    .split('')
+    .map((c) => SUP[c])
+    .join('');
+const sub = (k) =>
+  String(k)
+    .split('')
+    .map((c) => SUB[c])
+    .join('');
 
 /** Pretty print with run-length powers: σ₁³ σ₂⁻¹. */
 export function formatWord(w) {

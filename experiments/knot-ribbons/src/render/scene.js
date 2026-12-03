@@ -9,10 +9,24 @@ const NO_GPU_KEY = 'ribbon.noWebGPU';
 async function wantWebGPU() {
   if (new URLSearchParams(location.search).has('webgl')) return false;
   if (!navigator.gpu) return false;
-  try { if (localStorage.getItem(NO_GPU_KEY)) return false; } catch { /* private mode */ }
+  try {
+    if (localStorage.getItem(NO_GPU_KEY)) return false;
+  } catch {
+    /* private mode */
+  }
   let ok = false;
-  try { ok = !!(await navigator.gpu.requestAdapter()); } catch { ok = false; }
-  if (!ok) { try { localStorage.setItem(NO_GPU_KEY, '1'); } catch { /* ignore */ } }
+  try {
+    ok = !!(await navigator.gpu.requestAdapter());
+  } catch {
+    ok = false;
+  }
+  if (!ok) {
+    try {
+      localStorage.setItem(NO_GPU_KEY, '1');
+    } catch {
+      /* ignore */
+    }
+  }
   return ok;
 }
 
@@ -52,26 +66,39 @@ export async function createScene(el) {
 
   const group = new THREE.Group();
   scene.add(group);
-  const marker = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicNodeMaterial({ color: 0xffffff }));
+  const marker = new THREE.Mesh(
+    new THREE.SphereGeometry(0.09, 16, 12),
+    new THREE.MeshBasicNodeMaterial({ color: 0xffffff })
+  );
   marker.visible = false;
   scene.add(marker);
 
   const blade = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
-    new THREE.MeshBasicNodeMaterial({ color: 0xfff1a8, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }),
+    new THREE.MeshBasicNodeMaterial({
+      color: 0xfff1a8,
+      transparent: true,
+      opacity: 0.55,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    })
   );
   blade.visible = false;
   scene.add(blade);
 
   const resize = () => {
-    const w = el.clientWidth || 1, h = el.clientHeight || 1;
+    const w = el.clientWidth || 1,
+      h = el.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(el);
   resize();
-  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  renderer.setAnimationLoop(() => {
+    controls.update();
+    renderer.render(scene, camera);
+  });
 
   const view = { knife: 0, explode: 0, xray: false, highlight: null };
   let model = null;
@@ -99,7 +126,8 @@ export async function createScene(el) {
     blade.visible = !!on;
     if (!on) return;
     const f = model.core[Math.min(model.segs, Math.floor(view.knife * model.segs))];
-    const W = new THREE.Vector3(...f.W), O = new THREE.Vector3(...f.O);
+    const W = new THREE.Vector3(...f.W),
+      O = new THREE.Vector3(...f.O);
     const T = new THREE.Vector3().crossVectors(W, O);
     blade.position.set(...f.p);
     blade.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(W, O, T));
@@ -130,7 +158,10 @@ export async function createScene(el) {
       const th = layout.th ?? 0;
       const strands = layout.strands.map((S, p) => {
         const arr = stripArrays(S, layout.hwStrand, th);
-        const mesh = new THREE.Mesh(makeGeom(arr), ribbonMaterial(colors[compOf[p] % colors.length]));
+        const mesh = new THREE.Mesh(
+          makeGeom(arr),
+          ribbonMaterial(colors[compOf[p] % colors.length])
+        );
         mesh.userData = { strand: p, comp: compOf[p], per: arr.per };
         group.add(mesh);
         return mesh;
@@ -143,10 +174,22 @@ export async function createScene(el) {
       view.highlight = null;
       apply();
     },
-    setKnife(t) { view.knife = t; apply(); },
-    setExplode(t) { view.explode = t; apply(); },
-    setXray(b) { view.xray = b; apply(); },
-    highlight(c) { view.highlight = c; apply(); },
+    setKnife(t) {
+      view.knife = t;
+      apply();
+    },
+    setExplode(t) {
+      view.explode = t;
+      apply();
+    },
+    setXray(b) {
+      view.xray = b;
+      apply();
+    },
+    highlight(c) {
+      view.highlight = c;
+      apply();
+    },
     setMarker(p) {
       marker.visible = !!p;
       if (p) marker.position.set(p[0], p[1], p[2]);
@@ -154,10 +197,16 @@ export async function createScene(el) {
     pick(ev) {
       if (!model) return null;
       const r = renderer.domElement.getBoundingClientRect();
-      const ndc = new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      const ndc = new THREE.Vector2(
+        ((ev.clientX - r.left) / r.width) * 2 - 1,
+        -((ev.clientY - r.top) / r.height) * 2 + 1
+      );
       const rc = new THREE.Raycaster();
       rc.setFromCamera(ndc, camera);
-      const hit = rc.intersectObjects(model.strands.filter((m) => m.geometry.drawRange.count > 0), false)[0];
+      const hit = rc.intersectObjects(
+        model.strands.filter((m) => m.geometry.drawRange.count > 0),
+        false
+      )[0];
       return hit ? hit.object.userData : null;
     },
     meshData() {

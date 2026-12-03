@@ -1,15 +1,19 @@
 const sw = (c) => `<i class="sw" style="background:${c}"></i>`;
-const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const esc = (s) =>
+  String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 const trunc = (s, k = 240) => (s.length > k ? s.slice(0, k) + ' …' : s);
 
 export function renderReadout(el, a, o) {
-  const cyc = a.cycles.map((c, i) => {
-    const fr = o.advanced && o.framings
-      ? ` · framing ${o.framings[i] ?? 'n/a'} ${o.framings[i] == null ? '' : '(measured)'}`
-      : '';
-    return `<li>${sw(o.colors[i % o.colors.length])}(${c.map((x) => x + 1).join(' ')})
+  const cyc = a.cycles
+    .map((c, i) => {
+      const fr =
+        o.advanced && o.framings
+          ? ` · framing ${o.framings[i] ?? 'n/a'} ${o.framings[i] == null ? '' : '(measured)'}`
+          : '';
+      return `<li>${sw(o.colors[i % o.colors.length])}(${c.map((x) => x + 1).join(' ')})
       <small class="muted">length ×${c.length}${fr}</small></li>`;
-  }).join('');
+    })
+    .join('');
   let html = `
     <h3>π : B<sub>${a.n}</sub> → S<sub>${a.n}</sub></h3>
     <dl>

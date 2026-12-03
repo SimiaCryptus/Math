@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Geometric Entropy Lab — No-Three-in-Line, Laboratories, no-three-in-line, combinatorial-geometry, continuous-relaxation, potential-wells, gradient-descent, annealing, tensorflow-js, visualization" />
+    <meta name="description" content="A continuous relaxation of the no-three-in-line problem: line-centered potential wells with a non-monotonic population-fitness response f(p) = (p - 2)^2 attract points until a line holds two and repel once it holds three. Annealed Gaussian well width, a cosine lattice-snapping potential and…" />
+    <title>Geometric Entropy Lab — No-Three-in-Line — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/opt-skeleton/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Geometric Entropy Lab — No-Three-in-Line — Mathematical Explorations" />
+    <meta property="og:description" content="A continuous relaxation of the no-three-in-line problem: line-centered potential wells with a non-monotonic population-fitness response f(p) = (p - 2)^2 attract points until a line holds two and repel once it holds three. Annealed Gaussian well width, a cosine lattice-snapping potential and…" />
+    <meta property="og:url" content="https://math.cognotik.com/companion/opt-skeleton/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Geometric Entropy Lab — No-Three-in-Line — Mathematical Explorations" />
+    <meta name="twitter:description" content="A continuous relaxation of the no-three-in-line problem: line-centered potential wells with a non-monotonic population-fitness response f(p) = (p - 2)^2 attract points until a line holds two and repel once it holds three. Annealed Gaussian well width, a cosine lattice-snapping potential and…" />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Geometric Entropy Lab — No-Three-in-Line","description":"A continuous relaxation of the no-three-in-line problem: line-centered potential wells with a non-monotonic population-fitness response f(p) = (p - 2)^2 attract points until a line holds two and repel once it holds three. Annealed Gaussian well width, a cosine lattice-snapping potential and…","url":"https://math.cognotik.com/companion/opt-skeleton/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/opt-skeleton/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Geometric Entropy Lab — No-Three-in-Line","item":"https://math.cognotik.com/companion/opt-skeleton/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Geometric Entropy Lab — No-Three-in-Line</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="opt-skeleton">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">·</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Geometric Entropy Lab — No-Three-in-Line</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/opt_skeleton/index.html" aria-label="Open Geometric Entropy Lab — No-Three-in-Line">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">no-three-in-line</span><span class="entry-badge">combinatorial-geometry</span><span class="entry-badge">continuous-relaxation</span><span class="entry-badge">potential-wells</span><span class="entry-badge">gradient-descent</span><span class="entry-badge">annealing</span><span class="entry-badge">tensorflow-js</span><span class="entry-badge">visualization</span><a class="modal-source" href="https://github.com/Simiacryptus/opt-skeleton" target="_blank" rel="noopener">Simiacryptus/opt-skeleton @ 26f4e04 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/opt-skeleton/index.html" data-share-title="Geometric Entropy Lab — No-Three-in-Line" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fopt-skeleton%2Findex.html&amp;text=Geometric%20Entropy%20Lab%20%E2%80%94%20No-Three-in-Line%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Geometric Entropy Lab — No-Three-in-Line on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Geometric%20Entropy%20Lab%20%E2%80%94%20No-Three-in-Line%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fopt-skeleton%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Geometric Entropy Lab — No-Three-in-Line on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fopt-skeleton%2Findex.html&amp;title=Geometric%20Entropy%20Lab%20%E2%80%94%20No-Three-in-Line%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Geometric Entropy Lab — No-Three-in-Line on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fopt-skeleton%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Geometric Entropy Lab — No-Three-in-Line on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Geometric%20Entropy%20Lab%20%E2%80%94%20No-Three-in-Line%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fopt-skeleton%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Geometric Entropy Lab — No-Three-in-Line on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">A continuous relaxation of the no-three-in-line problem: line-centered potential wells with a non-monotonic population-fitness response f(p) = (p - 2)^2 attract points until a line holds two and repel once it holds three. Annealed Gaussian well width, a cosine lattice-snapping potential and TensorFlow.js optimizers (SGD / Adam / L-BFGS) crystallize points onto the n x n grid, with discrete integer verification of every configuration.</div>
+      <h1>The No-Three-in-Line Problem: Mathematics, Algorithms, and Entropic Search</h1>
+<h2>1. The Problem</h2>
+<p>The <strong>no-three-in-line problem</strong> asks: what is the maximum number of points that
+can be placed on an n×n grid such that no three points are collinear — that is,
+no three points lie on the same straight line? This deceptively simple constraint
+eliminates not just horizontal, vertical, and diagonal alignments, but <strong>every
+possible line through the grid</strong>, including lines of arbitrary rational slope.</p>
+<h3>1.1 Known Results</h3>
+<p>For small grids the answer is known exactly. A configuration achieving the
+theoretical maximum of <strong>2n</strong> points is known for all n up to roughly 46, and
+sporadically beyond. For large n the problem remains <strong>open</strong>:</p>
+<ul>
+<li><strong>Best known constructions</strong> achieve roughly 2n points.</li>
+<li><strong>Upper bound:</strong> a classical counting argument on lines shows you cannot place
+more than 2n points for sufficiently large n (each of the n columns can contain
+at most 2 points, immediately giving the 2n ceiling).</li>
+<li><strong>Conjectured asymptotics:</strong> Guy and Kelly conjectured the true maximum density
+tends to roughly (π²/3)^(1/3) · n ≈ 1.874·n as n → ∞, suggesting one <em>cannot</em>
+reach 2n for all large n.</li>
+</ul>
+<p>The difficulty is not merely combinatorial counting — it is the <strong>geometry of
+rational slopes</strong> threading through a discrete lattice, and the long-range
+frustration this geometry imposes on the configuration space.</p>
+<h3>1.2 Complexity</h3>
+<p>From a complexity-theoretic standpoint, the decision version of the problem —
+&quot;does there exist a configuration of k non-collinear points on the n×n grid?&quot; —
+lies in <strong>NP</strong>, but no polynomial-time algorithm is known, and the problem is not
+currently known to be NP-hard. This intermediate status is itself informative: the
+problem has enough structure to resist brute force, but enough irregularity to
+resist clean algebraic solution.</p>
+<h2>2. Why a Continuous Relaxation?</h2>
+<p>The native formulation is discrete and combinatorial: choose a subset of the n²
+lattice cells. Discrete search (backtracking, SAT, ILP) works for small n but
+suffers from combinatorial explosion and long-range collinearity constraints that
+couple distant cells.</p>
+<p>Our approach <strong>relaxes the lattice constraint</strong>, letting points move continuously
+in ℝ². We then design a potential landscape whose minima coincide with valid
+no-three-in-line configurations. Gradient-based optimizers can then flow points
+downhill, and the continuous geometry lets the optimizer &quot;feel&quot; near-collinear
+frustration before it becomes a hard violation.</p>
+<p>The key challenges this raises:</p>
+<ol>
+<li>How do we make a <em>line</em> (an infinite, continuous object) into a differentiable
+penalty?</li>
+<li>How do we encode the rule &quot;2 points on a line is fine, 3 is forbidden&quot;?</li>
+<li>How do we keep points snapping toward integer lattice positions while still
+allowing free continuous motion?</li>
+</ol>
+<h2>3. The Potential-Well Formulation</h2>
+<p>We consider a continuous optimization problem where each <strong>line family</strong> through
+the grid (rows, columns, diagonals, and more general rational-slope lines) is
+populated by a series of <strong>line-centered potential wells</strong>. Each well corresponds
+to a candidate line; its energy contribution is controlled by a <strong>population-fitness
+response</strong> function f(p), where p is the (soft) number of points lying on that line.</p>
+<h3>3.1 Population-Fitness Response</h3>
+<p>The defining feature of the well is its non-monotonic response to population:</p>
+<ul>
+<li>When a line holds <strong>fewer than 2</strong> points, the well is <strong>attractive</strong> — it pulls
+nearby points onto the line (rewarding alignment, which is needed to reach the
+2n density).</li>
+<li>When a line holds <strong>exactly 2</strong> points, the well is <strong>neutral</strong> — zero gradient,
+a stable plateau.</li>
+<li>When a line holds <strong>3 or more</strong> points, the well is <strong>repulsive</strong> — it pushes the
+excess points off the line (enforcing the constraint).</li>
+</ul>
+<p>Formally, if p denotes the soft population of a line, we want a fitness f(p) such
+that the <em>force</em> (negative gradient w.r.t. point positions) changes sign at p = 2.
+A convenient family:</p>
+<pre><code>f(p) = (p - 2)²           # zero-force minimum at p = 2
+well_force ∝ -df/dp = -2(p - 2)
+    p &lt; 2  →  force &gt; 0   (attractive)
+    p = 2  →  force = 0   (neutral)
+    p &gt; 2  →  force &lt; 0   (repulsive)
+</code></pre>
+<p>This <code>population-fitness-response</code> is <strong>the strategy of interest</strong> and the central
+object we will experiment with. Variants to explore:</p>
+<ul>
+<li>Asymmetric responses (gentle attraction, steep repulsion past 2).</li>
+<li>Smooth &quot;soft-max&quot; populations vs. hard counts.</li>
+<li>Saturating wells so a single far-away point cannot over-attract.</li>
+<li>Temperature / annealing schedules on the well width.</li>
+</ul>
+<h3>3.2 Soft Population Count</h3>
+<p>To make p differentiable we replace hard membership with a kernel. For a line ℓ
+with unit normal n̂ and offset b, the signed distance of point xᵢ is
+dᵢ = n̂·xᵢ − b. A Gaussian kernel gives a soft membership:</p>
+<pre><code>wᵢ(ℓ) = exp(-dᵢ² / (2σ²))
+p(ℓ) = Σᵢ wᵢ(ℓ)
+</code></pre>
+<p>σ controls the width of each well (how close a point must be to &quot;count&quot;). As σ → 0
+the soft count approaches a hard count; annealing σ downward over the optimization
+sharpens the constraint.</p>
+<h3>3.3 The Lattice (Grid-Snapping) Potential</h3>
+<p>To bias points toward integer lattice positions we add a periodic grid potential:</p>
+<pre><code>G(x) = Σ_dims [1 - cos(2π · coord)]
+</code></pre>
+<p>which has minima at every integer coordinate. Its weight is annealed up over time,
+so points first explore freely and later crystallize onto the lattice.</p>
+<h3>3.4 Total Energy</h3>
+<pre><code>E = Σ_lines  λ_line · f( p(line) )         # collinearity / population term
+  + λ_grid · Σ_points G(xᵢ)                 # lattice snapping
+  + λ_box  · Σ_points boundary(xᵢ)          # keep points inside [0, n-1]²
+</code></pre>
+<p>Points optimize their positions freely on ℝ², aligning with the grid and wells
+wherever a valid solution exists. The optimizer finds a configuration that
+minimizes E; a good minimum corresponds to many lattice-aligned points with no
+line holding more than 2.</p>
+<h2>4. Which Lines Do We Track?</h2>
+<p>A grid admits infinitely many rational-slope lines, but only finitely many pass
+through ≥ 2 lattice points within an n×n region. We enumerate <strong>candidate lines</strong>
+by:</p>
+<ul>
+<li>All rows (n lines) and columns (n lines).</li>
+<li>All diagonals of slope ±1.</li>
+<li>More generally, lines through every pair of currently-active points (dynamically
+regenerated), which captures arbitrary rational slopes that actually matter for
+the present configuration.</li>
+</ul>
+<p>A <strong>dynamic line set</strong> (rebuilt periodically from the current points) keeps the
+energy tractable: we only penalize lines that are at risk of becoming triple-
+occupied, rather than the combinatorially huge set of all possible lines.</p>
+<h2>5. Optimization</h2>
+<p>We use gradient-based optimizers provided by <strong>TensorFlow.js</strong>:</p>
+<ul>
+<li><strong>SGD / Momentum</strong> — baseline, cheap, good with annealing.</li>
+<li><strong>Adam</strong> — adaptive step sizes, robust to the multi-scale landscape.</li>
+<li><strong>L-BFGS</strong> — quasi-Newton, strong for the final crystallization phase.</li>
+</ul>
+<p>Suggested schedule:</p>
+<ol>
+<li><strong>Explore</strong> — wide σ, low grid weight, Adam. Points spread and find rough
+alignments.</li>
+<li><strong>Anneal</strong> — shrink σ, raise grid weight. Wells sharpen, lattice snapping
+strengthens.</li>
+<li><strong>Crystallize</strong> — small σ, high grid weight, L-BFGS polish to exact integers.</li>
+</ol>
+<p>Because the landscape is non-convex and frustrated, we run <strong>multiple random
+restarts</strong> and keep the best valid configuration. Entropic / temperature-style
+noise (annealed) helps escape shallow local minima — hence &quot;Entropic Search.&quot;</p>
+<h2>6. Validation</h2>
+<p>A continuous optimum must be <strong>rounded and verified</strong> discretely:</p>
+<ol>
+<li>Round each point to the nearest lattice cell.</li>
+<li>Remove duplicate occupancies.</li>
+<li>Check every triple (or every pair-defined line) for exact collinearity using
+integer arithmetic (cross-product == 0).</li>
+<li>Report the count of valid points and whether any line is triple-occupied.</li>
+</ol>
+<p>The reported score is the number of placed points in a configuration with <strong>zero</strong>
+collinear triples.</p>
+<h2>7. User Interface</h2>
+<p>The UI visualizes the optimization in real time:</p>
+<ul>
+<li><strong>Grid &amp; points</strong> — current continuous point positions overlaid on the n×n grid,
+with lattice cells marked.</li>
+<li><strong>Well highlighting</strong> — each tracked line is colored by a <strong>population/magnitude
+color scheme</strong>:<ul>
+<li>Blue / cool → under-populated, attractive wells.</li>
+<li>Green → neutral (population ≈ 2), satisfied.</li>
+<li>Red / hot → over-populated, repulsive wells (violations).</li>
+</ul>
+</li>
+<li><strong>Live metrics</strong> — current energy, soft point count, number of violating lines,
+σ and grid-weight schedule values.</li>
+<li><strong>Controls</strong> — choose optimizer (GD / Adam / L-BFGS), grid size n, σ schedule,
+restart, and play/pause/step.</li>
+</ul>
+<h2>8. Experimental Questions</h2>
+<ol>
+<li>Which population-fitness-response shape best balances reaching 2n density
+against avoiding triples?</li>
+<li>Does annealing σ and the grid weight reliably crystallize valid integer
+solutions?</li>
+<li>How does the dynamic line set scale with n, and where does it break down?</li>
+<li>Can entropic noise push solutions past the typical local-minimum density toward
+the 2n frontier?</li>
+<li>How do the continuous optima compare to known optimal discrete configurations
+for small n?</li>
+</ol>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

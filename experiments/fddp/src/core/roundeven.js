@@ -10,7 +10,7 @@ export function roundHalfEven(x) {
   let r;
   if (d > 0.5) r = f + 1;
   else if (d < 0.5) r = f;
-  else r = (f % 2 === 0) ? f : f + 1;
+  else r = f % 2 === 0 ? f : f + 1;
   // preserve signed zero so that roundHalfEven(-0.5) === -0
   return r === 0 ? 0 * Math.sign(x) : r;
 }

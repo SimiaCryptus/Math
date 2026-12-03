@@ -7,17 +7,34 @@ export function zigzagOrder(n) {
   let z = cache.get(n);
   if (z) return z;
   const order = new Uint32Array(n * n);
-  let i = 0, r = 0, c = 0, up = true;
+  let i = 0,
+    r = 0,
+    c = 0,
+    up = true;
   while (i < n * n) {
     order[i++] = r * n + c;
     if (up) {
-      if (c === n - 1) { r++; up = false; }
-      else if (r === 0) { c++; up = false; }
-      else { r--; c++; }
+      if (c === n - 1) {
+        r++;
+        up = false;
+      } else if (r === 0) {
+        c++;
+        up = false;
+      } else {
+        r--;
+        c++;
+      }
     } else {
-      if (r === n - 1) { c++; up = true; }
-      else if (c === 0) { r++; up = true; }
-      else { r++; c--; }
+      if (r === n - 1) {
+        c++;
+        up = true;
+      } else if (c === 0) {
+        r++;
+        up = true;
+      } else {
+        r++;
+        c--;
+      }
     }
   }
   const inverse = new Uint32Array(n * n);

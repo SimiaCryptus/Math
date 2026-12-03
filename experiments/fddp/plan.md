@@ -1,5 +1,7 @@
 # FDDP Web Implementation Plan
-## A browser-native encoder/decoder for *Frequency Domain Data Patches v1.0*
+
+## A browser-native encoder/decoder for _Frequency Domain Data Patches v1.0_
+
 ### Target: static HTML + modular ES6, no build step required
 
 ---
@@ -14,12 +16,12 @@ We build a single-page application that:
    (`GENERIC_BYTE`) available for the raw file bytes of the same image.
 3. **Exports** a byte-exact `.fddp` container (§15), plus optional side artefacts: a token
    grid visualisation (PNG), a JSON dump of the Effective Parameter Set (EPS), and an
-   optional *visual carrier* PNG (a fiducial-marked bitmap of the container bytes).
+   optional _visual carrier_ PNG (a fiducial-marked bitmap of the container bytes).
 4. **Reads FDDP back** — from a `.fddp` file, or by **scanning a visual carrier with the
    camera** — validates it, reconstructs the image at the declared reconstruction level,
    and reports the conformance/quality metrics of §17.
 
-The deliverable is a *conforming-subset* implementation. We define our subset precisely in
+The deliverable is a _conforming-subset_ implementation. We define our subset precisely in
 §2 and log every deviation in `docs/deviations.md`. **We never silently degrade**: an
 unsupported construct raises the exact error code from §19 and the UI surfaces it.
 
@@ -28,10 +30,10 @@ unsupported construct raises the exact error code from §19 and the UI surfaces 
 ## 1. Design Principles (derived from the spec's own warnings)
 
 The specification is unusually explicit about which mistakes implementers make. We encode
-each of those warnings as an invariant enforced by code *and* by a test:
+each of those warnings as an invariant enforced by code _and_ by a test:
 
 | Spec warning                                                  | Invariant                                                                                             | Enforced in                                |
-|---------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|--------------------------------------------|
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | §10.2 — area-average on **linear** magnitudes, never on logs  | `resample()` takes linear magnitudes and asserts its input is pre-log                                 | `dsp/resample.js`, test `energy.test.js`   |
 | §11.1 — running stats update **after** the patch is emitted   | Orchestrator calls `updateStats()` only in the post-emit hook                                         | `enc/encoder.js`, test `causality.test.js` |
 | §11.3 — rounding is **round-half-to-even**                    | Single `roundHalfEven()` helper; `Math.round` is banned by lint rule                                  | `core/roundeven.js`                        |
@@ -48,7 +50,7 @@ Two further project-level principles:
   `src/container` is a pure function of typed arrays and a plain-object EPS. DOM, camera,
   workers, and file I/O live only in `src/app`, `src/io`, `src/workers`.
 - **The EPS is the only configuration.** No module reads a global. `resolveEPS(profile,
-  overrides)` produces a frozen object; every stage takes it as an argument. This is what
+overrides)` produces a frozen object; every stage takes it as an argument. This is what
   makes the §3 "byte-identical given identical EPS" requirement testable.
 
 ---
@@ -60,7 +62,7 @@ Two further project-level principles:
 We implement **Core** (§16.1) plus a deliberately chosen slice of **Full**:
 
 | Feature                                    | Status                 | Notes                                                     |
-|--------------------------------------------|------------------------|-----------------------------------------------------------|
+| ------------------------------------------ | ---------------------- | --------------------------------------------------------- |
 | Profile A `GENERIC_BYTE`                   | ✅ required by §6.1    | applied to the raw encoded image file bytes               |
 | Profile C `IMAGE_2D`                       | ✅ primary             | the reason the app exists                                 |
 | Profile B / D / E                          | ⛔ phase 9+            | E is attractive (§9.4 coherence) but has no image story   |
@@ -86,7 +88,7 @@ an explicit binding and **record it in an ancillary `XTRA/IMGD` chunk** so a dec
 never guessing. The binding:
 
 | Spec concept      | Image realisation                                                     |
-|-------------------|-----------------------------------------------------------------------|
+| ----------------- | --------------------------------------------------------------------- |
 | canonical stream  | `W×H×3` u8, row-major, RGB, after `PAD_REFLECT` to a multiple of 16   |
 | lane `l`          | one colour plane after RGB→YCoCg-R: `l=0:Y, l=1:Co, l=2:Cg`           |
 | frame `t`         | one 16×16 block, raster-ordered: `t = by·Wb + bx`, `Wb = W_pad/16`    |
@@ -107,7 +109,7 @@ COLA verifier so the code path is exercised.
 
 ### 2.3 Reconstruction feasibility — an honest analysis
 
-This is the single most important engineering finding to settle *before* writing code,
+This is the single most important engineering finding to settle _before_ writing code,
 because it determines the presets we ship.
 
 **`RESAMPLE_FIXED` cannot reach L2.** §10.2 area-averages a band down to `K_p` slots;
@@ -128,15 +130,15 @@ quad are of similar magnitude, σ ≈ 1.5–2.5 nats), giving `Δ ≈ 0.05` ⇒ 
 for a perceptual preset, not for L2. Measured, not assumed: `tests/quant_error.test.js`
 reports the curve and the UI shows it.
 
-Consequently we ship **four presets**, each with an enforced, *measured* level:
+Consequently we ship **four presets**, each with an enforced, _measured_ level:
 
 | Preset              | Tiling                    | Channels            | Norm      | Quant         | Declared level                         | Use                                                 |
-|---------------------|---------------------------|---------------------|-----------|---------------|----------------------------------------|-----------------------------------------------------|
+| ------------------- | ------------------------- | ------------------- | --------- | ------------- | -------------------------------------- | --------------------------------------------------- |
 | `analysis`          | `RESAMPLE_FIXED` `K_p=16` | `SIGNED_LOGMAG`     | `PATCH_Z` | `AFFINE_INT8` | **L1**                                 | token grid for models; the spec's Profile C default |
 | `analysis-tiny`     | `RESAMPLE_FIXED` `K_p=4`  | `SIGNED_LOGMAG`     | `PATCH_Z` | `AFFINE_INT4` | **L0**                                 | fits a visual carrier (§7)                          |
 | `visual`            | `RAGGED`                  | `SIGNED_LOGMAG`     | `PATCH_Z` | `AFFINE_INT8` | **L1** (measured; often ≈ L2-adjacent) | photo round-trip demo                               |
 | `faithful`          | `RAGGED`                  | `SIGNED_LOGMAG`     | `NONE`    | `NONE` (f16)  | **L2** (verified ≤1e-4)                | correctness demo                                    |
-| `exact` *(phase 8)* | `RAGGED`                  | `SIGNED_LOGMAG`→raw | `NONE`    | `NONE` (i32)  | **L3**                                 | WHT + YCoCg-R, byte-equal                           |
+| `exact` _(phase 8)_ | `RAGGED`                  | `SIGNED_LOGMAG`→raw | `NONE`    | `NONE` (i32)  | **L3**                                 | WHT + YCoCg-R, byte-equal                           |
 
 A private-use channel `0x80 LINEAR_PEAK` (`X / max|X|` in the band, no log) is defined for
 experimentation with the `visual` preset. §20 reserves `0x80–0xFE` for private use and
@@ -145,11 +147,11 @@ labels such exports **"non-interchange"** in red.
 
 ### 2.4 Band edges for 16×16 blocks
 
-§6.3 asks for "10, zig-zag radial rings". True radial rings (`⌊√(k_r²+k_c²)⌋`) are *not*
+§6.3 asks for "10, zig-zag radial rings". True radial rings (`⌊√(k_r²+k_c²)⌋`) are _not_
 contiguous in zig-zag order, and §10.1 demands contiguous non-overlapping bands over the
 bin index. Two resolutions:
 
-- **Chosen:** bin index *is* the zig-zag index; bands are contiguous zig-zag runs whose
+- **Chosen:** bin index _is_ the zig-zag index; bands are contiguous zig-zag runs whose
   edges are the triangular numbers (which approximate rings to within one diagonal),
   merged per §10.1 to exactly 10 bands, and transported as `BAND` scheme `0x07 EXPLICIT`:
 
@@ -252,7 +254,7 @@ module specifiers stay clean and a bundler can be added later without touching s
 
 ### 3.1 Module contracts (stable signatures)
 
-~~~js
+```js
 // core/eps.js
 export function resolveEPS(profileId, overrides = {}) -> Readonly<EPS>   // throws FddpError
 export function epsDigest(eps) -> Promise<Uint8Array>                    // SHA-256, for §3 reproducibility tests
@@ -277,7 +279,7 @@ export function readContainer(bytes, { strict = true }) -> ParsedContainer   // 
 // dec/decoder.js
 export async function decode(parsed, { level = 'auto' }) -> DecodeResult
 //  DecodeResult : { imageData?, bytes?, achievedLevel, metrics }
-~~~
+```
 
 ---
 
@@ -286,7 +288,7 @@ export async function decode(parsed, { level = 'auto' }) -> DecodeResult
 Each phase ends with a demo that a stranger can run and a test suite that passes in both
 the browser runner and `node --test`.
 
-### M0 — Skeleton & numeric foundations  *(≈ 1 day)*
+### M0 — Skeleton & numeric foundations _(≈ 1 day)_
 
 - `index.html` with import map; `app/main.js` boots, feature-detects
   `createImageBitmap`, `OffscreenCanvas`, `crypto.subtle`, `Float16Array`,
@@ -297,30 +299,30 @@ the browser runner and `node --test`.
   `(1.5)=2`, `(2.5)=2`, `(-0.5)=-0`; f16 round-trip for the full 65 536-code space;
   Gear table entry 0 matches an independently computed splitmix64.
 
-### M1 — Transforms & the normative test vectors  *(≈ 2 days)*
+### M1 — Transforms & the normative test vectors _(≈ 2 days)_
 
 - `dsp/fft.js`: iterative radix-2 complex FFT with precomputed twiddles, plus `rfft`.
 - `dsp/dct.js`: **orthonormal DCT-II** and its inverse DCT-III. Implement the naive O(N²)
-  kernel *first* as the reference, then the FFT-accelerated version, and assert they agree
+  kernel _first_ as the reference, then the FFT-accelerated version, and assert they agree
   to `1e-12` — this is how we avoid the §16.3 V2 half-sample trap.
 - `dsp/dct.js` 2-D separable: rows then columns, orthonormal both ways.
 - `dsp/windows.js` with the full §7.3 table and the numeric COLA/WOLA verifier
   (`1e-7` tolerance, throws `FDDP_E_COLA_VIOLATION`).
 - **Acceptance (blocking):**
-    - **V1** `N=8`, rect, x=1 ⇒ `[2.82842712, 0×7]`.
-    - **V2** `N=8`, rect, `x[n]=cos((π/8)(n+½)·2)` ⇒ `[0,0,2.0,0,0,0,0,0]`.
-    - Parseval: `‖DCT(x)‖² = ‖x‖²` to `1e-12` for random x, N ∈ {8…4096}.
-    - 2-D: DCT then IDCT of a random 16×16 block reproduces input to `1e-12`.
-    - `1e-5` RMS vs. a float64 reference over the §16.3 style random corpus (§8.3).
+  - **V1** `N=8`, rect, x=1 ⇒ `[2.82842712, 0×7]`.
+  - **V2** `N=8`, rect, `x[n]=cos((π/8)(n+½)·2)` ⇒ `[0,0,2.0,0,0,0,0,0]`.
+  - Parseval: `‖DCT(x)‖² = ‖x‖²` to `1e-12` for random x, N ∈ {8…4096}.
+  - 2-D: DCT then IDCT of a random 16×16 block reproduces input to `1e-12`.
+  - `1e-5` RMS vs. a float64 reference over the §16.3 style random corpus (§8.3).
 
-### M2 — Encode path for images (`analysis` preset)  *(≈ 3 days)*
+### M2 — Encode path for images (`analysis` preset) _(≈ 3 days)_
 
 - `io/imageLoad.js`: File → `ImageBitmap` → `ImageData` via `OffscreenCanvas`
   (fallback: `<canvas>`), EXIF orientation applied, alpha composited over white and the
   fact recorded in `XTRA/IMGD`.
 - `enc/colorspace.js`: reversible integer YCoCg-R with range extension
   (`Co, Cg ∈ [−255, 255]` — 9-bit planes; lanes are `EXOGENOUS`-style pass-throughs scaled
-  to `[−1, 1]`, *not* `U8_CENTERED`, and the scale is recorded per lane).
+  to `[−1, 1]`, _not_ `U8_CENTERED`, and the scale is recorded per lane).
 - `enc/framing.js`: pad to 16-multiples (`PAD_REFLECT`), block extraction, geometry math
   mirroring §7.1 (`T`, `M_pad`) in 2-D.
 - `dsp/zigzag.js`, `dsp/bands.js` (edges + merge + `FDDP_E_BAND_DEGENERATE`).
@@ -331,31 +333,31 @@ the browser runner and `node --test`.
 - `enc/normalize.js` (`PATCH_Z`, `PEAK`, `NONE`, `GLOBAL_Z`, `RUNNING_Z` with the exact
   §11.1 EMA update), `enc/quantize.js` (`NONE/INT8/INT4`).
 - **Acceptance:**
-    - §17.1 energy preservation ≤ `1e-5` for `RESAMPLE_FIXED` on 100 random blocks.
-    - Deliberately averaging in the log domain makes that test fail (negative control).
-    - Emission-order test: patch index → `(s,l,g,j)` inverse mapping is a bijection.
-    - Re-running `encode()` twice yields byte-identical patch payloads (§3).
+  - §17.1 energy preservation ≤ `1e-5` for `RESAMPLE_FIXED` on 100 random blocks.
+  - Deliberately averaging in the log domain makes that test fail (negative control).
+  - Emission-order test: patch index → `(s,l,g,j)` inverse mapping is a bijection.
+  - Re-running `encode()` twice yields byte-identical patch payloads (§3).
 
-### M3 — Container write & read  *(≈ 2 days)*
+### M3 — Container write & read _(≈ 2 days)_
 
 - `container/chunks.js` (`length | type | payload | crc32c`), critical/ancillary bit test.
 - `container/fhdr.js` exactly per the §15.5 offset table, RESERVED zeroed and verified.
 - `writer.js`: `FHDR, LANE, XFRM, BAND, CHAN, NORM, QUAN, [POSI], DATA…, XTRA/IMGD, STAT,
-  IEND`. DATA split at 8 MiB boundaries; **patches never straddle chunk boundaries** so
+IEND`. DATA split at 8 MiB boundaries; **patches never straddle chunk boundaries** so
   `layout.js` addressing stays valid.
 - §15.6 packing: `side(8) ‖ body`, per-patch zero-pad to an octet for INT4.
 - `reader.js`: validates signature, per-chunk CRC, unknown-critical rejection,
   ancillary skip, §18.1 resource limits, `token_count` reconciliation.
 - `app/ui/inspectorPanel.js`: chunk tree + hex viewer + decoded FHDR fields.
 - **Acceptance:**
-    - Round-trip: `readContainer(writeContainer(x)) ≡ x` structurally.
-    - Corrupt one payload byte ⇒ `FDDP_E_CRC`; truncate ⇒ `FDDP_E_TRUNCATED`;
-      inject chunk `ZZZZ` (bit 5 of byte 0 clear) ⇒ `FDDP_E_UNKNOWN_CRITICAL`;
-      inject `zZZZ` ⇒ skipped silently.
-    - Golden SHA-256 of the `DATA` payload for a fixed xoshiro-generated input is recorded
-      in `tests/vectors/manifest.json` and frozen from here on.
+  - Round-trip: `readContainer(writeContainer(x)) ≡ x` structurally.
+  - Corrupt one payload byte ⇒ `FDDP_E_CRC`; truncate ⇒ `FDDP_E_TRUNCATED`;
+    inject chunk `ZZZZ` (bit 5 of byte 0 clear) ⇒ `FDDP_E_UNKNOWN_CRITICAL`;
+    inject `zZZZ` ⇒ skipped silently.
+  - Golden SHA-256 of the `DATA` payload for a fixed xoshiro-generated input is recorded
+    in `tests/vectors/manifest.json` and frozen from here on.
 
-### M4 — Decode & reconstruction  *(≈ 3 days)*
+### M4 — Decode & reconstruction _(≈ 3 days)_
 
 - Inverse pipeline in the §13.2 order, including the `RUNNING_Z` causal replay.
 - `untile.js`: NN expand + **energy rescale so band energy matches exactly**.
@@ -367,11 +369,11 @@ the browser runner and `node --test`.
   **downgrades the declared `reconstruction_level`** if the measured error misses the
   threshold. A container never claims a level it did not demonstrate.
 - **Acceptance:**
-    - `faithful` preset ⇒ relative RMS ≤ `1e-4` on the test images (L2 verified).
-    - `analysis` preset ⇒ L1 spectral convergence ≤ 0.25; declared level is L1.
-    - Side-by-side UI: original / reconstruction / 8× amplified error map.
+  - `faithful` preset ⇒ relative RMS ≤ `1e-4` on the test images (L2 verified).
+  - `analysis` preset ⇒ L1 spectral convergence ≤ 0.25; declared level is L1.
+  - Side-by-side UI: original / reconstruction / 8× amplified error map.
 
-### M5 — Camera capture (encode side)  *(≈ 1 day)*
+### M5 — Camera capture (encode side) _(≈ 1 day)_
 
 - `io/camera.js`: enumerate devices, `getUserMedia({video:{width:{ideal:1920}}})`,
   permission-denied and `NotReadableError` handling, `ImageCapture` when available,
@@ -381,7 +383,7 @@ the browser runner and `node --test`.
 - **Acceptance:** capture → encode → export works on desktop Chrome/Firefox/Safari and on
   mobile Safari/Chrome; permission revocation mid-session is recovered gracefully.
 
-### M6 — Export & visualisation  *(≈ 1 day)*
+### M6 — Export & visualisation _(≈ 1 day)_
 
 - `.fddp` download (`io/download.js`), plus `File System Access` save-picker when present.
 - Token-grid canvas: rows = `(lane, band)`, columns = time-group, cell colour = patch
@@ -390,10 +392,11 @@ the browser runner and `node --test`.
 - **Acceptance:** exported file re-imports into the decode panel and matches the in-memory
   result byte-for-byte.
 
-### M7 — Visual carrier: render + still-image read  *(≈ 3 days)*  → see §7
-### M8 — Visual carrier: live camera read  *(≈ 3 days)*  → see §7
+### M7 — Visual carrier: render + still-image read _(≈ 3 days)_ → see §7
 
-### M9 — Stretch  *(open-ended)*
+### M8 — Visual carrier: live camera read _(≈ 3 days)_ → see §7
+
+### M9 — Stretch _(open-ended)_
 
 - CDC anchoring (§4.2) + the §17.3 shift-invariance demo on Profile A over the image's
   raw file bytes: insert 1/4/16 bytes, show Jaccard `FIXED ≈ 0.05` vs `CDC ≥ 0.90`. This
@@ -412,19 +415,21 @@ the browser runner and `node --test`.
 
 Reference kernel (ship it, keep it, test against it forever):
 
-~~~js
+```js
 // dsp/dct.js — reference, O(N^2), used only in tests and for N <= 64
 export function dct2Ref(x) {
-  const N = x.length, X = new Float64Array(N);
-  const a0 = Math.sqrt(1 / N), ak = Math.sqrt(2 / N);
+  const N = x.length,
+    X = new Float64Array(N);
+  const a0 = Math.sqrt(1 / N),
+    ak = Math.sqrt(2 / N);
   for (let k = 0; k < N; k++) {
     let s = 0;
     for (let n = 0; n < N; n++) s += x[n] * Math.cos((Math.PI / N) * (n + 0.5) * k);
-    X[k] = (k === 0 ? a0 : ak) * s;          // the (n + 0.5) is V2's whole point
+    X[k] = (k === 0 ? a0 : ak) * s; // the (n + 0.5) is V2's whole point
   }
   return X;
 }
-~~~
+```
 
 Fast path: the standard even/odd reordering into an `N`-point complex FFT
 (`y[n]=x[2n]`, `y[N-1-n]=x[2n+1]`, then multiply by `2·e^{−iπk/2N}` and take the real part),
@@ -437,12 +442,12 @@ any FFT and is what we actually use; the FFT path exists for Profile A's `N = 10
 
 ### 5.2 Band handling
 
-~~~js
+```js
 // dsp/bands.js
 export function bandEdges(scheme, { K, J, kMin = 0, kMax = K, explicit }) -> Uint32Array
 export function mergeDegenerate(edges) -> Uint32Array   // §10.1: merge empty bands forward
 export function validateEdges(edges, K) // monotone, non-empty, covers [kMin,kMax) exactly
-~~~
+```
 
 `mergeDegenerate` is applied **once**, at EPS resolution time; the merged array is the only
 one that reaches `BAND` or the tiler. The nominal `J` from the profile is discarded — §21
@@ -452,14 +457,14 @@ reproduces §21's `[0,1,2,4,…,1024] ⇒ J = 11` result exactly.
 
 ### 5.3 Resampling and its inverse
 
-~~~js
+```js
 // dsp/resample.js
 // Forward: linear magnitudes in, K_p slots out, exact area (energy) preservation.
 export function areaAverage(lin, k0, k1, Kp, out)   // fractional-coverage weights
 // Inverse: NN expand then rescale so that sum(out^2) over the band equals the decoded
 // band energy exactly (§13.2 step 3).
 export function expandNN(slots, k0, k1, targetEnergy, out)
-~~~
+```
 
 The forward function must accept **linear magnitudes** and is given a distinct parameter
 name (`lin`) plus a dev-mode assertion that no value is negative and the max is not
@@ -468,23 +473,23 @@ guard; the assertion just localises the failure.
 
 ### 5.4 Normalization state
 
-~~~js
+```js
 // enc/normalize.js
 export class NormState {
   constructor(eps)                      // allocates [L][J][C][2] for GLOBAL_Z / RUNNING_Z
   apply(tile, coord) -> { tile, side }  // pure w.r.t. state
   update(tile, coord)                   // MUST be called only after the patch is emitted
 }
-~~~
+```
 
 The orchestrator's loop is written so the ordering cannot be inverted by accident:
 
-~~~js
+```js
 const { tile: norm, side } = normState.apply(tile, coord);
 const body = quantize(norm, eps);
-emit({ coord, side, body });          // observable effect happens here
-normState.update(norm, coord);        // and only then does state move
-~~~
+emit({ coord, side, body }); // observable effect happens here
+normState.update(norm, coord); // and only then does state move
+```
 
 A test drives 1 000 patches with `RUNNING_Z` and asserts the decoder's replayed statistics
 match the encoder's at every index — if the order is swapped, the sequences diverge at
@@ -492,14 +497,14 @@ patch 1 and the test fails immediately.
 
 ### 5.5 Quantization
 
-~~~js
+```js
 // enc/quantize.js
 // AFFINE_INT8: Δ chosen from the patch's max-abs so that the full int8 range is used;
 // z = 0 for symmetric data (SIGNED_LOGMAG is symmetric). Δ is carried in side.logScale
 // as f16 (log2 Δ), which is exactly what §11.2's log_scale field is for.
 export function affineInt8(tile) -> { q: Int8Array, delta, zero }
 export function affineInt4(tile) -> { packed: Uint8Array, delta, zero } // LSB-first, low nibble first
-~~~
+```
 
 Every `round` in these functions is `roundHalfEven`. A dedicated vector feeds exact `.5`
 values at every code point and compares against a table computed by hand.
@@ -513,18 +518,18 @@ values at every code point and compares against a table computed by hand.
 - `STAT` carries `source_length`, `source_digest` (SHA-256 of the canonical stream),
   `nonfinite_count`, `clamp_count`, encoder identifier `"fddp-web/<version>"`, and the
   measured metrics — useful, ancillary, skippable.
-- `layout.js` exposes `patchOffset(i)` so the inspector can jump to patch *i* by
+- `layout.js` exposes `patchOffset(i)` so the inspector can jump to patch _i_ by
   arithmetic, which is the property §15.6's per-patch padding rule exists to preserve. A
   test picks 100 random indices and checks the computed offset against a linear scan.
 
 ### 5.7 Error surfacing
 
-~~~js
+```js
 // core/errors.js
 export class FddpError extends Error {
   constructor(code, detail, context)    // code ∈ the frozen §19 table
 }
-~~~
+```
 
 Every throw site names a §19 code. The UI toast shows `code — human message — spec §`.
 There is no `catch { /* best effort */ }` anywhere in `src/core|dsp|enc|dec|container`;
@@ -559,7 +564,7 @@ Measures:
   (`AbortSignal` checked between rows).
 - A downscale-before-encode control (default: longest edge ≤ 1600 px) with an explicit
   "full resolution" opt-in, because most users want the demo, not the 25 MB file.
-- Optional WASM SIMD DCT kernel is *out of scope for v1* but the module boundary
+- Optional WASM SIMD DCT kernel is _out of scope for v1_ but the module boundary
   (`dsp/dct.js` exporting a `setKernel()` hook) is designed so it can be dropped in.
 
 ---
@@ -569,16 +574,16 @@ Measures:
 Two distinct "read with the camera" capabilities exist, and conflating them is the main
 design risk. We build both, in order.
 
-### 7.1 Mode 1 — camera as an *image source* (M5, easy)
+### 7.1 Mode 1 — camera as an _image source_ (M5, easy)
 
 The camera supplies pixels that we **encode**. No optical decoding involved. Ships first.
 
-### 7.2 Mode 2 — camera as a *container reader* (M7/M8)
+### 7.2 Mode 2 — camera as a _container reader_ (M7/M8)
 
 To read an FDDP container optically we must render its bytes as a scannable bitmap. QR
 tops out around 3 KB, so a general container will not fit in one frame. Design:
 
-**Geometry.** Square cell grid, versioned. Version *v* has `n = 33 + 16v` cells per side.
+**Geometry.** Square cell grid, versioned. Version _v_ has `n = 33 + 16v` cells per side.
 Four 7×7 concentric-square finder patterns at the corners (asymmetric: the bottom-right
 one is 5×5, giving unambiguous orientation), a 1-cell timing pattern along two edges, a
 4-cell quiet zone, and a 24-bit format block (version, ECC level, frame index, total
@@ -594,7 +599,7 @@ contiguous region spreads across blocks.
 **Capacity.**
 
 | Version | Cells/side | Payload cells | Raw bytes | After RS(255,223) |
-|---------|------------|---------------|-----------|-------------------|
+| ------- | ---------- | ------------- | --------- | ----------------- |
 | 1       | 49         | ≈ 2 100       | 262       | ≈ 229             |
 | 4       | 97         | ≈ 8 800       | 1 100     | ≈ 960             |
 | 8       | 161        | ≈ 24 900      | 3 112     | ≈ 2 720           |
@@ -635,10 +640,10 @@ exactly the honest outcome for L0 and is labelled as such.
    the quadrilateral is too skewed or too small.
 5. Solve the 8-DOF **homography** from the four centres (plus timing-pattern refinement)
    with a direct linear transform and one Gauss–Newton refinement step.
-6. Sample each cell centre in the *original-resolution* frame with bilinear interpolation;
+6. Sample each cell centre in the _original-resolution_ frame with bilinear interpolation;
    threshold against a locally interpolated black/white reference derived from the timing
    pattern.
-7. Unmask, de-interleave, RS-decode. Failures at this point are *expected* and cheap —
+7. Unmask, de-interleave, RS-decode. Failures at this point are _expected_ and cheap —
    just try the next frame. Only report an error after N consecutive failures with a
    detected-but-undecodable grid.
 8. Feed decoded blocks into the fountain decoder; when complete, hand the assembled bytes
@@ -755,17 +760,17 @@ convergence, bits/octet per preset. A >2 % regression fails CI.
 
 ## 10. Risk Register
 
-| #  | Risk                                                                       | Likelihood | Impact | Mitigation                                                                                                                                   |
-|----|----------------------------------------------------------------------------|------------|--------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| R1 | DCT scaling/offset convention wrong ⇒ everything downstream wrong          | med        | high   | V1/V2 as blocking boot-time assertions; naive reference kept forever                                                                         |
-| R2 | `RESAMPLE_FIXED` cannot hit L2, user expects lossless                      | high       | med    | Settled in §2.3; encoder self-verifies and downgrades the declared level                                                                     |
-| R3 | Log-domain int8 gives visible ringing                                      | high       | med    | `PATCH_Z` before quantisation; measured curve exposed in the UI; `faithful` preset available                                                 |
-| R4 | Carrier optical decode is unreliable in the wild                           | med        | high   | Staged M7→M8; still-photo first; RS + fountain; version 8 default; honest capacity table                                                     |
-| R5 | Main-thread jank on large photos                                           | high       | low    | Workers + transfers + default downscale + cancellation                                                                                       |
-| R6 | Safari gaps (`OffscreenCanvas` in workers, `Float16Array`, `ImageCapture`) | med        | med    | Capability table at boot, per-feature fallbacks, no hard dependency on any of them                                                           |
-| R7 | Cross-browser float divergence breaks byte-identity                        | low        | med    | §8.3 tolerates `1e-5` pre-quantisation; byte-identity is only claimed at S6/S7 where Δ dominates; golden hashes are per-preset and quantised |
-| R8 | Scope creep into Profiles B/D/E                                            | med        | med    | Registry stubs throw `FDDP_E_PROFILE`; profiles are additive by §20, so later is fine                                                        |
-| R9 | `crypto.subtle` unavailable on non-secure origins ⇒ no `source_digest`     | low        | low    | Require HTTPS/localhost; ship a pure-JS SHA-256 fallback for tests only, and flag the container's `STAT` as unverified                       |
+| #   | Risk                                                                       | Likelihood | Impact | Mitigation                                                                                                                                   |
+| --- | -------------------------------------------------------------------------- | ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | DCT scaling/offset convention wrong ⇒ everything downstream wrong          | med        | high   | V1/V2 as blocking boot-time assertions; naive reference kept forever                                                                         |
+| R2  | `RESAMPLE_FIXED` cannot hit L2, user expects lossless                      | high       | med    | Settled in §2.3; encoder self-verifies and downgrades the declared level                                                                     |
+| R3  | Log-domain int8 gives visible ringing                                      | high       | med    | `PATCH_Z` before quantisation; measured curve exposed in the UI; `faithful` preset available                                                 |
+| R4  | Carrier optical decode is unreliable in the wild                           | med        | high   | Staged M7→M8; still-photo first; RS + fountain; version 8 default; honest capacity table                                                     |
+| R5  | Main-thread jank on large photos                                           | high       | low    | Workers + transfers + default downscale + cancellation                                                                                       |
+| R6  | Safari gaps (`OffscreenCanvas` in workers, `Float16Array`, `ImageCapture`) | med        | med    | Capability table at boot, per-feature fallbacks, no hard dependency on any of them                                                           |
+| R7  | Cross-browser float divergence breaks byte-identity                        | low        | med    | §8.3 tolerates `1e-5` pre-quantisation; byte-identity is only claimed at S6/S7 where Δ dominates; golden hashes are per-preset and quantised |
+| R8  | Scope creep into Profiles B/D/E                                            | med        | med    | Registry stubs throw `FDDP_E_PROFILE`; profiles are additive by §20, so later is fine                                                        |
+| R9  | `crypto.subtle` unavailable on non-secure origins ⇒ no `source_digest`     | low        | low    | Require HTTPS/localhost; ship a pure-JS SHA-256 fallback for tests only, and flag the container's `STAT` as unverified                       |
 
 ---
 
@@ -775,13 +780,13 @@ convergence, bits/octet per preset. A >2 % regression fails CI.
   and test that discharges it. This is the artefact that makes the "conforming subset"
   claim checkable rather than rhetorical.
 - `docs/deviations.md` — numbered deviations, e.g.:
-    - **D-01** Profile C's 2-D↔1-D binding is not specified by v1.0; ours is declared in
-      `XTRA/IMGD` (§2.2).
-    - **D-02** Presets refuse to declare L2 under `RESAMPLE_FIXED` (§2.3); this is stricter
-      than the spec, not looser.
-    - **D-03** Radial rings realised as contiguous zig-zag runs via `EXPLICIT` edges (§2.4).
-    - **D-04** Private channel `0x80 LINEAR_PEAK`; containers using it are marked
-      non-interchange per §20.
+  - **D-01** Profile C's 2-D↔1-D binding is not specified by v1.0; ours is declared in
+    `XTRA/IMGD` (§2.2).
+  - **D-02** Presets refuse to declare L2 under `RESAMPLE_FIXED` (§2.3); this is stricter
+    than the spec, not looser.
+  - **D-03** Radial rings realised as contiguous zig-zag runs via `EXPLICIT` edges (§2.4).
+  - **D-04** Private channel `0x80 LINEAR_PEAK`; containers using it are marked
+    non-interchange per §20.
 - `docs/carrier.md` — the `FDDP-VC/1` carrier format, complete enough for an independent
   reader to be written against it.
 - Inline: every module header cites the spec sections it implements.
@@ -791,7 +796,7 @@ convergence, bits/octet per preset. A >2 % regression fails CI.
 ## 12. Effort Summary
 
 | Phase | Scope                           | Est.     |
-|-------|---------------------------------|----------|
+| ----- | ------------------------------- | -------- |
 | M0    | foundations                     | 1 d      |
 | M1    | transforms + V1/V2              | 2 d      |
 | M2    | image encode path               | 3 d      |

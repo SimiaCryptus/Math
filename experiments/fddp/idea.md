@@ -1,4 +1,5 @@
 # Frequency Domain Data Patches (FDDP)
+
 ## Specification v1.0 — Normative Draft
 
 ---
@@ -7,7 +8,7 @@
 
 This document specifies **Frequency Domain Data Patches (FDDP)**: a transport-neutral,
 language-neutral method for converting arbitrary byte-addressable data into a grid of
-spectral *patches* suitable for consumption by sequence models, retrieval indices, and
+spectral _patches_ suitable for consumption by sequence models, retrieval indices, and
 reconstruction pipelines.
 
 The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**,
@@ -15,7 +16,7 @@ The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **
 described in RFC 2119.
 
 An implementation that satisfies every **MUST** in §§1–15 for at least one conformance
-class defined in §16 is a *conforming FDDP implementation*.
+class defined in §16 is a _conforming FDDP implementation_.
 
 ---
 
@@ -25,7 +26,7 @@ class defined in §16 is a *conforming FDDP implementation*.
 
 Patch-based tokenization — cutting a signal into contiguous fixed-size blocks and
 projecting each block into an embedding — is the dominant interface between raw data and
-sequence models. In the *spatial* (or *temporal*, or *byte-offset*) domain this interface
+sequence models. In the _spatial_ (or _temporal_, or _byte-offset_) domain this interface
 has three structural defects when applied to heterogeneous data:
 
 1. **Alignment fragility.** Inserting a single byte near the head of a file shifts every
@@ -42,10 +43,10 @@ has three structural defects when applied to heterogeneous data:
 ### 1.2 Approach
 
 FDDP replaces the spatial patch with a **band-limited, time-localized spectral tile**. The
-source is projected into one or more numeric *lanes*, framed with overlapping windows,
+source is projected into one or more numeric _lanes_, framed with overlapping windows,
 transformed into a frequency representation, partitioned along the frequency axis into
-perceptually or dyadically spaced *bands*, and grouped along the time axis into *patch
-tiles*. Each tile is normalized, optionally quantized, and projected to a token vector.
+perceptually or dyadically spaced _bands_, and grouped along the time axis into _patch
+tiles_. Each tile is normalized, optionally quantized, and projected to a token vector.
 
 The result is a token grid indexed by `(scale, lane, time-group, band)` rather than by
 `(byte-offset)`.
@@ -63,7 +64,7 @@ The result is a token grid indexed by `(scale, lane, time-group, band)` rather t
 
 - The architecture of any downstream model consuming FDDP tokens.
 - Training procedures, loss functions, or learned codebook derivation (though §11.4
-  specifies how externally derived codebooks are *referenced* and *transported*).
+  specifies how externally derived codebooks are _referenced_ and _transported_).
 - Compression ratio guarantees. FDDP is a representation, not a codec, although
   Reconstruction Level L2 (§13.1) makes it usable as the analysis half of one.
 
@@ -71,20 +72,20 @@ The result is a token grid indexed by `(scale, lane, time-group, band)` rather t
 
 ## 2. Terminology and Notation
 
-| Term | Definition |
-|---|---|
-| **Source object** | The addressable input: a file, a memory buffer, a stream segment, or a database extract. |
-| **Canonical stream** | The source object after canonicalization (§4.1): a finite or unbounded sequence of octets. |
-| **Lane** | A real-valued sequence `x_l[n]` derived from the canonical stream by a lane projection (§5). |
-| **Frame** | A contiguous window of `N` samples from a lane, advanced by hop `H`. |
-| **Spectrum** | The transform of one windowed frame; a vector of `K` coefficients. |
-| **Bin** | A single coefficient index `k ∈ [0, K)`. |
-| **Band** | A contiguous half-open bin range `[k_j, k_{j+1})`. |
-| **Time group** | A run of `G` consecutive frames. |
-| **Patch (tile)** | The tensor slice at one `(scale, lane, time-group, band)` coordinate. |
-| **Channel** | A scalar feature computed per bin per frame (log-magnitude, phase-cosine, flux, …). |
-| **Token** | The `D`-dimensional vector produced by projecting one patch. |
-| **Scale** | One level of the multi-resolution pyramid (§10). |
+| Term                 | Definition                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| **Source object**    | The addressable input: a file, a memory buffer, a stream segment, or a database extract.     |
+| **Canonical stream** | The source object after canonicalization (§4.1): a finite or unbounded sequence of octets.   |
+| **Lane**             | A real-valued sequence `x_l[n]` derived from the canonical stream by a lane projection (§5). |
+| **Frame**            | A contiguous window of `N` samples from a lane, advanced by hop `H`.                         |
+| **Spectrum**         | The transform of one windowed frame; a vector of `K` coefficients.                           |
+| **Bin**              | A single coefficient index `k ∈ [0, K)`.                                                     |
+| **Band**             | A contiguous half-open bin range `[k_j, k_{j+1})`.                                           |
+| **Time group**       | A run of `G` consecutive frames.                                                             |
+| **Patch (tile)**     | The tensor slice at one `(scale, lane, time-group, band)` coordinate.                        |
+| **Channel**          | A scalar feature computed per bin per frame (log-magnitude, phase-cosine, flux, …).          |
+| **Token**            | The `D`-dimensional vector produced by projecting one patch.                                 |
+| **Scale**            | One level of the multi-resolution pyramid (§10).                                             |
 
 Notation: `n` indexes samples, `k` indexes bins, `t` indexes frames, `j` indexes bands,
 `l` indexes lanes, `s` indexes scales, `c` indexes channels. `⌊·⌋` is floor. All logs are
@@ -95,7 +96,7 @@ natural unless subscripted. Complex spectra are written `X[k] = A[k]·e^{iφ[k]}
 ## 3. Pipeline Overview
 
 The normative pipeline is a strict sequence of nine stages. A conforming encoder **MUST**
-behave *as if* the stages were executed in this order; fusion and reordering are permitted
+behave _as if_ the stages were executed in this order; fusion and reordering are permitted
 only where bit-identical output is preserved.
 
     S0  Ingest & canonicalization          §4
@@ -109,7 +110,7 @@ only where bit-identical output is preserved.
     S8  Positional & metadata encoding     §12
     S9  Serialization                      §15
 
-Each stage is a pure function of its input and the *effective parameter set* (EPS) — the
+Each stage is a pure function of its input and the _effective parameter set_ (EPS) — the
 fully resolved configuration recorded in the container header. Given an identical EPS and
 identical canonical stream, two conforming encoders **MUST** produce byte-identical
 output through S7. (S8–S9 admit implementation-defined padding only where §15 marks a
@@ -124,13 +125,13 @@ field `RESERVED`.)
 The encoder **MUST** reduce the source object to an octet sequence. For inputs that are
 not natively octet sequences the following canonicalizations apply:
 
-| Input class | Canonicalization |
-|---|---|
-| File on disk | Raw bytes; no transcoding, no normalization of line endings. |
-| Text with declared encoding | Transcode to UTF-8, NFC-normalized; record original encoding in `XTRA`. |
-| Numeric array | Serialize in little-endian, C-contiguous order at declared width. |
-| Tabular extract | Column-major serialization, one lane per column (§6.4); nulls encoded per §4.3. |
-| Live stream | Treated as unbounded; see §14. |
+| Input class                 | Canonicalization                                                                |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| File on disk                | Raw bytes; no transcoding, no normalization of line endings.                    |
+| Text with declared encoding | Transcode to UTF-8, NFC-normalized; record original encoding in `XTRA`.         |
+| Numeric array               | Serialize in little-endian, C-contiguous order at declared width.               |
+| Tabular extract             | Column-major serialization, one lane per column (§6.4); nulls encoded per §4.3. |
+| Live stream                 | Treated as unbounded; see §14.                                                  |
 
 The encoder **MUST** record `source_length` (octets, or `0xFFFFFFFFFFFFFFFF` for unbounded)
 and `source_digest` (SHA-256 of the canonical stream, or of each committed segment in
@@ -142,7 +143,7 @@ To mitigate alignment fragility (§1.1), an encoder **MAY** anchor the frame gri
 content rather than to absolute offset. When `ANCHOR_MODE = CDC`:
 
 - A 64-bit Gear rolling hash `g` is computed over a sliding window of `W_a = 48` octets.
-- A *cut point* occurs at offset `p` when `g(p) & mask == 0`, with
+- A _cut point_ occurs at offset `p` when `g(p) & mask == 0`, with
   `mask = 2^b − 1`, `b = ANCHOR_BITS` (default 13, i.e. ~8 KiB expected spacing),
   subject to `MIN_SEG = 2^(b−2)` and `MAX_SEG = 2^(b+2)` octets.
 - Frame index 0 of each segment begins at the cut point. Segments are processed
@@ -157,7 +158,7 @@ the entire token grid — would differ.
 
 ### 4.3 Sentinel and Invalid Values
 
-- Missing/null samples **MUST** be represented by a *mask lane* (§5.2), never by an
+- Missing/null samples **MUST** be represented by a _mask lane_ (§5.2), never by an
   in-band sentinel value.
 - If a lane projection yields `NaN` or `±Inf`, the encoder **MUST** fail with
   `FDDP_E_NONFINITE` unless `NONFINITE_POLICY = CLAMP`, in which case values are clamped
@@ -174,17 +175,17 @@ the entire token grid — would differ.
 A lane projection maps the canonical stream to `L` real sequences. The registry of lane
 kinds is:
 
-| ID | Name | Definition | Typical use |
-|---|---|---|---|
-| `0x01` | `U8_CENTERED` | `x[n] = (b[n] − 127.5) / 127.5` | Generic bytes |
-| `0x02` | `U8_BITPLANE` | 8 lanes; `x_m[n] = 2·bit_m(b[n]) − 1` | Binaries, bitfields |
-| `0x03` | `I16LE` / `0x04` `I16BE` | Reinterpret pairs; scale by `1/32768` | PCM audio |
-| `0x05` | `F32LE` | Reinterpret quads; pass through | Sensor, scientific |
-| `0x06` | `DELTA` | First difference of a parent lane | Trend removal |
-| `0x07` | `NGRAM_HASH` | `x_h[n] = 1` iff `H(b[n−q+1..n]) mod L_h == h` | Text, code |
-| `0x08` | `ENTROPY` | Shannon entropy of a sliding `W_e`-octet window, scaled to `[−1,1]` | Packed/encrypted regions |
-| `0x09` | `MASK` | Validity indicator, `{0,1}` | Missing data |
-| `0x0A` | `EXOGENOUS` | Externally supplied numeric series aligned to the stream clock | Profile E (§6.5) |
+| ID     | Name                     | Definition                                                          | Typical use              |
+| ------ | ------------------------ | ------------------------------------------------------------------- | ------------------------ |
+| `0x01` | `U8_CENTERED`            | `x[n] = (b[n] − 127.5) / 127.5`                                     | Generic bytes            |
+| `0x02` | `U8_BITPLANE`            | 8 lanes; `x_m[n] = 2·bit_m(b[n]) − 1`                               | Binaries, bitfields      |
+| `0x03` | `I16LE` / `0x04` `I16BE` | Reinterpret pairs; scale by `1/32768`                               | PCM audio                |
+| `0x05` | `F32LE`                  | Reinterpret quads; pass through                                     | Sensor, scientific       |
+| `0x06` | `DELTA`                  | First difference of a parent lane                                   | Trend removal            |
+| `0x07` | `NGRAM_HASH`             | `x_h[n] = 1` iff `H(b[n−q+1..n]) mod L_h == h`                      | Text, code               |
+| `0x08` | `ENTROPY`                | Shannon entropy of a sliding `W_e`-octet window, scaled to `[−1,1]` | Packed/encrypted regions |
+| `0x09` | `MASK`                   | Validity indicator, `{0,1}`                                         | Missing data             |
+| `0x0A` | `EXOGENOUS`              | Externally supplied numeric series aligned to the stream clock      | Profile E (§6.5)         |
 
 Encoders **MUST** emit a `LANE` chunk entry per lane recording its ID, its parent lane
 index (or `0xFFFF` for root), and any kind-specific parameters (`q`, `L_h`, `W_e`).
@@ -192,7 +193,7 @@ index (or `0xFFFF` for root), and any kind-specific parameters (`q`, `L_h`, `W_e
 ### 5.2 Mask Semantics
 
 If any `MASK` lane is present, all transforms of sibling lanes **MUST** be computed on
-mask-zeroed data, and the per-frame *validity fraction*
+mask-zeroed data, and the per-frame _validity fraction_
 `v[t] = (1/N)·Σ_n w[n]·m[n+tH] / (1/N)·Σ_n w[n]`
 **MUST** be recorded as channel `c_valid` (§9.1). Patches with `v < VALID_MIN`
 (default 0.25) **MUST** be flagged `PATCH_FLAG_SPARSE` and **SHOULD** be excluded from
@@ -207,7 +208,7 @@ configurations exceeding the class limit with `FDDP_E_LANE_BUDGET`.
 
 ## 6. Profiles
 
-A *profile* is a named, versioned binding of the whole parameter space. Profiles exist so
+A _profile_ is a named, versioned binding of the whole parameter space. Profiles exist so
 that two independent implementations can interoperate without negotiating forty scalars.
 An encoder **MUST** declare exactly one profile ID in the header and **MAY** override
 individual parameters, recording each override explicitly.
@@ -298,12 +299,12 @@ model rather than inferable from raw levels.
 
 ### 7.2 Padding Policy
 
-| Value | Behaviour |
-|---|---|
-| `PAD_ZERO` | Append zeros to reach the next whole frame. Default. |
-| `PAD_REFLECT` | Mirror about the terminal sample, excluding it. |
-| `PAD_WRAP` | Circular. **MUST NOT** be used with `ANCHOR_MODE = CDC`. |
-| `PAD_DROP` | Discard the trailing partial frame. |
+| Value         | Behaviour                                                |
+| ------------- | -------------------------------------------------------- |
+| `PAD_ZERO`    | Append zeros to reach the next whole frame. Default.     |
+| `PAD_REFLECT` | Mirror about the terminal sample, excluding it.          |
+| `PAD_WRAP`    | Circular. **MUST NOT** be used with `ANCHOR_MODE = CDC`. |
+| `PAD_DROP`    | Discard the trailing partial frame.                      |
 
 Head padding of `N/2` samples (centred framing) is **OPTIONAL** and **MUST** be signalled
 by `CENTERED = 1`; it changes the time index of every patch and is therefore part of the
@@ -313,15 +314,15 @@ EPS.
 
 Supported window IDs and definitions (`n ∈ [0, N)`, periodic form):
 
-| ID | Name | `w[n]` |
-|---|---|---|
-| `0x00` | Rectangular | `1` |
-| `0x01` | Hann | `0.5(1 − cos(2πn/N))` |
-| `0x02` | Hamming | `0.54 − 0.46·cos(2πn/N)` |
-| `0x03` | √Hann | `sqrt(0.5(1 − cos(2πn/N)))` |
+| ID     | Name                     | `w[n]`                                                                           |
+| ------ | ------------------------ | -------------------------------------------------------------------------------- |
+| `0x00` | Rectangular              | `1`                                                                              |
+| `0x01` | Hann                     | `0.5(1 − cos(2πn/N))`                                                            |
+| `0x02` | Hamming                  | `0.54 − 0.46·cos(2πn/N)`                                                         |
+| `0x03` | √Hann                    | `sqrt(0.5(1 − cos(2πn/N)))`                                                      |
 | `0x04` | Blackman-Harris (4-term) | `Σ_{i=0}^{3} (−1)^i a_i cos(2πin/N)`, `a = (0.35875, 0.48829, 0.14128, 0.01168)` |
-| `0x05` | Tukey(α) | Cosine-tapered rectangle, taper width `αN/2` each side |
-| `0x06` | KBD(α) | Kaiser–Bessel-derived, for MDCT |
+| `0x05` | Tukey(α)                 | Cosine-tapered rectangle, taper width `αN/2` each side                           |
+| `0x06` | KBD(α)                   | Kaiser–Bessel-derived, for MDCT                                                  |
 
 ### 7.4 COLA / WOLA Constraint
 
@@ -340,16 +341,16 @@ Encoders **MUST** verify this numerically at configuration time and fail with
 
 ### 8.1 Registry
 
-| ID | Transform | Output `K` | Complex |
-|---|---|---|---|
-| `0x01` | DCT-II (orthonormal) | `N` | no |
-| `0x02` | rFFT | `N/2 + 1` | yes |
-| `0x03` | MDCT | `N/2` | no |
-| `0x04` | DWT (Daubechies-`2p`) | `N` | no |
-| `0x05` | WHT (Walsh–Hadamard, sequency-ordered) | `N` | no |
-| `0x06` | Mel-filtered rFFT | `n_mels` | no |
-| `0x07` | CQT (constant-Q, `B` bins/octave) | implementation-defined, recorded | yes |
-| `0x08` | 2-D separable DCT-II | `N_r × N_c` | no |
+| ID     | Transform                              | Output `K`                       | Complex |
+| ------ | -------------------------------------- | -------------------------------- | ------- |
+| `0x01` | DCT-II (orthonormal)                   | `N`                              | no      |
+| `0x02` | rFFT                                   | `N/2 + 1`                        | yes     |
+| `0x03` | MDCT                                   | `N/2`                            | no      |
+| `0x04` | DWT (Daubechies-`2p`)                  | `N`                              | no      |
+| `0x05` | WHT (Walsh–Hadamard, sequency-ordered) | `N`                              | no      |
+| `0x06` | Mel-filtered rFFT                      | `n_mels`                         | no      |
+| `0x07` | CQT (constant-Q, `B` bins/octave)      | implementation-defined, recorded | yes     |
+| `0x08` | 2-D separable DCT-II                   | `N_r × N_c`                      | no      |
 
 ### 8.2 Normative Definitions
 
@@ -362,7 +363,7 @@ Encoders **MUST** verify this numerically at configuration time and fail with
 
     X[k] = Σ_{n=0}^{N−1} x[n]·w[n]·e^{−i·2πkn/N},   k ∈ [0, N/2]
 
-Scaling is *unnormalized forward*; the inverse carries the `1/N`. Encoders **MUST** record
+Scaling is _unnormalized forward_; the inverse carries the `1/N`. Encoders **MUST** record
 `XFRM.scaling = 0x00 (forward-unnormalized)` or `0x01 (orthonormal)`.
 
 **MDCT:**
@@ -391,18 +392,18 @@ Each `(t, k)` cell is expanded into `C` channels. Channel IDs:
 
 ### 9.1 Channel Registry
 
-| ID | Name | Formula |
-|---|---|---|
-| `0x01` | `LOGMAG` | `ln(A[t,k] + δ) − ln δ`, `δ = 1e−6` |
-| `0x02` | `SIGNED_LOGMAG` | `sgn(X)·(ln(|X| + δ) − ln δ)` (real transforms) |
-| `0x03` | `PHI_COS` | `cos φ[t,k]` |
-| `0x04` | `PHI_SIN` | `sin φ[t,k]` |
-| `0x05` | `IF` (instantaneous frequency) | `princ(φ[t,k] − φ[t−1,k] − 2πkH/N) / π` |
-| `0x06` | `GD` (group delay) | `princ(φ[t,k] − φ[t,k−1]) / π` |
-| `0x07` | `FLUX_T` | `LOGMAG[t,k] − LOGMAG[t−1,k]` |
-| `0x08` | `FLUX_K` | `LOGMAG[t,k] − LOGMAG[t,k−1]` |
-| `0x09` | `VALID` | Frame validity fraction `v[t]` (§5.2), broadcast over `k` |
-| `0x0A` | `COHERE` | Cross-lane magnitude-squared coherence (§9.4) |
+| ID     | Name                           | Formula                                                   |
+| ------ | ------------------------------ | --------------------------------------------------------- |
+| `0x01` | `LOGMAG`                       | `ln(A[t,k] + δ) − ln δ`, `δ = 1e−6`                       |
+| `0x02` | `SIGNED_LOGMAG`                | `sgn(X)·(ln(                                              | X   | + δ) − ln δ)` (real transforms) |
+| `0x03` | `PHI_COS`                      | `cos φ[t,k]`                                              |
+| `0x04` | `PHI_SIN`                      | `sin φ[t,k]`                                              |
+| `0x05` | `IF` (instantaneous frequency) | `princ(φ[t,k] − φ[t−1,k] − 2πkH/N) / π`                   |
+| `0x06` | `GD` (group delay)             | `princ(φ[t,k] − φ[t,k−1]) / π`                            |
+| `0x07` | `FLUX_T`                       | `LOGMAG[t,k] − LOGMAG[t−1,k]`                             |
+| `0x08` | `FLUX_K`                       | `LOGMAG[t,k] − LOGMAG[t,k−1]`                             |
+| `0x09` | `VALID`                        | Frame validity fraction `v[t]` (§5.2), broadcast over `k` |
+| `0x0A` | `COHERE`                       | Cross-lane magnitude-squared coherence (§9.4)             |
 
 `princ(θ)` wraps to `(−π, π]`. Channels `IF`, `FLUX_T` at `t = 0` and `GD`, `FLUX_K` at
 `k = 0` **MUST** be set to `0`.
@@ -417,12 +418,12 @@ any downstream projector and for the stability bound in §17.2.
 
 ### 9.3 Phase Handling Policy
 
-| Policy | Channels retained | Reconstruction |
-|---|---|---|
-| `PHASE_DISCARD` | `LOGMAG` only | L0 or L1 |
-| `PHASE_CARTESIAN` | `PHI_COS`, `PHI_SIN` | L2 |
-| `PHASE_DERIVATIVE` | `IF`, `GD` | L1+ (phase integrated at decode) |
-| `PHASE_COMPLEX` | Real and imaginary parts directly, no polar decomposition | L2, bit-exact |
+| Policy             | Channels retained                                         | Reconstruction                   |
+| ------------------ | --------------------------------------------------------- | -------------------------------- |
+| `PHASE_DISCARD`    | `LOGMAG` only                                             | L0 or L1                         |
+| `PHASE_CARTESIAN`  | `PHI_COS`, `PHI_SIN`                                      | L2                               |
+| `PHASE_DERIVATIVE` | `IF`, `GD`                                                | L1+ (phase integrated at decode) |
+| `PHASE_COMPLEX`    | Real and imaginary parts directly, no polar decomposition | L2, bit-exact                    |
 
 `PHASE_CARTESIAN` is **RECOMMENDED** over storing `φ` directly: `φ` is discontinuous at
 `±π`, which makes it hostile to both quantization and smooth projection, whereas
@@ -445,15 +446,15 @@ is permitted per container.
 
 ### 10.1 Band Edge Schemes
 
-| ID | Scheme | Edge rule |
-|---|---|---|
-| `0x01` | `LINEAR` | `k_j = ⌊j·K/J⌋` |
-| `0x02` | `DYADIC` | `k_0 = 0, k_1 = 1, k_j = 2^{j−1}` clipped to `K` |
-| `0x03` | `LOG` | `k_j = ⌊k_min·(k_max/k_min)^{j/J}⌋`, deduplicated |
-| `0x04` | `MEL` | Slaney mel scale, `m = 2595·log10(1 + f/700)` |
-| `0x05` | `ERB` | `ERB(f) = 24.7(4.37f/1000 + 1)` |
-| `0x06` | `RADIAL` | 2-D only; rings of constant `sqrt(k_r² + k_c²)` |
-| `0x07` | `EXPLICIT` | Edge array transported verbatim in `BAND` |
+| ID     | Scheme     | Edge rule                                         |
+| ------ | ---------- | ------------------------------------------------- |
+| `0x01` | `LINEAR`   | `k_j = ⌊j·K/J⌋`                                   |
+| `0x02` | `DYADIC`   | `k_0 = 0, k_1 = 1, k_j = 2^{j−1}` clipped to `K`  |
+| `0x03` | `LOG`      | `k_j = ⌊k_min·(k_max/k_min)^{j/J}⌋`, deduplicated |
+| `0x04` | `MEL`      | Slaney mel scale, `m = 2595·log10(1 + f/700)`     |
+| `0x05` | `ERB`      | `ERB(f) = 24.7(4.37f/1000 + 1)`                   |
+| `0x06` | `RADIAL`   | 2-D only; rings of constant `sqrt(k_r² + k_c²)`   |
+| `0x07` | `EXPLICIT` | Edge array transported verbatim in `BAND`         |
 
 Bands **MUST** be non-empty, contiguous, non-overlapping, and cover `[k_min, k_max)`
 exactly. Degenerate bands arising from rounding **MUST** be merged with their successor,
@@ -467,12 +468,12 @@ A patch at coordinate `(s, l, g, j)` covers frames `[gG, (g+1)G)` and bins
 
     G × (k_{j+1} − k_j) × C
 
-Because band widths differ, patches are *ragged*. Two resolution policies are defined:
+Because band widths differ, patches are _ragged_. Two resolution policies are defined:
 
-| Policy | Behaviour |
-|---|---|
-| `RESAMPLE_FIXED` | Each band is resampled along `k` to a fixed `K_p` (default 16) by area-averaging in the linear-magnitude domain *before* log compression. Yields a rectangular token grid. **Default.** |
-| `RAGGED` | Native widths retained; the projector **MUST** be band-indexed (one weight matrix per band). |
+| Policy           | Behaviour                                                                                                                                                                               |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RESAMPLE_FIXED` | Each band is resampled along `k` to a fixed `K_p` (default 16) by area-averaging in the linear-magnitude domain _before_ log compression. Yields a rectangular token grid. **Default.** |
+| `RAGGED`         | Native widths retained; the projector **MUST** be band-indexed (one weight matrix per band).                                                                                            |
 
 `RESAMPLE_FIXED` **MUST** perform the area-average on linear magnitudes, not on
 log-magnitudes, so that band energy is preserved exactly; averaging logs would compute a
@@ -508,20 +509,20 @@ are computed over.
 
 ### 11.1 Normalization Modes
 
-| ID | Mode | Definition |
-|---|---|---|
-| `0x01` | `GLOBAL_Z` | `(x − μ_{l,j,c}) / σ_{l,j,c}` using statistics in the `NORM` chunk |
-| `0x02` | `RUNNING_Z` | EMA statistics with half-life `λ` patches; causal, streaming-safe |
-| `0x03` | `PATCH_Z` | Per-patch mean/variance; mean and log-σ emitted as side-channel |
-| `0x04` | `PEAK` | Divide by per-patch max-abs; scale emitted as side-channel |
-| `0x05` | `NONE` | Identity |
+| ID     | Mode        | Definition                                                         |
+| ------ | ----------- | ------------------------------------------------------------------ |
+| `0x01` | `GLOBAL_Z`  | `(x − μ_{l,j,c}) / σ_{l,j,c}` using statistics in the `NORM` chunk |
+| `0x02` | `RUNNING_Z` | EMA statistics with half-life `λ` patches; causal, streaming-safe  |
+| `0x03` | `PATCH_Z`   | Per-patch mean/variance; mean and log-σ emitted as side-channel    |
+| `0x04` | `PEAK`      | Divide by per-patch max-abs; scale emitted as side-channel         |
+| `0x05` | `NONE`      | Identity                                                           |
 
 `RUNNING_Z` with `λ = 64` is the default for streaming. Its update is:
 
     μ ← μ + (1 − 2^{−1/λ})·(x̄ − μ)
     σ² ← σ² + (1 − 2^{−1/λ})·((x̄ − μ)² − σ²)
 
-and **MUST** be applied *after* the patch is encoded, never before, so that decode is
+and **MUST** be applied _after_ the patch is encoded, never before, so that decode is
 causal and reproducible.
 
 ### 11.2 Side-Channel
@@ -534,21 +535,21 @@ into the token alongside the patch body (§12.3).
 
 ### 11.3 Quantization Schemes
 
-| ID | Scheme | Payload |
-|---|---|---|
-| `0x00` | `NONE` | f32 or f16 as declared |
+| ID     | Scheme        | Payload                                                    |
+| ------ | ------------- | ---------------------------------------------------------- |
+| `0x00` | `NONE`        | f32 or f16 as declared                                     |
 | `0x01` | `AFFINE_INT8` | `q = clamp(round(x/Δ) + z, −128, 127)`, per-patch `Δ`, `z` |
-| `0x02` | `AFFINE_INT4` | As above, packed two per octet, low nibble first |
-| `0x03` | `MU_LAW8` | `μ = 255`, applied to peak-normalized values |
-| `0x04` | `VQ` | Codebook index into a referenced codebook (§11.4) |
-| `0x05` | `RVQ` | `R` residual stages, indices concatenated |
+| `0x02` | `AFFINE_INT4` | As above, packed two per octet, low nibble first           |
+| `0x03` | `MU_LAW8`     | `μ = 255`, applied to peak-normalized values               |
+| `0x04` | `VQ`          | Codebook index into a referenced codebook (§11.4)          |
+| `0x05` | `RVQ`         | `R` residual stages, indices concatenated                  |
 
 Rounding **MUST** be round-half-to-even. This is the single largest source of
 cross-implementation divergence and is therefore normative rather than advisory.
 
 ### 11.4 Codebook Transport
 
-Codebooks are *referenced*, not embedded, by a 32-byte identifier: the SHA-256 of the
+Codebooks are _referenced_, not embedded, by a 32-byte identifier: the SHA-256 of the
 codebook's canonical serialization (`u32 num_entries`, `u32 dim`, `f32[]` row-major,
 little-endian). A decoder that cannot resolve the identifier **MUST** fail with
 `FDDP_E_CODEBOOK_MISSING` rather than substituting a default; a silently substituted
@@ -577,12 +578,12 @@ pairs `(d, d+1)` are rotated by angle `θ_{a,d} = p_a · ω_{a,d}`, with
 
     ω_{a,d} = base_a^{ −2d / (D/4) }
 
-| Axis | `base_a` | Position `p_a` |
-|---|---|---|
-| scale | 100 | `s` |
-| lane | 1000 | `l` |
-| time | 10000 | `g` (absolute group index within segment) |
-| band | 1000 | `j` |
+| Axis  | `base_a` | Position `p_a`                            |
+| ----- | -------- | ----------------------------------------- |
+| scale | 100      | `s`                                       |
+| lane  | 1000     | `l`                                       |
+| time  | 10000    | `g` (absolute group index within segment) |
+| band  | 1000     | `j`                                       |
 
 The time axis **MUST** use absolute group index, not a per-window relative index; models
 that require relative behaviour obtain it from the rotary difference property.
@@ -605,12 +606,12 @@ required for interchange of pretrained projectors.
 
 ### 13.1 Reconstruction Levels
 
-| Level | Guarantee |
-|---|---|
-| **L0** | None. Analysis-only. Decoder **MAY** refuse reconstruction. |
-| **L1** | Magnitude-faithful. Phase estimated (Griffin–Lim, `≥ 60` iterations, momentum 0.99). Spectral convergence `≤ −12 dB` on conformance vectors. |
+| Level  | Guarantee                                                                                                                                                    |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **L0** | None. Analysis-only. Decoder **MAY** refuse reconstruction.                                                                                                  |
+| **L1** | Magnitude-faithful. Phase estimated (Griffin–Lim, `≥ 60` iterations, momentum 0.99). Spectral convergence `≤ −12 dB` on conformance vectors.                 |
 | **L2** | Waveform-faithful within `ε`. Relative RMS error `≤ 1e−4` for f16 payloads, `≤ 1e−6` for f32 payloads, measured over the canonical stream excluding padding. |
-| **L3** | Bit-exact. Requires `QUANT = NONE`, `PHASE_COMPLEX`, `NORM = NONE`, `RESOLUTION = RAGGED`, and an integer-exact transform (`WHT` or lifting-based DWT). |
+| **L3** | Bit-exact. Requires `QUANT = NONE`, `PHASE_COMPLEX`, `NORM = NONE`, `RESOLUTION = RAGGED`, and an integer-exact transform (`WHT` or lifting-based DWT).      |
 
 ### 13.2 Inverse Pipeline
 
@@ -640,7 +641,7 @@ contains only non-invertible lanes **MUST** declare L0 and **MUST** set
 
 ### 14.1 Commit Semantics
 
-A patch is *committed* when all `G` frames of its time group and all channel dependencies
+A patch is _committed_ when all `G` frames of its time group and all channel dependencies
 are available. Dependencies:
 
 - `FLUX_T` and `IF` require frame `t−1` — satisfied within the group except at `t = gG`,
@@ -659,6 +660,7 @@ interface (§15.4) so that callers can reason about it rather than measure it.
 ### 14.3 Causal Mode
 
 When `CAUSAL = 1`:
+
 - `GD` and `FLUX_K` remain available (they are intra-frame).
 - Normalization **MUST** be `RUNNING_Z`, `PATCH_Z`, `PEAK`, or `NONE`.
 - `PAD_REFLECT` and `PAD_WRAP` **MUST NOT** be used.
@@ -689,55 +691,55 @@ The CR/LF/SUB/LF guard detects text-mode corruption, truncation, and 7-bit strip
 
 ### 15.3 Chunk Structure
 
-| Field | Type | Notes |
-|---|---|---|
-| `length` | `u32` | Payload bytes, excluding type and CRC. `≤ 2^31 − 1`. |
-| `type` | `u8[4]` | ASCII. Bit 5 of byte 0 clear ⇒ critical. |
-| `payload` | `u8[length]` | |
-| `crc` | `u32` | CRC-32C (Castagnoli) over `type ‖ payload`. |
+| Field     | Type         | Notes                                                |
+| --------- | ------------ | ---------------------------------------------------- |
+| `length`  | `u32`        | Payload bytes, excluding type and CRC. `≤ 2^31 − 1`. |
+| `type`    | `u8[4]`      | ASCII. Bit 5 of byte 0 clear ⇒ critical.             |
+| `payload` | `u8[length]` |                                                      |
+| `crc`     | `u32`        | CRC-32C (Castagnoli) over `type ‖ payload`.          |
 
-Decoders **MUST** reject a container containing an unrecognized *critical* chunk with
-`FDDP_E_UNKNOWN_CRITICAL`, and **MUST** skip unrecognized *ancillary* chunks.
+Decoders **MUST** reject a container containing an unrecognized _critical_ chunk with
+`FDDP_E_UNKNOWN_CRITICAL`, and **MUST** skip unrecognized _ancillary_ chunks.
 
 ### 15.4 Chunk Registry
 
-| Type | Crit. | Cardinality | Contents |
-|---|---|---|---|
-| `FHDR` | yes | 1, first | Version, profile, flags, `D`, `S`, `L`, `G`, `K_p`, token count, latency. |
-| `LANE` | yes | 1 | `L` entries: kind ID, parent, parameter blob. |
-| `XFRM` | yes | 1 | Per-scale: `N`, `H`, window ID + params, transform ID, scaling, `K`. |
-| `BAND` | yes | 1 | Per-scale: scheme ID, `J`, explicit edge array (`u32[J+1]`). |
-| `CHAN` | yes | 1 | Ordered channel ID list; `C` implied. |
-| `NORM` | yes | 1 | Mode ID, `λ`, statistics table `f32[L][J][C][2]` if `GLOBAL_Z`. |
-| `QUAN` | yes | 1 | Scheme ID, payload width, codebook digest. |
-| `POSI` | no | 0–1 | Positional scheme ID and bases (defaults per §12.2 if absent). |
-| `SEGS` | yes¹ | 0–1 | Segment table: offset, length, flags. ¹Critical iff `CDC`. |
-| `DATA` | yes | ≥1 | Patch payload in canonical order (§10.4). Splittable. |
-| `STAT` | no | 0–1 | `source_length`, `source_digest`, counters, encoder identifier. |
-| `XTRA` | no | ≥0 | Subtyped extension: `CBOK`, `WNDW`, `PAIR`, `PROV`. |
-| `IEND` | yes | 1, last | Empty. |
+| Type   | Crit. | Cardinality | Contents                                                                  |
+| ------ | ----- | ----------- | ------------------------------------------------------------------------- |
+| `FHDR` | yes   | 1, first    | Version, profile, flags, `D`, `S`, `L`, `G`, `K_p`, token count, latency. |
+| `LANE` | yes   | 1           | `L` entries: kind ID, parent, parameter blob.                             |
+| `XFRM` | yes   | 1           | Per-scale: `N`, `H`, window ID + params, transform ID, scaling, `K`.      |
+| `BAND` | yes   | 1           | Per-scale: scheme ID, `J`, explicit edge array (`u32[J+1]`).              |
+| `CHAN` | yes   | 1           | Ordered channel ID list; `C` implied.                                     |
+| `NORM` | yes   | 1           | Mode ID, `λ`, statistics table `f32[L][J][C][2]` if `GLOBAL_Z`.           |
+| `QUAN` | yes   | 1           | Scheme ID, payload width, codebook digest.                                |
+| `POSI` | no    | 0–1         | Positional scheme ID and bases (defaults per §12.2 if absent).            |
+| `SEGS` | yes¹  | 0–1         | Segment table: offset, length, flags. ¹Critical iff `CDC`.                |
+| `DATA` | yes   | ≥1          | Patch payload in canonical order (§10.4). Splittable.                     |
+| `STAT` | no    | 0–1         | `source_length`, `source_digest`, counters, encoder identifier.           |
+| `XTRA` | no    | ≥0          | Subtyped extension: `CBOK`, `WNDW`, `PAIR`, `PROV`.                       |
+| `IEND` | yes   | 1, last     | Empty.                                                                    |
 
 ### 15.5 `FHDR` Payload
 
-| Offset | Type | Field |
-|---|---|---|
-| 0 | `u16` | `version_major` (1) |
-| 2 | `u16` | `version_minor` (0) |
-| 4 | `u16` | `profile_id` |
-| 6 | `u16` | `flags` (see below) |
-| 8 | `u16` | `D` |
-| 10 | `u8` | `S` (scales) |
-| 11 | `u8` | `C` (channels) |
-| 12 | `u16` | `L` (lanes) |
-| 14 | `u16` | `G` (frames per group) |
-| 16 | `u16` | `K_p` (resampled band width; 0 ⇒ ragged) |
-| 18 | `u8` | `anchor_mode` |
-| 19 | `u8` | `anchor_bits` |
-| 20 | `u8` | `reconstruction_level` |
-| 21 | `u8` | `pad_policy` |
-| 22 | `u64` | `token_count` |
-| 30 | `u32` | `latency_samples` |
-| 34 | `u8[6]` | RESERVED, **MUST** be zero |
+| Offset | Type    | Field                                    |
+| ------ | ------- | ---------------------------------------- |
+| 0      | `u16`   | `version_major` (1)                      |
+| 2      | `u16`   | `version_minor` (0)                      |
+| 4      | `u16`   | `profile_id`                             |
+| 6      | `u16`   | `flags` (see below)                      |
+| 8      | `u16`   | `D`                                      |
+| 10     | `u8`    | `S` (scales)                             |
+| 11     | `u8`    | `C` (channels)                           |
+| 12     | `u16`   | `L` (lanes)                              |
+| 14     | `u16`   | `G` (frames per group)                   |
+| 16     | `u16`   | `K_p` (resampled band width; 0 ⇒ ragged) |
+| 18     | `u8`    | `anchor_mode`                            |
+| 19     | `u8`    | `anchor_bits`                            |
+| 20     | `u8`    | `reconstruction_level`                   |
+| 21     | `u8`    | `pad_policy`                             |
+| 22     | `u64`   | `token_count`                            |
+| 30     | `u32`   | `latency_samples`                        |
+| 34     | `u8[6]` | RESERVED, **MUST** be zero               |
 
 Flags: bit 0 `CENTERED`, bit 1 `CAUSAL`, bit 2 `NO_RECONSTRUCT`, bit 3 `HAS_MASK`,
 bit 4 `QUANT_PRESENT`, bits 5–15 RESERVED.
@@ -759,11 +761,11 @@ randomly addressable by index arithmetic alone.
 
 ### 16.1 Classes
 
-| Class | Requirements |
-|---|---|
-| **Core** | Profile A. Transforms `0x01`, `0x02`. `L ≤ 64`, `S = 1`. Levels L0, L1. Container read/write. |
-| **Extended** | Core + Profiles B, D. Transforms `0x01`–`0x05`. `S ≤ 4`. Level L2. Streaming (§14). |
-| **Full** | Extended + Profiles C, E. All transforms. `L ≤ 512`. Levels L0–L3. VQ/RVQ. CDC anchoring. |
+| Class        | Requirements                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| **Core**     | Profile A. Transforms `0x01`, `0x02`. `L ≤ 64`, `S = 1`. Levels L0, L1. Container read/write. |
+| **Extended** | Core + Profiles B, D. Transforms `0x01`–`0x05`. `S ≤ 4`. Level L2. Streaming (§14).           |
+| **Full**     | Extended + Profiles C, E. All transforms. `L ≤ 512`. Levels L0–L3. VQ/RVQ. CDC anchoring.     |
 
 ### 16.2 Encoder/Decoder Asymmetry
 
@@ -830,10 +832,10 @@ Implementations **SHOULD** assert `Λ` at configuration time; an unbounded `Λ` 
 Defined as the mean Jaccard similarity between quantized token multisets of a stream and
 the same stream with `r` random single-octet insertions, `r ∈ {1, 4, 16}`.
 
-| Anchor mode | Expected score at `r = 1` |
-|---|---|
-| `FIXED` | `≈ 0.05` (near-total desynchronization) |
-| `CDC` | `≥ 0.90` |
+| Anchor mode | Expected score at `r = 1`               |
+| ----------- | --------------------------------------- |
+| `FIXED`     | `≈ 0.05` (near-total desynchronization) |
+| `CDC`       | `≥ 0.90`                                |
 
 Implementations claiming CDC support **MUST** meet the `0.90` threshold on the
 conformance corpus. This metric is the empirical justification for §4.2 existing at all.
@@ -856,17 +858,17 @@ document a target; Profile A targets `≤ 2.0` at `INT8`, `G = 4`, `J = 16`, `K_
 
 ### 18.1 Resource Limits
 
-| Limit | Default | Enforced at |
-|---|---|---|
-| `MAX_TOKENS` | `2^24` | §10.3, before allocation |
+| Limit           | Default             | Enforced at              |
+| --------------- | ------------------- | ------------------------ |
+| `MAX_TOKENS`    | `2^24`              | §10.3, before allocation |
 | `MAX_EXPANSION` | `64×` source octets | Container write and read |
-| `MAX_CHUNK` | `2^31 − 1` | Chunk parse |
-| `MAX_LANES` | class-dependent | §5.3 |
-| `MAX_SEGMENTS` | `2^20` | `SEGS` parse |
-| `MAX_N` | `65536` | §7.1 |
+| `MAX_CHUNK`     | `2^31 − 1`          | Chunk parse              |
+| `MAX_LANES`     | class-dependent     | §5.3                     |
+| `MAX_SEGMENTS`  | `2^20`              | `SEGS` parse             |
+| `MAX_N`         | `65536`             | §7.1                     |
 
 Decoders **MUST** validate every length field against the remaining container bytes
-*before* allocating, and **MUST** treat `token_count` in `FHDR` as advisory — reconciling
+_before_ allocating, and **MUST** treat `token_count` in `FHDR` as advisory — reconciling
 it against actual `DATA` length and failing with `FDDP_E_COUNT_MISMATCH` on divergence.
 A header-driven allocation is the classic decompression-bomb vector and is prohibited.
 
@@ -901,24 +903,24 @@ downgrade to unverified.
 
 ## 19. Error Codes
 
-| Code | Condition |
-|---|---|
-| `FDDP_E_SIGNATURE` | Bad magic or guard bytes. |
-| `FDDP_E_VERSION` | `version_major` unsupported. |
-| `FDDP_E_UNKNOWN_CRITICAL` | Unrecognized critical chunk type. |
-| `FDDP_E_CRC` | Chunk CRC-32C mismatch. |
-| `FDDP_E_PROFILE` | Unknown or unsupported profile ID. |
-| `FDDP_E_PARAM` | Parameter outside normative range. |
-| `FDDP_E_COLA_VIOLATION` | `(window, H)` fails §7.4 at declared level. |
-| `FDDP_E_BAND_DEGENERATE` | Band edges non-monotone or non-covering. |
-| `FDDP_E_LANE_BUDGET` | `L` exceeds class limit. |
-| `FDDP_E_TOKEN_BUDGET` | Projected token count exceeds `MAX_TOKENS`. |
-| `FDDP_E_NONFINITE` | `NaN`/`Inf` encountered with `NONFINITE_POLICY = FAIL`. |
-| `FDDP_E_CODEBOOK_MISSING` | Referenced codebook digest unresolvable. |
-| `FDDP_E_COUNT_MISMATCH` | `token_count` inconsistent with `DATA` length. |
-| `FDDP_E_TRUNCATED` | Container ends before `IEND`. |
-| `FDDP_E_NO_RECONSTRUCT` | Reconstruction requested at L0 or on analysis-only lanes. |
-| `FDDP_E_SIGNATURE_INVALID` | `PROV` verification failed. |
+| Code                       | Condition                                                 |
+| -------------------------- | --------------------------------------------------------- |
+| `FDDP_E_SIGNATURE`         | Bad magic or guard bytes.                                 |
+| `FDDP_E_VERSION`           | `version_major` unsupported.                              |
+| `FDDP_E_UNKNOWN_CRITICAL`  | Unrecognized critical chunk type.                         |
+| `FDDP_E_CRC`               | Chunk CRC-32C mismatch.                                   |
+| `FDDP_E_PROFILE`           | Unknown or unsupported profile ID.                        |
+| `FDDP_E_PARAM`             | Parameter outside normative range.                        |
+| `FDDP_E_COLA_VIOLATION`    | `(window, H)` fails §7.4 at declared level.               |
+| `FDDP_E_BAND_DEGENERATE`   | Band edges non-monotone or non-covering.                  |
+| `FDDP_E_LANE_BUDGET`       | `L` exceeds class limit.                                  |
+| `FDDP_E_TOKEN_BUDGET`      | Projected token count exceeds `MAX_TOKENS`.               |
+| `FDDP_E_NONFINITE`         | `NaN`/`Inf` encountered with `NONFINITE_POLICY = FAIL`.   |
+| `FDDP_E_CODEBOOK_MISSING`  | Referenced codebook digest unresolvable.                  |
+| `FDDP_E_COUNT_MISMATCH`    | `token_count` inconsistent with `DATA` length.            |
+| `FDDP_E_TRUNCATED`         | Container ends before `IEND`.                             |
+| `FDDP_E_NO_RECONSTRUCT`    | Reconstruction requested at L0 or on analysis-only lanes. |
+| `FDDP_E_SIGNATURE_INVALID` | `PROV` verification failed.                               |
 
 Errors **MUST** be fatal to the affected operation. No error in this table has a defined
 "best effort" continuation.
@@ -931,7 +933,7 @@ Errors **MUST** be fatal to the affected operation. No error in this table has a
   container. Decoders **MUST** reject unknown majors.
 - `version_minor` increments for additions expressible through ancillary chunks or new
   registry IDs. Decoders **MUST** accept unknown minors and fail only on the specific
-  unknown *critical* construct encountered.
+  unknown _critical_ construct encountered.
 - Registry IDs `0x80`–`0xFE` in every registry (lane kinds, transforms, windows, band
   schemes, channels, quantizers) are reserved for private use and **MUST NOT** appear in
   containers intended for interchange. `0xFF` is reserved as an escape for a future
@@ -992,7 +994,7 @@ readout of the token rather than a comparison across tokens.
 
 **Why the side-channel is mandatory.** Per-patch normalization is what makes quantization
 viable across a 10-decade dynamic range, and it is also what destroys absolute scale. The
-two facts are inseparable; the only correct resolution is to normalize *and* transport
+two facts are inseparable; the only correct resolution is to normalize _and_ transport
 the normalizer. Specifications that omit this produce representations in which relative
 structure is beautifully preserved and absolute magnitude is simply gone.
 
@@ -1034,10 +1036,10 @@ transcription error and makes the table independently verifiable.
 
 ### A.3 Recommended `δ` Values
 
-| Payload precision | `δ` |
-|---|---|
-| f32 | `1e−6` |
-| f16 | `1e−4` |
+| Payload precision    | `δ`    |
+| -------------------- | ------ |
+| f32                  | `1e−6` |
+| f16                  | `1e−4` |
 | int8 after peak norm | `1e−3` |
 
 ### A.4 CRC-32C
@@ -1079,6 +1081,6 @@ backwards.
 
 ## Appendix C — Change Log
 
-| Version | Change |
-|---|---|
-| 1.0 | Initial specification. Registries for lane kinds, transforms, windows, band schemes, channels, and quantizers frozen. Profiles A–E defined. Conformance classes Core / Extended / Full established. |
+| Version | Change                                                                                                                                                                                              |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | Initial specification. Registries for lane kinds, transforms, windows, band schemes, channels, and quantizers frozen. Profiles A–E defined. Conformance classes Core / Extended / Full established. |

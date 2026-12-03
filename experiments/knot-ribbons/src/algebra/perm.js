@@ -7,7 +7,9 @@ export const isIdentity = (p) => p.every((x, i) => x === i);
 
 export function inverse(p) {
   const q = new Array(p.length);
-  p.forEach((x, i) => { q[x] = i; });
+  p.forEach((x, i) => {
+    q[x] = i;
+  });
   return q;
 }
 

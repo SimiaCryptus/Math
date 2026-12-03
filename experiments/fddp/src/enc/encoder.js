@@ -19,7 +19,9 @@ export function encode(input, eps, hooks = {}) {
     : encodeBytes(input.bytes, eps, hooks);
 }
 
-function newStats() { return { nonfinite_count: 0, clamp_count: 0 }; }
+function newStats() {
+  return { nonfinite_count: 0, clamp_count: 0 };
+}
 
 // S6 -> S7 -> emit -> state update. Shared by both domains so the §11.1
 // ordering exists in exactly one place and cannot drift.
@@ -27,7 +29,7 @@ function emitPatch(tile, coord, eps, norm, stats, patches, hooks) {
   const { tile: u, side } = norm.apply(tile, coord);
   const body = quantize(u, eps, stats);
   const rec = { coord, side, body: body.data, bodyBits: body.bits, count: tile.length };
-  patches.push(rec);                                 // observable effect happens here
+  patches.push(rec); // observable effect happens here
   if (hooks.onPatch) hooks.onPatch(rec);
   // ONLY now does state move -- and on what the decoder will actually see
   // (dequantised, denormalised), so the §13.2 replay is exact under quantisation.
@@ -36,7 +38,8 @@ function emitPatch(tile, coord, eps, norm, stats, patches, hooks) {
 
 // Build one ragged-or-resampled tile from G per-frame spectra for band [k0,k1).
 function buildTile(spectra, k0, k1, eps) {
-  const W = k1 - k0, ragged = eps.resolution === RESOLUTION.RAGGED;
+  const W = k1 - k0,
+    ragged = eps.resolution === RESOLUTION.RAGGED;
   const slots = ragged ? W : eps.Kp;
   const tile = new Float64Array(eps.G * slots * eps.C);
   for (let f = 0; f < eps.G; f++) {
@@ -65,15 +68,21 @@ function encodeImage(imageData, eps, hooks) {
   const planes = rgbToYCoCgR(padded, wp * hp);
   const lanePlanes = [planes.Y, planes.Co, planes.Cg];
 
-  const bs = eps.blockSize, K = eps.K;
-  const Wb = wp / bs, Hb = hp / bs;
-  const Gw = Wb / eps.groupW, Gh = Hb / eps.groupH;
+  const bs = eps.blockSize,
+    K = eps.K;
+  const Wb = wp / bs,
+    Hb = hp / bs;
+  const Gw = Wb / eps.groupW,
+    Gh = Hb / eps.groupH;
   const nGroups = Gw * Gh;
   const tokenCount = nGroups * eps.L * eps.J;
 
   // §10.3 — compute the token total BEFORE emitting data, before allocation.
-  check(tokenCount <= Math.min(eps.maxTokens, LIMITS.MAX_TOKENS), 'FDDP_E_TOKEN_BUDGET',
-        `${tokenCount} tokens exceeds MAX_TOKENS`);
+  check(
+    tokenCount <= Math.min(eps.maxTokens, LIMITS.MAX_TOKENS),
+    'FDDP_E_TOKEN_BUDGET',
+    `${tokenCount} tokens exceeds MAX_TOKENS`
+  );
 
   const zz = zigzagOrder(bs);
   const block = new Float64Array(K);
@@ -85,18 +94,20 @@ function encodeImage(imageData, eps, hooks) {
 
   // §10.4 canonical emission order: segment, scale, time-group, lane, band.
   for (let g = 0; g < nGroups; g++) {
-    const gy = Math.floor(g / Gw), gx = g % Gw;
+    const gy = Math.floor(g / Gw),
+      gx = g % Gw;
     for (let l = 0; l < eps.L; l++) {
       const lane = eps.lanes[l];
       const quad = [];
-      for (let q = 0; q < eps.G; q++) {           // row-major within the quad (D-01)
+      for (let q = 0; q < eps.G; q++) {
+        // row-major within the quad (D-01)
         const by = gy * eps.groupH + Math.floor(q / eps.groupW);
         const bx = gx * eps.groupW + (q % eps.groupW);
         extractBlock(lanePlanes[l], wp, bx, by, bs, lane.offset, lane.scale, block);
         ftz(block);
         dct2d(block, bs, bs, spec, scratch);
         const z = new Float64Array(K);
-        for (let k = 0; k < K; k++) z[k] = spec[zz.order[k]];   // bin k == zig-zag index
+        for (let k = 0; k < K; k++) z[k] = spec[zz.order[k]]; // bin k == zig-zag index
         quad.push(z);
       }
       for (let j = 0; j < eps.J; j++) {
@@ -108,7 +119,11 @@ function encodeImage(imageData, eps, hooks) {
   }
 
   return {
-    patches, tokenCount, canonical, digest, stats,
+    patches,
+    tokenCount,
+    canonical,
+    digest,
+    stats,
     meta: { domain: 'image', width, height, widthPad: wp, heightPad: hp, Wb, Hb, Gw, Gh, nGroups },
     eps,
   };
@@ -120,9 +135,10 @@ function encodeBytes(bytes, eps, hooks) {
   const { canonical, digest } = canonicalizeBytes(bytes);
   check(canonical.length > 0, 'FDDP_E_PARAM', 'empty byte source');
   const lane0 = eps.lanes[0];
-  const head = eps.centered ? eps.N >> 1 : 0;       // §7.2 centred framing (FHDR.CENTERED)
+  const head = eps.centered ? eps.N >> 1 : 0; // §7.2 centred framing (FHDR.CENTERED)
   const x = new Float64Array(head + canonical.length);
-  for (let i = 0; i < canonical.length; i++) x[head + i] = (canonical[i] + lane0.offset) * lane0.scale;
+  for (let i = 0; i < canonical.length; i++)
+    x[head + i] = (canonical[i] + lane0.offset) * lane0.scale;
   ftz(x);
 
   const { T, Mpad } = frameGeometry(x.length, eps.N, eps.H, eps.padPolicy);
@@ -130,8 +146,11 @@ function encodeBytes(bytes, eps, hooks) {
   const w = makeWindow(eps.window, eps.N, eps.windowParam);
   const nGroups = Math.ceil(T / eps.G);
   const tokenCount = nGroups * eps.L * eps.J;
-  check(tokenCount <= Math.min(eps.maxTokens, LIMITS.MAX_TOKENS), 'FDDP_E_TOKEN_BUDGET',
-        `${tokenCount} tokens exceeds MAX_TOKENS`);
+  check(
+    tokenCount <= Math.min(eps.maxTokens, LIMITS.MAX_TOKENS),
+    'FDDP_E_TOKEN_BUDGET',
+    `${tokenCount} tokens exceeds MAX_TOKENS`
+  );
 
   const spectra = [];
   const frame = new Float64Array(eps.N);
@@ -148,7 +167,10 @@ function encodeBytes(bytes, eps, hooks) {
 
   for (let g = 0; g < nGroups; g++) {
     const group = [];
-    for (let f = 0; f < eps.G; f++) { const t = g * eps.G + f; group.push(t < T ? spectra[t] : zero); }
+    for (let f = 0; f < eps.G; f++) {
+      const t = g * eps.G + f;
+      group.push(t < T ? spectra[t] : zero);
+    }
     for (let l = 0; l < eps.L; l++) {
       for (let j = 0; j < eps.J; j++) {
         const tile = buildTile(group, edges[j], edges[j + 1], eps);
@@ -158,7 +180,11 @@ function encodeBytes(bytes, eps, hooks) {
     if (hooks.onProgress && (g & 63) === 0) hooks.onProgress(g / nGroups);
   }
   return {
-    patches, tokenCount, canonical, digest, stats,
+    patches,
+    tokenCount,
+    canonical,
+    digest,
+    stats,
     meta: { domain: 'bytes', length: canonical.length, T, nGroups, Mpad, head },
     eps,
   };

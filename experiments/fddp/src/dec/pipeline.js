@@ -7,8 +7,15 @@ import { buildLayout } from '../container/layout.js';
 import { resolveEPS } from '../core/eps.js';
 import { PRESETS, PROFILE } from '../core/profiles.js';
 import { RESOLUTION } from '../core/registry.js';
-import { relativeRMS, psnr, byteEqual, spectralConvergenceRGB, scDb,
-         determineLevel, bitsPerSourceOctet } from './metrics.js';
+import {
+  relativeRMS,
+  psnr,
+  byteEqual,
+  spectralConvergenceRGB,
+  scDb,
+  determineLevel,
+  bitsPerSourceOctet,
+} from './metrics.js';
 import { fail, check } from '../core/errors.js';
 import { hex } from '../core/digest.js';
 
@@ -35,7 +42,7 @@ export function encodeVerified(input, eps, hooks = {}) {
 
   let metrics, recon, level;
   if (eps.domain === 'image') {
-    const imgd = parsed.xtra.find(x => x.sub === 'IMGD');
+    const imgd = parsed.xtra.find((x) => x.sub === 'IMGD');
     if (!imgd) fail('FDDP_E_NO_RECONSTRUCT', 'XTRA/IMGD absent; geometry unknown (D-01)');
     const { rgb, clampCount } = decodeToPixels(units, eps, imgd);
     recon = rgb;
@@ -44,30 +51,50 @@ export function encodeVerified(input, eps, hooks = {}) {
     const sc = spectralConvergenceRGB(result.canonical, rgb, imgd.width, imgd.height);
     // D-12: `exact: false` on purpose -- DCT-II is not an integer-exact transform,
     // so byte equality is reported in STAT but never promoted to L3.
-    level = determineLevel({ relRMS, sc, exact: false, payloadBits: eps.quant.bits,
-                             request: eps.requestedLevel });
+    level = determineLevel({
+      relRMS,
+      sc,
+      exact: false,
+      payloadBits: eps.quant.bits,
+      request: eps.requestedLevel,
+    });
     metrics = {
-      relRMS, psnr: psnr(result.canonical, rgb), spectralConvergence: sc,
-      spectralConvergenceDb: scDb(sc), byteExact: exact, clampCount,
+      relRMS,
+      psnr: psnr(result.canonical, rgb),
+      spectralConvergence: sc,
+      spectralConvergenceDb: scDb(sc),
+      byteExact: exact,
+      clampCount,
       bitsPerSourceOctet: bitsPerSourceOctet(dataBytes, result.canonical.length),
-      tokens: result.patches.length, dataBytes,
+      tokens: result.patches.length,
+      dataBytes,
     };
   } else {
-    const bytd = parsed.xtra.find(x => x.sub === 'BYTD');
+    const bytd = parsed.xtra.find((x) => x.sub === 'BYTD');
     if (!bytd) fail('FDDP_E_NO_RECONSTRUCT', 'XTRA/BYTD absent; framing unknown');
-    let bytes = null, relRMS = 1, exact = false, clampCount = 0;
+    let bytes = null,
+      relRMS = 1,
+      exact = false,
+      clampCount = 0;
     try {
       ({ bytes, clampCount } = decodeToBytes(units, eps, bytd));
       relRMS = relativeRMS(result.canonical, bytes);
       exact = byteEqual(result.canonical, bytes);
     } catch (e) {
-      if (e.code !== 'FDDP_E_NO_RECONSTRUCT') throw e;      // no silent swallow
+      if (e.code !== 'FDDP_E_NO_RECONSTRUCT') throw e; // no silent swallow
     }
     recon = bytes;
-    level = bytes ? determineLevel({ relRMS, sc: relRMS, exact: false,
-                                     payloadBits: eps.quant.bits }) : 0;
-    metrics = { relRMS, byteExact: exact, clampCount, tokens: result.patches.length, dataBytes,
-                bitsPerSourceOctet: bitsPerSourceOctet(dataBytes, result.canonical.length) };
+    level = bytes
+      ? determineLevel({ relRMS, sc: relRMS, exact: false, payloadBits: eps.quant.bits })
+      : 0;
+    metrics = {
+      relRMS,
+      byteExact: exact,
+      clampCount,
+      tokens: result.patches.length,
+      dataBytes,
+      bitsPerSourceOctet: bitsPerSourceOctet(dataBytes, result.canonical.length),
+    };
   }
 
   const requested = { L0: 0, L1: 1, L2: 2, L3: 3 }[eps.requestedLevel] ?? 0;
@@ -76,7 +103,10 @@ export function encodeVerified(input, eps, hooks = {}) {
   metrics.downgraded = level < requested;
 
   const container = writeContainer(result, eps, {
-    achievedLevel: level, latency, metrics, encoderId: 'fddp-web/1.0.0',
+    achievedLevel: level,
+    latency,
+    metrics,
+    encoderId: 'fddp-web/1.0.0',
   });
 
   return { result, container, metrics, recon, level, latency, sourceDigest: hex(result.digest) };
@@ -87,34 +117,60 @@ export function encodeVerified(input, eps, hooks = {}) {
 function epsFromContainer(parsed) {
   const pid = parsed.fhdr.profile_id;
   const isBytes = pid === PROFILE.A;
-  check(isBytes || pid === PROFILE.C, 'FDDP_E_PROFILE', `profile id ${pid} unsupported by this build`);
+  check(
+    isBytes || pid === PROFILE.C,
+    'FDDP_E_PROFILE',
+    `profile id ${pid} unsupported by this build`
+  );
   check(parsed.xfrm.length >= 1, 'FDDP_E_TRUNCATED', 'XFRM carries no scale');
   const x0 = parsed.xfrm[0];
   const ragged = parsed.fhdr.Kp === 0;
   const overrides = {
     resolution: ragged ? RESOLUTION.RAGGED : RESOLUTION.RESAMPLE_FIXED,
     Kp: parsed.fhdr.Kp,
-    normMode: parsed.norm.mode, lambda: parsed.norm.lambda, quantRange: parsed.norm.quantRange,
-    quantBits: parsed.quan.bits, quantScheme: parsed.quan.scheme,
-    bandScheme: parsed.band.scheme, bandEdgesExplicit: Array.from(parsed.band.edges),
+    normMode: parsed.norm.mode,
+    lambda: parsed.norm.lambda,
+    quantRange: parsed.norm.quantRange,
+    quantBits: parsed.quan.bits,
+    quantScheme: parsed.quan.scheme,
+    bandScheme: parsed.band.scheme,
+    bandEdgesExplicit: Array.from(parsed.band.edges),
     channels: parsed.chan,
-    centered: (parsed.fhdr.flags & FLAG.CENTERED) ? 1 : 0,
-    causal: (parsed.fhdr.flags & FLAG.CAUSAL) ? 1 : 0,
+    centered: parsed.fhdr.flags & FLAG.CENTERED ? 1 : 0,
+    causal: parsed.fhdr.flags & FLAG.CAUSAL ? 1 : 0,
     D: parsed.fhdr.D,
-    transform: x0.transform, scaling: x0.scaling,
+    transform: x0.transform,
+    scaling: x0.scaling,
   };
-  if (isBytes) Object.assign(overrides, { N: x0.Nr, H: x0.Hr, window: x0.window, windowParam: x0.windowParam });
+  if (isBytes)
+    Object.assign(overrides, {
+      N: x0.Nr,
+      H: x0.Hr,
+      window: x0.window,
+      windowParam: x0.windowParam,
+    });
   const eps = resolveEPS(isBytes ? 'bytes-a' : 'visual', overrides);
-  check(parsed.fhdr.G === eps.G && parsed.fhdr.L === eps.L && parsed.fhdr.C === eps.C,
-        'FDDP_E_PARAM', `FHDR geometry (G=${parsed.fhdr.G}, L=${parsed.fhdr.L}, C=${parsed.fhdr.C}) disagrees with the descriptor chunks`);
+  check(
+    parsed.fhdr.G === eps.G && parsed.fhdr.L === eps.L && parsed.fhdr.C === eps.C,
+    'FDDP_E_PARAM',
+    `FHDR geometry (G=${parsed.fhdr.G}, L=${parsed.fhdr.L}, C=${parsed.fhdr.C}) disagrees with the descriptor chunks`
+  );
   check(parsed.lane.length === eps.L, 'FDDP_E_PARAM', 'LANE count disagrees with FHDR.L');
-  const presetName = Object.keys(PRESETS).find(k => {
+  const presetName = Object.keys(PRESETS).find((k) => {
     try {
       const e = resolveEPS(k);
-      return e.profileId === eps.profileId && e.resolution === eps.resolution && e.Kp === eps.Kp
-          && e.norm.mode === eps.norm.mode && e.quant.scheme === eps.quant.scheme
-          && e.quant.bits === eps.quant.bits && e.centered === eps.centered;
-    } catch (e) { return false; }                   // an unresolvable preset simply is not the label
+      return (
+        e.profileId === eps.profileId &&
+        e.resolution === eps.resolution &&
+        e.Kp === eps.Kp &&
+        e.norm.mode === eps.norm.mode &&
+        e.quant.scheme === eps.quant.scheme &&
+        e.quant.bits === eps.quant.bits &&
+        e.centered === eps.centered
+      );
+    } catch (e) {
+      return false;
+    } // an unresolvable preset simply is not the label
   });
   return { eps, presetName: presetName || null };
 }
@@ -134,15 +190,27 @@ export function decodeContainer(bytes) {
   const common = { parsed, eps, presetName, units, declaredLevel };
 
   if (parsed.fhdr.flags & FLAG.NO_RECONSTRUCT)
-    return { ...common, note: 'container declares NO_RECONSTRUCT: lane set is analysis-only (§13.3)' };
+    return {
+      ...common,
+      note: 'container declares NO_RECONSTRUCT: lane set is analysis-only (§13.3)',
+    };
 
-  const imgd = parsed.xtra.find(x => x.sub === 'IMGD');
+  const imgd = parsed.xtra.find((x) => x.sub === 'IMGD');
   if (imgd) {
     const { rgb, clampCount } = decodeToPixels(units, eps, imgd);
-    return { ...common, rgb, width: imgd.width, height: imgd.height, clampCount,
-             note: declaredLevel === 0 ? 'declared L0: reconstruction shown is best-effort analysis output (§13.1)' : '' };
+    return {
+      ...common,
+      rgb,
+      width: imgd.width,
+      height: imgd.height,
+      clampCount,
+      note:
+        declaredLevel === 0
+          ? 'declared L0: reconstruction shown is best-effort analysis output (§13.1)'
+          : '',
+    };
   }
-  const bytd = parsed.xtra.find(x => x.sub === 'BYTD');
+  const bytd = parsed.xtra.find((x) => x.sub === 'BYTD');
   if (bytd) {
     const { bytes: out, clampCount } = decodeToBytes(units, eps, bytd);
     return { ...common, bytes: out, clampCount };

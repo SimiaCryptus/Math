@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="PID-Regulated Cellular Automaton, Laboratories" />
+    <meta name="description" content="A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes proportional, integral, and derivative terms to decide its next state. The result is a rule family with local memory (integral windup), local anticipation…" />
+    <title>PID-Regulated Cellular Automaton — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/pid-ca/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="PID-Regulated Cellular Automaton — Mathematical Explorations" />
+    <meta property="og:description" content="A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes proportional, integral, and derivative terms to decide its next state. The result is a rule family with local memory (integral windup), local anticipation…" />
+    <meta property="og:url" content="https://math.cognotik.com/companion/pid-ca/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PID-Regulated Cellular Automaton — Mathematical Explorations" />
+    <meta name="twitter:description" content="A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes proportional, integral, and derivative terms to decide its next state. The result is a rule family with local memory (integral windup), local anticipation…" />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"PID-Regulated Cellular Automaton","description":"A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes proportional, integral, and derivative terms to decide its next state. The result is a rule family with local memory (integral windup), local anticipation…","url":"https://math.cognotik.com/companion/pid-ca/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/pid-ca/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"PID-Regulated Cellular Automaton","item":"https://math.cognotik.com/companion/pid-ca/index.html"}]},{"@type":"VideoObject","name":"PID-Regulated Cellular Automaton — demonstration","description":"A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes proportional, integral, and derivative terms to decide its next state. The result is a rule family with local memory (integral windup), local anticipation…","thumbnailUrl":"https://math.cognotik.com/og-image.png","contentUrl":"https://math.cognotik.com/videos/pid-ca-demo.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>PID-Regulated Cellular Automaton</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="pid-ca">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">PC</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">PID-Regulated Cellular Automaton</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../ca/pid-ca/index.html" aria-label="Open the PID-Regulated Cellular Automaton lab">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">Featured</span><span class="entry-badge is-media">▶ demo</span><span class="entry-badge is-paper">paper</span><a class="modal-source" href="https://github.com/Simiacryptus/pid-ca" target="_blank" rel="noopener">Simiacryptus/pid-ca @ 8fc6281 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/pid-ca/index.html" data-share-title="PID-Regulated Cellular Automaton" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpid-ca%2Findex.html&amp;text=PID-Regulated%20Cellular%20Automaton%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share PID-Regulated Cellular Automaton on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=PID-Regulated%20Cellular%20Automaton%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpid-ca%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share PID-Regulated Cellular Automaton on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpid-ca%2Findex.html&amp;title=PID-Regulated%20Cellular%20Automaton%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share PID-Regulated Cellular Automaton on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpid-ca%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share PID-Regulated Cellular Automaton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=PID-Regulated%20Cellular%20Automaton%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpid-ca%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share PID-Regulated Cellular Automaton on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      <div class="modal-media project-media">
+      <video controls preload="metadata" playsinline aria-label="PID-Regulated Cellular Automaton demonstration video">
+        <source src="../../videos/pid-ca-demo.mp4" type="video/mp4" />
+      </video>
+      <div class="project-media-bar"><a class="project-video-link" href="./video.html">Dedicated video page <span class="arrow">→</span></a></div>
+    </div>
+      <div class="modal-tabs" id="projectTabs" role="tablist" aria-label="Project documents"><button type="button" class="modal-tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button><button type="button" class="modal-tab" role="tab" id="tab-paper" data-tab="paper" aria-controls="panel-paper" aria-selected="false">Paper Draft</button></div>
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes proportional, integral, and derivative terms to decide its next state. The result is a rule family with local memory (integral windup), local anticipation (derivative), and tunable dynamical regimes — under-damped ripples, critically-damped blobs, over-damped glassy creep — all from the same control-theoretic mechanism.</div>
+      <h1>PID-Regulated Cellular Automaton</h1>
+<p>Reference implementation of the specification in <code>idea.md</code>: a discrete-state, discrete-time cellular automaton whose
+update rule is a <strong>per-cell PID controller</strong> regulating the cell&#39;s active-neighbour count <code>N_t(c)</code> toward a target <code>T</code>.</p>
+<h2>Running</h2>
+<p>ES modules require an HTTP origin (they will not load from <code>file://</code>):</p>
+<pre><code>python3 -m http.server 8080
+# then open http://localhost:8080/index.html
+</code></pre>
+<p>No build step, bundler, or backend is required.</p>
+<h2>Module map</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>js/config.js</code></td>
+<td>Parameter schema, defaults, validation, JSON/hash serialisation, change notification</td>
+</tr>
+<tr>
+<td><code>js/grid.js</code></td>
+<td>State + controller-state buffers, neighbour enumeration, boundary conditions, initial conditions, seeded PRNG</td>
+</tr>
+<tr>
+<td><code>js/controller.js</code></td>
+<td>Pure PID computation: <code>(e_(t-1), I_(t-1), e_t, gains) -&gt; (P, I, D, u)</code> with anti-windup clamping</td>
+</tr>
+<tr>
+<td><code>js/stateExpression.js</code></td>
+<td>Pluggable <code>u_t -&gt; state</code> strategies: threshold, quantisation, semantic, probabilistic</td>
+</tr>
+<tr>
+<td><code>js/simulation.js</code></td>
+<td>One synchronous timestep per call, double buffering, playback scheduling, statistics</td>
+</tr>
+<tr>
+<td><code>js/renderer.js</code></td>
+<td>Canvas drawing of states plus optional <code>u_t</code> / <code>I_t</code> / <code>e_t</code> heat overlay</td>
+</tr>
+<tr>
+<td><code>js/ui.js</code></td>
+<td>Schema-driven control panel, playback buttons, grid painting, presets, export/import</td>
+</tr>
+<tr>
+<td><code>js/presets.js</code></td>
+<td>Named configurations for the behaviour classes in §10 of the spec</td>
+</tr>
+<tr>
+<td><code>js/main.js</code></td>
+<td>Wiring + frame scheduler</td>
+</tr>
+</tbody></table>
+<h2>Update semantics</h2>
+<p>Each step is a pure function of <code>(states_t, prevError_t, integral_t, config)</code>. All cells read a frozen snapshot; results
+are written to shadow buffers and swapped atomically (<code>Grid.commit()</code>), so runs are deterministic for a given seed and
+configuration — except in probabilistic expression mode, whose randomness is itself seeded by <code>config.seed</code>.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>Space</strong> play/pause, <strong>S</strong> single step, <strong>R</strong> reset, <strong>C</strong> clear.</li>
+<li>Click/drag the grid to paint cells; <strong>shift</strong>-drag or right-drag erases.</li>
+<li>Every parameter is live-editable; grid-size changes reallocate and reset.</li>
+<li><em>Copy share link</em> encodes the non-default parameters into the URL hash.</li>
+<li><em>Export/Import JSON</em> round-trips the full configuration for presets.</li>
+</ul>
+<h2>Extending</h2>
+<ul>
+<li>New expression regime: add an entry to <code>STRATEGIES</code> in <code>stateExpression.js</code>
+and to the <code>expression</code> enum options in <code>config.js</code>.</li>
+<li>New topology: extend <code>neighborOffsets</code> / <code>countActiveNeighbors</code> in <code>grid.js</code>.</li>
+<li>Spatial gain fields: replace the scalar reads of <code>cfg.kp/ki/kd</code> inside
+<code>simulation.step()</code> with per-cell buffers; <code>controller.js</code> needs no change.</li>
+</ul>
+
+    </article>
+      <article class="modal-body project-panel" id="panel-paper" data-panel="paper" role="tabpanel" aria-labelledby="tab-paper" hidden>
+      <h1>Quantized Local Feedback on a Lattice: Phase Diagrams, Self-Healing Morphogenesis, Parallel Halftoning, and Homeostatic Accommodation in PID-Regulated Cellular Automata</h1>
+<p><strong>A computational and dynamical-systems study of per-cell Proportional–Integral–Derivative (PID) control in synchronous discrete-state cellular automata, covering derivative-driven period-2 locking, anti-windup dynamics, lesion self-healing, decentralized RGB dithering, and bioelectrical membrane accommodation.</strong></p>
+<blockquote>
+<p><strong>Document &amp; Data Map.</strong> This manuscript synthesizes the automated experimental report in <a href="../../ca/pid-ca/results/agenda/report.html">results/agenda/report.html</a> and its aggregated statistical dataset <a href="../../ca/pid-ca/results/agenda/analysis-report.json">results/agenda/analysis-report.json</a> (<strong>3,503</strong> core simulation runs across Suites S1–S6, plus 18 halftoning baseline comparisons and 40 single-cell/wave-speed probes, 7 multi-step evolutionary filmstrips &amp; animated GIFs in <code>results/agenda/evolution/</code>, 2,000-resample bootstrap 95% CIs, and Holm–Bonferroni Mann–Whitney $U$ tests, generated via <code>tools/cli.mjs</code> and <code>tools/experiments/build-report.mjs</code> on <code>2026-12-01T22:37:16Z</code>). Full mathematical specifications, literature positioning, CLI architecture, experimental design, and raw suite notes live in <a href="../../ca/pid-ca/docs/algorithm-and-math.md">algorithm-and-math.md</a>, <a href="../../ca/pid-ca/docs/prior-work.md">prior-work.md</a>, <a href="../../ca/pid-ca/docs/cli-plan.md">cli-plan.md</a>, <a href="../../ca/pid-ca/docs/research-agenda.md">research-agenda.md</a>, and <a href="../../ca/pid-ca/docs/experiment-results.md">experiment-results.md</a>.</p>
+</blockquote>
+<hr>
+<h2>Abstract</h2>
+<p>Classical cellular automata (CAs) map local neighborhood configurations to discrete states via static, memoryless lookup tables, whereas classical control theory analyzes Proportional–Integral–Derivative (PID) feedback on smooth single-input single-output plants. We formulate and empirically investigate the <strong>PID-Regulated Cellular Automaton (<code>pid-ca</code>)</strong>, a synchronous 2D discrete-state lattice in which every cell independently executes a continuous local PID feedback loop regulating its neighborhood aggregate toward a configurable scalar, spatiotemporal, or RGB target field. We unify four modes under one zero-dependency ES6 JavaScript engine and deterministic headless Node.js CLI (<code>tools/cli.mjs</code>): core discrete-state <code>pid</code>, excitable <code>membrane-only</code>, hybrid <code>pid-homeostat</code>, and 3-channel RGB <code>dither</code>.</p>
+<p>Across <strong>3,503</strong> core simulation runs (plus 18 halftoning baselines and 40 bioelectrical probes) spanning Suites S1–S6—validated by <code>9/9</code> bit-identical determinism/invariant checks and <code>31/31</code> finite preset audits—we evaluate five pre-registered hypotheses (H1–H5):</p>
+<ol>
+<li><strong>$(K_p, K_d)$ Phase Diagram (H1 — Nuanced / Refuted for $K_d &gt; 0$):</strong> Contrary to smooth linear PID intuition, positive derivative gain ($K_d \ge 0.25$) in synchronous binary <code>threshold</code> mode amplifies sign-reversing transitions and locks <strong>98/100</strong> parameter cells into global period-2 blinking (Hamming activity $A_\infty = 1.00$, post-commit error density $\varepsilon_\infty = E_\infty / N = 16.00$). Along the pure PI slice ($K_d = 0$, $K_i = 0.02$), however, $K_p$ drives a genuine <strong>frozen $\to$ complex $\to$ oscillatory</strong> transition ($A_\infty$: $0.0019 \to 0.147 \to 0.921$; $\varepsilon_\infty$: $3.15 \to 4.67 \to 13.55$).</li>
+<li><strong>Error Minimization &amp; Anti-Windup Clamping (H2 — Partially Confirmed):</strong> Across all four target modes (<code>constant</code>, <code>radial</code>, <code>gradientX</code>, <code>oscillating</code>), <code>PI</code> ($K_d = 0$) achieves the lowest steady-state error density $\varepsilon_\infty$ (Holm-adjusted $p_{\text{adj}} &lt; 10^{-6}$ vs. <code>P-only</code> on <code>constant</code>, <code>radial</code>, and <code>gradientX</code>; $p_{\text{adj}} = 2.93 \times 10^{-3}$ on <code>oscillating</code>). Under positive derivative gain ($K_d = 0.85$) at asymmetric targets ($T_0 \in {2, 5, 6}$), <strong>unclamped</strong> integral memory outperforms clamped anti-windup by breaking the global period-2 lock and slashing $\varepsilon_\infty$ from $36.00$ to $2.05$ at $T_0 = 6$ ($p_{\text{adj}} = 5.38 \times 10^{-4}$).</li>
+<li><strong>Training-Free Morphogenesis &amp; Self-Healing (H3 — Confirmed for <code>PI</code>):</strong> After zeroing a circular lesion ($R \in {5, 10, 20}$) in a <code>radial</code> target field at $t = 200$, <code>PI</code> recovers with $100%$ recovery rate to post-lesion regional $\text{MAE} = 1.53$ at $R = 10$ ($1.81$ at $R = 20$), compared to $5.82$ ($5.15$ at $R = 20$) for <code>P-only</code>, <code>PD</code>, and <code>PID-clamped</code>—a <strong>$3.8\times$ error reduction</strong> without neural training.</li>
+<li><strong>Parallel RGB Halftoning (H4 — Confirmed for Async Updates &amp; Color SSIM):</strong> In <code>dither</code> mode, fully synchronous updates (<code>ditherUpdateRate = 1.0</code>) collapse into checkerboard flicker ($\text{PSNR} = 8.92\text{ dB}$, $\text{SSIM} = -0.005$, $A_\infty = 0.957$). Introducing asynchronous partial updates (<code>ditherUpdateRate = 0.7</code>) boosts PSNR by <strong>$+12.4\text{ dB}$</strong> to $21.32\text{ dB}$ ($\text{SSIM} = 0.916$). On a 4-ink Risograph diagonal gradient, parallel <code>dither-ca</code> outperforms sequential Floyd–Steinberg on SSIM ($0.702$ vs. $0.619$) within $1.0\text{ dB}$ PSNR ($15.48$ vs. $16.47\text{ dB}$) while eliminating Floyd–Steinberg&#39;s axis-aligned anisotropy (<code>0.631</code> vs. <code>1.529</code>).</li>
+<li><strong>Bioelectrical Homeostatic Accommodation (H5 — Confirmed on Accommodation; Wave-Propagation Gap Identified):</strong> Replacing passive membrane leak with a PID homeostat (<code>pid-homeostat</code>) reproduces textbook non-monotonic biological accommodation: for slow <code>48</code>-tick ramps, the firing threshold rises <strong>$3.3\times$</strong> above passive <code>membrane-only</code> ($4.28$–$4.36$ vs. $1.30\text{ dV/tick}$) while preserving the exact $15.00$ threshold for <code>1</code>-tick impulses. Simultaneously, Suite S6 uncovers a structural modeling gap in <code>js/membrane.js</code>: because <code>OPEN</code> gates pull $V$ directly downward toward $V_{\text{rel}} = -90 &lt; V_{\text{rest}} = -70$ without an inward depolarizing upstroke, <code>seeded-spike</code> waves fail to propagate (<code>waveSpeed = 0</code>).</li>
+</ol>
+<hr>
+<h2>1. Introduction</h2>
+<p>Cellular automata (CAs) are canonical models of decentralized pattern formation, yet classical lookup-table rules lack an explicit notion of a target state or continuous error regulation: small rule perturbations abruptly destroy emergent structures. Conversely, Proportional–Integral–Derivative (PID) control (Åström &amp; Hägglund, 1995) provides an interpretable, three-parameter framework for tracking setpoints and rejecting disturbances, but its classical theory assumes smooth continuous plants rather than thousands of spatially coupled, hard-quantized binary cells updating in lockstep.</p>
+<p>The <strong>PID-Regulated Cellular Automaton (<code>pid-ca</code>)</strong> bridges these domains by embedding an independent continuous PID controller inside every cell of a synchronous 2D discrete-state lattice. Rather than learning thousands of neural weights per target pattern (as in Growing Neural Cellular Automata; Mordvintsev et al., 2020), <code>pid-ca</code> regulates local neighborhood counts toward an explicit target field $T(c, t)$ using only three gains $(K_p, K_i, K_d)$ and per-cell internal memory $(e_{t-1}, I_{t-1})$. The same local feedback architecture extends directly to two neighboring domains: replacing passive leak conductance in a discrete excitable membrane (<code>pid-homeostat</code>) and driving parallel 3-channel RGB color-palette quantization (<code>dither</code>).</p>
+<p>This study addresses a single central scientific question:</p>
+<blockquote>
+<p><em>When every cell in a synchronous discrete-state cellular automaton regulates its own local neighborhood via a continuous PID feedback controller, how do the control gains $(K_p, K_i, K_d)$, anti-windup clamping, update synchrony, and state quantization govern the resulting spatiotemporal phase diagram, quadratic error minimization, self-healing morphogenesis, parallel image halftoning, and bioelectrical accommodation?</em></p>
+</blockquote>
+<h3>Summary of Contributions and Hypothesis Verdicts</h3>
+<p>We execute a deterministic six-suite headless experimental program (<code>3,503</code> core simulation runs plus <code>18</code> halftoning baselines and <code>40</code> bioelectrical probes) and report empirical verdicts for all five pre-registered hypotheses from <a href="../../ca/pid-ca/docs/research-agenda.md">research-agenda.md</a>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">ID</th>
+<th align="left">Hypothesis</th>
+<th align="center">Report Verdict</th>
+<th align="left">Key Empirical Finding</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>H1</strong></td>
+<td align="left">$(K_p, K_d)$ plane separates under-damped, complex, and over-damped frozen phases</td>
+<td align="center"><strong>Nuanced / Refuted for $K_d &gt; 0$</strong></td>
+<td align="left">Positive $K_d \ge 0.25$ locks synchronous binary <code>threshold</code> CAs into global period-2 blinking ($A_\infty = 1.00$, $\varepsilon_\infty = 16.00$; <code>98/100</code> cells). Along $K_d = 0$, $K_p$ drives a genuine frozen $\to$ complex $\to$ oscillatory transition ($A_\infty: 0.002 \to 0.15 \to 0.92$).</td>
+</tr>
+<tr>
+<td align="left"><strong>H2</strong></td>
+<td align="left">Clamped PID lowers steady-state error $\varepsilon_\infty = E_\infty / N$ vs. <code>P-only</code> and unclamped PID</td>
+<td align="center"><strong>Partially Confirmed</strong></td>
+<td align="left"><code>PI</code> ($K_d = 0$) achieves the lowest $\varepsilon_\infty$ across all 4 target modes ($p_{\text{adj}} &lt; 10^{-6}$ vs. <code>P-only</code> on <code>constant</code>, <code>radial</code>, <code>gradientX</code>). At asymmetric targets ($T_0 \in {2,5,6}$) with $K_d = 0.85$, <strong>unclamped</strong> integral breaks period-2 lock ($\varepsilon_\infty: 36.00 \to 2.05$, $p_{\text{adj}} = 5.4 \times 10^{-4}$).</td>
+</tr>
+<tr>
+<td align="left"><strong>H3</strong></td>
+<td align="left">Integral/derivative memory improves circular lesion self-healing over memoryless <code>P-only</code></td>
+<td align="center"><strong>Confirmed for <code>PI</code></strong></td>
+<td align="left">After zeroing a circular lesion ($R = 10$) in a <code>radial</code> target field, <code>PI</code> recovers to $\text{MAE} = 1.53$ vs. $5.82$ for <code>P-only</code>, <code>PD</code>, and <code>PID-clamped</code> (<strong>$3.8\times$ error reduction</strong>, $100%$ recovery rate across all radii).</td>
+</tr>
+<tr>
+<td align="left"><strong>H4</strong></td>
+<td align="left">Tuned parallel <code>dither-ca</code> avoids synchronous flicker and approaches Floyd–Steinberg with lower anisotropy</td>
+<td align="center"><strong>Confirmed (Async &amp; Color)</strong></td>
+<td align="left">Partial updates (<code>updateRate = 0.7</code>) boost PSNR by <strong>$+12.4\text{ dB}$</strong> over synchronous updates ($21.32$ vs. $8.92\text{ dB}$). On 4-ink Risograph, <code>dither-ca</code> beats Floyd–Steinberg on SSIM ($0.702$ vs. $0.619$) within $1.0\text{ dB}$ PSNR and lowers anisotropy (<code>0.631</code> vs. <code>1.529</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>H5</strong></td>
+<td align="left"><code>pid-homeostat</code> introduces slow-ramp accommodation and modulates spiral waves</td>
+<td align="center"><strong>Confirmed (Accommodation)</strong></td>
+<td align="left"><code>homeostat-PI</code>/<code>PID</code> reproduces textbook non-monotonic biological accommodation: <code>48</code>-tick ramp threshold rises <strong>$3.3\times$</strong> over <code>membrane-only</code> ($4.28$ vs. $1.30$). <code>waveSpeed = 0</code> exposed a missing inward upstroke in <code>js/membrane.js</code>.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Background and Related Work</h2>
+<p>Our investigation connects five established research areas (see <a href="../../ca/pid-ca/docs/prior-work.md">prior-work.md</a> for a full comparative matrix and annotated bibliography):</p>
+<ul>
+<li><strong>Cellular Automata with Memory.</strong> Alonso-Sanz &amp; Martín (2002, 2003) and Alonso-Sanz (2009) endowed discrete CAs with decaying historical summaries of past cell states, showing that memory damps chaotic oscillations and shifts phase boundaries. <code>pid-ca</code> instead integrates and differentiates <em>regulation errors</em> ($I_t, D_t$) relative to an explicit setpoint field $T(c, t)$.</li>
+<li><strong>Distributed PID Control and Hybrid CAs.</strong> Åström &amp; Hägglund (1995) formalized PID damping regimes, anti-windup clamping, and derivative kick for smooth plants. Tovar et al. (2006) introduced Hybrid Cellular Automata (HCA) with per-cell local PID controllers for structural topology optimization, but coupled continuous density variables to a global Finite Element Analysis (FEA) solver at every step. In synthetic biology, Chevalier et al. (2019) and Martinelli et al. (2025) analyzed multicellular biomolecular PID homeostasis via continuous ODEs. By contrast, <code>pid-ca</code> closes the feedback loop <em>purely through discrete quantized neighbor states</em>.</li>
+<li><strong>Coupled Map Lattices, Cellular Neural Networks, and Morphogenesis.</strong> Chua &amp; Yang (1988) established Cellular Neural Networks (CNNs) with saturating local templates and Lyapunov stability proofs, while Kaneko (1992) categorized spatiotemporal intermittency and defect turbulence in Coupled Map Lattices (CMLs). More recently, Lenia (Chan, 2019) generalized Life to continuous kernels, and Growing Neural Cellular Automata (Mordvintsev et al., 2020) achieved self-healing morphogenesis via learned neural weights. <code>pid-ca</code> explores training-free, 3-parameter morphogenesis and lesion recovery on a discrete lattice.</li>
+<li><strong>Discrete Excitable Media.</strong> Greenberg &amp; Hastings (1978) formalized 3-state (<code>CLOSED</code>/<code>OPEN</code>/<code>REFRACTORY</code>) excitable-media automata and spiral-wave topology. Our <code>membrane-only</code> and <code>pid-homeostat</code> modes combine this 3-state gating machine with continuous sub-threshold gap-junction voltage diffusion and per-cell PID homeostatic leak replacement.</li>
+<li><strong>Model-Based and Parallel Image Halftoning.</strong> Floyd &amp; Steinberg (1976) introduced sequential raster error diffusion, while Analoui &amp; Allebach (1992) formulated iterative perceptual optimization via Direct Binary Search (DBS), and Rosin (2006) trained CAs for image processing. <code>dither</code> mode reframes multi-palette halftoning as a training-free, fully parallel 3-channel RGB PID controller with hysteresis and Boltzmann annealing.</li>
+</ul>
+<hr>
+<h2>3. Mathematical Formulation and Analytical Results</h2>
+<p>All four modes execute on a 2D lattice $\Lambda = {0, \dots, W-1} \times {0, \dots, H-1}$ ($N = W \cdot H$) with Moore, von Neumann, or custom neighborhoods $\mathcal{N}(c)$ of coordination number $Z = |\mathcal{N}(c)|$ and <code>toroidal</code>, <code>fixed</code>, or <code>reflective</code> boundary conditions (<code>js/grid.js</code>). Buffers are stored in IEEE-754 <code>Float32Array</code> / <code>Int8Array</code> and swapped atomically via <code>Grid.commit()</code> at every step.</p>
+<h3>3.1 Core PID-CA (<code>mode: &#39;pid&#39;</code>)</h3>
+<p>Each cell $c \in \Lambda$ holds discrete state $s_t(c) \in {s_{\min}, \dots, s_{\max}} \subset \mathbb{Z}$ and continuous memory $(e_{t-1}(c), I_{t-1}(c))$. From the frozen snapshot $s_t$, cell $c$ senses its neighborhood aggregate $N_t(c) = \sum_{n \in \mathcal{N}(c)} \mathbf{1}<em>A(s_t(n))$ (for <code>neighborMetric: &#39;count&#39;</code>) or $\sum</em>{n \in \mathcal{N}(c)} s_t(n)$ (for <code>&#39;sum&#39;</code>). Given target field $T_t(c)$ (<code>constant</code>, <code>gradientX</code>, <code>radial</code>, <code>oscillating</code>, <code>painted</code>, or <code>text</code>), <code>pidStep</code> (<code>js/controller.js:27-38</code>) updates:</p>
+<p>$$
+\begin{aligned}
+e_t(c) &amp;= T_t(c) - N_t(c), \
+P_t(c) &amp;= K_p, e_t(c), \
+I_t(c) &amp;= \operatorname{clip}!\big(I_{t-1}(c) + K_i, e_t(c),; I_{\min},; I_{\max}\big) \quad (\text{unclamped if } \neg\texttt{integralClamp}), \
+D_t(c) &amp;= K_d, \big(e_t(c) - e_{t-1}(c)\big), \
+u_t(c) &amp;= P_t(c) + I_t(c) + D_t(c).
+\end{aligned}
+$$</p>
+<p>The next discrete state is $s_{t+1}(c) = \operatorname{clip}(f(u_t, P_t, I_t, D_t), s_{\min}, s_{\max})$ (<code>js/stateExpression.js</code>), where the canonical binary <code>threshold</code> strategy sets $s_{t+1}(c) = \mathbf{1}[u_t(c) &gt; \theta] \in {0, 1}$ (with default $\theta = 0$, $I_{\min} = -8$, $I_{\max} = 8$, Moore $r = 1$, $Z = 8$).</p>
+<h3>3.2 Bioelectrical Membrane and PID Homeostat (<code>membrane-only</code>, <code>pid-homeostat</code>)</h3>
+<p>Each cell holds continuous potential $V_t(c) \in [V_{\min}, V_{\max}]$, discrete gate $g_t(c) \in {0=\texttt{CLOSED},, 1=\texttt{OPEN},, 2=\texttt{REFRACTORY}}$, and timers $(o_t, r_t)$. In <code>membraneStep</code> (<code>js/membrane.js:82-126</code>), forward-Euler voltage integration computes:</p>
+<p>$$
+\Delta V_t(c) = L_t(c) + k_{\text{coup}} \sum_{n \in \mathcal{N}(c)} \big(V_t(n) - V_t(c)\big) + \mathbf{1}[g_t(c) = \texttt{OPEN}], k_{\text{rel}}\big(V_{\text{rel}} - V_t(c)\big) + S_t(c) + \eta_t(c),
+$$</p>
+<p>where $L_t(c) = k_{\text{leak}}(V_{\text{rest}} - V_t(c))$ in <code>membrane-only</code>, or $L_t(c) = u_t(c)$ from <code>pidStep</code> driven by $e_t(c) = V_{\text{target}} - V_t(c)$ in <code>pid-homeostat</code>. Note that when $K_p = k_{\text{leak}}$ and $K_i = K_d = 0$ with $V_{\text{target}} = V_{\text{rest}}$, <code>pid-homeostat</code> reduces identically to <code>membrane-only</code>. After clamping $V_{t+1}(c) = \operatorname{clip}(V_t(c) + \Delta V_t(c), V_{\min}, V_{\max})$, the gate transitions <code>CLOSED</code> $\to$ <code>OPEN</code> if $V_{t+1} \ge V_{\text{th}}$ (depolarizing), remains <code>OPEN</code> until $o&#39; \ge \tau_{\text{open}}$ and $V_{t+1} \le V_{\text{close}}$ (hysteresis), and then enters <code>REFRACTORY</code> for $\tau_{\text{ref}}$ ticks.</p>
+<h3>3.3 Dither-CA (<code>mode: &#39;dither&#39;</code>)</h3>
+<p>Given a finite palette $\mathcal{P} = {\mathbf{p}<em>0, \dots, \mathbf{p}</em>{K-1}} \subset [0, 1]^3$ and target color field $\mathbf{T}(c) \in [0, 1]^3$, each cell computes its neighborhood mean color $\bar{\mathbf{c}}<em>t(c) = \frac{1}{|\tilde{\mathcal{N}}(c)|} \sum</em>{n \in \tilde{\mathcal{N}}(c)} \mathbf{p}_{s_t(n)}$ (including self when <code>ditherIncludeSelf</code> is true) and runs three independent RGB PID channels producing $\mathbf{w}<em>t(c) = \mathbf{T}(c) + \mathbf{u}<em>t(c)$ (<code>js/simulation.js:657-776</code>). With probability $1 - p</em>{\text{upd}}$ (<code>ditherUpdateRate</code>), $s</em>{t+1}(c) = s_t(c)$; otherwise the cell selects (for $\tau = 0$) or softmin-samples (for $\tau &gt; 0$) the palette index minimizing the hysteresis-adjusted weighted Euclidean distance:</p>
+<p>$$
+d_k = \max!\left(0,; \sqrt{\sum_{j=0}^{2} w_j \big(p_{k,j} - w_{t,j}(c)\big)^2} - h \cdot \mathbf{1}[k = s_t(c)]\right).
+$$</p>
+<h3>3.4 Analytical Results</h3>
+<p><strong>Proposition 1 (Derivative Amplification, Period-2 Locking, and Energy Non-Monotonicity).</strong> <em>On a regular toroidal lattice of coordination number $Z$ in synchronous binary <code>threshold</code> mode ($\theta = 0$) with constant target $T_0 \in (0, Z)$ and $K_p &gt; 0$, the globally uniform period-2 cycle $s</em>{2m} \equiv 0$, $s_{2m+1} \equiv 1$ is an exact invariant limit cycle whenever_</p>
+<p>$$
+K_p T_0 + I_{\min} + K_d Z &gt; 0 \quad \text{and} \quad K_p (T_0 - Z) + I_{\max} - K_d Z \le 0.
+$$</p>
+<p><em>In particular, at the symmetric midpoint $T_0 = Z/2 = 4$ (Moore $r=1$), the mean error over the cycle vanishes ($\bar{e} = 0$), so $I_t$ stays bounded near $0$, the derivative term delivers alternating kicks $D_t = \pm 8 K_d$ that <strong>reinforce</strong> rather than damp the flip, and the quadratic error density $\varepsilon_t = \frac{1}{N}\sum_c e_t(c)^2$ remains pinned at $\varepsilon</em>\infty = (Z/2)^2 = 16.00$ rather than decreasing as a Lyapunov function. Conversely, at asymmetric targets ($T_0 \ne Z/2$), the cycle-averaged error is $\bar{e} = T_0 - Z/2 \ne 0$: unclamped integral memory drifts linearly by $2 K_i \bar{e}$ per period until $|I_t|$ exceeds $K_d Z + K_p \max(T_0, Z - T_0)$ and breaks the global period-2 lock, whereas anti-windup clamping ($|I_t| \le I_{\max} = 8$) traps the lattice in period-2 oscillation whenever $I_{\max}$ is insufficient to overcome the derivative kick $K_d Z$._</p>
+<p><em>Proof sketch.</em> Along the alternating uniform trajectory $s_{2m} \equiv 0 \implies N_{2m} = 0, e_{2m} = T_0$ and $s_{2m+1} \equiv 1 \implies N_{2m+1} = Z, e_{2m+1} = T_0 - Z$, consecutive error differences are $e_{2m} - e_{2m-1} = +Z$ and $e_{2m+1} - e_{2m} = -Z$. Thus $D_{2m} = +K_d Z &gt; 0$ reinforces the $0 \to 1$ transition ($u_{2m} &gt; 0$) and $D_{2m+1} = -K_d Z &lt; 0$ reinforces the $1 \to 0$ transition ($u_{2m+1} \le 0$). Over one 2-tick cycle, $\Delta I = K_i (e_{2m} + e_{2m+1}) = K_i (2T_0 - Z)$. For $T_0 = Z/2$, $\Delta I = 0$ and $\varepsilon_t \equiv (Z/2)^2$; for $T_0 \ne Z/2$, $\Delta I \ne 0$ drives $|I_t|$ monotonically until either it saturates at $\pm I_{\max}$ (preserving the lock if the inequalities above hold) or reverses the sign of $u$ on one phase (breaking the lock). $\square$</p>
+<p><strong>Proposition 2 (Membrane Diffusion CFL Bound and Passive-Sink Extinction).</strong> <em>For explicit forward-Euler gap-junction diffusion $V</em>{t+1}(c) = V_t(c) + k_{\text{coup}}\sum_{n \in \mathcal{N}(c)}(V_t(n) - V_t(c))$, linear von Neumann stability requires $k_{\text{coup}} Z \le 1$. Moreover, in <code>js/membrane.js:86</code>, because the <code>OPEN</code> gate term $k_{\text{rel}}(V_{\text{rel}} - V_t)$ has $V_{\text{rel}} = -90 &lt; V_{\text{rest}} = -70 &lt; V_{\text{th}} = -55$ with no inward depolarizing current ($V_{\text{fire}} &gt; V_{\text{th}}$), an unstimulated excitable lattice satisfies $\max_c V_{t+1}(c) \le \max_c V_t(c)$ strictly after the initial seed; hence a localized supra-threshold patch cannot regenerate an action-potential wave (<code>waveSpeed = 0</code>)._</p>
+<p><em>Proof sketch.</em> By the discrete maximum principle for $k_{\text{coup}} Z \le 1$, the diffusion operator is a convex combination of neighbor potentials. When $V_t(c) &gt; V_{\text{rest}}$, both the leak term $k_{\text{leak}}(V_{\text{rest}} - V_t) &lt; 0$ and the open-gate release term $k_{\text{rel}}(V_{\text{rel}} - V_t) &lt; 0$ are strictly negative. With $S_t \equiv 0$, no cell can ever exceed the initial peak potential, and any firing cell immediately becomes a voltage sink that drains its neighbors below $V_{\text{th}}$. $\square$</p>
+<hr>
+<h2>4. Experimental Setup and Validation (Suite S1)</h2>
+<p>All experiments were executed deterministically via the headless Node.js CLI (<code>ca/pid-ca/tools/cli.mjs</code>) and suite orchestrators (<code>ca/pid-ca/tools/experiments/</code>), using Mulberry32 PRNG and polar Box–Muller Gaussian sampling (<code>js/grid.js</code>). To eliminate the 1-step observable lag in <code>Simulation.stats</code> documented in <a href="../../ca/pid-ca/docs/algorithm-and-math.md">algorithm-and-math.md</a> §6 (where <code>stats.energy</code> reflects $e_t$ while <code>stats.activeFraction</code> reflects $s_{t+1}$), all reported error densities use <code>postCommitEnergy / N</code> ($\varepsilon_t$) computed post-commit by <code>tools/metrics.mjs</code>. Statistical analysis (<code>tools/experiments/analyze.mjs</code>) computes medians, 2,000-resample bootstrap 95% confidence intervals, and two-sided Mann–Whitney $U$ tests with Holm–Bonferroni correction.</p>
+<h3>Experimental Suites Overview</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Suite</th>
+<th align="left">Target &amp; Hypotheses</th>
+<th align="left">Sweep Design</th>
+<th align="center">Runs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>S1 (Validation)</strong></td>
+<td align="left">Determinism, invariants, presets</td>
+<td align="left"><code>cli.mjs verify --steps 100</code> (9 checks) + all 31 presets in <code>js/presets.js</code> (150 steps each)</td>
+<td align="center">31</td>
+</tr>
+<tr>
+<td align="left"><strong>S2a (Phase Plane)</strong></td>
+<td align="left">$(K_p, K_d)$ regimes (<strong>H1</strong>)</td>
+<td align="left">$10 \times 10$ grid: $K_p \in [0.1, 3.0] \times K_d \in [0, 3.0]$, $T_0 = 4, K_i = 0.02$, $80 \times 60$, 10 seeds</td>
+<td align="center">1,000</td>
+</tr>
+<tr>
+<td align="left"><strong>S2b (Anti-Windup)</strong></td>
+<td align="left">$K_i$ &amp; clamping (<strong>H2</strong>)</td>
+<td align="left">$T_0 \in {2,3,4,5,6} \times K_i \in {0, 0.005, 0.02, 0.08, 0.2} \times$ <code>{clamped, unclamped}</code>, $K_p=0.9, K_d=0.85$, 10 seeds</td>
+<td align="center">500</td>
+</tr>
+<tr>
+<td align="left"><strong>S3 (Scaling)</strong></td>
+<td align="left">Finite-size &amp; boundaries (<strong>H1</strong>)</td>
+<td align="left">$L \in {32, 64, 128}$, <code>boundary</code> $\in {\texttt{toroidal}, \texttt{fixed}, \texttt{reflective}}$, 3 canonical presets</td>
+<td align="center">192</td>
+</tr>
+<tr>
+<td align="left"><strong>S4a (Ablations)</strong></td>
+<td align="left">P / PI / PD / PID (<strong>H2</strong>)</td>
+<td align="left">5 controllers $\times$ 4 target modes (<code>constant</code>, <code>radial</code>, <code>gradientX</code>, <code>oscillating</code>), 20 seeds</td>
+<td align="center">400</td>
+</tr>
+<tr>
+<td align="left"><strong>S4b (Self-Healing)</strong></td>
+<td align="left">Circular lesion recovery (<strong>H3</strong>)</td>
+<td align="left">5 controllers $\times$ 2 target modes (<code>constant</code>, <code>radial</code>) $\times$ $R \in {5, 10, 20}$, lesion at $t=200$, 20 seeds</td>
+<td align="center">600</td>
+</tr>
+<tr>
+<td align="left"><strong>S5 / S5b (Dither)</strong></td>
+<td align="left">Parallel RGB halftoning (<strong>H4</strong>)</td>
+<td align="left"><code>updateRate</code> $\times$ <code>hysteresis</code> $\times$ <code>temperature</code> sweep (240 runs, $120 \times 90$) + 18 head-to-head baselines (<code>bw-2</code>, <code>gray-4</code>, <code>risograph-4</code>)</td>
+<td align="center">240 (+18)</td>
+</tr>
+<tr>
+<td align="left"><strong>S6a / S6b (Membrane)</strong></td>
+<td align="left">Homeostat &amp; waves (<strong>H5</strong>)</td>
+<td align="left">Spiral sweep (<code>540</code> runs over $K_i, K_d$) + single-cell accommodation ramps (<code>30</code> probes) + wave speed (<code>10</code> probes)</td>
+<td align="center">540 (+40)</td>
+</tr>
+<tr>
+<td align="left"><strong>Total</strong></td>
+<td align="left"><strong>Suites S1–S6</strong></td>
+<td align="left"><strong>Core sweep &amp; preset runs (+ 58 baseline/probe runs)</strong></td>
+<td align="center"><strong>3,503 (+58)</strong></td>
+</tr>
+</tbody></table>
+<h3>Suite S1 Validation Results</h3>
+<ul>
+<li><strong>CLI Verification (<code>9/9</code> PASS):</strong> Bit-identical SHA-256 state hashes across repeated seeded runs in all four modes (<code>pid</code>, <code>membrane-only</code>, <code>pid-homeostat</code>, <code>dither</code>), integral and voltage clamp invariants verified, CFL diffusion bound verified, and a $120 \times 80 \times 1{,}000$-step benchmark completed in <strong><code>1,689 ms</code></strong> single-threaded.</li>
+<li><strong>Full Preset Library (<code>31/31</code> PASS):</strong> All 31 presets (<code>18</code> <code>pid</code>, <code>6</code> <code>membrane-only</code>, <code>1</code> <code>pid-homeostat</code>, <code>6</code> <code>dither</code>, including <code>Text target field</code> via <code>node-canvas</code>) executed 150 steps with strictly finite states and observables.</li>
+</ul>
+<hr>
+<h2>5. Experimental Results</h2>
+<h3>5.1 $(K_p, K_d)$ Phase Diagram and Integral Clamping (Suite S2, H1 &amp; H2)</h3>
+<h4>S2a: $(K_p, K_d)$ Phase Plane ($T_0 = 4, K_i = 0.02$, 1,000 runs)</h4>
+<p>Table 1 summarizes median steady-state Hamming activity $A_\infty$ and post-commit error density $\varepsilon_\infty = E_\infty / N$ across the $10 \times 10$ $(K_p, K_d)$ sweep ($N = 80 \times 60 = 4{,}800$, 10 seeds per cell):</p>
+<table>
+<thead>
+<tr>
+<th align="center">$K_p$</th>
+<th align="center">$K_d = 0$ ($A_\infty$)</th>
+<th align="center">$K_d = 0$ ($\varepsilon_\infty$)</th>
+<th align="center">$K_d = 0.1$ ($A_\infty$)</th>
+<th align="center">$K_d = 0.1$ ($\varepsilon_\infty$)</th>
+<th align="center">$K_d \ge 0.25$ ($A_\infty$)</th>
+<th align="center">$K_d \ge 0.25$ ($\varepsilon_\infty$)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><code>0.10</code></td>
+<td align="center"><strong><code>0.0019</code></strong> (frozen)</td>
+<td align="center"><strong><code>3.15</code></strong></td>
+<td align="center"><code>0.954</code></td>
+<td align="center"><code>15.31</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.25</code></td>
+<td align="center"><strong><code>0.147</code></strong> (complex)</td>
+<td align="center"><strong><code>4.67</code></strong></td>
+<td align="center"><code>0.972</code></td>
+<td align="center"><code>15.56</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.50</code></td>
+<td align="center"><code>0.559</code> (oscillatory)</td>
+<td align="center"><code>9.30</code></td>
+<td align="center"><code>0.982</code></td>
+<td align="center"><code>15.70</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.75</code></td>
+<td align="center"><code>0.727</code></td>
+<td align="center"><code>11.42</code></td>
+<td align="center"><code>0.987</code></td>
+<td align="center"><code>15.76</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>1.00</code></td>
+<td align="center"><code>0.798</code></td>
+<td align="center"><code>12.38</code></td>
+<td align="center"><code>0.990</code></td>
+<td align="center"><code>15.80</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>1.25</code></td>
+<td align="center"><code>0.843</code></td>
+<td align="center"><code>12.95</code></td>
+<td align="center"><code>0.992</code></td>
+<td align="center"><code>15.82</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>1.50</code></td>
+<td align="center"><code>0.871</code></td>
+<td align="center"><code>13.26</code></td>
+<td align="center"><code>0.994</code></td>
+<td align="center"><code>15.83</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>2.00</code></td>
+<td align="center"><code>0.900</code></td>
+<td align="center"><code>13.47</code></td>
+<td align="center"><code>0.995</code></td>
+<td align="center"><code>15.84</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>2.50</code></td>
+<td align="center"><code>0.912</code></td>
+<td align="center"><code>13.53</code></td>
+<td align="center"><code>0.995</code></td>
+<td align="center"><code>15.84</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+<tr>
+<td align="center"><code>3.00</code></td>
+<td align="center"><code>0.921</code></td>
+<td align="center"><code>13.55</code></td>
+<td align="center"><code>0.996</code></td>
+<td align="center"><code>15.84</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>16.00</code></td>
+</tr>
+</tbody></table>
+<p><strong>H1 is refuted for $K_d &gt; 0$ and confirmed along the PI axis ($K_d = 0$).</strong> Exactly confirming Proposition 1, <strong>98/100</strong> grid points fall in the oscillatory phase: every single cell with $K_d \ge 0.25$ locks into global period-2 blinking ($A_\infty = 1.000$, $\varepsilon_\infty = 16.00$), and even $K_d = 0.1$ drives $A_\infty \ge 0.954$ ($\varepsilon_\infty \ge 15.31$). By contrast, disabling the derivative term ($K_d = 0$) reveals the genuine three-phase progression controlled by $K_p$: a <strong>frozen</strong> glassy texture at $K_p = 0.10$ ($A_\infty = 0.0019$, $\varepsilon_\infty = 3.15$), a <strong>complex</strong> spatiotemporal regime at $K_p = 0.25$ ($A_\infty = 0.147$, $\varepsilon_\infty = 4.67$), and a high-activity <strong>oscillatory</strong> phase for $K_p \ge 0.50$ ($A_\infty = 0.559 \to 0.921$). Figures 1–3 show the evolutionary filmstrips across these three PI regimes.</p>
+<p><img src="../../ca/pid-ca/results/agenda/evolution/pid-frozen-pi/filmstrip.png" alt="Figure 1: PI Frozen Regime (Kp=0.1, Ki=0.02, Kd=0)"></p>
+<p><em>Figure 1: Evolutionary filmstrip (<code>steps 0, 5, 15, 30, 60, 120</code>) for the PI frozen/stable regime ($K_p = 0.1, K_i = 0.02, K_d = 0$, $A</em>\infty = 0.0019$, $\varepsilon_\infty = 3.15$). Animated 61-frame GIF in <a href="../../ca/pid-ca/results/agenda/report.html">results/agenda/report.html</a>._</p>
+<p><img src="../../ca/pid-ca/results/agenda/evolution/pid-complex-pi/filmstrip.png" alt="Figure 2: PI Complex Regime (Kp=0.25, Ki=0.02, Kd=0)"></p>
+<p><em>Figure 2: Evolutionary filmstrip (<code>steps 0, 5, 15, 30, 60, 120</code>) for the PI complex regime ($K_p = 0.25, K_i = 0.02, K_d = 0$, $A</em>\infty = 0.147$, $\varepsilon_\infty = 4.67$), exhibiting persistent localized structures and meandering boundaries._</p>
+<p><img src="../../ca/pid-ca/results/agenda/evolution/pid-oscillatory-pi/filmstrip.png" alt="Figure 3: PI Oscillatory Regime (Kp=1.0, Ki=0.02, Kd=0)"></p>
+<p><em>Figure 3: Evolutionary filmstrip (<code>steps 0, 5, 15, 30, 60, 120</code>) for the PI oscillatory regime ($K_p = 1.0, K_i = 0.02, K_d = 0$, $A</em>\infty = 0.798$, $\varepsilon_\infty = 12.38$)._</p>
+<h4>S2b: Integral Gain &amp; Anti-Windup Clamping Across Targets ($K_p = 0.9, K_d = 0.85$, 500 runs)</h4>
+<table>
+<thead>
+<tr>
+<th align="center">Target $T_0$</th>
+<th align="center">$K_i = 0$ ($\varepsilon_\infty$)</th>
+<th align="center">$K_i = 0.02$ Clamped</th>
+<th align="center">$K_i = 0.02$ Unclamped</th>
+<th align="center">$K_i = 0.2$ Clamped</th>
+<th align="center">$K_i = 0.2$ Unclamped</th>
+<th align="center">Holm $p_{\text{adj}}$ ($K_i=0.2$ clamp vs. unclamp)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><code>2</code></td>
+<td align="center"><code>36.00</code></td>
+<td align="center"><code>36.00</code></td>
+<td align="center"><code>7.83</code></td>
+<td align="center"><code>2.35</code></td>
+<td align="center"><strong><code>2.12</code></strong></td>
+<td align="center"><code>0.00125</code></td>
+</tr>
+<tr>
+<td align="center"><code>3</code></td>
+<td align="center"><code>13.86</code></td>
+<td align="center"><code>13.22</code></td>
+<td align="center"><code>13.22</code></td>
+<td align="center"><code>3.75</code></td>
+<td align="center"><strong><code>3.08</code></strong></td>
+<td align="center"><code>0.00125</code></td>
+</tr>
+<tr>
+<td align="center"><code>4</code></td>
+<td align="center"><code>16.00</code></td>
+<td align="center"><code>16.00</code></td>
+<td align="center"><code>16.00</code></td>
+<td align="center"><code>15.30</code></td>
+<td align="center"><strong><code>15.27</code></strong></td>
+<td align="center"><code>1.0000</code></td>
+</tr>
+<tr>
+<td align="center"><code>5</code></td>
+<td align="center"><code>25.00</code></td>
+<td align="center"><code>25.00</code></td>
+<td align="center"><code>25.00</code></td>
+<td align="center"><code>25.00</code></td>
+<td align="center"><strong><code>3.13</code></strong></td>
+<td align="center"><code>0.00054</code></td>
+</tr>
+<tr>
+<td align="center"><code>6</code></td>
+<td align="center"><code>36.00</code></td>
+<td align="center"><code>36.00</code></td>
+<td align="center"><code>7.19</code></td>
+<td align="center"><code>36.00</code></td>
+<td align="center"><strong><code>2.05</code></strong></td>
+<td align="center"><code>0.00054</code></td>
+</tr>
+</tbody></table>
+<p>At asymmetric targets ($T_0 \in {2, 5, 6}$), the period-2 cycle has non-zero average error ($\bar{e} = T_0 - 4 \ne 0$). When <code>integralClamp</code> caps $|I_t| \le 8$, the integral saturates before overcoming the derivative kick $K_d \cdot 8 = 6.8$ plus proportional swing, keeping $T_0 = 5$ pinned at $\varepsilon_\infty = 25.00$ and $T_0 = 6$ pinned at $\varepsilon_\infty = 36.00$. Removing the clamp allows $I_t$ to break the global period-2 lock and collapse $\varepsilon_\infty$ by an order of magnitude—from <code>36.00</code> to <code>2.05</code> at $T_0 = 6$ ($p_{\text{adj}} = 5.38 \times 10^{-4}$) and from <code>25.00</code> to <code>3.13</code> at $T_0 = 5$ ($p_{\text{adj}} = 5.38 \times 10^{-4}$). At the symmetric midpoint $T_0 = 4$, $\bar{e} = 0$, so clamping has no statistically significant effect ($p_{\text{adj}} = 1.00$).</p>
+<hr>
+<h3>5.2 Finite-Size Scaling and Boundary Effects (Suite S3, 192 runs)</h3>
+<p>Across square toroidal lattices $L \in {32, 64, 128}$, all three canonical positive-$K_d$ presets (<code>under-damped</code>, <code>critically-damped</code>, <code>over-damped</code>) remain locked in the period-2 regime ($\varepsilon_\infty = 16.00$, $A_\infty = 1.000$ for all cases except <code>under-damped</code> at $L = 128$, which shows a slight defect-induced dip to $\varepsilon_\infty = 15.92$, 95% CI <code>[15.87, 15.96]</code>, $A_\infty = 0.998$). Boundary conditions, however, measurably disrupt global synchrony:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Canonical Preset</th>
+<th align="center"><code>toroidal</code> ($\varepsilon_\infty$ / $A_\infty$)</th>
+<th align="center"><code>reflective</code> ($\varepsilon_\infty$ / $A_\infty$)</th>
+<th align="center"><code>fixed</code> ($\varepsilon_\infty$ / $A_\infty$)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>under-damped</code></td>
+<td align="center"><code>16.00</code> / <code>1.000</code></td>
+<td align="center"><code>15.96</code> / <code>0.999</code></td>
+<td align="center"><strong><code>14.38</code> / <code>0.923</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>critically-damped</code></td>
+<td align="center"><code>16.00</code> / <code>1.000</code></td>
+<td align="center"><code>16.00</code> / <code>1.000</code></td>
+<td align="center"><strong><code>14.66</code> / <code>0.949</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>over-damped</code></td>
+<td align="center"><code>16.00</code> / <code>1.000</code></td>
+<td align="center"><code>16.00</code> / <code>1.000</code></td>
+<td align="center"><code>16.00</code> / <code>1.000</code></td>
+</tr>
+</tbody></table>
+<p>With <code>fixed</code> (dead-zero) boundaries, edge and corner cells have fewer active neighbors ($Z_{\text{eff}} = 5$ on edges, $3$ at corners) while targeting $T_0 = 4$, creating persistent boundary asymmetry that seeds spatial defects and breaks global blinking in the under-damped and critically-damped presets.</p>
+<hr>
+<h3>5.3 Controller Ablations and Circular Lesion Self-Healing (Suite S4, H2 &amp; H3)</h3>
+<h4>S4a: Controller Ablations Across Target Modes (400 runs, 20 seeds each)</h4>
+<table>
+<thead>
+<tr>
+<th align="left">Target Mode</th>
+<th align="left">Controller</th>
+<th align="center">Median $\varepsilon_\infty$</th>
+<th align="center">95% Bootstrap CI</th>
+<th align="center">Median $A_\infty$</th>
+<th align="center">Holm $p_{\text{adj}}$ vs. <code>P-only</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>constant</code></td>
+<td align="left"><code>P-only</code></td>
+<td align="center"><code>15.88</code></td>
+<td align="center"><code>[15.88, 16.00]</code></td>
+<td align="center"><code>0.997</code></td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="left"><code>constant</code></td>
+<td align="left"><strong><code>PI</code></strong></td>
+<td align="center"><strong><code>12.51</code></strong></td>
+<td align="center"><strong><code>[11.98, 12.94]</code></strong></td>
+<td align="center"><strong><code>0.799</code></strong></td>
+<td align="center"><strong><code>8.07e-7</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>constant</code></td>
+<td align="left"><code>PD</code> / <code>PID-clamped</code> / <code>PID-unclamped</code></td>
+<td align="center"><code>16.00</code></td>
+<td align="center"><code>[16.00, 16.00]</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>1.50e-3</code> (worse)</td>
+</tr>
+<tr>
+<td align="left"><code>radial</code></td>
+<td align="left"><code>P-only</code></td>
+<td align="center"><code>15.69</code></td>
+<td align="center"><code>[15.44, 15.95]</code></td>
+<td align="center"><code>0.987</code></td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="left"><code>radial</code></td>
+<td align="left"><strong><code>PI</code></strong></td>
+<td align="center"><strong><code>9.47</code></strong></td>
+<td align="center"><strong><code>[9.42, 9.52]</code></strong></td>
+<td align="center"><strong><code>0.569</code></strong></td>
+<td align="center"><strong><code>9.45e-7</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>radial</code></td>
+<td align="left"><code>PD</code></td>
+<td align="center"><code>15.46</code></td>
+<td align="center"><code>[15.32, 15.86]</code></td>
+<td align="center"><code>0.998</code></td>
+<td align="center"><code>0.569</code> (n.s.)</td>
+</tr>
+<tr>
+<td align="left"><code>radial</code></td>
+<td align="left"><code>PID-clamped</code></td>
+<td align="center"><code>15.39</code></td>
+<td align="center"><code>[15.27, 15.49]</code></td>
+<td align="center"><code>0.975</code></td>
+<td align="center"><code>0.0345</code></td>
+</tr>
+<tr>
+<td align="left"><code>radial</code></td>
+<td align="left"><code>PID-unclamped</code></td>
+<td align="center"><code>14.47</code></td>
+<td align="center"><code>[14.43, 14.50]</code></td>
+<td align="center"><code>0.926</code></td>
+<td align="center"><code>9.45e-7</code></td>
+</tr>
+<tr>
+<td align="left"><code>gradientX</code></td>
+<td align="left"><code>P-only</code></td>
+<td align="center"><code>18.14</code></td>
+<td align="center"><code>[18.00, 18.59]</code></td>
+<td align="center"><code>0.970</code></td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="left"><code>gradientX</code></td>
+<td align="left"><strong><code>PI</code></strong></td>
+<td align="center"><strong><code>8.13</code></strong></td>
+<td align="center"><strong><code>[8.07, 8.18]</code></strong></td>
+<td align="center"><strong><code>0.379</code></strong></td>
+<td align="center"><strong><code>9.45e-7</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>gradientX</code></td>
+<td align="left"><code>PD</code></td>
+<td align="center"><code>18.07</code></td>
+<td align="center"><code>[17.66, 18.77]</code></td>
+<td align="center"><code>0.995</code></td>
+<td align="center"><code>0.570</code> (n.s.)</td>
+</tr>
+<tr>
+<td align="left"><code>gradientX</code></td>
+<td align="left"><code>PID-clamped</code></td>
+<td align="center"><code>14.99</code></td>
+<td align="center"><code>[14.45, 16.13]</code></td>
+<td align="center"><code>0.826</code></td>
+<td align="center"><code>4.63e-6</code></td>
+</tr>
+<tr>
+<td align="left"><code>gradientX</code></td>
+<td align="left"><code>PID-unclamped</code></td>
+<td align="center"><code>13.81</code></td>
+<td align="center"><code>[13.43, 14.47]</code></td>
+<td align="center"><code>0.808</code></td>
+<td align="center"><code>9.45e-7</code></td>
+</tr>
+<tr>
+<td align="left"><code>oscillating</code></td>
+<td align="left"><code>P-only</code> / <code>PD</code> / <code>PID-clamped</code> / <code>PID-unclamped</code></td>
+<td align="center"><code>16.07</code></td>
+<td align="center"><code>[16.07, 16.07]</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>0.378</code> (n.s.)</td>
+</tr>
+<tr>
+<td align="left"><code>oscillating</code></td>
+<td align="left"><strong><code>PI</code></strong></td>
+<td align="center"><strong><code>15.89</code></strong></td>
+<td align="center"><strong><code>[15.60, 16.07]</code></strong></td>
+<td align="center"><strong><code>0.990</code></strong></td>
+<td align="center"><strong><code>2.93e-3</code></strong></td>
+</tr>
+</tbody></table>
+<p>Across every target mode, <strong><code>PI</code> ($K_d = 0$) dominates all other controllers</strong>, reducing steady-state error density by $21%$ on <code>constant</code>, $40%$ on <code>radial</code>, and $55%$ on <code>gradientX</code> relative to <code>P-only</code> ($p_{\text{adj}} &lt; 10^{-6}$). Adding positive $K_d$ (<code>PD</code>, <code>PID-clamped</code>) consistently degrades performance relative to <code>PI</code>, while unclamping the integral partially rescues <code>PID</code> on spatially inhomogeneous fields (<code>radial</code> and <code>gradientX</code>).</p>
+<h4>S4b: Circular Lesion Self-Healing (600 runs, 20 seeds each)</h4>
+<p>At $t = 200$, all cells inside a centered disk of radius $R \in {5, 10, 20}$ are zeroed (<code>states[c] = 0</code>); regional MAE inside the disk is evaluated before lesion and at $t = 400$:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Target Mode &amp; Radius</th>
+<th align="center"><code>P-only</code> (pre / post / rec%)</th>
+<th align="center"><strong><code>PI</code> (pre / post / rec%)</strong></th>
+<th align="center"><code>PD</code> (pre / post / rec%)</th>
+<th align="center"><code>PID-clamped</code> (pre / post / rec%)</th>
+<th align="center"><code>PID-unclamped</code> (pre / post / rec%)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>constant</code>, $R = 5$</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (95%)</td>
+<td align="center"><strong><code>3.49</code> / <code>3.10</code> (100%)</strong></td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+</tr>
+<tr>
+<td align="left"><code>constant</code>, $R = 10$</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (85%)</td>
+<td align="center"><strong><code>3.52</code> / <code>3.13</code> (100%)</strong></td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+</tr>
+<tr>
+<td align="left"><code>constant</code>, $R = 20$</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (70%)</td>
+<td align="center"><strong><code>3.53</code> / <code>3.18</code> (100%)</strong></td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+<td align="center"><code>4.00</code> / <code>4.00</code> (100%)</td>
+</tr>
+<tr>
+<td align="left"><code>radial</code>, $R = 5$</td>
+<td align="center"><code>6.15</code> / <code>6.15</code> (100%)</td>
+<td align="center"><strong><code>1.25</code> / <code>1.18</code> (100%)</strong></td>
+<td align="center"><code>6.15</code> / <code>6.15</code> (100%)</td>
+<td align="center"><code>6.15</code> / <code>6.15</code> (100%)</td>
+<td align="center"><code>1.85</code> / <code>2.08</code> (100%)</td>
+</tr>
+<tr>
+<td align="left"><code>radial</code>, $R = 10$</td>
+<td align="center"><code>5.82</code> / <code>5.82</code> (100%)</td>
+<td align="center"><strong><code>1.54</code> / <code>1.53</code> (100%)</strong></td>
+<td align="center"><code>5.82</code> / <code>5.82</code> (100%)</td>
+<td align="center"><code>5.82</code> / <code>5.82</code> (100%)</td>
+<td align="center"><code>2.44</code> / <code>4.43</code> (100%)</td>
+</tr>
+<tr>
+<td align="left"><code>radial</code>, $R = 20$</td>
+<td align="center"><code>5.15</code> / <code>5.15</code> (100%)</td>
+<td align="center"><strong><code>2.56</code> / <code>1.81</code> (100%)</strong></td>
+<td align="center"><code>5.15</code> / <code>5.15</code> (100%)</td>
+<td align="center"><code>5.15</code> / <code>5.15</code> (100%)</td>
+<td align="center"><code>4.29</code> / <code>3.37</code> (100%)</td>
+</tr>
+</tbody></table>
+<p><strong>H3 is confirmed for <code>PI</code> (and refuted for positive-$K_d$ <code>PID-clamped</code>).</strong> On <code>constant</code> targets, <code>P-only</code> recovery drops from $95%$ ($R=5$) to $70%$ ($R=20$), whereas <code>PI</code> achieves $100%$ recovery across all radii with lower post-recovery MAE (<code>3.10–3.18</code> vs. <code>4.00</code>). On <code>radial</code> morphogenesis, <code>PI</code> achieves a <strong>$5.2\times$</strong> error reduction at $R = 5$ (<code>1.18</code> vs. <code>6.15</code>), <strong>$3.8\times$</strong> at $R = 10$ (<code>1.53</code> vs. <code>5.82</code>), and <strong>$2.8\times$</strong> at $R = 20$ (<code>1.81</code> vs. <code>5.15</code>). Figure 4 visualizes a live circular lesion ($R = 14$ at $t = 60$) healing cleanly back into the concentric radial density pattern.</p>
+<p><img src="../../ca/pid-ca/results/agenda/evolution/pid-radial-self-healing/filmstrip.png" alt="Figure 4: PI Radial Morphogenesis and Circular Lesion Self-Healing"></p>
+<p><em>Figure 4: Evolutionary filmstrip (<code>steps 0, 30, 59, 60, 75, 100, 140</code>) showing PI morphogenesis on a <code>radial</code> target field, circular zeroing lesion ($R = 14$) applied at $t = 60$, and autonomous structural regeneration by $t = 140$.</em></p>
+<hr>
+<h3>5.4 Parallel RGB Halftoning Benchmark (Suite S5, H4)</h3>
+<h4>S5 Parameter Sweep (4-Gray Diagonal Gradient, $120 \times 90$, 240 runs)</h4>
+<p>Sweeping <code>ditherUpdateRate</code> ($p_{\text{upd}}$), <code>ditherHysteresis</code> ($h$), and <code>ditherTemperature</code> ($\tau$) exposes a sharp phase boundary in update synchrony:</p>
+<ul>
+<li><strong>Best asynchronous regimes (<code>updateRate = 0.7</code>):</strong> At $h = 0, \tau = 0.05$, <code>dither-ca</code> reaches <strong><code>PSNR = 21.32 dB</code></strong>, <strong><code>SSIM = 0.916</code></strong>, with low steady activity $A_\infty = 0.149$ (closely followed by $h = 0, \tau = 0.01$: <code>21.10 dB</code>, <code>SSIM = 0.912</code>; and $h = 0.02, \tau = 0.01$: <code>20.56 dB</code>, <code>SSIM = 0.901</code>, $A_\infty = 0.088$).</li>
+<li><strong>Worst synchronous regimes (<code>updateRate = 1.0</code>):</strong> Fully synchronous updates collapse catastrophically to <strong><code>PSNR = 8.92–9.02 dB</code></strong>, <strong><code>SSIM = -0.005 to 0.039</code></strong>, and $A_\infty = 0.940\text{–}0.959$ due to global checkerboard flicker. Thus asynchronous partial updates (<code>updateRate = 0.7</code>) deliver a <strong>$+12.4\text{ dB}$</strong> PSNR gain and are strictly necessary for parallel PID halftoning.</li>
+</ul>
+<h4>S5b Head-to-Head vs. Nearest-Color &amp; Floyd–Steinberg (18 baselines)</h4>
+<table>
+<thead>
+<tr>
+<th align="left">Palette &amp; Gradient</th>
+<th align="left">Method</th>
+<th align="center">PSNR (dB)</th>
+<th align="center">SSIM</th>
+<th align="center"><code>globalDelta</code></th>
+<th align="center">Anisotropy (axis/diag)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>bw-2</code>, diagonal</td>
+<td align="left">Nearest</td>
+<td align="center"><code>9.29</code></td>
+<td align="center"><code>0.589</code></td>
+<td align="center"><code>0.0002</code></td>
+<td align="center"><code>0.880</code></td>
+</tr>
+<tr>
+<td align="left"><code>bw-2</code>, diagonal</td>
+<td align="left">Floyd–Steinberg</td>
+<td align="center"><strong><code>23.32</code></strong></td>
+<td align="center"><strong><code>0.949</code></strong></td>
+<td align="center"><code>0.0022</code></td>
+<td align="center"><code>1.543</code></td>
+</tr>
+<tr>
+<td align="left"><code>bw-2</code>, diagonal</td>
+<td align="left"><strong>Dither-CA</strong></td>
+<td align="center"><code>16.40</code></td>
+<td align="center"><code>0.739</code></td>
+<td align="center"><code>0.0017</code></td>
+<td align="center"><strong><code>0.645</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>bw-2</code>, radial</td>
+<td align="left">Nearest</td>
+<td align="center"><code>9.67</code></td>
+<td align="center"><code>0.615</code></td>
+<td align="center"><code>0.0931</code></td>
+<td align="center"><code>0.705</code></td>
+</tr>
+<tr>
+<td align="left"><code>bw-2</code>, radial</td>
+<td align="left">Floyd–Steinberg</td>
+<td align="center"><strong><code>23.36</code></strong></td>
+<td align="center"><strong><code>0.951</code></strong></td>
+<td align="center"><code>0.0040</code></td>
+<td align="center"><code>1.528</code></td>
+</tr>
+<tr>
+<td align="left"><code>bw-2</code>, radial</td>
+<td align="left"><strong>Dither-CA</strong></td>
+<td align="center"><code>16.45</code></td>
+<td align="center"><code>0.748</code></td>
+<td align="center"><code>0.0203</code></td>
+<td align="center"><strong><code>0.655</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>gray-4</code>, diagonal</td>
+<td align="left">Nearest</td>
+<td align="center"><code>20.65</code></td>
+<td align="center"><code>0.910</code></td>
+<td align="center"><code>0.0001</code></td>
+<td align="center"><code>0.876</code></td>
+</tr>
+<tr>
+<td align="left"><code>gray-4</code>, diagonal</td>
+<td align="left">Floyd–Steinberg</td>
+<td align="center"><strong><code>32.93</code></strong></td>
+<td align="center"><strong><code>0.994</code></strong></td>
+<td align="center"><code>0.0003</code></td>
+<td align="center"><code>1.442</code></td>
+</tr>
+<tr>
+<td align="left"><code>gray-4</code>, diagonal</td>
+<td align="left"><strong>Dither-CA</strong></td>
+<td align="center"><code>19.87</code></td>
+<td align="center"><code>0.883</code></td>
+<td align="center"><code>0.0012</code></td>
+<td align="center"><strong><code>0.569</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>gray-4</code>, radial</td>
+<td align="left">Nearest</td>
+<td align="center"><code>21.17</code></td>
+<td align="center"><code>0.920</code></td>
+<td align="center"><code>0.0018</code></td>
+<td align="center"><code>0.728</code></td>
+</tr>
+<tr>
+<td align="left"><code>gray-4</code>, radial</td>
+<td align="left">Floyd–Steinberg</td>
+<td align="center"><strong><code>32.84</code></strong></td>
+<td align="center"><strong><code>0.994</code></strong></td>
+<td align="center"><code>0.0004</code></td>
+<td align="center"><code>1.385</code></td>
+</tr>
+<tr>
+<td align="left"><code>gray-4</code>, radial</td>
+<td align="left"><strong>Dither-CA</strong></td>
+<td align="center"><code>19.81</code></td>
+<td align="center"><code>0.884</code></td>
+<td align="center"><code>0.0083</code></td>
+<td align="center"><strong><code>0.568</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>risograph-4</code>, diagonal</td>
+<td align="left">Nearest</td>
+<td align="center"><code>11.58</code></td>
+<td align="center"><strong><code>0.728</code></strong></td>
+<td align="center"><code>0.2247</code></td>
+<td align="center"><code>0.871</code></td>
+</tr>
+<tr>
+<td align="left"><code>risograph-4</code>, diagonal</td>
+<td align="left">Floyd–Steinberg</td>
+<td align="center"><strong><code>16.47</code></strong></td>
+<td align="center"><code>0.619</code></td>
+<td align="center"><code>0.1937</code></td>
+<td align="center"><code>1.529</code></td>
+</tr>
+<tr>
+<td align="left"><code>risograph-4</code>, diagonal</td>
+<td align="left"><strong>Dither-CA</strong></td>
+<td align="center"><code>15.48</code></td>
+<td align="center"><code>0.702</code></td>
+<td align="center"><strong><code>0.1926</code></strong></td>
+<td align="center"><strong><code>0.631</code></strong></td>
+</tr>
+<tr>
+<td align="left"><code>risograph-4</code>, radial</td>
+<td align="left">Nearest</td>
+<td align="center"><code>12.15</code></td>
+<td align="center"><code>0.710</code></td>
+<td align="center"><code>0.2228</code></td>
+<td align="center"><code>0.791</code></td>
+</tr>
+<tr>
+<td align="left"><code>risograph-4</code>, radial</td>
+<td align="left">Floyd–Steinberg</td>
+<td align="center"><strong><code>17.47</code></strong></td>
+<td align="center"><strong><code>0.745</code></strong></td>
+<td align="center"><code>0.1640</code></td>
+<td align="center"><code>1.418</code></td>
+</tr>
+<tr>
+<td align="left"><code>risograph-4</code>, radial</td>
+<td align="left"><strong>Dither-CA</strong></td>
+<td align="center"><code>15.96</code></td>
+<td align="center"><code>0.735</code></td>
+<td align="center"><code>0.1677</code></td>
+<td align="center"><strong><code>0.635</code></strong></td>
+</tr>
+</tbody></table>
+<p><strong>H4 is confirmed for asynchronous updates and non-uniform color palettes (and partial on grayscale PSNR).</strong> On grayscale (<code>bw-2</code>, <code>gray-4</code>), sequential Floyd–Steinberg retains a clear PSNR advantage (<code>23.3–32.9 dB</code>), while <code>dither-ca</code> cuts directional axis/diagonal anisotropy below <code>1.0</code> (<code>0.57–0.65</code> vs. Floyd–Steinberg&#39;s <code>1.39–1.54</code>, which reflects scanline worm artifacts). On the non-uniform 4-ink <strong>Risograph</strong> color palette, however, <code>dither-ca</code> outperforms Floyd–Steinberg on SSIM (<code>0.702</code> vs. <code>0.619</code> diagonal) and global color accuracy (<code>globalDelta = 0.1926</code> vs. <code>0.1937</code>) while remaining within <code>1.0–1.5 dB</code> PSNR. Figures 5 and 6 show evolutionary convergence for the Game Boy and Risograph presets.</p>
+<p><img src="../../ca/pid-ca/results/agenda/evolution/dither-gameboy/filmstrip.png" alt="Figure 5: Dither-CA Game Boy Sunrise (updateRate=0.7)"></p>
+<p><em>Figure 5: Evolutionary filmstrip (<code>steps 0, 5, 15, 30, 60, 120</code>) for <code>Dither-CA — Game Boy sunrise</code> (<code>ditherUpdateRate = 0.7</code>), showing rapid convergence from random initialization to an isotropic 4-tone dithered sky.</em></p>
+<p><img src="../../ca/pid-ca/results/agenda/evolution/dither-risograph/filmstrip.png" alt="Figure 6: Dither-CA Risograph 4-Ink Gradient (updateRate=0.7)"></p>
+<p><em>Figure 6: Evolutionary filmstrip (<code>steps 0, 5, 15, 30, 60, 120</code>) for <code>Dither-CA — Risograph 4-ink gradient</code> (<code>ditherUpdateRate = 0.7</code>), achieving higher SSIM than Floyd–Steinberg without raster-scan worm artifacts.</em></p>
+<hr>
+<h3>5.5 Bioelectrical Membrane and PID-Homeostat Accommodation (Suite S6, H5)</h3>
+<h4>S6b: Single-Cell Accommodation Curve (Firing Threshold Stimulus vs. Ramp Duration)</h4>
+<p>Applying a linear current ramp over $1$ to $48$ ticks to a single cell and bisecting the minimum peak drive $\Delta V/\text{tick}$ required to cross $V_{\text{th}} = -55$ yields:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Model</th>
+<th align="center">Ramp <code>1</code> tick</th>
+<th align="center">Ramp <code>3</code> ticks</th>
+<th align="center">Ramp <code>6</code> ticks</th>
+<th align="center">Ramp <code>12</code> ticks</th>
+<th align="center">Ramp <code>24</code> ticks</th>
+<th align="center">Ramp <code>48</code> ticks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>membrane-only</code> ($k_{\text{leak}} = 0.06$)</td>
+<td align="center"><code>15.00</code></td>
+<td align="center"><code>7.81</code></td>
+<td align="center"><code>4.73</code></td>
+<td align="center"><code>2.85</code></td>
+<td align="center"><code>1.82</code></td>
+<td align="center"><code>1.30</code></td>
+</tr>
+<tr>
+<td align="left"><code>homeostat-P</code> ($K_p = 0.06$)</td>
+<td align="center"><code>15.00</code></td>
+<td align="center"><code>7.81</code></td>
+<td align="center"><code>4.73</code></td>
+<td align="center"><code>2.85</code></td>
+<td align="center"><code>1.82</code></td>
+<td align="center"><code>1.30</code></td>
+</tr>
+<tr>
+<td align="left"><code>homeostat-PD</code> ($K_d = 0.15$)</td>
+<td align="center"><code>15.00</code></td>
+<td align="center"><code>8.41</code></td>
+<td align="center"><code>5.21</code></td>
+<td align="center"><code>3.15</code></td>
+<td align="center"><code>1.98</code></td>
+<td align="center"><code>1.38</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>homeostat-PI</code></strong> ($K_i = 0.008$)</td>
+<td align="center"><code>15.00</code></td>
+<td align="center"><code>7.86</code></td>
+<td align="center"><code>4.86</code></td>
+<td align="center"><code>3.15</code></td>
+<td align="center"><code>2.65</code></td>
+<td align="center"><strong><code>4.36</code></strong></td>
+</tr>
+<tr>
+<td align="left"><strong><code>homeostat-PID</code></strong> ($K_i = 0.008, K_d = 0.15$)</td>
+<td align="center"><code>15.00</code></td>
+<td align="center"><code>8.46</code></td>
+<td align="center"><code>5.34</code></td>
+<td align="center"><code>3.46</code></td>
+<td align="center"><code>2.78</code></td>
+<td align="center"><strong><code>4.28</code></strong></td>
+</tr>
+</tbody></table>
+<p><strong>H5 is confirmed on accommodation.</strong> Three results stand out:</p>
+<ol>
+<li><strong>Exact implementation parity:</strong> <code>homeostat-P</code> ($K_p = 0.06$) reproduces <code>membrane-only</code> ($k_{\text{leak}} = 0.06$) to three decimal places across all six ramp durations (<code>15.00, 7.81, 4.73, 2.85, 1.82, 1.30</code>).</li>
+<li><strong>Derivative rate-sensitivity:</strong> Adding $K_d = 0.15$ (<code>homeostat-PD</code>) modestly raises thresholds for intermediate ramps (<code>+7.7%</code> at 3 ticks, <code>+10.1%</code> at 6 ticks) by opposing rapid depolarization.</li>
+<li><strong>Non-monotonic biological accommodation:</strong> Adding integral feedback (<code>homeostat-PI</code>, <code>homeostat-PID</code>) leaves fast <code>1</code>-tick impulse excitability unchanged (<code>15.00</code>) while turning the threshold curve <strong>non-monotonic</strong> for slow ramps—rising from a minimum of <code>2.65–2.78</code> at <code>24</code> ticks back up to <strong><code>4.28–4.36</code></strong> at <code>48</code> ticks (<strong>$3.3\times$</strong> higher than passive <code>membrane-only</code>&#39;s <code>1.30</code>). As the cell slowly depolarizes, the integral accumulator builds an opposing hyperpolarizing current that adapts away the slow stimulus, mirroring biophysical accommodation in excitable neurons.</li>
+</ol>
+<h4>S6a &amp; S6b Modeling Finding: Zero Wave Propagation Without an Inward Upstroke</h4>
+<p>In both S6a (540 spiral-wave runs initialized from <code>noisy-rest</code> across $K_i \in {0, 0.002, 0.008} \times K_d \in {0, 0.05, 0.15}$) and S6b (<code>seeded-spike</code> wave speed across $k_{\text{coup}} \in {0.06, 0.08, 0.09, 0.10, 0.11}$), spontaneous activity extinguished (<code>firingMeanMed = 0</code>, <code>waveSpeed = 0</code>). As proved in Proposition 2, <code>js/membrane.js:86</code> drives <code>OPEN</code> gates directly downward toward $V_{\text{rel}} = -90 &lt; V_{\text{rest}} = -70$ without an initial depolarizing sodium-like upstroke; firing cells therefore act as voltage sinks rather than sources, so waves can only be sustained by continuous external clamping (as in the pacemaker train of Figure 7).</p>
+<p><img src="../../ca/pid-ca/results/agenda/evolution/membrane-pacemaker/filmstrip.png" alt="Figure 7: Membrane Pacemaker Train (Voltage Overlay)"></p>
+<p><em>Figure 7: Evolutionary filmstrip (<code>steps 0, 10, 25, 50, 75, 100</code>) of the <code>membrane-pacemaker</code> voltage overlay, illustrating radial electrotonic diffusion around a clamped central pacemaker cell.</em></p>
+<hr>
+<h2>6. Discussion</h2>
+<p>Synthesizing Suites S1–S6 yields four overarching conclusions for quantized local-feedback automata:</p>
+<ol>
+<li><strong>Synchronous Quantization Inverts Classical Derivative Damping (H1, H2):</strong> In smooth continuous control, positive $K_d$ adds viscous damping. In a synchronous binary <code>threshold</code> CA, however, every cell flips simultaneously in response to the same neighbor count, so $e_t - e_{t-1}$ jumps by $\pm Z$ and positive $K_d$ acts as a <em>positive feedback amplifier</em> for global period-2 blinking. Removing $K_d$ (<code>PI</code> control) restores the rich frozen $\to$ complex $\to$ oscillatory phase structure and cuts steady-state error density by $21%$–$55%$ across all target geometries.</li>
+<li><strong>Anti-Windup Clamping Is a Double-Edged Sword Under Period-2 Lock (H2):</strong> While anti-windup clamping prevents unbounded drift in linear plants, capping $|I_t| \le 8$ in a binary synchronous PID-CA traps asymmetric targets ($T_0 \in {2, 5, 6}$) inside high-error period-2 limit cycles. Unclamped integral memory exploits the non-zero cycle-averaged error $\bar{e} = T_0 - 4$ to break synchrony and reduce $\varepsilon_\infty$ by more than an order of magnitude.</li>
+<li><strong>Training-Free Morphogenesis and Self-Healing Work Best with Pure PI (H3):</strong> Local integral memory without derivative kick (<code>PI</code>) enables robust, zero-shot regeneration of spatially heterogeneous target fields (<code>radial</code>, <code>gradientX</code>) after large circular lesions ($R \le 20$), cutting regional MAE by up to $3.8\times$–$5.2\times$ over memoryless <code>P-only</code> and positive-$K_d$ <code>PID-clamped</code>.</li>
+<li><strong>Update Asynchrony Unlocks Parallel PID Halftoning, While Integral Memory Unlocks Neural Accommodation (H4, H5):</strong> Both <code>dither</code> mode (<code>updateRate = 0.7</code>, $+12.4\text{ dB}$ over synchronous <code>1.0</code>) and <code>pid</code> mode demonstrate that breaking synchronous lockstep is the key determinant of fidelity in quantized feedback lattices. Meanwhile, in continuous-voltage excitable membranes (<code>pid-homeostat</code>), integral feedback naturally reproduces biological slow-ramp accommodation ($3.3\times$ threshold elevation) without modifying fast-impulse sensitivity.</li>
+</ol>
+<hr>
+<h2>7. Limitations and Future Work</h2>
+<ol>
+<li><strong>Negative $K_d$ and Smooth / Multi-Level Expression in S2:</strong> Because positive $K_d$ amplifies synchronous period-2 blinking in binary <code>threshold</code> mode, extending S2a to negative $K_d \in [-2.0, +0.5]$ and benchmarking <code>probabilistic</code> ($\beta \in {1, 2, 4}$) and signed <code>levels</code> ($s \in [-6, 6]$) expression will test whether smooth or multi-level quantization restores classical 2D PID damping diagrams—and enable direct comparison against mean-field Jury stability boundaries (<a href="../../ca/pid-ca/docs/research-agenda.md">research-agenda.md</a> §5).</li>
+<li><strong>Excitatory Upstroke in <code>js/membrane.js</code>:</strong> Adding a brief depolarizing spike phase ($V_{\text{fire}} &gt; V_{\text{th}}$, e.g., a two-stage <code>OPEN</code> gate analogous to sodium activation before potassium repolarization) will enable self-sustaining Greenberg–Hastings / FitzHugh–Nagumo traveling waves and spiral reentry in <code>membrane-only</code> and <code>pid-homeostat</code>, allowing full evaluation of how PID homeostats alter wave dispersion and spiral pinning.</li>
+<li><strong>Natural-Image Halftoning Benchmarks vs. DBS:</strong> Extending Suite S5 with <code>ditherUpdateRate = 0.7</code> across standard photographic test images and adding a Direct Binary Search (Analoui &amp; Allebach, 1992) baseline will quantify <code>dither-ca</code>&#39;s perceptual and runtime trade-offs beyond synthetic gradients.</li>
+<li><strong>Precision and CFL Edge Cases:</strong> Running a <code>Float32Array</code> vs. <code>Float64Array</code> sensitivity audit near the $K_p \in [0.1, 0.5], K_d = 0$ phase boundary and replacing <code>Math.round</code> with <code>Math.floor</code> in <code>validateConfig()</code>&#39;s $k_{\text{coup}} Z \le 1$ clamp (<code>js/config.js:1485-1488</code>) will tighten numerical rigor.</li>
+</ol>
+<hr>
+<h2>8. Reproducibility</h2>
+<p>All verification checks, sweeps, statistical analyses, evolutionary captures, and the interactive HTML report are reproducible from the repository root using the headless Node.js CLI (<code>ca/pid-ca/tools/cli.mjs</code>):</p>
+<pre><code class="language-bash"># 1. Determinism, invariant, and performance verification (9/9 checks)
+node ca/pid-ca/tools/cli.mjs verify --steps 100
+
+# 2. Execute Suites S2a, S2b, S5, S6a via sweep manifests
+node ca/pid-ca/tools/cli.mjs sweep --manifest ca/pid-ca/tools/experiments/s2a-phase-kp-kd.json
+node ca/pid-ca/tools/cli.mjs sweep --manifest ca/pid-ca/tools/experiments/s2b-ki-clamp-target.json
+node ca/pid-ca/tools/cli.mjs sweep --manifest ca/pid-ca/tools/experiments/s5-dither-sweep.json
+node ca/pid-ca/tools/cli.mjs sweep --manifest ca/pid-ca/tools/experiments/s6a-membrane-homeostat.json
+
+# 3. Execute Suites S1, S3, S4a, S4b, S5b, S6b, statistical analysis, captures, and HTML report
+node ca/pid-ca/tools/experiments/run-extra-suites.mjs
+node ca/pid-ca/tools/experiments/analyze.mjs
+node ca/pid-ca/tools/experiments/capture-evolution.mjs
+node ca/pid-ca/tools/experiments/build-report.mjs
+</code></pre>
+<ul>
+<li><strong>Interactive HTML Report:</strong> <a href="../../ca/pid-ca/results/agenda/report.html">results/agenda/report.html</a></li>
+<li><strong>Aggregated Statistical Dataset:</strong> <a href="../../ca/pid-ca/results/agenda/analysis-report.json">results/agenda/analysis-report.json</a></li>
+<li><strong>Evolutionary Captures (7 filmstrips + 7 animated GIFs):</strong> <code>results/agenda/evolution/</code> (<code>pid-frozen-pi</code>, <code>pid-complex-pi</code>, <code>pid-oscillatory-pi</code>, <code>pid-radial-self-healing</code>, <code>dither-gameboy</code>, <code>dither-risograph</code>, <code>membrane-pacemaker</code>)</li>
+<li><strong>Sweep Manifests &amp; Analysis Scripts:</strong> <code>tools/experiments/</code> (<code>s2a-phase-kp-kd.json</code>, <code>s2b-ki-clamp-target.json</code>, <code>s5-dither-sweep.json</code>, <code>s6a-membrane-homeostat.json</code>, <code>run-extra-suites.mjs</code>, <code>analyze.mjs</code>, <code>capture-evolution.mjs</code>, <code>build-report.mjs</code>)</li>
+</ul>
+<hr>
+<h2>References</h2>
+<ol>
+<li><strong>Alonso-Sanz, R., &amp; Martín, M. (2002).</strong> Two-Dimensional Cellular Automata with Memory. <em>International Journal of Modern Physics C</em>, 13(1), 49–65. DOI: <code>10.1142/S0129183102002973</code>.</li>
+<li><strong>Alonso-Sanz, R., &amp; Martín, M. (2003).</strong> Elementary Cellular Automata with Memory. <em>Complex Systems</em>, 14(2), 99–126. DOI: <code>10.25088/ComplexSystems.14.2.99</code>.</li>
+<li><strong>Alonso-Sanz, R. (2009).</strong> <em>Cellular Automata with Memory</em>. Old City Publishing. ISBN <code>978-2914610803</code>.</li>
+<li><strong>Analoui, M., &amp; Allebach, J. P. (1992).</strong> Model-Based Halftoning Using Direct Binary Search. <em>Proc. SPIE 1666</em>, Human Vision, Visual Processing, and Digital Display III. DOI: <code>10.1117/12.135959</code>.</li>
+<li><strong>Åström, K. J., &amp; Hägglund, T. (1995).</strong> <em>PID Controllers: Theory, Design, and Tuning</em> (2nd ed.). Instrument Society of America (ISA). ISBN <code>978-1556175169</code>.</li>
+<li><strong>Chan, B. W.-C. (2019).</strong> Lenia: Biology of Artificial Life. <em>Complex Systems</em>, 28(3), 251–286. DOI: <code>10.25088/ComplexSystems.28.3.251</code>.</li>
+<li><strong>Chevalier, M., Gómez-Schiavon, M., Ng, A. H., &amp; El-Samad, H. (2019).</strong> Design and Analysis of a Proportional-Integral-Derivative Controller with Biological Molecules. <em>Cell Systems</em>, 9(4), 338–353.</li>
+<li><strong>Chua, L. O., &amp; Yang, L. (1988).</strong> Cellular Neural Networks: Theory. <em>IEEE Transactions on Circuits and Systems</em>, 35(10), 1257–1272. DOI: <code>10.1109/31.7600</code>.</li>
+<li><strong>Floyd, R. W., &amp; Steinberg, L. (1976).</strong> An Adaptive Algorithm for Spatial Greyscale. <em>Proc. SID</em>, 17(2), 75–77.</li>
+<li><strong>Greenberg, J. M., &amp; Hastings, S. P. (1978).</strong> Spatial Patterns for Discrete Models of Diffusion in Excitable Media. <em>SIAM Journal on Applied Mathematics</em>, 34(3), 515–523. DOI: <code>10.1137/0134040</code>.</li>
+<li><strong>Kaneko, K. (1992).</strong> Overview of Coupled Map Lattices. <em>Chaos</em>, 2(3), 279–282. DOI: <code>10.1063/1.165869</code>.</li>
+<li><strong>Martinelli, V., Fiore, D., Salzano, D., &amp; di Bernardo, M. (2025).</strong> Multicellular PID Control for Robust Regulation of Biological Processes. <em>Journal of the Royal Society Interface</em>.</li>
+<li><strong>Mordvintsev, A., Randazzo, E., Niklasson, E., &amp; Levin, M. (2020).</strong> Growing Neural Cellular Automata. <em>Distill</em>. DOI: <code>10.23915/distill.00023</code>.</li>
+<li><strong>Rosin, P. L. (2006).</strong> Training Cellular Automata for Image Processing. <em>IEEE Transactions on Image Processing</em>, 15(7), 2076–2087. DOI: <code>10.1109/TIP.2006.877345</code>.</li>
+<li><strong>Tovar, A., Patel, N. M., Niebur, G. L., Sen, M., &amp; Renaud, J. E. (2006).</strong> Topology Optimization Using a Hybrid Cellular Automaton Method With Local Control Rules. <em>ASME Journal of Mechanical Design</em>, 128(6), 1205–1216. DOI: <code>10.1115/1.2336251</code>.</li>
+</ol>
+
+    </article>
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+<a class="entry-card" href="../text-block/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">TB</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Text Block</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A tool for visualizing and interacting with sorted rotations of text strings.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

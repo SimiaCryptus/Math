@@ -7,7 +7,7 @@ export function signedLogMag(x, delta) {
 }
 
 export function invSignedLogMag(v, delta) {
-  const a = delta * (Math.exp(Math.abs(v)) - 1);   // |X| = delta*(e^|v| - 1)
+  const a = delta * (Math.exp(Math.abs(v)) - 1); // |X| = delta*(e^|v| - 1)
   return v < 0 ? -a : a;
 }
 

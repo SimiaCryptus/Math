@@ -1,6 +1,7 @@
 # plan.md — Ribbon Engine Interactive Sandbox
 
 ## 0. Goal & Scope
+
 Build a browser-based "topological IDE" for the Ribbon Engine (theory.md): type a braid word + framing, see the 3D ribbon, slice it, and get its permutation, cycle structure, component count and Garside normal form. It should also work the other way: a ribbon's state can be exported as an algebraic word.
 
 **In scope (MVP):** braid words in B_n (n ≤ 12), global framing m (half-twists), longitudinal slicing into n strands, S_n projection, cycle → component coloring, Garside left normal form, recursive (wreath) slicing to depth 3, URL state sharing, and export (SageMath, braid word, OBJ/STL).
@@ -72,13 +73,12 @@ These limits guard against the risks named in idea.md: scope creep into CAD/CAS,
    - Push Δ factors to the front using the flip.
 6. **Tests** — must reproduce every row of the theory.md taxonomy table:
 
-   | Input | n | m | Expected τ | Expected k |
-   |---|---|---|---|---|
-   | Möbius bisection σ_1^3 | 2 | – | (1 2) | 1 |
-   | id | 3 | 3 | (1 3)(2) | 2 |
-   | (σ1σ2⁻¹)² | 3 | 0 | 3-cycle | 1 |
-   | (σ1σ2⁻¹)² | 3 | 1 | 1-cycle + 2-cycle | 2 |
-
+   | Input                  | n   | m   | Expected τ        | Expected k |
+   | ---------------------- | --- | --- | ----------------- | ---------- |
+   | Möbius bisection σ_1^3 | 2   | –   | (1 2)             | 1          |
+   | id                     | 3   | 3   | (1 3)(2)          | 2          |
+   | (σ1σ2⁻¹)²              | 3   | 0   | 3-cycle           | 1          |
+   | (σ1σ2⁻¹)²              | 3   | 1   | 1-cycle + 2-cycle | 2          |
    - **Switching law:** inserting one σ_i^{±1} changes k by exactly ±1. This is checked with a randomized property test.
 
 ⚠️ **Convention check:** fix one composition convention (left-to-right word = top-to-bottom). Then re-verify theory.md's hand calculations against code and document any discrepancy instead of trusting the prose.
@@ -112,12 +112,14 @@ These limits guard against the risks named in idea.md: scope creep into CAD/CAS,
 ## 4. Rendering & UI (Milestone 3)
 
 **Layout:**
+
 - Left: input panel.
 - Center: 3D viewport (OrbitControls).
 - Right: readouts.
 - Bottom strip: 2D braid diagram (SVG) synced with a word cursor.
 
 **Readouts:**
+
 - τ in cycle notation.
 - k and the cycle lengths.
 - Whether β is pure (the P_n flag).
@@ -126,16 +128,19 @@ These limits guard against the risks named in idea.md: scope creep into CAD/CAS,
 - Framing integer.
 
 **Interaction:**
+
 - Hovering a generator highlights its crossing in 2D and 3D.
 - Clicking a strand highlights its cycle.
 
 **Visual aids:**
+
 - X-ray / cross-section shader toggle.
 - Per-component transparency.
 
 **Presets:** Möbius bisection, trefoil, Hopf, Borromean, figure-eight, twisted hyperbolic, cascade.
 
 **Progressive disclosure:**
+
 - The "Basic" mode shows the word, m, the slice action, and k.
 - The "Advanced" mode adds Garside, wreath, and export.
 
@@ -181,28 +186,28 @@ These limits guard against the risks named in idea.md: scope creep into CAD/CAS,
 
 ## 8. Milestones & Estimates (1 dev)
 
-| # | Deliverable | Est. |
-|---|---|---|
-| M1 | Algebra core + tests | 1–2 wk |
-| M2 | Ribbon/foliation/closure geometry | 2–3 wk |
-| M3 | UI, 2D diagram, presets, readouts | 2 wk |
-| M4 | Recursive slicing cascade | 2 wk |
-| M5 | Export + URL sharing | 1 wk |
-| — | Stretch items | open |
+| #   | Deliverable                       | Est.   |
+| --- | --------------------------------- | ------ |
+| M1  | Algebra core + tests              | 1–2 wk |
+| M2  | Ribbon/foliation/closure geometry | 2–3 wk |
+| M3  | UI, 2D diagram, presets, readouts | 2 wk   |
+| M4  | Recursive slicing cascade         | 2 wk   |
+| M5  | Export + URL sharing              | 1 wk   |
+| —   | Stretch items                     | open   |
 
 ---
 
 ## 9. Risks → Mitigations
 
-| Risk | Mitigation |
-|---|---|
-| Desync of 3D vs. algebra | One-way data flow; geometry is derived from State only |
-| Frame drift | Bishop frame + closure holonomy correction |
-| Geometry blow-up under slicing | Depth cap, LOD, instancing, vertex budget |
-| Ghosting in physics | No physics in MVP; when added, a crossing-parity validator |
-| UI overload | Basic/Advanced modes, presets |
-| Scope creep | Delegate invariants to Sage/SnapPy via export |
-| Theory errors in prose | Unit tests are the arbiter; log corrections in `NOTES.md` |
+| Risk                           | Mitigation                                                 |
+| ------------------------------ | ---------------------------------------------------------- |
+| Desync of 3D vs. algebra       | One-way data flow; geometry is derived from State only     |
+| Frame drift                    | Bishop frame + closure holonomy correction                 |
+| Geometry blow-up under slicing | Depth cap, LOD, instancing, vertex budget                  |
+| Ghosting in physics            | No physics in MVP; when added, a crossing-parity validator |
+| UI overload                    | Basic/Advanced modes, presets                              |
+| Scope creep                    | Delegate invariants to Sage/SnapPy via export              |
+| Theory errors in prose         | Unit tests are the arbiter; log corrections in `NOTES.md`  |
 
 ---
 

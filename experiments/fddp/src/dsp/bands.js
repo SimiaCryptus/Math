@@ -1,14 +1,20 @@
 import { fail } from '../core/errors.js';
 
 export const BAND_SCHEME = Object.freeze({
-  LINEAR: 0x01, DYADIC: 0x02, LOG: 0x03, MEL: 0x04, ERB: 0x05, RADIAL: 0x06, EXPLICIT: 0x07,
+  LINEAR: 0x01,
+  DYADIC: 0x02,
+  LOG: 0x03,
+  MEL: 0x04,
+  ERB: 0x05,
+  RADIAL: 0x06,
+  EXPLICIT: 0x07,
 });
 
 export function bandEdges(scheme, { K, J, kMin = 0, kMax = K, explicit }) {
   let e;
   switch (scheme) {
     case BAND_SCHEME.LINEAR:
-      e = Array.from({ length: J + 1 }, (_, j) => Math.floor(j * K / J));
+      e = Array.from({ length: J + 1 }, (_, j) => Math.floor((j * K) / J));
       break;
     case BAND_SCHEME.DYADIC:
       // k_0 = 0, k_1 = 1, k_j = 2^(j-1), clipped to K  (§10.1)
@@ -20,7 +26,7 @@ export function bandEdges(scheme, { K, J, kMin = 0, kMax = K, explicit }) {
       const lo = Math.max(1, kMin);
       e = [kMin];
       for (let j = 1; j <= J; j++) e.push(Math.floor(lo * Math.pow(kMax / lo, j / J)));
-       e[e.length - 1] = kMax;                 // pow() may land at kMax - 1e-13; the last edge is kMax by definition
+      e[e.length - 1] = kMax; // pow() may land at kMax - 1e-13; the last edge is kMax by definition
       break;
     }
     case BAND_SCHEME.EXPLICIT:
@@ -48,5 +54,5 @@ export function validateEdges(edges, K, kMin = 0, kMax = K) {
     fail('FDDP_E_BAND_DEGENERATE', `last edge ${edges[edges.length - 1]} != kMax ${kMax}`);
   for (let i = 1; i < edges.length; i++)
     if (edges[i] <= edges[i - 1]) fail('FDDP_E_BAND_DEGENERATE', `non-monotone at ${i}`);
-  return edges.length - 1;                 // J
+  return edges.length - 1; // J
 }

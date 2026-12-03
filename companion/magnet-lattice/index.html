@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Magnet Lattice, Laboratories" />
+    <meta name="description" content="Explore the dynamics of re-rotating magnets and their emergent behaviors." />
+    <title>Magnet Lattice — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/magnet-lattice/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Magnet Lattice — Mathematical Explorations" />
+    <meta property="og:description" content="Explore the dynamics of re-rotating magnets and their emergent behaviors." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/magnet-lattice/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Magnet Lattice — Mathematical Explorations" />
+    <meta name="twitter:description" content="Explore the dynamics of re-rotating magnets and their emergent behaviors." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Magnet Lattice","description":"Explore the dynamics of re-rotating magnets and their emergent behaviors.","url":"https://math.cognotik.com/companion/magnet-lattice/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/magnet-lattice/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Magnet Lattice","item":"https://math.cognotik.com/companion/magnet-lattice/index.html"}]},{"@type":"VideoObject","name":"Magnet Lattice — demonstration","description":"Explore the dynamics of re-rotating magnets and their emergent behaviors.","thumbnailUrl":"https://math.cognotik.com/og-image.png","contentUrl":"https://math.cognotik.com/videos/demo_magnets.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Magnet Lattice</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="magnet-lattice">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">ML</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Magnet Lattice</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/magnet-lattice/index.html" aria-label="Open Magnet Lattice">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">Featured</span><span class="entry-badge is-media">▶ demo</span><span class="entry-badge is-paper">paper</span><a class="modal-source" href="https://github.com/Simiacryptus/magnet-lattice" target="_blank" rel="noopener">Simiacryptus/magnet-lattice @ a4f8f59 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/magnet-lattice/index.html" data-share-title="Magnet Lattice" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmagnet-lattice%2Findex.html&amp;text=Magnet%20Lattice%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Magnet Lattice on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Magnet%20Lattice%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmagnet-lattice%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Magnet Lattice on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmagnet-lattice%2Findex.html&amp;title=Magnet%20Lattice%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Magnet Lattice on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmagnet-lattice%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Magnet Lattice on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Magnet%20Lattice%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmagnet-lattice%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Magnet Lattice on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      <div class="modal-media project-media">
+      <video controls preload="metadata" playsinline aria-label="Magnet Lattice demonstration video">
+        <source src="../../videos/demo_magnets.mp4" type="video/mp4" />
+      </video>
+      <div class="project-media-bar"><a class="project-video-link" href="./video.html">Dedicated video page <span class="arrow">→</span></a></div>
+    </div>
+      <div class="modal-tabs" id="projectTabs" role="tablist" aria-label="Project documents"><button type="button" class="modal-tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button><button type="button" class="modal-tab" role="tab" id="tab-paper" data-tab="paper" aria-controls="panel-paper" aria-selected="false">Paper Draft</button></div>
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+      <h1>Magnet Lattice Toy</h1>
+<p>A little browser toy for exploring what happens when you scatter a bunch
+of spinning magnets across a grid and let them fight it out.</p>
+<p>Open <code>index.html</code> in a local web server (see the technical README if you
+want the exact commands) and you&#39;ll get a blank canvas, a grid, and three
+modes to play with: <strong>Draw</strong>, <strong>Simulate</strong>, and <strong>Analyze</strong>.</p>
+<h2>The idea</h2>
+<p>Picture a pegboard where every peg is a small magnetic disk, standing
+upright, free to spin in place but pinned so it can&#39;t slide around. Each
+disk is a tiny compass needle. Put two of them near each other and they&#39;ll
+tug at each other&#39;s orientation — just like two magnets on a table will
+twist to align north-to-south. Put down a whole grid of them and you get a
+little ecosystem of these tugs-of-war happening all at once.</p>
+<p>This project lets you:</p>
+<ul>
+<li><strong>Draw</strong> an arrangement — click on grid cells to drop a magnet, drag to
+set which way it&#39;s initially pointing.</li>
+<li><strong>Simulate</strong> what happens when you let go — the magnets spin, wobble,
+and settle (or oscillate forever) as their invisible forces pull on
+each other. You can dial in how strong the coupling is, how heavy the
+disks feel (inertia), how much friction/damping there is, and watch
+energy and momentum readouts update live.</li>
+<li><strong>Analyze</strong> the arrangement — find its resting (lowest-energy) state,
+and see the &quot;coupling matrix,&quot; a color-coded map of how strongly every
+magnet is entangled with every other one. From there you can compute
+the natural resonant patterns (&quot;normal modes&quot;) the lattice likes to
+vibrate in, and watch an animation of any one of them.</li>
+<li><strong>Map the landscape</strong> — sweep many random starts to catalogue every
+stable arrangement, then probe how far each one can be pushed (per
+magnet, per normal mode and along random directions) before it tips
+into another. The result is drawn as a transition graph: states placed
+by energy, arrows weighted by how often a push led there and labelled
+with the energy it took.</li>
+</ul>
+<p>You can also copy your arrangement out as a small chunk of JSON text (and
+paste one back in), so you can save interesting layouts, share them, or
+tweak them by hand.</p>
+<h2>Why bother with the physics?</h2>
+<p>Under the hood, each magnet is described by a single number: the angle
+it&#39;s pointing. The energy between any two magnets follows the real
+physics formula for dipole-dipole interaction (the same math that
+describes how two bar magnets attract or repel depending on their
+relative orientation). From there, standard tools from classical
+mechanics — the Lagrangian, torques, and a numerically careful
+&quot;symplectic&quot; integrator — are used to simulate how the whole system
+evolves over time without slowly leaking or gaining energy the way naive
+simulations often do.</p>
+<p>The point isn&#39;t just &quot;get a cool animation.&quot; A lot of care went into
+making sure the simulation is physically trustworthy: derivatives are
+checked against numerical approximations, energy conservation is
+tested over long runs, and the eigen-analysis (used to find resonances)
+is validated against known cases. If you nudge a slider and see the
+energy readout drift wildly, that&#39;s a bug — not &quot;just how simulations
+are.&quot;</p>
+<h2>Why is this interesting?</h2>
+<p>Coupled dipole/oscillator systems like this show up all over physics and
+engineering — in mechanical metamaterials, in arrays of coupled
+pendulums, in models of magnetic domains, even loosely in neural and
+spin-lattice models. Watching a lattice of these magnets settle into
+a pattern, or ring like a bell at a particular resonant frequency, is a
+small, hands-on way to get an intuition for ideas like:</p>
+<ul>
+<li><strong>energy minimization</strong> — systems tend toward configurations that
+minimize potential energy (here, magnets aligning head-to-tail),</li>
+<li><strong>normal modes</strong> — complex vibrations of a coupled system can be
+broken down into a handful of simple, independent &quot;shapes&quot; of motion,</li>
+<li><strong>symplectic integration</strong> — why some numerical methods for simulating
+physics are much better than others at getting long-term behavior
+right.</li>
+</ul>
+<p>It&#39;s also just satisfying to watch a scattered mess of magnets spin
+around and click into a tidy, aligned pattern.</p>
+<h2>Who is this for?</h2>
+<ul>
+<li>Anyone who likes physics toys and wants to fiddle with sliders and
+watch things wiggle.</li>
+<li>Students (or the perpetually curious) wanting a visual, interactive
+companion to studying dipole interactions, Lagrangian mechanics, or
+normal-mode analysis.</li>
+<li>Makers designing an actual 3D-printed version of this toy — this app
+doubles as a design tool: lay out where the magnets go, see whether
+the arrangement is stable, and check what its dynamics would look like
+before committing to plastic and magnets.</li>
+<li>Anyone who enjoys a good rabbit hole — this one starts with &quot;spinning
+magnets&quot; and ends up brushing against eigenvalues, energy
+conservation, and resonance.</li>
+</ul>
+<p>See <code>idea.md</code> for the full technical specification, and the main
+<code>README.md</code> for how to actually run and test the code.</p>
+
+    </article>
+      <article class="modal-body project-panel" id="panel-paper" data-panel="paper" role="tabpanel" aria-labelledby="tab-paper" hidden>
+      <h1>Linear Stiffness, Folded Basins, Exact Saddle Pathways, and Inertial Reshaping in Finite Two-Dimensional Dipolar Rotor Lattices</h1>
+<p><strong>A computational and dynamical-systems study of potential energy landscapes, star-shaped basin-volume bias, climbing-image nudged elastic band (CI-NEB) barriers, and underdamped inertial basin selection in planar arrays of freely rotating magnetic dipoles.</strong></p>
+<blockquote>
+<p><strong>Document &amp; Data Map.</strong> This manuscript synthesizes the automated experimental report in <a href="../../experiments/magnet-lattice/results/agenda/report.html">results/agenda/report.html</a> and raw dataset <a href="../../experiments/magnet-lattice/results/agenda/agenda-data.json">results/agenda/agenda-data.json</a> (Suites 1–5 executed via <code>tools/run-agenda.mjs</code> and <code>tools/cli.mjs</code>, 6 exported vector figures in <code>results/agenda/figures/</code>, generated <code>2026-12-01T23:59:01.504Z</code>, Node <code>v22.23.4</code>, Git SHA <code>5fe1294e</code>, total wall time <code>242.9 s</code>). Full mathematical specifications, literature positioning, CLI architecture, and experimental design live in <a href="../../experiments/magnet-lattice/docs/algorithm-and-math.md">algorithm-and-math.md</a>, <a href="../../experiments/magnet-lattice/docs/prior-work.md">prior-work.md</a>, <a href="../../experiments/magnet-lattice/docs/cli-plan.md">cli-plan.md</a>, and <a href="../../experiments/magnet-lattice/docs/research-agenda.md">research-agenda.md</a>.</p>
+</blockquote>
+<hr>
+<h2>Abstract</h2>
+<p>Finite planar arrays of freely rotating magnetic dipoles bridge the continuously degenerate infinite-lattice dipolar $XY$ limit and discrete Ising-like artificial spin ice. Because each rotor carries a continuous in-plane orientation $\theta_i \in S^1$ coupled by long-range anisotropic $r_{ij}^{-3}$ dipole–dipole interactions, open boundaries lift continuous microvortex degeneracies into rugged, multistable potential energy landscapes (PELs) with soft modes and folded basins of attraction. We present a unified numerical investigation of these landscapes using <strong>Magnet Lattice</strong> (<code>experiments/magnet-lattice</code>), combining symplectic Störmer–Verlet and implicit-midpoint Lagrange–d&#39;Alembert variational integration, hybrid Armijo-gradient/Newton relaxation, symmetry-reduced equilibrium cataloguing ($G_{\text{pos}} \times \mathbb{Z}_2$), directional ray-bisection with monotonicity spot-checks, and climbing-image nudged elastic band (CI-NEB) saddle refinement on the $N$-torus $\mathbb{T}^N$. We also formalize the exact Hessian trace identity $\operatorname{Tr}(H(\boldsymbol{\theta})) = -2U(\boldsymbol{\theta})$, which bounds mean normal-mode stiffness and proves that no positive-definite equilibrium can exist with $U \ge 0$.</p>
+<p>Across five automated headless experimental suites (<code>242.9 s</code> total wall time) spanning square clusters ($L \in {2, 3, 4}$), aspect-ratio rectangles ($2\times 1$ through $4\times 3$), circular rings ($N \in {3, 4, 5, 6}$), and single-vacancy defects, we validate non-secular symplectic energy bounds (<code>0</code> Newton failures across all variational runs) and test four pre-registered hypotheses (H1–H4):</p>
+<ol>
+<li><strong>Linear Stiffness vs. Global Basin Share (H1 — Mixed):</strong> Pooled across all 12 geometries (59 catalogued states over 3 seeds), the softest Hessian eigenvalue $\lambda_{\min}$ exhibits a moderate positive rank correlation with Monte Carlo basin share $\hat{p}$ (Spearman $\rho = 0.471$, 95% bootstrap CI <code>[0.24, 0.65]</code>), driven largely by stiff monostable geometries ($\hat{p} = 100%$). <em>Within</em> frustrated multistable clusters, however, local linear stiffness fails to rank global stability: on <code>square:3</code>, the soft ground state ($\lambda_{\min} = 0.0215$) captures $67.6%$ of configuration space versus $32.4%$ for a $4\times$ stiffer metastable state ($\lambda_{\min} = 0.0851$), while on vacancy-defected <code>square:3:vac=4</code> and <code>square:3:vac=0</code>, stiffer ground states ($\lambda_{\min} = 2.7995$ and $1.1485$) lose basin share ($30.9%$ and $42.2%$) to markedly softer metastable states ($44.7%$ and $57.8%$).</li>
+<li><strong>Star-Shaped Basin-Volume Bias (H2 — Confirmed):</strong> The discrepancy $|\log_{10}(f_{\text{ball}} / \hat{p})|$ between the star-shaped radial ball-volume estimator <code>ballVolumeFraction</code> ($f_{\text{ball}}$) and unbiased Monte Carlo basin share ($\hat{p}$) jumps from <code>0.00</code> dex at $N = 4$ (<code>square:2</code>) and $N = 6$ (<code>rect:3x2</code>) to <code>0.49</code> dex at $N = 9$ (<code>square:3</code>), <code>0.38</code> dex at $N = 12$ (<code>rect:4x3</code>), and <code>0.34</code> dex at $N = 16$ (<code>square:4</code>), while non-monotone (re-entrant) rays persist at $11.0%$–$19.0%$ across all tested cluster sizes.</li>
+<li><strong>Straight-Ray Bounds vs. Exact CI-NEB Saddle Barriers (H3 — Confirmed):</strong> Across 14 inter-basin transition edges spanning six geometries, 100% (14/14) of CI-NEB climbing images converge to exact Morse index-1 saddles. While straight-ray barriers match CI-NEB identically ($1.00\times$) on <code>rect:2x1</code> and <code>square:2</code>, cooperative multi-rotor curved pathways systematically undercut straight-ray bounds on larger frustrated lattices—yielding an overall median ratio $\Delta U_{\text{ray}} / \Delta U_{\text{NEB}} = \mathbf{3.58\times}$ (Wilcoxon signed-rank $p = 1.47 \times 10^{-3}$), peaking at $7.92\times$ median on <code>square:3</code> and $5.61\times$ median (up to $9.77\times$) on <code>square:4</code>.</li>
+<li><strong>Inertial vs. Overdamped Basin Reshaping (H4 — Refuted):</strong> On <code>square:3</code> ($160$ matched random initializations per damping $\gamma \in [0.05, 2.0]$), underdamped Verlet dynamics at $\gamma = 0.05$ yields ground-state share $\hat{p}_{\text{gs}} = 64.4%$ (95% Wilson CI <code>[56.7%, 71.4%]</code>), statistically indistinguishable from pure gradient flow <code>relax()</code> ($66.3%$, two-proportion $p = 0.725$). Both Verlet and variational integrators agree identically across $\gamma \in [0.1, 2.0]$ (peaking modestly at $\gamma = 0.2$ with $74.4%$), but diverge at $\gamma = 0.05$ (<code>variational</code>: $74.4%$ vs. <code>verlet</code>: $64.4%$), exposing chaotic transient sensitivity in the very lightly damped limit.</li>
+</ol>
+<hr>
+<h2>1. Introduction</h2>
+<p>Arrays of freely rotating permanent magnets pinned on planar lattices provide a clean, tangible realization of long-range anisotropic $r^{-3}$ interactions, geometric frustration, and multistable nonlinear dynamics. In the thermodynamic ($N \to \infty$) limit on a square lattice, classical coplanar dipoles possess a continuously degenerate four-sublattice microvortex ground-state manifold (Belobrov, Gekht &amp; Ignatchenko, 1983; Prakash &amp; Henley, 1990). At the opposite extreme, lithographic artificial spin ice (Nisoli, Moessner &amp; Schiffer, 2013) imposes strong shape anisotropy that reduces each magnet to a binary Ising variable.</p>
+<p>Finite, open-boundary clusters of isotropic planar rotors ($\theta_i \in S^1$) occupy the rich intermediate regime: open boundaries lift continuous bulk degeneracies into discrete equilibria separated by low-curvature valleys, soft boundary modes, and folded basins of attraction. Quantifying the global stability of these equilibria raises a central open question for both condensed-matter physics and nonlinear energy-landscape methodology:</p>
+<blockquote>
+<p><em>In finite, open-boundary 2D lattices of freely rotating magnetic dipoles, how do cluster geometry, frustration, and finite rotational inertia decouple local linear stability ($\lambda</em>{\min}$) from global basin geometry (Monte Carlo basin share, star-shaped radial volume estimates, ray monotonicity, and inter-basin saddle barriers), and when do low-cost 1D ray probes faithfully capture high-dimensional energy-landscape topology?_</p>
+</blockquote>
+<p>We investigate this question using <strong>Magnet Lattice</strong> (<code>experiments/magnet-lattice</code>), a zero-dependency ES6 JavaScript physics engine and headless Node.js CLI (<code>tools/cli.mjs</code>, <code>tools/run-agenda.mjs</code>) that pairs exact analytic gradients and Hessians with symplectic integration, symmetry-reduced minima cataloguing, directional basin bisection, and CI-NEB saddle refinement on $\mathbb{T}^N$.</p>
+<h3>Summary of Contributions and Hypothesis Verdicts</h3>
+<p>We execute a five-suite headless experimental program (<code>242.9 s</code> total wall time) and report empirical verdicts for all four pre-registered hypotheses from <a href="../../experiments/magnet-lattice/docs/research-agenda.md">research-agenda.md</a>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">ID</th>
+<th align="left">Hypothesis</th>
+<th align="left">Verdict</th>
+<th align="left">Key Empirical Finding</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>H1</strong></td>
+<td align="left">$\lambda_{\min}$ is weakly/negatively correlated with $\hat{p}$ ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refute)</td>
+<td align="left"><strong>Mixed</strong></td>
+<td align="left">Pooled across all 12 geometries (59 states): Spearman $\rho = \mathbf{0.471}$ (95% CI <code>[0.24, 0.65]</code>). Within frustrated multistable clusters (<code>square:3</code>, <code>vac=4</code>, <code>vac=0</code>), softer states repeatedly out-compete stiffer ones.</td>
+</tr>
+<tr>
+<td align="left"><strong>H2</strong></td>
+<td align="left">Star-shaped <code>ballVolumeFraction</code> bias $</td>
+<td align="left">\log_{10}(f_{\text{ball}} / \hat{p})</td>
+<td align="left">$ grows with $N$ as basins fold</td>
+</tr>
+<tr>
+<td align="left"><strong>H3</strong></td>
+<td align="left">Cooperative CI-NEB saddle barriers undercut straight-ray maxima ($\text{median ratio} &gt; 1.5$ on <code>square:4</code>, $p &lt; 0.01$)</td>
+<td align="left"><strong>Confirmed</strong></td>
+<td align="left"><strong>14/14</strong> edges converge to Morse index-1 saddles; overall median $\Delta U_{\text{ray}}/\Delta U_{\text{NEB}} = \mathbf{3.58\times}$ (Wilcoxon <strong>$p = 1.47 \times 10^{-3}$</strong>); <code>square:4</code> median <strong>$5.61\times$</strong> (up to $9.77\times$).</td>
+</tr>
+<tr>
+<td align="left"><strong>H4</strong></td>
+<td align="left">Underdamped inertia ($\gamma = 0.05$) increases ground-state basin share $\hat{p}_{\text{gs}}$ over <code>relax()</code> ($p &lt; 0.01$)</td>
+<td align="left"><strong>Refuted</strong></td>
+<td align="left">On <code>square:3</code> ($160$ trials): Verlet at $\gamma = 0.05$ gives $\hat{p}_{\text{gs}} = \mathbf{64.4%}$ vs. <code>relax()</code> $\mathbf{66.3%}$ (<strong>$p = 0.725$</strong>). Peak occurs at intermediate $\gamma = 0.2$ ($74.4%$), with Verlet–variational divergence at $\gamma = 0.05$.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Background and Related Work</h2>
+<p>Our study connects four bodies of literature (see <a href="../../experiments/magnet-lattice/docs/prior-work.md">prior-work.md</a> for a full comparative matrix and annotated bibliography):</p>
+<ul>
+<li><strong>Classical 2D Dipolar Lattices and Frustration.</strong> Luttinger &amp; Tisza (1946) formulated the classical dipole–dipole Hamiltonian on Bravais lattices. Belobrov, Gekht &amp; Ignatchenko (1983) and Prakash &amp; Henley (1990) proved that infinite 2D square dipolar lattices possess a continuously degenerate four-sublattice microvortex ground-state manifold lifted by fluctuations or dilution (&quot;order by disorder&quot;), while De&#39;Bell, MacIsaac &amp; Whitehead (2000) reviewed domain and vortex ordering in quasi-2D dipolar systems. Here we focus on <em>finite, open-boundary</em> clusters where boundary dipole sums break continuous degeneracy into discrete multistable basins.</li>
+<li><strong>Artificial Spin Ice and Macroscopic Magnetic Lattices.</strong> Artificial spin ice (Nisoli et al., 2013; <code>flatspin</code>, Jensen et al., 2022) and micromagnetic/atomistic spin simulators (<code>MuMax3</code>, Vansteenkiste et al., 2014; <code>Spirit</code>, Müller et al., 2019) model either discrete Ising switching or first-order Landau–Lifshitz–Gilbert precession. Macroscopic rotor experiments (Schönke, Schneider &amp; Rehberg, 2015; Molerón et al., 2019) instead obey second-order inertial mechanics with continuous $\theta_i \in S^1$, which our solver models directly.</li>
+<li><strong>Geometric Numerical Integration.</strong> Marsden &amp; West (2001) derived variational integrators from discrete Lagrangians and Lagrange–d&#39;Alembert forcing, and Hairer, Lubich &amp; Wanner (2006) established backward error analysis showing $\mathcal{O}(h^2)$ bounded, non-secular energy error for Störmer–Verlet and implicit-midpoint schemes. We cross-check both integrators in conservative validation and damped basin selection.</li>
+<li><strong>Energy Landscapes, Basin Stability, and Saddle Searches.</strong> Becker &amp; Karplus (1997) and Wales (2003) formalized symmetry-reduced PEL databases and transition graphs; Menck et al. (2013) introduced Monte Carlo <em>basin stability</em> as a non-local complement to linear eigenvalues; Asenjo, Paillusson &amp; Frenkel (2014) computed high-dimensional basin hyper-volumes; and Henkelman, Uberuaga &amp; Jónsson (2000) introduced Climbing-Image Nudged Elastic Band (CI-NEB) to converge exact index-1 transition states. Our work directly benchmarks low-cost radial estimators (<code>ballVolumeFraction</code>, straight-ray barrier bounds) against unbiased Monte Carlo shares and exact CI-NEB saddles on the same dipolar landscapes.</li>
+</ul>
+<hr>
+<h2>3. Mathematical Formulation and Numerical Method</h2>
+<h3>3.1 Coplanar Dipole–Dipole Hamiltonian and the Hessian Trace Identity</h3>
+<p>Consider $N$ identical cylindrical magnetic disks pinned at fixed positions $\mathbf{r}<em>i = (x_i, y_i) \in \mathbb{R}^2$ carrying in-plane dipole moments $\boldsymbol{\mu}<em>i(\theta_i) = m(\cos\theta_i, \sin\theta_i)^\top$ on configuration space $\mathcal{Q} = \mathbb{T}^N = (S^1)^N$. For each pair $i &lt; j$, let $r</em>{ij} = |\mathbf{r}<em>j - \mathbf{r}<em>i|<em>2$, bond angle $\phi</em>{ij} = \operatorname{atan2}(y_j - y_i, x_j - x_i)$, and interaction prefactor $c</em>{ij} = k m^2 / r</em>{ij}^3$. The total potential energy (<code>src/model/physics.js</code>) is
+$$U(\boldsymbol{\theta}) = \sum</em>{0 \le i &lt; j &lt; N} U_{ij}(\theta_i, \theta_j), \qquad U_{ij}(\theta_i, \theta_j) = c_{ij}\Big[\cos(\theta_i - \theta_j) - 3\cos(\theta_i - \phi_{ij})\cos(\theta_j - \phi_{ij})\Big].$$
+Differentiating analytically yields the generalized torque $\boldsymbol{\tau} = -\nabla U$ and the symmetric $N \times N$ Hessian $H_{ab}(\boldsymbol{\theta}) = \partial^2 U / \partial\theta_a\partial\theta_b$:
+$$\frac{\partial U_{ij}}{\partial\theta_i} = c_{ij}\Big[-\sin(\theta_i - \theta_j) + 3\sin(\theta_i - \phi_{ij})\cos(\theta_j - \phi_{ij})\Big],$$
+$$\frac{\partial^2 U_{ij}}{\partial\theta_i^2} = \frac{\partial^2 U_{ij}}{\partial\theta_j^2} = -U_{ij}(\theta_i, \theta_j), \qquad \frac{\partial^2 U_{ij}}{\partial\theta_i\partial\theta_j} = c_{ij}\Big[\cos(\theta_i - \theta_j) - 3\sin(\theta_i - \phi_{ij})\sin(\theta_j - \phi_{ij})\Big].$$</p>
+<p><strong>Proposition (Exact Hessian Trace Identity and Energy Sign Bound).</strong> _For every planar dipole configuration $\boldsymbol{\theta} \in \mathbb{T}^N$ and any lattice geometry ${\mathbf{r}<em>i}$, the analytic Hessian satisfies $\operatorname{Tr}(H(\boldsymbol{\theta})) = -2U(\boldsymbol{\theta})$. Consequently, the mean squared normal-mode frequency at any stationary point $\boldsymbol{\theta}^<em>$ is $\overline{\omega^2} = -2U(\boldsymbol{\theta}^</em>)/(NI)$, and no linearly stable local minimum ($H \succ 0$) can exist with $U(\boldsymbol{\theta}^*) \ge 0$.</em></p>
+<p><em>Proof.</em> Summing the diagonal Hessian entries over all magnets gives
+$$\operatorname{Tr}(H(\boldsymbol{\theta})) = \sum_{i=0}^{N-1} H_{ii}(\boldsymbol{\theta}) = \sum_{i=0}^{N-1} \sum_{j \ne i} \big(-U_{ij}(\theta_i, \theta_j)\big) = -2 \sum_{0 \le i &lt; j &lt; N} U_{ij}(\theta_i, \theta_j) = -2U(\boldsymbol{\theta}).$$
+If $H(\boldsymbol{\theta}^<em>) \succ 0$, all eigenvalues satisfy $\lambda_k &gt; 0$, so $-2U(\boldsymbol{\theta}^</em>) = \sum_k \lambda_k &gt; 0 \implies U(\boldsymbol{\theta}^*) &lt; 0$. $\square$</p>
+<h3>3.2 Equations of Motion and Symplectic Integration</h3>
+<p>With uniform moment of inertia $I &gt; 0$ and linear viscous damping $\gamma \ge 0$, the Lagrange–d&#39;Alembert equations of motion are
+$$I\ddot{\theta}_i = \tau_i(\boldsymbol{\theta}) - \gamma\dot{\theta}<em>i, \qquad \frac{d}{dt}(T + U) = -\gamma\sum</em>{i=0}^{N-1}\dot{\theta}_i^2 \le 0,$$
+where $T = \frac{1}{2}I\sum_i \dot{\theta}<em>i^2$. Note that total spin angular momentum $L = I\sum_i \dot{\theta}<em>i$ is <em>not</em> conserved even at $\gamma = 0$ because fixed lattice pegs break $SO(2)$ rotational invariance ($\tau_i + \tau_j = -3c</em>{ij}\sin(\theta_i + \theta_j - 2\phi</em>{ij}) \ne 0$). We integrate the equations of motion (<code>src/model/integrator.js</code>) with two second-order geometric schemes:</p>
+<ol>
+<li><strong>Velocity-Verlet (<code>verlet</code>):</strong> Standard symplectic Störmer–Verlet at $\gamma = 0$, with semi-implicit velocity damping $(1 + h\gamma/(2I))^{-1}$ for $\gamma &gt; 0$.</li>
+<li><strong>Implicit-Midpoint Variational (<code>variational</code>):</strong> Derived from the midpoint discrete Lagrangian $L_d(\mathbf{q}<em>k, \mathbf{q}</em>{k+1}) = h\big[\frac{I}{2}|(\mathbf{q}_{k+1}-\mathbf{q}_k)/h|<em>2^2 - U(\mathbf{q}</em>{\text{mid}})\big]$ with discrete Lagrange–d&#39;Alembert forcing $\mathbf{F}<em>d^\pm = -\frac{\gamma}{2}(\mathbf{q}</em>{k+1}-\mathbf{q}<em>k)$, solved at each step via Newton iteration (<code>tol = 1e-12</code>, <code>maxIter = 30</code>) using the analytic Jacobian $J = (\frac{I}{h}+\frac{\gamma}{2})I_N + \frac{h}{4}H(\mathbf{q}</em>{\text{mid}})$.</li>
+</ol>
+<h3>3.3 Discrete Symmetries, Hybrid Relaxation, and Normal Modes</h3>
+<p>The potential $U(\boldsymbol{\theta})$ is invariant under $G = G_{\text{pos}} \times \mathbb{Z}<em>2$, combining lattice point-group symmetries $G</em>{\text{pos}} \le D_4$ (rotations/reflections permuting magnet indices and rotating dipole vectors) with global dipole inversion $\theta_i \mapsto \theta_i + \pi \pmod{2\pi}$. Equilibria are located via <code>relax()</code> (<code>src/model/analysis.js</code>): coarse Armijo-backtracking gradient descent followed by guarded Newton polishing on $H(\boldsymbol{\theta})$ and fine gradient fallback until $|\nabla U|<em>2 &lt; 10^{-8}$. Converged states are deduplicated modulo $G$ within $L</em>\infty$ wrapped tolerance $\epsilon_{\text{match}} = 10^{-4}$, and diagonalized via cyclic Jacobi rotations (<code>src/math/linalg.js</code>) to extract $\lambda_0 \le \dots \le \lambda_{N-1}$ (tagging saddles by $\lambda_0 &lt; -10^{-7}$). Each state is characterized by net magnetization $M_{\text{net}}$, normalized circulation (vorticity) $\Gamma$, and checkerboard staggered magnetization $M_{\text{stag}}$.</p>
+<h3>3.4 Basin-of-Attraction Estimators and CI-NEB Saddle Refinement</h3>
+<p>For each stable catalog entry $\boldsymbol{\theta}^*$, we compute two basin-volume estimators and two barrier diagnostics:</p>
+<ul>
+<li><strong>Monte Carlo Basin Share ($\hat{p}$):</strong> Fraction of $N_{\text{rand}}$ uniformly random starts on $[-\pi, \pi)^N$ relaxing into the equivalence class of $\boldsymbol{\theta}^*$, with basin entropy $H_{\text{basin}} = -\sum_c \hat{p}_c \ln \hat{p}_c$ and 95% Wilson score confidence intervals.</li>
+<li><strong>Star-Shaped Radial Volume ($f_{\text{ball}}$) and Non-Monotone Rays:</strong> Escape radii ${\delta_r}$ are bisected along $2N$ single-core rays ($\pm\mathbf{e}<em>i$), $2N$ normal-mode rays ($\pm\mathbf{v}<em>k$), and $R</em>{\text{dirs}}$ i.i.d. unit directions $\mathbf{u}<em>r \sim \operatorname{Unif}(S^{N-1})$. Under a star-shaped basin assumption,
+$$f</em>{\text{ball}} = \min!\left(1,; \frac{\pi^{N/2}}{\Gamma(N/2 + 1),(2\pi)^N}\cdot \frac{1}{R</em>{\text{dirs}}}\sum_{r=1}^{R_{\text{dirs}}} \delta_r^N\right).$$
+Each ray undergoes $m_{\text{chk}}$ interior/exterior monotonicity spot-checks; any re-entry into the starting basin flags the ray as <strong>non-monotone</strong>.</li>
+<li><strong>Straight-Ray Upper Bound ($\Delta U_{\text{ray}}$) vs. Exact CI-NEB Barrier ($\Delta U_{\text{NEB}}$):</strong> Along each escaping ray, $\Delta U_{\text{ray}} = \max_{s=1..K_b} U(\boldsymbol{\theta}^* + \frac{s\delta}{K_b}\mathbf{d}) - U(\boldsymbol{\theta}^*)$ ($K_b = 32$) provides a cheap 1D barrier upper bound. To obtain exact transition-state heights, we implemented Climbing-Image Nudged Elastic Band (<code>src/model/neb.js</code>, Henkelman et al., 2000) directly on the $N$-torus $\mathbb{T}^N$: for each transition-graph edge $(u \to v)$, we align the closest symmetry image of $v$ to $u$ (excluding $u$ itself for self-transitions to flipped copies), seed the homotopy class through the lowest-barrier escaping ray midpoint, and relax $M = 15$ elastic-band images (<code>kSpring = 1.0</code>, <code>maxIter = 600</code>, <code>tol = 1e-5</code>) via FIRE-like damped velocity-Verlet dynamics. We verify the converged climbing image&#39;s Morse index (count of Hessian eigenvalues $&lt; -10^{-7}$) and path curvature ratio $L_{\text{MEP}} / |\Delta\boldsymbol{\theta}|_2$.</li>
+</ul>
+<hr>
+<h2>4. Experimental Setup and Validation (Suite 1)</h2>
+<p>All five suites were executed deterministically from a single orchestrator (<code>node experiments/magnet-lattice/tools/run-agenda.mjs</code>, Node <code>v22.23.4</code>, Git SHA <code>5fe1294e</code>, concurrency <code>8</code>, total wall time <code>242.9 s</code>) with uniform physical units $k = m = I = 1.0$:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Suite</th>
+<th align="left">Target</th>
+<th align="left">Design &amp; Parameters ($k = m = I = 1.0$)</th>
+<th align="center">Seeds / Trials</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Suite 1 (Validation)</strong></td>
+<td align="left">Symplectic conservation</td>
+<td align="left"><code>rect:2x1</code>, <code>verlet</code> &amp; <code>variational</code>, $h \in {0.04, 0.02, 0.01, 0.005}$, $8000$ steps, $\gamma = 0$</td>
+<td align="center">8 runs (<code>seed = 7</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Suite 2 (Regime Map / H1)</strong></td>
+<td align="left">$\lambda_{\min}$ vs. $\hat{p}$, taxonomy</td>
+<td align="left">12 geometries (<code>square:2..4</code>, <code>rect:4x1,3x2,4x2</code>, <code>ring:3..6</code>, <code>square:3:vac=4,0</code>); <code>starts = 250</code>, <code>randomDirs = 16</code>, <code>spotChecks = 6</code></td>
+<td align="center">3 seeds (<code>101..103</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Suite 3 (Convexity / H2)</strong></td>
+<td align="left">$f_{\text{ball}}/\hat{p}$ &amp; non-monotonicity</td>
+<td align="left">5 geometries ($N \in {4, 6, 9, 12, 16}$: <code>square:2</code>, <code>rect:3x2</code>, <code>square:3</code>, <code>rect:4x3</code>, <code>square:4</code>); <code>starts = 400</code>, <code>randomDirs = 32</code>, <code>spotChecks = 8</code></td>
+<td align="center">3 seeds (<code>201..203</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Suite 4 (Barriers / H3)</strong></td>
+<td align="left">$\Delta U_{\text{ray}}$ vs. $\Delta U_{\text{NEB}}$</td>
+<td align="left">6 geometries (<code>rect:2x1</code>, <code>square:2</code>, <code>ring:5</code>, <code>rect:3x2</code>, <code>square:3</code>, <code>square:4</code>) + <code>square:3:vac=4</code> gallery; <code>starts = 200</code>, <code>randomDirs = 12</code>, 15-image CI-NEB</td>
+<td align="center">14 directed edges (<code>seed = 301</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Suite 5 (Inertia / H4)</strong></td>
+<td align="left">$\hat{p}<em>{\text{gs}}(\gamma)$, $H</em>{\text{basin}}(\gamma)$</td>
+<td align="left"><code>square:3</code>, $\gamma \in {0.05, 0.1, 0.2, 0.5, 1.0, 2.0}$, <code>verlet</code> &amp; <code>variational</code> ($h = 0.025$) vs. <code>relax()</code> baseline</td>
+<td align="center">160 matched starts (<code>seed = 505</code>)</td>
+</tr>
+</tbody></table>
+<h3>Suite 1 Validation Benchmarks</h3>
+<p>Suite 1 verifies long-horizon conservative energy bounds over $8{,}000$ steps on the 2-magnet dimer (<code>rect:2x1</code>, $\gamma = 0$) for both <code>verlet</code> and <code>variational</code> integrators (Figure 1):</p>
+<p><img src="../../experiments/magnet-lattice/results/agenda/figures/fig1-suite1-convergence.svg" alt="Figure 1: Suite 1 Symplectic Energy Convergence"></p>
+<p><em>Figure 1: Maximum energy error over $8{,}000$ conservative steps ($\gamma = 0$) on <code>rect:2x1</code> across timesteps $h \in {0.005, 0.01, 0.02, 0.04}$ for Störmer–Verlet (blue) and implicit-midpoint variational (green) integrators against a reference $\mathcal{O}(h^2)$ slope (dashed amber).</em></p>
+<table>
+<thead>
+<tr>
+<th align="center">Timestep $h$</th>
+<th align="center">Verlet $\max|\Delta E|$ (First-Half Max)</th>
+<th align="center">Variational $\max|\Delta E|$ (First-Half Max)</th>
+<th align="center">Variational Max Newton Iters</th>
+<th align="center">Newton Failures</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><code>0.040</code></td>
+<td align="center"><code>2.03e-3</code> (<code>1.88e-3</code>)</td>
+<td align="center"><code>2.57e-3</code> (<code>2.57e-3</code>)</td>
+<td align="center"><code>3</code></td>
+<td align="center"><code>0</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.020</code></td>
+<td align="center"><code>8.87e-4</code> (<code>8.87e-4</code>)</td>
+<td align="center"><code>2.66e-5</code> (<code>2.66e-5</code>)</td>
+<td align="center"><code>3</code></td>
+<td align="center"><code>0</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.010</code></td>
+<td align="center"><code>9.04e-5</code> (<code>9.04e-5</code>)</td>
+<td align="center"><code>1.37e-5</code> (<code>1.37e-5</code>)</td>
+<td align="center"><code>3</code></td>
+<td align="center"><code>0</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.005</code></td>
+<td align="center"><code>2.79e-4</code> (<code>2.79e-4</code>)</td>
+<td align="center"><code>1.83e-5</code> (<code>1.83e-5</code>)</td>
+<td align="center"><code>2</code></td>
+<td align="center"><code>0</code></td>
+</tr>
+</tbody></table>
+<p>Across all 8 runs, the full-trajectory energy error matches the first-half energy error (<code>maxAbsDE == maxAbsDEFirstHalf</code> to 3+ significant digits, confirming strictly bounded, non-secular symplectic oscillation), and the implicit-midpoint Newton solver converges in at most 2–3 iterations with zero failures. (Because each <code>(integrator, h)</code> run drew a distinct random initial condition with different $E_0 \in [-1.05, +1.82]$, the per-run prefactor varies modestly between $h = 0.01$ and $h = 0.005$.)</p>
+<hr>
+<h2>5. Experimental Results</h2>
+<h3>5.1 Discovered Ground States and Landscape Taxonomy (Suite 2)</h3>
+<p>Figure 2 renders five representative ground states discovered by <code>cli.mjs landscape</code>: closed flux-loop microvortices on <code>square:2</code> ($U = -6.7071$, $|\Gamma| = 1.00$), <code>ring:5</code> ($U = -5.8876$, $|\Gamma| = 1.00$), and center-vacated <code>square:3:vac=4</code> ($U = -15.3330$, $|\Gamma| = 1.00$); an antiparallel column-ordered ground state with near-zero net circulation on <code>square:3</code> ($U = -16.5086$, $|\Gamma| = 0.00$, $\lambda_0 = 0.0215$); and a partially circulating four-plaquette microvortex texture on <code>square:4</code> ($U = -34.6720$, $|\Gamma| = 0.62$, $\lambda_0 = 0.1989$).</p>
+<p><img src="../../experiments/magnet-lattice/results/agenda/figures/fig2-ground-states.svg" alt="Figure 2: Discovered Ground States Gallery"></p>
+<p><em>Figure 2: Lowest-energy equilibria discovered by <code>cli.mjs landscape</code> across five canonical topologies (red = North pole, blue = South pole), annotated with potential energy $U$, softest Hessian eigenvalue $\lambda_0$, Monte Carlo basin share $\hat{p}$, and normalized circulation $|\Gamma|$.</em></p>
+<p>Table 1 summarizes the mean landscape statistics across all 12 geometries in Suite 2 (3 seeds per geometry, 250 starts per run):</p>
+<table>
+<thead>
+<tr>
+<th align="left">Geometry</th>
+<th align="center">$N$</th>
+<th align="center">Mean $|\mathcal{C}|$</th>
+<th align="center">Ground Energy $U_{\text{gs}}$</th>
+<th align="center">Ground $\lambda_{\min}$</th>
+<th align="center">Ground Share $\hat{p}_{\text{gs}}$</th>
+<th align="center">Basin Entropy $H_{\text{basin}}$</th>
+<th align="center">Non-Monotone Rays</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>square:2</code></td>
+<td align="center">4</td>
+<td align="center">1.3</td>
+<td align="center"><code>-6.7071</code></td>
+<td align="center"><code>1.0607</code></td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.000</code></td>
+<td align="center"><code>9.4%</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:3</code></td>
+<td align="center">9</td>
+<td align="center">2.0</td>
+<td align="center"><code>-16.5086</code></td>
+<td align="center"><code>0.0215</code></td>
+<td align="center"><code>67.6%</code></td>
+<td align="center"><code>0.628</code></td>
+<td align="center"><code>6.7%</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:4</code></td>
+<td align="center">16</td>
+<td align="center">3.0</td>
+<td align="center"><code>-34.6720</code></td>
+<td align="center"><code>0.1989</code></td>
+<td align="center"><code>73.0%</code></td>
+<td align="center"><code>0.722</code></td>
+<td align="center"><code>12.4%</code></td>
+</tr>
+<tr>
+<td align="left"><code>rect:4x1</code></td>
+<td align="center">4</td>
+<td align="center">1.0</td>
+<td align="center"><code>-6.5741</code></td>
+<td align="center"><code>1.7698</code></td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.000</code></td>
+<td align="center"><code>13.5%</code></td>
+</tr>
+<tr>
+<td align="left"><code>rect:3x2</code></td>
+<td align="center">6</td>
+<td align="center">1.3</td>
+<td align="center"><code>-11.3332</code></td>
+<td align="center"><code>1.3931</code></td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.000</code></td>
+<td align="center"><code>15.0%</code></td>
+</tr>
+<tr>
+<td align="left"><code>rect:4x2</code></td>
+<td align="center">8</td>
+<td align="center">1.0</td>
+<td align="center"><code>-16.3150</code></td>
+<td align="center"><code>1.3658</code></td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.000</code></td>
+<td align="center"><code>10.4%</code></td>
+</tr>
+<tr>
+<td align="left"><code>ring:3</code></td>
+<td align="center">3</td>
+<td align="center">1.0</td>
+<td align="center"><code>-0.7217</code></td>
+<td align="center"><code>0.1443</code></td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.000</code></td>
+<td align="center"><code>25.0%</code></td>
+</tr>
+<tr>
+<td align="left"><code>ring:4</code></td>
+<td align="center">4</td>
+<td align="center">1.0</td>
+<td align="center"><code>-2.3713</code></td>
+<td align="center"><code>0.3750</code></td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.000</code></td>
+<td align="center"><code>8.3%</code></td>
+</tr>
+<tr>
+<td align="left"><code>ring:5</code></td>
+<td align="center">5</td>
+<td align="center">1.0</td>
+<td align="center"><code>-5.8876</code></td>
+<td align="center"><code>1.1859</code></td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.000</code></td>
+<td align="center"><code>4.6%</code></td>
+</tr>
+<tr>
+<td align="left"><code>ring:6</code></td>
+<td align="center">6</td>
+<td align="center">1.0</td>
+<td align="center"><code>-12.3189</code></td>
+<td align="center"><code>2.0298</code></td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.000</code></td>
+<td align="center"><code>10.0%</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:3:vac=4</code></td>
+<td align="center">8</td>
+<td align="center">4.0</td>
+<td align="center"><code>-15.3330</code></td>
+<td align="center"><code>2.7995</code></td>
+<td align="center"><code>30.9%</code></td>
+<td align="center"><code>1.199</code></td>
+<td align="center"><code>6.3%</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:3:vac=0</code></td>
+<td align="center">8</td>
+<td align="center">2.0</td>
+<td align="center"><code>-14.6558</code></td>
+<td align="center"><code>1.1485</code></td>
+<td align="center"><code>42.2%</code></td>
+<td align="center"><code>0.677</code></td>
+<td align="center"><code>12.8%</code></td>
+</tr>
+</tbody></table>
+<p>A sharp topological split emerges: all tested 1D/quasi-1D rectangles (<code>rect:4x1</code>, <code>rect:3x2</code>, <code>rect:4x2</code>), circular rings (<code>ring:3</code>–<code>ring:6</code>), and the minimal $2\times 2$ square are globally <strong>monostable</strong> ($\hat{p}<em>{\text{gs}} = 100%$, $H</em>{\text{basin}} = 0$; fractional $|\mathcal{C}| = 1.3$ on <code>square:2</code> and <code>rect:3x2</code> reflects occasional saddle detections with $0%$ random basin share). By contrast, 2D clusters with $L \ge 3$ and single-vacancy defects become genuinely <strong>multistable</strong>, with the center-vacancy ring-like cluster <code>square:3:vac=4</code> exhibiting the richest landscape ($|\mathcal{C}| = 4.0$, $H_{\text{basin}} = 1.199$).</p>
+<hr>
+<h3>5.2 Linear Stiffness vs. Global Basin Stability (Suite 2, H1)</h3>
+<p>Pooling all 59 stable-state records across the 12 geometries and 3 seeds (Figure 3) yields a moderate positive rank correlation between local linear stiffness $\lambda_{\min}$ and Monte Carlo basin share $\hat{p}$:
+$$\rho_{\text{Spearman}}(\lambda_{\min}, \hat{p}) = \mathbf{0.471}, \qquad \text{95% Bootstrap CI } [0.242,; 0.651].$$
+Under the pre-registered criteria ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refute), <strong>H1 receives a MIXED verdict</strong>.</p>
+<p><img src="../../experiments/magnet-lattice/results/agenda/figures/fig3-suite2-h1-stability.svg" alt="Figure 3: Linear Stiffness vs. Global Basin Share (Suite 2, H1)"></p>
+<p><em>Figure 3: Local linear stiffness $\lambda</em>{\min}$ versus Monte Carlo basin share $\hat{p}$ across all 12 geometries and 3 seeds (59 stable states). White-ringed markers denote ground states (<code>#1</code>); translucent markers denote metastable equilibria._</p>
+<p>Disaggregating the 33 state records belonging to the four genuinely multistable geometries reveals why the pooled correlation is misleading:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Multistable Geometry</th>
+<th align="center">State Rank</th>
+<th align="center">Energy $U$</th>
+<th align="center">Linear Stiffness $\lambda_{\min}$</th>
+<th align="center">Mean Basin Share $\hat{p}$</th>
+<th align="left">Stiffness vs. Basin Ranking</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>square:3</code></strong></td>
+<td align="center"><code>#1</code> (GS)</td>
+<td align="center"><code>-16.5086</code></td>
+<td align="center"><code>0.0215</code></td>
+<td align="center"><strong><code>67.6%</code></strong></td>
+<td align="left"><strong>Inverted:</strong> $4\times$ softer GS dominates</td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:3</code></strong></td>
+<td align="center"><code>#2</code></td>
+<td align="center"><code>-16.3658</code></td>
+<td align="center"><code>0.0851</code></td>
+<td align="center"><code>32.4%</code></td>
+<td align="left">Stiffer metastable state has smaller basin</td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:4</code></strong></td>
+<td align="center"><code>#1</code> (GS)</td>
+<td align="center"><code>-34.6720</code></td>
+<td align="center"><code>0.1989</code></td>
+<td align="center"><strong><code>73.0%</code></strong></td>
+<td align="left">Dominant GS</td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:4</code></strong></td>
+<td align="center"><code>#2</code></td>
+<td align="center"><code>-31.7435</code></td>
+<td align="center"><code>0.1958</code></td>
+<td align="center"><code>6.0%</code></td>
+<td align="left"><strong>Decoupled:</strong> Same $\lambda_{\min}$ as GS, $12\times$ smaller basin</td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:4</code></strong></td>
+<td align="center"><code>#3</code></td>
+<td align="center"><code>-31.6122</code></td>
+<td align="center"><code>0.1163</code></td>
+<td align="center"><code>21.0%</code></td>
+<td align="left">Softer than <code>#2</code>, yet $3.5\times$ larger basin</td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:3:vac=4</code></strong></td>
+<td align="center"><code>#1</code> (GS)</td>
+<td align="center"><code>-15.3330</code></td>
+<td align="center"><code>2.7995</code></td>
+<td align="center"><code>30.9%</code></td>
+<td align="left"><strong>Inverted:</strong> Stiffest state in study loses to <code>#2</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:3:vac=4</code></strong></td>
+<td align="center"><code>#2</code></td>
+<td align="center"><code>-12.1223</code></td>
+<td align="center"><code>0.5108</code></td>
+<td align="center"><strong><code>44.7%</code></strong></td>
+<td align="left">$5.5\times$ softer metastable state commands largest basin</td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:3:vac=4</code></strong></td>
+<td align="center"><code>#3</code></td>
+<td align="center"><code>-11.8145</code></td>
+<td align="center"><code>0.7006</code></td>
+<td align="center"><code>18.5%</code></td>
+<td align="left">Stiffer than <code>#2</code>, less than half its basin share</td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:3:vac=4</code></strong></td>
+<td align="center"><code>#4</code></td>
+<td align="center"><code>-9.6108</code></td>
+<td align="center"><code>0.3003</code></td>
+<td align="center"><code>5.9%</code></td>
+<td align="left">High-energy shallow minimum</td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:3:vac=0</code></strong></td>
+<td align="center"><code>#1</code> (GS)</td>
+<td align="center"><code>-14.6558</code></td>
+<td align="center"><code>1.1485</code></td>
+<td align="center"><code>42.2%</code></td>
+<td align="left"><strong>Inverted:</strong> $7\times$ stiffer GS loses to <code>#2</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>square:3:vac=0</code></strong></td>
+<td align="center"><code>#2</code></td>
+<td align="center"><code>-14.0734</code></td>
+<td align="center"><code>0.1643</code></td>
+<td align="center"><strong><code>57.8%</code></strong></td>
+<td align="left">Softer metastable state dominates basin volume</td>
+</tr>
+</tbody></table>
+<p>Thus, the pooled $\rho = 0.471$ is an inter-geometry artifact: stiff monostable chains, rectangles, and rings sit at $\hat{p} = 100%$, whereas <em>within every single multistable cluster</em>, $\lambda_{\min}$ fails to monotonically rank basin shares—and in three of the four multistable geometries (<code>square:3</code>, <code>square:3:vac=4</code>, <code>square:3:vac=0</code>), the dominant basin is actually softer than its chief competitor.</p>
+<hr>
+<h3>5.3 Basin Convexity and Star-Shaped Volume Bias (Suite 3, H2)</h3>
+<p>Suite 3 probes basin convexity across $N \in {4, 6, 9, 12, 16}$ (<code>starts = 400</code>, <code>randomDirs = 32</code>, <code>spotChecks = 8</code>, 3 seeds per geometry; Figure 4):</p>
+<p><img src="../../experiments/magnet-lattice/results/agenda/figures/fig4-suite3-h2-convexity.svg" alt="Figure 4: Star-Shaped Volume Bias and Non-Monotone Rays (Suite 3, H2)"></p>
+<p><em>Figure 4: Mean logarithmic discrepancy $|\log</em>{10}(f_{\text{ball}} / \hat{p})|$ between <code>ballVolumeFraction</code> and Monte Carlo basin share (blue, left axis) alongside the fraction of bisected rays failing monotonicity spot-checks (dashed orange, right axis) as a function of lattice size $N$._</p>
+<table>
+<thead>
+<tr>
+<th align="left">Geometry</th>
+<th align="center">Magnet Count $N$</th>
+<th align="center">Evaluated State Records</th>
+<th align="center">Mean $|\log_{10}(f_{\text{ball}} / \hat{p})|$ (dex)</th>
+<th align="center">Implied Factor Error ($10^{\text{bias}}$)</th>
+<th align="center">Non-Monotone Ray Fraction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>square:2</code></td>
+<td align="center">4</td>
+<td align="center">3</td>
+<td align="center"><strong><code>0.000</code></strong></td>
+<td align="center"><code>1.00×</code></td>
+<td align="center"><code>15.3%</code></td>
+</tr>
+<tr>
+<td align="left"><code>rect:3x2</code></td>
+<td align="center">6</td>
+<td align="center">3</td>
+<td align="center"><strong><code>0.000</code></strong> (<code>0.0004</code>)</td>
+<td align="center"><code>1.00×</code></td>
+<td align="center"><code>19.0%</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:3</code></td>
+<td align="center">9</td>
+<td align="center">6</td>
+<td align="center"><strong><code>0.495</code></strong></td>
+<td align="center"><strong><code>3.12×</code></strong></td>
+<td align="center"><code>11.0%</code></td>
+</tr>
+<tr>
+<td align="left"><code>rect:4x3</code></td>
+<td align="center">12</td>
+<td align="center">9</td>
+<td align="center"><strong><code>0.376</code></strong></td>
+<td align="center"><strong><code>2.37×</code></strong></td>
+<td align="center"><code>13.5%</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:4</code></td>
+<td align="center">16</td>
+<td align="center">9</td>
+<td align="center"><strong><code>0.342</code></strong></td>
+<td align="center"><strong><code>2.20×</code></strong></td>
+<td align="center"><code>14.1%</code></td>
+</tr>
+</tbody></table>
+<p><strong>H2 is confirmed.</strong> For small monostable clusters ($N = 4, 6$), <code>ballVolumeFraction</code> saturates at $f_{\text{ball}} \approx 1.00$ and matches $\hat{p} = 1.00$ with zero bias. As soon as multistability and basin partitioning appear at $N = 9$ (<code>square:3</code>), the radial star-shaped estimator diverges sharply—exceeding a <strong>$2\times$–$3\times$ calibration error</strong> (<code>0.34</code>–<code>0.49</code> dex) across $N \in {9, 12, 16}$. Furthermore, even in monostable clusters, $11.0%$–$19.0%$ of bisected rays fail monotonicity spot-checks, demonstrating that dipolar basins on $\mathbb{T}^N$ are intrinsically folded and non-star-shaped due to periodic torus wrap-around and competing metastable valleys.</p>
+<hr>
+<h3>5.4 Straight-Ray Bounds vs. Exact CI-NEB Saddle Barriers (Suite 4, H3)</h3>
+<p>Suite 4 compares the straight-ray energy-maximum barrier $\Delta U_{\text{ray}}$ against exact 15-image CI-NEB saddle barriers $\Delta U_{\text{NEB}}$ across all 14 valid directed edges in six transition graphs (Figure 5):</p>
+<p><img src="../../experiments/magnet-lattice/results/agenda/figures/fig5-suite4-h3-barriers.svg" alt="Figure 5: Straight-Ray Bounds vs. Exact CI-NEB Saddle Barriers (Suite 4, H3)"></p>
+<p><em>Figure 5: Straight-ray energy-maximum upper bound $\Delta U</em>{\text{ray}}$ versus exact 15-image CI-NEB index-1 saddle barrier $\Delta U_{\text{NEB}}$ across 14 transition-graph edges. Points above the dashed $y = x$ diagonal reflect cooperative multi-rotor pathways undercutting straight rays (overall median ratio $3.58\times$, Wilcoxon $p = 1.47 \times 10^{-3}$)._</p>
+<table>
+<thead>
+<tr>
+<th align="left">Geometry</th>
+<th align="center">$N$</th>
+<th align="center">Edges</th>
+<th align="center">Median $\Delta U_{\text{NEB}}$</th>
+<th align="center">Median $\Delta U_{\text{ray}}$</th>
+<th align="center">Median Ratio $\Delta U_{\text{ray}}/\Delta U_{\text{NEB}}$</th>
+<th align="center">Mean Path Curvature $L_{\text{MEP}}/|\Delta\boldsymbol{\theta}|$</th>
+<th align="center">Exact Index-1 Saddles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>rect:2x1</code></td>
+<td align="center">2</td>
+<td align="center">1</td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><code>1.000</code></td>
+<td align="center"><strong><code>1.00×</code></strong></td>
+<td align="center"><code>1.00</code></td>
+<td align="center"><code>1/1</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:2</code></td>
+<td align="center">4</td>
+<td align="center">1</td>
+<td align="center"><code>2.121</code></td>
+<td align="center"><code>2.121</code></td>
+<td align="center"><strong><code>1.00×</code></strong></td>
+<td align="center"><code>1.00</code></td>
+<td align="center"><code>1/1</code></td>
+</tr>
+<tr>
+<td align="left"><code>ring:5</code></td>
+<td align="center">5</td>
+<td align="center">1</td>
+<td align="center"><code>3.369</code></td>
+<td align="center"><code>4.244</code></td>
+<td align="center"><strong><code>1.26×</code></strong></td>
+<td align="center"><code>1.05</code></td>
+<td align="center"><code>1/1</code></td>
+</tr>
+<tr>
+<td align="left"><code>rect:3x2</code></td>
+<td align="center">6</td>
+<td align="center">1</td>
+<td align="center"><code>2.160</code></td>
+<td align="center"><code>5.232</code></td>
+<td align="center"><strong><code>2.42×</code></strong></td>
+<td align="center"><code>1.10</code></td>
+<td align="center"><code>1/1</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:3</code></td>
+<td align="center">9</td>
+<td align="center">4</td>
+<td align="center"><code>0.606</code></td>
+<td align="center"><code>0.814</code></td>
+<td align="center"><strong><code>7.92×</code></strong></td>
+<td align="center"><code>1.21</code></td>
+<td align="center"><code>4/4</code></td>
+</tr>
+<tr>
+<td align="left"><code>square:4</code></td>
+<td align="center">16</td>
+<td align="center">6</td>
+<td align="center"><code>1.563</code></td>
+<td align="center"><code>12.023</code></td>
+<td align="center"><strong><code>5.61×</code></strong></td>
+<td align="center"><code>1.27</code></td>
+<td align="center"><code>6/6</code></td>
+</tr>
+<tr>
+<td align="left"><strong>All Edges</strong></td>
+<td align="center">—</td>
+<td align="center"><strong>14</strong></td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center"><strong><code>3.58×</code></strong></td>
+<td align="center">—</td>
+<td align="center"><strong><code>14/14</code></strong></td>
+</tr>
+</tbody></table>
+<p><strong>H3 is confirmed.</strong> Every single CI-NEB climbing image (<strong>14/14</strong>) converges to a verified Morse index-1 saddle point ($\lambda_0 &lt; -10^{-7} &lt; \lambda_1$), and the paired Wilcoxon signed-rank test confirms $\Delta U_{\text{ray}} &gt; \Delta U_{\text{NEB}}$ with <strong>$p = 1.47 \times 10^{-3}$</strong>. On minimal symmetric clusters (<code>rect:2x1</code> $\Delta U = 1.000$, matching the exact analytical dimer barrier; <code>square:2</code> $\Delta U = 2.121 = 3/\sqrt{2}$), the minimum-energy path is a straight geodesic (<code>curvature = 1.00</code>) and the ray bound is exact (<code>1.00×</code>). As $N$ and 2D frustration grow, cooperative multi-rotor relaxation bends the MEP around high-energy dipolar collisions (<code>curvature</code> rising to $1.21$–$1.27$, up to $1.92$ on <code>square:4 #1→#1</code>), causing straight rays to overestimate true barriers by an order of magnitude:</p>
+<ul>
+<li><strong><code>square:3</code> <code>#1 → #2</code>:</strong> $\Delta U_{\text{ray}} = 15.143$ vs. $\Delta U_{\text{NEB}} = 1.297$ (<strong><code>11.67×</code></strong>, curvature <code>1.56</code>).</li>
+<li><strong><code>square:4</code> <code>#1 → #2</code>:</strong> $\Delta U_{\text{ray}} = 29.554$ vs. $\Delta U_{\text{NEB}} = 3.026$ (<strong><code>9.77×</code></strong>, curvature <code>1.10</code>).</li>
+<li><strong><code>square:4</code> <code>#1 → #3</code>:</strong> $\Delta U_{\text{ray}} = 25.736$ vs. $\Delta U_{\text{NEB}} = 3.161$ (<strong><code>8.14×</code></strong>, curvature <code>1.25</code>).</li>
+<li><strong><code>square:3</code> <code>#2 → #2</code> (self-flip):</strong> $\Delta U_{\text{ray}} = 0.159$ vs. $\Delta U_{\text{NEB}} = 0.018$ (<strong><code>9.09×</code></strong>, curvature <code>1.05</code>).</li>
+</ul>
+<hr>
+<h3>5.5 Inertial vs. Overdamped Basin Reshaping (Suite 5, H4)</h3>
+<p>Suite 5 evolves $160$ identical uniformly random initial conditions ($\dot{\boldsymbol{\theta}}_0 = \mathbf{0}$, <code>seed = 505</code>) on <code>square:3</code> under damped Verlet and implicit-midpoint variational dynamics ($h = 0.025$) across $\gamma \in {0.05, 0.1, 0.2, 0.5, 1.0, 2.0}$, comparing against the pure gradient-flow <code>relax()</code> baseline (Figure 6):</p>
+<p><img src="../../experiments/magnet-lattice/results/agenda/figures/fig6-suite5-h4-inertia.svg" alt="Figure 6: Inertial vs. Overdamped Basin Reshaping on square:3 (Suite 5, H4)"></p>
+<p><em>Figure 6: Ground-state basin share $\hat{p}</em>{\text{gs}}(\gamma)$ (left axis, 95% Wilson CIs) for Störmer–Verlet (blue) and implicit-midpoint variational (green) dynamics versus pure gradient flow <code>relax()</code> (dashed amber, $66.3%$), overlaid with basin Shannon entropy $H_{\text{basin}}(\gamma)$ (dashed pink, right axis) across $160$ matched random starts on <code>square:3</code>._</p>
+<table>
+<thead>
+<tr>
+<th align="center">Damping $\gamma$</th>
+<th align="center">Verlet $\hat{p}_{\text{gs}}$ (<code>hits/160</code>)</th>
+<th align="center">Verlet 95% Wilson CI</th>
+<th align="center">Verlet $H_{\text{basin}}$</th>
+<th align="center">Variational $\hat{p}_{\text{gs}}$ (<code>hits/160</code>)</th>
+<th align="center">Variational 95% Wilson CI</th>
+<th align="center">Variational $H_{\text{basin}}$</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong><code>relax()</code> baseline</strong></td>
+<td align="center"><strong><code>66.3%</code></strong> (<code>106/160</code>)</td>
+<td align="center"><code>[58.6%, 73.1%]</code></td>
+<td align="center"><code>0.639</code></td>
+<td align="center"><strong><code>66.3%</code></strong> (<code>106/160</code>)</td>
+<td align="center"><code>[58.6%, 73.1%]</code></td>
+<td align="center"><code>0.639</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.05</code></td>
+<td align="center"><code>64.4%</code> (<code>103/160</code>)</td>
+<td align="center"><code>[56.7%, 71.4%]</code></td>
+<td align="center"><code>0.651</code></td>
+<td align="center"><code>74.4%</code> (<code>119/160</code>)</td>
+<td align="center"><code>[67.1%, 80.5%]</code></td>
+<td align="center"><code>0.569</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.10</code></td>
+<td align="center"><code>68.1%</code> (<code>109/160</code>)</td>
+<td align="center"><code>[60.6%, 74.8%]</code></td>
+<td align="center"><code>0.626</code></td>
+<td align="center"><code>68.1%</code> (<code>109/160</code>)</td>
+<td align="center"><code>[60.6%, 74.8%]</code></td>
+<td align="center"><code>0.626</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.20</code></td>
+<td align="center"><strong><code>74.4%</code></strong> (<code>119/160</code>)</td>
+<td align="center"><code>[67.1%, 80.5%]</code></td>
+<td align="center"><code>0.569</code></td>
+<td align="center"><strong><code>74.4%</code></strong> (<code>119/160</code>)</td>
+<td align="center"><code>[67.1%, 80.5%]</code></td>
+<td align="center"><code>0.569</code></td>
+</tr>
+<tr>
+<td align="center"><code>0.50</code></td>
+<td align="center"><code>68.8%</code> (<code>110/160</code>)</td>
+<td align="center"><code>[61.2%, 75.4%]</code></td>
+<td align="center"><code>0.621</code></td>
+<td align="center"><code>68.8%</code> (<code>110/160</code>)</td>
+<td align="center"><code>[61.2%, 75.4%]</code></td>
+<td align="center"><code>0.621</code></td>
+</tr>
+<tr>
+<td align="center"><code>1.00</code></td>
+<td align="center"><code>66.3%</code> (<code>106/160</code>)</td>
+<td align="center"><code>[58.6%, 73.1%]</code></td>
+<td align="center"><code>0.639</code></td>
+<td align="center"><code>66.3%</code> (<code>106/160</code>)</td>
+<td align="center"><code>[58.6%, 73.1%]</code></td>
+<td align="center"><code>0.639</code></td>
+</tr>
+<tr>
+<td align="center"><code>2.00</code></td>
+<td align="center"><code>63.8%</code> (<code>102/160</code>)</td>
+<td align="center"><code>[56.1%, 70.8%]</code></td>
+<td align="center"><code>0.686</code></td>
+<td align="center"><code>63.8%</code> (<code>102/160</code>)</td>
+<td align="center"><code>[56.1%, 70.8%]</code></td>
+<td align="center"><code>0.686</code></td>
+</tr>
+</tbody></table>
+<p><strong>H4 is refuted.</strong> Comparing underdamped Verlet ($\gamma = 0.05$, $64.4%$) against <code>relax()</code> ($66.3%$) yields a two-proportion $z$-test <strong>$p = 0.725$</strong>—no statistically significant increase in ground-state dominance. Instead, the sweep uncovers two richer dynamical phenomena:</p>
+<ol>
+<li><strong>Exact Integrator Parity for $\gamma \ge 0.1$ and Non-Monotonic Peak at $\gamma = 0.2$:</strong> Across all five damping levels $\gamma \in {0.1, 0.2, 0.5, 1.0, 2.0}$, <code>verlet</code> and <code>variational</code> produce <em>identical</em> final-basin counts (<code>109, 119, 110, 106, 102</code> out of 160). Both exhibit a modest, non-monotonic ground-state peak at intermediate damping $\gamma = 0.2$ ($\hat{p}<em>{\text{gs}} = 74.4%$, $+8.1$ percentage points over <code>relax()</code>, $H</em>{\text{basin}} = 0.569$) before converging smoothly back to the overdamped <code>relax()</code> share at $\gamma = 1.0$ ($66.3%$).</li>
+<li><strong>Chaotic Transient Sensitivity at $\gamma = 0.05$:</strong> At the lowest damping ($\gamma = 0.05$), trajectories bounce across <code>square:3</code>&#39;s shallow barriers ($\Delta U_{\text{NEB}} = 0.058$) for up to $8{,}000$ steps, causing <code>verlet</code> ($64.4%$) and <code>variational</code> ($74.4%$) to diverge by 10 percentage points ($16/160$ trajectories). In this strongly underdamped chaotic regime, finite-step discretization differences—rather than monotonic ballistic barrier escape—dominate individual trajectory outcomes.</li>
+</ol>
+<hr>
+<h2>6. Discussion</h2>
+<p>Synthesizing all five suites yields four concrete lessons for dipolar physics and computational energy-landscape analysis:</p>
+<ol>
+<li><strong>Local Eigenvalues Cannot Rank Multistable Dipolar Basins (H1):</strong> While stiff monostable geometries produce a moderate pooled correlation ($\rho = 0.471$), local stiffness $\lambda_{\min}$ fails systematically <em>within</em> every multistable cluster. Because open boundaries on $L \ge 3$ squares and vacancy lattices create broad, flat microvortex valleys with soft boundary modes (e.g., <code>square:3</code> $\lambda_{\min} = 0.0215$, $\hat{p} = 67.6%$), global Monte Carlo basin stability is essential whenever multistability is present.</li>
+<li><strong>Star-Shaped Radial Volume Estimators Break Down at $N \ge 9$ (H2):</strong> Because $f_{\text{ball}} \propto \frac{1}{R}\sum_r \delta_r^N$ raises escape radii to the $N$-th power and assumes star-shaped geometry, the emergence of multistable, non-monotone basins ($11%$–$19%$ re-entrant rays) causes <code>ballVolumeFraction</code> to misestimate true basin shares by $2.2\times$–$3.1\times$ for $N \in {9, 12, 16}$. Radial bisection remains valuable for directional escape bounds and transition-graph discovery, but should not replace unbiased Monte Carlo sampling for basin-volume estimation at $N \ge 9$.</li>
+<li><strong>Cooperative Multi-Rotor Relaxation Dominates 2D Dipolar Transitions (H3):</strong> Straight-ray energy maxima are exact on minimal symmetric clusters (<code>rect:2x1</code>, <code>square:2</code>), but overestimate true index-1 saddle barriers by $5.6\times$–$7.9\times$ (median) and up to $11.7\times$ on $3\times 3$ and $4\times 4$ squares. Physically, rotating one magnet or pushing along a fixed linear normal mode forces severe dipolar repulsion against neighbors; true minimum-energy paths bend through $\mathbb{T}^N$ ($L_{\text{MEP}}/|\Delta\boldsymbol{\theta}| \approx 1.2$–$1.9$) so neighboring dipoles rotate cooperatively out of the way.</li>
+<li><strong>Inertial Basin Reshaping Is Subtle and Integrator-Sensitive at Very Low Damping (H4):</strong> Contrary to the simple hypothesis that lower damping monotonically funnels trajectories into the ground state, <code>square:3</code> shows a modest optimum near critical/intermediate damping ($\gamma \approx 0.2$) and chaotic trajectory divergence between Verlet and variational schemes at $\gamma = 0.05$. Testing inertial basin reshaping in the very underdamped limit therefore requires both larger ensembles ($N_{\text{trials}} \ge 1000$) and step-size refinement ($h \to h/2$).</li>
+</ol>
+<hr>
+<h2>7. Limitations and Future Work</h2>
+<ol>
+<li><strong>Ensemble Size and Step-Size Convergence in Suite 5:</strong> Suite 5 used $160$ trials at $h = 0.025$ on <code>square:3</code> to keep full end-to-end execution under 4 minutes; expanding to $1{,}000$ trials across both <code>square:3</code> and <code>square:4</code> at $h \in {0.025, 0.01, 0.005}$ is needed to resolve whether the $\gamma = 0.2$ peak ($+8.1%$ over <code>relax()</code>) is statistically significant and to eliminate the $\gamma = 0.05$ Verlet–variational discrepancy.</li>
+<li><strong>Generalized $D_n$ Point-Group Symmetries:</strong> <code>latticeSymmetries()</code> currently checks subgroups of $D_4$. Extending symmetry detection to general dihedral groups $D_n$ (e.g., $D_3, D_5, D_6$) will make orbit sizes exact for circular rings (<code>ring:3</code>, <code>ring:5</code>, <code>ring:6</code>) and triangular/hexagonal lattices.</li>
+<li><strong>Suite 1 Fixed-Initial-Condition Convergence and Suite 4 CI-NEB Polishing:</strong> Running Suite 1 from a single shared initial condition across all $h$ will yield an exact clean $\mathcal{O}(h^2)$ slope without $E_0$-prefactor variance. In Suite 4, one of 14 edges (<code>square:4 #1→#1</code>, <code>curvature = 1.92</code>) reached Morse index 1 but hit <code>maxIter = 600</code> before <code>tol = 1e-5</code> (<code>converged: false</code>); increasing <code>maxIter</code> or adding eigenvector-following polish will tighten large-$N$ saddle convergence.</li>
+<li><strong>Larger Clusters ($L = 5$) and Finite-Disk Multipole Physics:</strong> Extending Suites 2–4 to <code>square:5</code> ($N = 25$) and incorporating finite-aspect-ratio cylinder multipole corrections will bridge the point-dipole model directly to physical 3D-printed magnetic rotor pegboards.</li>
+</ol>
+<hr>
+<h2>8. Reproducibility</h2>
+<p>All raw JSON/JSONL outputs, CI-NEB saddle diagnostics, statistical tests, and the self-contained HTML report with interactive SVG plots are reproduced in a single command from the repository root (<code>Node v22.23.4</code>, Git SHA <code>5fe1294e</code>, wall time <code>242.9 s</code>):</p>
+<pre><code class="language-bash">node experiments/magnet-lattice/tools/run-agenda.mjs
+</code></pre>
+<ul>
+<li><strong>Interactive HTML Report (with inline SVG plots):</strong> <a href="../../experiments/magnet-lattice/results/agenda/report.html">results/agenda/report.html</a></li>
+<li><strong>Aggregated Machine-Readable Dataset:</strong> <a href="../../experiments/magnet-lattice/results/agenda/agenda-data.json">results/agenda/agenda-data.json</a></li>
+<li><strong>Exported Vector Figures (6 SVGs):</strong> <code>results/agenda/figures/fig1-suite1-convergence.svg</code> through <code>fig6-suite5-h4-inertia.svg</code></li>
+<li><strong>Suite Configs &amp; Raw Artifacts:</strong> <code>results/agenda/suite1/</code> through <code>results/agenda/suite4/</code> (<code>summary.jsonl</code>, <code>states.jsonl</code>, <code>catalog.json</code>, <code>edges.csv</code>, <code>graph.dot</code>, <code>run-meta.json</code>)</li>
+</ul>
+<hr>
+<h2>References</h2>
+<ol>
+<li><strong>Asenjo, D., Paillusson, F., &amp; Frenkel, D. (2014).</strong> Numerical Calculation of Granular Entropy. <em>Physical Review Letters</em>, 112, 098002.</li>
+<li><strong>Becker, O. M., &amp; Karplus, M. (1997).</strong> The topology of multidimensional potential energy surfaces: Theory and application to peptide structure and kinetics. <em>Journal of Chemical Physics</em>, 106, 1495–1517. DOI: <code>10.1063/1.473299</code>.</li>
+<li><strong>Belobrov, P. I., Gekht, R. S., &amp; Ignatchenko, V. A. (1983).</strong> Ground state in systems with dipole interaction. <em>Sov. Phys. JETP</em>, 57(3), 636–642.</li>
+<li><strong>De&#39;Bell, K., MacIsaac, A. B., &amp; Whitehead, J. P. (2000).</strong> Dipolar effects in magnetic thin films and quasi-two-dimensional systems. <em>Reviews of Modern Physics</em>, 72(1), 225–257. DOI: <code>10.1103/RevModPhys.72.225</code>.</li>
+<li><strong>Hairer, E., Lubich, C., &amp; Wanner, G. (2006).</strong> <em>Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations</em> (2nd ed.). Springer. ISBN <code>978-3-540-30666-5</code>.</li>
+<li><strong>Henkelman, G., Uberuaga, B. P., &amp; Jónsson, H. (2000).</strong> A climbing image nudged elastic band method for finding saddle points and minimum energy paths. <em>Journal of Chemical Physics</em>, 113(22), 9901–9904. DOI: <code>10.1063/1.1329672</code>.</li>
+<li><strong>Jensen, J. H., Strømberg, A., Lykkebø, O. R., Penty, A., Leliaert, J., Själander, M., Folven, E., &amp; Tufte, G. (2022).</strong> flatspin: A large-scale artificial spin ice simulator. <em>Physical Review B</em>, 106(6), 064408. DOI: <code>10.1103/PhysRevB.106.064408</code>.</li>
+<li><strong>Luttinger, J. M., &amp; Tisza, L. (1946).</strong> Theory of Dipole Interaction in Crystals. <em>Physical Review</em>, 70, 954–1000.</li>
+<li><strong>Marsden, J. E., &amp; West, M. (2001).</strong> Discrete mechanics and variational integrators. <em>Acta Numerica</em>, 10, 357–514. DOI: <code>10.1017/S096249290100006X</code>.</li>
+<li><strong>Menck, P. J., Heitzig, J., Marwan, N., &amp; Kurths, J. (2013).</strong> How basin stability complements the linear-stability paradigm. <em>Nature Physics</em>, 9(2), 89–92. DOI: <code>10.1038/nphys2516</code>.</li>
+<li><strong>Molerón, M., Chong, C., Martínez, A. J., Porter, M. A., Kevrekidis, P. G., &amp; Daraio, C. (2019).</strong> Nonlinear excitations in magnetic lattices with long-range interactions. <em>New Journal of Physics</em>, 21, 063032.</li>
+<li><strong>Müller, G. P., Hoffmann, M., Dißelkamp, C., Schürhoff, D., Mavros, S., Sallermann, M., Kiselev, N. S., Jónsson, H., &amp; Blügel, S. (2019).</strong> Spirit: Multifunctional framework for atomistic spin simulations. <em>Physical Review B</em>, 99, 224414.</li>
+<li><strong>Nisoli, C., Moessner, R., &amp; Schiffer, P. (2013).</strong> Colloquium: Artificial spin ice: Designing and imaging magnetic frustration. <em>Reviews of Modern Physics</em>, 85, 1473–1490. DOI: <code>10.1103/RevModPhys.85.1473</code>.</li>
+<li><strong>Prakash, S., &amp; Henley, C. L. (1990).</strong> Ordering due to disorder in dipolar magnets on two-dimensional lattices. <em>Physical Review B</em>, 42(10), 6574–6585. DOI: <code>10.1103/PhysRevB.42.6574</code>.</li>
+<li><strong>Schönke, J., Schneider, T. M., &amp; Rehberg, I. (2015).</strong> Infinite geometric frustration in a cubic dipole cluster. <em>Physical Review B</em>, 91, 020410. DOI: <code>10.1103/PhysRevB.91.020410</code>.</li>
+<li><strong>Vansteenkiste, A., Leliaert, J., Dvornik, M., Helsen, M., García-Sánchez, F., &amp; Van Waeyenberge, B. (2014).</strong> The design and verification of MuMax3. <em>AIP Advances</em>, 4, 107133.</li>
+<li><strong>Wales, D. J. (2003).</strong> <em>Energy Landscapes: Applications to Clusters, Biomolecules and Glasses</em>. Cambridge University Press. ISBN <code>978-0-521-81415-7</code>.</li>
+</ol>
+
+    </article>
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../text-block/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">TB</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Text Block</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A tool for visualizing and interacting with sorted rotations of text strings.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

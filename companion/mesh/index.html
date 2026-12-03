@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Constrained Mesh Enclosure Lab, Laboratories" />
+    <meta name="description" content="A deformable surface mesh flows downhill on geometric fitness functionals (area, volume, edge-length entropy, angular regularity, Laplacian smoothness) while an exact continuous collision-detection pipeline guarantees it never intrudes into an inner keep-out volume — a differentiable shrink-wrap…" />
+    <title>Constrained Mesh Enclosure Lab — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/mesh/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Constrained Mesh Enclosure Lab — Mathematical Explorations" />
+    <meta property="og:description" content="A deformable surface mesh flows downhill on geometric fitness functionals (area, volume, edge-length entropy, angular regularity, Laplacian smoothness) while an exact continuous collision-detection pipeline guarantees it never intrudes into an inner keep-out volume — a differentiable shrink-wrap…" />
+    <meta property="og:url" content="https://math.cognotik.com/companion/mesh/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Constrained Mesh Enclosure Lab — Mathematical Explorations" />
+    <meta name="twitter:description" content="A deformable surface mesh flows downhill on geometric fitness functionals (area, volume, edge-length entropy, angular regularity, Laplacian smoothness) while an exact continuous collision-detection pipeline guarantees it never intrudes into an inner keep-out volume — a differentiable shrink-wrap…" />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Constrained Mesh Enclosure Lab","description":"A deformable surface mesh flows downhill on geometric fitness functionals (area, volume, edge-length entropy, angular regularity, Laplacian smoothness) while an exact continuous collision-detection pipeline guarantees it never intrudes into an inner keep-out volume — a differentiable shrink-wrap…","url":"https://math.cognotik.com/companion/mesh/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/mesh/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Constrained Mesh Enclosure Lab","item":"https://math.cognotik.com/companion/mesh/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Constrained Mesh Enclosure Lab</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="mesh">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">ME</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Constrained Mesh Enclosure Lab</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../physics/mesh/index.html" aria-label="Open the Constrained Mesh Enclosure Lab">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">Featured</span><a class="modal-source" href="https://github.com/Simiacryptus/mesh" target="_blank" rel="noopener">Simiacryptus/mesh @ 118bfa5 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/mesh/index.html" data-share-title="Constrained Mesh Enclosure Lab" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmesh%2Findex.html&amp;text=Constrained%20Mesh%20Enclosure%20Lab%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Constrained Mesh Enclosure Lab on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Constrained%20Mesh%20Enclosure%20Lab%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmesh%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Constrained Mesh Enclosure Lab on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmesh%2Findex.html&amp;title=Constrained%20Mesh%20Enclosure%20Lab%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Constrained Mesh Enclosure Lab on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmesh%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Constrained Mesh Enclosure Lab on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Constrained%20Mesh%20Enclosure%20Lab%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fmesh%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Constrained Mesh Enclosure Lab on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">A deformable surface mesh flows downhill on geometric fitness functionals (area, volume, edge-length entropy, angular regularity, Laplacian smoothness) while an exact continuous collision-detection pipeline guarantees it never intrudes into an inner keep-out volume — a differentiable shrink-wrap where every gradient step is clipped at the moment of contact.</div>
+      <h1>Constrained Mesh Enclosure Lab</h1>
+<blockquote>
+<p>Watch a surface shrink-wrap itself around a shape it is never allowed to touch.</p>
+</blockquote>
+<p>A familiar physical intuition—wrapping a taut skin around an object—as a live optimization
+problem you can watch unfold in your browser. A deformable triangulated
+mesh flows &quot;downhill&quot; on an energy landscape (it wants to minimize its
+surface area, match a target volume, keep its triangles well-shaped, and so
+on), while a hard collision-detection wall guarantees it never intrudes into
+an inner &quot;keep-out&quot; shape. The result is a small, tangible instrument for
+studying how surfaces settle, and—more subtly—how the <em>choice of optimizer</em>
+quietly decides which of many equally-good answers you end up with.</p>
+<p>This document is a tour for the curious reader, not a developer&#39;s manual. If
+you want the formulas, the derivations, or the file layout, those live in
+the companion documents (<code>idea.md</code>, <code>math_outline.md</code>,
+<code>novelty_utility.md</code>, and <code>use_cases.md</code>).</p>
+<hr>
+<h2>1. The Idea in Plain Terms</h2>
+<p>Imagine a fixed inner object—call it the <em>keep-out volume</em>, <code>K</code>. Now imagine
+a stretchy, closed surface draped loosely around it. We give that surface a
+set of <em>preferences</em>: maybe it wants to be as small as possible (a tight
+shrink-wrap), maybe it wants to enclose a specific amount of space, maybe it
+wants its facets to be uniform and its triangles to be pretty. These
+preferences are encoded as an <strong>energy</strong>, and the surface continually nudges
+itself to lower that energy.</p>
+<p>The twist is that the surface is under a <strong>hard rule</strong>, not a gentle
+suggestion: it may <em>never</em> penetrate the inner object, and (approximately)
+it may never pass through itself. Rather than adding a &quot;penalty&quot; that merely
+discourages intrusion, the lab uses <em>continuous collision detection</em>
+(CCD)—the same family of techniques used to keep cloth and rigid bodies from
+tunneling through each other in physics simulations—to catch the exact
+moment any part of the surface <em>would</em> cross the boundary, and clips the
+motion right there. It is a wall, not a spring.</p>
+<p>So the surface behaves like a shrink-wrap that flows freely in open space
+but <em>slides</em> along the forbidden geometry when it bumps into it, creeping
+around obstacles rather than stalling against them.</p>
+<h2>2. Why This Is Interesting</h2>
+<p>Here is the part that turns a graphics demo into a small research
+instrument. Several of the surface&#39;s &quot;preferences&quot;—edge-length uniformity in
+particular—have a curious property: <strong>many different surfaces satisfy them
+equally well.</strong> When every edge contributes the same amount to the
+length distribution, the relevant energy term saturates; a whole <em>family</em> of
+tessellations ties for first place. There is no single winner.</p>
+<p>So what actually breaks the tie? It turns out that the <strong>optimizer</strong>
+does—the numerical method used to walk downhill. Give the lab the identical
+starting mesh and the identical energy, then switch from Adam to L-BFGS to
+QQN, and you will watch it converge on <em>visibly different</em> final surfaces
+that nonetheless score identically. I find this &quot;fingerprinting&quot; effect
+genuinely fun to watch: the optimizer&#39;s personality is written into the
+geometry it leaves behind.</p>
+<p>That phenomenon is the heart of the lab. It is a clean, reproducible way to
+<em>see</em> something usually invisible—that the path an optimizer takes, and the
+way it negotiates the sharp corners of a constrained feasible region
+(where several collisions happen at once), materially shapes the outcome.
+This &quot;optimizer fingerprinting&quot; effect is not unique to the mesh; it recurs
+throughout the sibling <em>geometric attractor</em> experiments — the <strong>Geometric
+Entropy Lab</strong>, the <strong>Dihedral Attractors</strong> lab, and the <strong>No-Three-in-Line
+Lab</strong> all exhibit the same phenomenon in different guises. Wherever an energy
+has a large family of tied optima, the numerical method quietly becomes the
+selector. The mesh lab is simply the place where the tie-breaking is easiest
+to <em>watch</em> in three dimensions.</p>
+<p>A second, quieter reason it is interesting: because the non-penetration rule
+is exact rather than a tunable penalty, you can adjust the surface&#39;s
+preferences <em>freely</em> without also having to balance them against a barrier
+penalty stiffness. The soft goals and the hard constraints stay cleanly separated,
+which makes the lab a good bench for isolating optimizer behavior from the
+usual penalty-tuning artifacts.
+The three optimizers on offer — Adam, L-BFGS, and QQN — are the same trio
+that appears across these experiments. QQN in particular (the
+Quadratic-Quasi-Newton method) is documented at length in its own writeup;
+its defining trait is a curved search path that begins tangent to the safe
+gradient direction before bending toward the bolder quasi-Newton stride,
+which gives it a characteristic personality when it meets the sharp corners
+of a constrained region.</p>
+<h2>3. A Little Background</h2>
+<p>None of the individual ingredients here are new, and I want to be honest
+about that. Continuous collision detection comes from cloth and rigid-body
+simulation. The surface energies (area, volume, Laplacian smoothing,
+triangle-quality terms) are textbook geometry processing. Trust-region
+descent—taking cautious steps where the landscape is stiff and bold strides
+where it is calm—is classical numerical optimization. Even the entropy-based
+&quot;many optima tie&quot; flavor is borrowed from a sibling <strong>Geometric Entropy
+Lab</strong>.</p>
+<p>What is new is the <em>combination</em>: using an exact collision wall to constrain
+an <strong>optimizer</strong> (not a physics simulation), and then treating the
+optimizer&#39;s identity as the mechanism that selects among tied solutions.
+One specific, defensible detail matters here—when a step gets truncated or
+projected by a collision, the stateful optimizers (L-BFGS, QQN) have their
+accumulated &quot;memory&quot; of the landscape&#39;s curvature <strong>reset</strong> for the affected
+vertices, because curvature estimates measured across a discontinuous
+correction are simply garbage. That reset discipline is the same lesson,
+transported into a collision setting, that shows up elsewhere in this
+collection of experiments.</p>
+<h2>4. Using the Lab</h2>
+<p>The lab is a single web page. You press <strong>Run</strong> and watch, or <strong>Step</strong>
+through one iteration at a time, or <strong>Reset</strong> to rebuild the initial shapes.
+The controls let you conduct your own little experiments:</p>
+<ul>
+<li><strong>Optimizer</strong> — switch between Adam, L-BFGS, and QQN. This is the dial to
+turn if you want to see the fingerprinting effect for yourself.</li>
+<li><strong>Energy weights</strong> — a set of sliders (the &quot;λ&quot; values) that set how much
+the surface cares about area, volume, fidelity to landmark points,
+edge-length uniformity, triangle quality, and smoothness. There is also a
+<strong>Target Volume</strong> to aim for when the volume preference is active.</li>
+<li><strong>δ_safe</strong> — how much clearance to keep from the inner keep-out shape.</li>
+<li><strong>Self-collision</strong> — toggle an approximate check that keeps the surface
+from passing through itself.</li>
+<li><strong>Reset optimizer on truncation</strong> — the curvature-reset discipline
+described above (recommended on).</li>
+<li><strong>Retriangulate</strong> — a conservative pass that improves the mesh&#39;s
+connectivity, applied only well away from the forbidden geometry.</li>
+</ul>
+<p>In the viewport you can <strong>drag</strong> to orbit around the scene and use the
+<strong>mouse wheel</strong> to zoom in and out for a closer look at how the surface
+meets the constraint.</p>
+<p>A panel of live <strong>metrics</strong> reports what the surface is doing moment to
+moment: its surface area, enclosed volume, how uniform its edges have
+become, its triangle-quality and smoothness energies, the smallest gap to
+the keep-out shape (which should never drop below your clearance setting),
+how many active contacts are in play, and how many steps have been taken or
+rejected.</p>
+<h2>5. Who Might Find This Useful</h2>
+<ul>
+<li><strong>The curious and the visual learners.</strong> If you have ever wanted to <em>see</em>
+the difference between a &quot;hard wall&quot; constraint and a &quot;soft penalty,&quot; or
+to understand why an optimizer that remembers curvature can get confused
+when it slams into a boundary, this lab makes those abstractions concrete
+and three-dimensional.</li>
+<li><strong>Educators.</strong> It is a compact teaching vehicle for several ideas at once:
+projection versus penalty constraint handling, why stateful optimizers
+need resets across discontinuities, how continuous collision detection
+prevents tunneling, and the intuition behind degenerate optima and
+optimizer fingerprinting—all with a tangible artifact on screen.</li>
+<li><strong>Researchers and practitioners in optimization and geometry.</strong> As a
+controlled instrument, it isolates constrained-descent dynamics from
+penalty-tuning noise, and it surfaces (deliberately) the stiff
+multi-contact situations where naive descent plus naive collision response
+tend to fail.</li>
+</ul>
+<p>A candid caveat, in the interest of setting expectations: this is a research
+and teaching instrument, not a production geometry tool. Dedicated
+shrink-wrap and remeshing pipelines will produce cleaner results faster for
+real-world models, and the hand-rolled collision code is tuned for
+tractability on modest meshes rather than raw scale. What it offers instead
+is <em>clarity</em>—a place to watch constrained optimization think out loud.</p>
+<h2>6. Where to Go Next</h2>
+<p>If this piqued your interest, the companion documents go deeper: <code>idea.md</code>
+lays out the full concept, <code>math_outline.md</code> collects the formulas and the
+open analysis questions, and <code>novelty_utility.md</code> and <code>use_cases.md</code> place
+the lab in context and sketch the scenarios—uniform tessellations, faceted
+panels, volume-matched enclosures, minimal-area wraps—where each combination
+of preferences becomes interesting.</p>
+<p>I&#39;m looking forward to seeing what people notice when they start switching
+optimizers and watching the surfaces diverge. Enjoy!</p>
+<h2>License</h2>
+<p>Part of the experiments collection. See the repository root for license
+details.</p>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

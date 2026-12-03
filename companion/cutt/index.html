@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Coupled Uncertain Theory Trees, Laboratories" />
+    <meta name="description" content="A new approach to decision tree learning that incorporates uncertainty and coupling between features." />
+    <title>Coupled Uncertain Theory Trees — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/cutt/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Coupled Uncertain Theory Trees — Mathematical Explorations" />
+    <meta property="og:description" content="A new approach to decision tree learning that incorporates uncertainty and coupling between features." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/cutt/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Coupled Uncertain Theory Trees — Mathematical Explorations" />
+    <meta name="twitter:description" content="A new approach to decision tree learning that incorporates uncertainty and coupling between features." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Coupled Uncertain Theory Trees","description":"A new approach to decision tree learning that incorporates uncertainty and coupling between features.","url":"https://math.cognotik.com/companion/cutt/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/cutt/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Coupled Uncertain Theory Trees","item":"https://math.cognotik.com/companion/cutt/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Coupled Uncertain Theory Trees</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="cutt">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">·</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Coupled Uncertain Theory Trees</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/cutt/index.html" aria-label="Open Coupled Uncertain Theory Trees">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><a class="modal-source" href="https://github.com/Simiacryptus/cutt" target="_blank" rel="noopener">Simiacryptus/cutt @ f70a3f9 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/cutt/index.html" data-share-title="Coupled Uncertain Theory Trees" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcutt%2Findex.html&amp;text=Coupled%20Uncertain%20Theory%20Trees%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Coupled Uncertain Theory Trees on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Coupled%20Uncertain%20Theory%20Trees%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcutt%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Coupled Uncertain Theory Trees on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcutt%2Findex.html&amp;title=Coupled%20Uncertain%20Theory%20Trees%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Coupled Uncertain Theory Trees on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcutt%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Coupled Uncertain Theory Trees on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Coupled%20Uncertain%20Theory%20Trees%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fcutt%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Coupled Uncertain Theory Trees on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">A new approach to decision tree learning that incorporates uncertainty and coupling between features.</div>
+      <h1>Coupled Uncertain Theory Trees</h1>
+<p><em>An interactive demonstrator for learning from observations you are not sure about, and for being honest about what the data can and cannot tell you.</em></p>
+<hr>
+<h2>The problem in one paragraph</h2>
+<p>Most learning methods assume every measurement is a precise point and every label is certain. Real data rarely looks like that. A sensor reading has an error bar. A survey answer is &quot;somewhere between 30 and 40&quot;. A lab value is missing, or only known to be &quot;below the detection limit&quot;. An expert labels a case as &quot;either A or B&quot;. The usual fix is to tidy the data first: take the midpoint, fill in an average, pick one label. Then the method learns from the tidied version as if it were the truth. That hides the uncertainty, and the model can end up sounding more confident than the evidence allows.</p>
+<p>This project tries something different. It treats uncertainty as part of the data, and it uses what it learns to say more about the original observations.</p>
+<h2>The core idea</h2>
+<p><strong>Each observation is a region, not a point.</strong> If a value is known to lie between 0.3 and 0.5, the observation is that whole interval. With two features, it is a rectangle, or <em>box</em>. An exact measurement is a box of zero width. A missing value is a box that covers the whole range. One representation covers all of these cases.</p>
+<p><strong>Each label is a set of possibilities.</strong> &quot;Class A&quot; is a set with one member. &quot;A or B&quot; is a set with two. &quot;Unknown&quot; is the set of all classes.</p>
+<p><strong>A decision tree cuts space into regions.</strong> It asks simple questions such as &quot;is x below 0.5?&quot;. When a tree cuts through an uncertain box, the box is split into <strong>fragments</strong>, one per region it overlaps. The method then asks: <em>given the labels and everything else we have seen, how likely is it that this observation was really in each fragment?</em></p>
+<p>That question has a useful consequence. Learning runs in both directions:</p>
+<ul>
+<li><strong>Forward:</strong> uncertain observations help shape the tree.</li>
+<li><strong>Backward:</strong> the tree, combined with the labels, constrains where each uncertain observation could have been. Sometimes that rules out parts of a box entirely. The observation becomes more precise as a result of what was learned from the others.</li>
+</ul>
+<h2>Hard knowledge and soft preferences</h2>
+<p>The method keeps two kinds of knowledge strictly separate. We call this the <strong>firewall</strong>.</p>
+<ul>
+<li><strong>Hard knowledge</strong> comes from clear evidence. If a region of space contains many well-measured observations and none of them belongs to class B, then a class-B observation probably did not come from there. That part of its box can be removed. This step is careful and statistical. It only shrinks boxes, and it never removes everything.</li>
+<li><strong>Soft preferences</strong> are the model&#39;s best guesses. The model might lean toward &quot;this point was probably on the left&quot;. That is a preference, not a measurement, and it is never allowed to harden into a fact.</li>
+</ul>
+<p>The reason is simple. A model that is 99% sure where a point was has not measured that point. If its own guesses were fed back in as facts, it could talk itself into false certainty. Several safeguards exist specifically to stop this kind of self-reinforcement.</p>
+<h2>More than one good explanation</h2>
+<p>Most methods return one answer. This one also asks: <strong>what else could be true?</strong></p>
+<p>After finding its preferred explanation, it searches for alternatives that fit the data almost as well but differ as much as possible. Then it reports:</p>
+<ul>
+<li>facts that hold under <strong>every</strong> good explanation, which are robust;</li>
+<li>facts that <strong>depend</strong> on which explanation you pick;</li>
+<li>facts the data simply <strong>does not speak to</strong>.</li>
+</ul>
+<p>The most striking case is when several explanations make the <strong>same predictions</strong> but disagree about <strong>where the observations actually were</strong>. Prediction accuracy alone cannot tell these explanations apart. We call this a <em>latent Rashomon set</em>, after the film in which witnesses give equally plausible but conflicting accounts of the same event.</p>
+<p>The project&#39;s guiding principle is: <strong>not knowing is a valid answer.</strong> A method that confidently picks an arbitrary answer to a question the data cannot settle has failed, however accurate it looks.</p>
+<h2>Brief background</h2>
+<p>Decision trees are among the most interpretable tools in machine learning. Researchers have studied trees for uncertain data before, and the individual building blocks have established names: constraint propagation, EM-style estimation, Rashomon sets of near-optimal models. What is new here is the combination:</p>
+<ul>
+<li>each observation&#39;s fragmentation is kept as a persistent object;</li>
+<li>that object is solved together with the tree;</li>
+<li>hard and soft inference are separated firmly;</li>
+<li>the whole set of near-equally-good explanations is treated as a main result, not a side note.</li>
+</ul>
+<p>The full specification is in <code>idea.md</code>, and the demonstrator&#39;s design is in <code>plan.md</code>.</p>
+<h2>The demonstrator</h2>
+<p>The demonstrator is an interactive 3D view in a web browser. Its layout is meant to make the firewall visible.</p>
+<ul>
+<li><strong>On the floor</strong> is hard knowledge: the observation boxes, the regions of the tree, and the parts of boxes that evidence has ruled out.</li>
+<li><strong>Above the floor</strong> are soft beliefs. Column height shows how much belief the model places in each fragment. A flat &quot;lid&quot; shows what you would believe with no learning at all, so departures from it stand out.</li>
+</ul>
+<h3>The screen</h3>
+<ul>
+<li><strong>Left panel: choose and run.</strong> Pick a scenario, adjust how noisy the data is, and choose a caution level: <em>strict</em>, <em>balanced</em>, or <em>exploratory</em>. Then step through the pipeline one stage at a time, or press <strong>Run all</strong>:<ol>
+<li><strong>Compile.</strong> Cut each box into fragments.</li>
+<li><strong>Rebuild tree.</strong> In scenarios where the tree is learned, relearn it from the tightened boxes.</li>
+<li><strong>Support.</strong> Shrink boxes using hard evidence. You can replay this sweep by sweep and watch the faces move inward.</li>
+<li><strong>Solve.</strong> Distribute belief across the remaining fragments.</li>
+<li><strong>Challenge.</strong> Search for alternative explanations.</li>
+<li><strong>Bounds.</strong> Measure how much each belief could vary, then label each fact as robust, theory-dependent, or underdetermined.</li>
+</ol>
+</li>
+<li><strong>Centre: the 3D scene.</strong> Rotate and zoom. Switch views between data, partition, contraction, mass, theories, envelopes, and status. Click any observation to inspect it.</li>
+<li><strong>Right panel: what happened.</strong> This panel has a plain-language narrative and automatic pass/fail checks for each scenario&#39;s claims. It shows scores compared with a &quot;no learning&quot; floor and a &quot;best possible&quot; ceiling. It also has a prediction map for each explanation and charts of how fit trades off against diversity.</li>
+</ul>
+<h3>Things to try</h3>
+<ul>
+<li><strong>Reveal truth.</strong> Show where the points really were. This is for checking only, and the algorithm never sees it.</li>
+<li><strong>Width sweep.</strong> Run the whole pipeline at increasing noise levels. You can watch the problem move from <em>solvable</em>, to <em>ambiguous</em>, to <em>genuinely unknowable</em>, and check that the method&#39;s confidence falls with it.</li>
+<li><strong>Safeguards.</strong> Switch off a protection on purpose and watch the model become confidently wrong. A warning banner shows while a safeguard is off.</li>
+<li><strong>Export run.</strong> Save everything for later.</li>
+</ul>
+<h3>Scenarios</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Exact data</td>
+<td>With perfect data, the method reduces to an ordinary decision tree.</td>
+</tr>
+<tr>
+<td>Uncertain XOR</td>
+<td>Noisy points are pulled back toward the right quadrant.</td>
+</tr>
+<tr>
+<td>Redundant features</td>
+<td>Two features explain the labels equally well, so two theories emerge.</td>
+</tr>
+<tr>
+<td>Unidentifiable modes</td>
+<td>The method refuses to guess when nothing in the data can decide.</td>
+</tr>
+<tr>
+<td>Self-reinforcement</td>
+<td>What goes wrong when safeguards are removed.</td>
+</tr>
+<tr>
+<td>Circle</td>
+<td>Curved boundaries and how quickly the number of fragments grows.</td>
+</tr>
+<tr>
+<td>3D parity</td>
+<td>The same ideas in three dimensions.</td>
+</tr>
+<tr>
+<td>Mixed types</td>
+<td>Exact, noisy, censored, and missing values handled together.</td>
+</tr>
+<tr>
+<td>Learned XOR</td>
+<td>The tree is learned from the data instead of drawn by hand.</td>
+</tr>
+</tbody></table>
+<h2>Why it is interesting</h2>
+<ul>
+<li><strong>Data gets better, not just models.</strong> The output includes tightened, more precise observations, each with a record of why every removed part was removed.</li>
+<li><strong>Honest uncertainty.</strong> Every inferred fact is labelled by how it is known: observed, ruled out by evidence, robust across theories, dependent on a theory, or unsupported by the data.</li>
+<li><strong>Explanations, plural.</strong> Seeing several equally good accounts of the same data is often more informative than one confident account.</li>
+<li><strong>Guidance on what to measure next.</strong> When two explanations stay tied, the method can point to which uncertain value, if measured more precisely, would separate them.</li>
+</ul>
+<h2>Who might find it useful</h2>
+<ul>
+<li><strong>Scientists and engineers</strong> with imprecise instruments, censored readings, or missing values, who want to know what their data really supports.</li>
+<li><strong>Clinicians and analysts</strong> working with ranges, detection limits, or uncertain diagnoses, where false certainty is costly.</li>
+<li><strong>Anyone labelling data</strong> with ambiguous or disputed labels.</li>
+<li><strong>Researchers in interpretable or trustworthy AI</strong> interested in model multiplicity and calibrated uncertainty.</li>
+<li><strong>Teachers and students</strong> who want to see why &quot;the model is 95% accurate&quot; is not the same as &quot;the model knows&quot;.</li>
+</ul>
+<h2>Current state</h2>
+<p>This is a research prototype. It works on small synthetic problems with known answers, so every claim can be checked against the truth. Several parts of the full specification are not built yet. These include a worst-case way of choosing tree splits, growing an existing tree locally instead of rebuilding it, and combining several candidate trees. Work on real datasets is planned.</p>
+<h2>Trying it</h2>
+<p>Someone comfortable with a terminal can start a simple local web server in this folder with <code>python3 -m http.server 8000</code>. Then open <code>http://localhost:8000/index.html</code> in a browser. Opening the file directly from disk will not work. An internet connection is needed to load the 3D graphics library.</p>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

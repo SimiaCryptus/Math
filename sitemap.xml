@@ -2,49 +2,73 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://math.cognotik.com/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/3inline/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/camera-tool/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/cutt/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/dihedral/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/fddp/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/fractal_learning/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/fractal-mosaic/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/gravitic-portals/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/knot-ribbons/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/magnet-lattice/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/no3sieve/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -55,50 +79,74 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://math.cognotik.com/experiments/number-circuits/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://math.cognotik.com/experiments/opt_skeleton/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/password-entropy/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/pastaponics/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/experiments/point-cad/demo/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <loc>https://math.cognotik.com/experiments/quadratic_volumes/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/experiments/point-cad/theme-designer/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <loc>https://math.cognotik.com/experiments/slingshot-field/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/text-block/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/text-block/src/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/basic/collatz.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/basic/fourier.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/basic/mandelbrot.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/experiments/basic/primes.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -116,19 +164,19 @@
   </url>
   <url>
     <loc>https://math.cognotik.com/ca/layered_ca/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/ca/markov-analysis/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/ca/pid-ca/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -145,230 +193,356 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://math.cognotik.com/ca/pid-ca/results/agenda/report.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://math.cognotik.com/companion/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/bidirectional-markov-text-analyzer/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/3inline/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/chromatic-oklab-vs-naive-hsl/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/camera-tool/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/collatz-conjecture/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/chaos-garden/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/constrained-mesh-enclosure-lab/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/chaos-garden/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/fourier-series/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/cutt/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/dihedral-attractors/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/experiments-basic/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/fractal-learning/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/fractal-mosaic/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/fractal-mosaic/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/geometric-entropy/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/geometric-entropy/video.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/gravitic-portals/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/gravity/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/gravity/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/irrational-lattice/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/irrational-lattice/video.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/layered-cellular-automata/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/layered-ca/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/layered-cellular-automata/video.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/layered-ca/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/mandelbrot-set/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/magnet-lattice/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/nam-numbers-as-machines-2/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/magnet-lattice/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/nam-numbers-as-machines/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/markov-analysis/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/no-three-in-line-a-visual-theory-explorer/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/mesh/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/no-three-in-line-explorer/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/nam-calculator/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/optimization-mechanics-visualizer/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/nam/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/pentagonal-lattice-geometry/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/no3sieve/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/pentagonal-lattice-geometry/video.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/number-circuits/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/pi-rcc-the-simplest-increment-x-sin-x/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/opt-skeleton/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/pid-regulated-cellular-automaton/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/optimization-mechanics/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/pid-regulated-cellular-automaton/video.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/password-entropy/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/prime-number-sieve/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/pastaponics/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/quadratic-quasi-newton/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/pastaponics/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/rcc-rational-certificate-complexity/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/pentagon-lattice-geometry/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/relativistic-2-body-gravity/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/pentagon-lattice-geometry/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/relativistic-2-body-gravity/video.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/pi-rcc/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/space-color-symmetry/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/pid-ca/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/space-color-symmetry/video.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/pid-ca/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/primegen/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/qqn-jax/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/qqn-visuals/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/qqn/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/quadratic_volumes/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/rcc/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/slingshot-field/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/spacelike-knots/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/spacelike-knots/video.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/static-secrets/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/the-extension-ladder-one-way-to-watch-number-systems-grow/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/symmetry-simple/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/the-prime-sieve-as-a-stack-of-orthogonal-periodic-fields/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/symmetry-simple/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/companion/which-direction-where-on-the-curve/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://math.cognotik.com/companion/tel/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/experiments/point-cad/demo/theme.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <loc>https://math.cognotik.com/companion/text-block/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/companion/text-block/video.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/cutt/tests.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/magnet-lattice/results/agenda/report.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/quadratic_volumes/tests.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/slingshot-field/css/theme_design.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/experiments/slingshot-field/results/research-agenda/report.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -386,25 +560,25 @@
   </url>
   <url>
     <loc>https://math.cognotik.com/numbers/nam-calculator/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/numbers/NAM/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/numbers/PI_RCC/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/numbers/primegen/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -434,13 +608,13 @@
   </url>
   <url>
     <loc>https://math.cognotik.com/numbers/RCC/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/numbers/TEL/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -452,19 +626,19 @@
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/optimization-mechanics/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN-Visuals/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -476,67 +650,67 @@
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/adam/README.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/adam/results/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/lbfgs/README.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/lbfgs/results/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/README.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/reference_entropy/README.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/reference/README.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/reference/results/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/reports/results/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/results/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/optimization/QQN/qqn-jax/spline_demo.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -566,49 +740,55 @@
   </url>
   <url>
     <loc>https://math.cognotik.com/physics/chaos-garden/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/physics/geometric-entropy/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/physics/gravity/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/physics/mesh/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/physics/spacelike-knots/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/physics/symmetry_simple/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/quadratics/irrational_lattice/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://math.cognotik.com/quadratics/irrational_lattice/results/research-agenda/report.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://math.cognotik.com/quadratics/pentagon/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -619,8 +799,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://math.cognotik.com/quadratics/pentagon/results/research-agenda/report.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://math.cognotik.com/tools/static-secrets/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

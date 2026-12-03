@@ -15,8 +15,8 @@ headless data-collection pipeline from `docs/cli-plan.md`.
    - Clear statement of the central scientific or mathematical question that
      makes this lab paper-worthy.
    - 2–4 realistic target publication venues matched to the experiment's nature
-     (e.g., domain journals, *Physical Review E*, *Chaos*, *Complex Systems*,
-     *Experimental Mathematics*, *Bridges*, *JOSS*, *ACM TOMS*, or specific
+     (e.g., domain journals, _Physical Review E_, _Chaos_, _Complex Systems_,
+     _Experimental Mathematics_, _Bridges_, _JOSS_, _ACM TOMS_, or specific
      arXiv subject classes), noting what each venue expects (proofs vs.
      empirical scaling vs. software rigor).
 

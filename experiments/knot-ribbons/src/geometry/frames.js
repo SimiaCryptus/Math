@@ -3,12 +3,20 @@ export const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 export const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 export const scale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
 export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-export const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+export const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
 export const norm = (a) => Math.hypot(a[0], a[1], a[2]);
-export const normalize = (a) => { const l = norm(a) || 1; return scale(a, 1 / l); };
+export const normalize = (a) => {
+  const l = norm(a) || 1;
+  return scale(a, 1 / l);
+};
 
 export function rotateAbout(v, k, ang) {
-  const c = Math.cos(ang), s = Math.sin(ang);
+  const c = Math.cos(ang),
+    s = Math.sin(ang);
   return add(add(scale(v, c), scale(cross(k, v), s)), scale(k, dot(k, v) * (1 - c)));
 }
 
@@ -25,7 +33,10 @@ export function coreCurve(N, R) {
 export function bishopFrames(P) {
   const N = P.length;
   const T = P.map((_, k) => normalize(sub(P[(k + 1) % N], P[(k - 1 + N) % N])));
-  const c = scale(P.reduce((a, b) => add(a, b), [0, 0, 0]), 1 / N);
+  const c = scale(
+    P.reduce((a, b) => add(a, b), [0, 0, 0]),
+    1 / N
+  );
   let r = sub(P[0], c);
   r = sub(r, scale(T[0], dot(r, T[0])));
   if (norm(r) < 1e-9) r = Math.abs(T[0][2]) < 0.9 ? cross(T[0], [0, 0, 1]) : cross(T[0], [1, 0, 0]);

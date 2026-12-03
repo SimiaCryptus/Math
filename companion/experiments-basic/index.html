@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Basic Math Experiments, Laboratories, fractals, primes, fourier, collatz, canvas, interactive, visualization" />
+    <meta name="description" content="A set of interactive browser experiments: the Mandelbrot set, the Sieve of Eratosthenes, Fourier series epicycles, and the Collatz conjecture." />
+    <title>Basic Math Experiments — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/experiments-basic/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Basic Math Experiments — Mathematical Explorations" />
+    <meta property="og:description" content="A set of interactive browser experiments: the Mandelbrot set, the Sieve of Eratosthenes, Fourier series epicycles, and the Collatz conjecture." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/experiments-basic/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Basic Math Experiments — Mathematical Explorations" />
+    <meta name="twitter:description" content="A set of interactive browser experiments: the Mandelbrot set, the Sieve of Eratosthenes, Fourier series epicycles, and the Collatz conjecture." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Basic Math Experiments","description":"A set of interactive browser experiments: the Mandelbrot set, the Sieve of Eratosthenes, Fourier series epicycles, and the Collatz conjecture.","url":"https://math.cognotik.com/companion/experiments-basic/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/experiments-basic/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Basic Math Experiments","item":"https://math.cognotik.com/companion/experiments-basic/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Basic Math Experiments</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="experiments-basic">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">·</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Basic Math Experiments</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/basic/mandelbrot.html" aria-label="Open Basic Math Experiments">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><span class="entry-badge">fractals</span><span class="entry-badge">primes</span><span class="entry-badge">fourier</span><span class="entry-badge">collatz</span><span class="entry-badge">canvas</span><span class="entry-badge">interactive</span><span class="entry-badge">visualization</span><a class="modal-source" href="https://github.com/Simiacryptus/basic" target="_blank" rel="noopener">Simiacryptus/basic @ b62a832 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/experiments-basic/index.html" data-share-title="Basic Math Experiments" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fexperiments-basic%2Findex.html&amp;text=Basic%20Math%20Experiments%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Basic Math Experiments on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Basic%20Math%20Experiments%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fexperiments-basic%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Basic Math Experiments on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fexperiments-basic%2Findex.html&amp;title=Basic%20Math%20Experiments%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Basic Math Experiments on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fexperiments-basic%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Basic Math Experiments on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Basic%20Math%20Experiments%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fexperiments-basic%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Basic Math Experiments on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">A set of interactive browser experiments: the Mandelbrot set, the Sieve of Eratosthenes, Fourier series epicycles, and the Collatz conjecture.</div>
+      <h1><img src="../..//og-image.png" alt="Mathematical Explorations"></h1>
+<p>This site is AI-generated. It was written by an uncredentialed, self-taught person with no PhD or graduate degrees. I am
+not interested in proving that I understand this stuff to you or anyone. You are invited to call it slop and stop
+reading now.</p>
+<p>This site exists for the readers who want to explore new concepts — a breadcrumb trail left behind as I explore, with
+faith that the future will exist for someone to benefit from it. Every project is open source and can be cloned, forked,
+and changed in any way under the <a href="../..//LICENSE">Apache 2.0 License</a>. Your favorite agent would be happy to discuss this math
+and make edits for you. Comments, questions, and discussions are welcome in the
+<a href="https://github.com/SimiaCryptus/Fun_With_Math/issues" target="_blank" rel="noopener">issue trackers on GitHub</a>.</p>
+<p>🔗 <strong>Live site:</strong> <a href="https://math.cognotik.com/" target="_blank" rel="noopener">math.cognotik.com</a></p>
+<hr>
+<h2>✨ What Is This?</h2>
+<p>A collection of interactive mathematical experiments and essays running live in your browser with no installation
+required — warm-ups alongside explorations that chase strange questions with code and math, whether they lead somewhere
+new or nowhere useful.</p>
+<p>Three ideas recur across nearly everything here, and noticing them turns a grab-bag of demos into a single
+conversation:</p>
+<ol>
+<li><strong>Geometry as computation.</strong> Numbers, knots, lattices, and tilings are treated as <em>processes</em> — things that run,
+diffuse, optimize, or unfold — rather than static objects.</li>
+<li><strong>Optimization as a lens.</strong> Many labs share the same three optimizers (Adam, L-BFGS, and the homegrown <strong>QQN</strong>).
+Watching <em>how</em> a problem is solved often reveals as much as the answer itself.</li>
+<li><strong>Honesty about limits.</strong> Several pieces are built around what <em>cannot</em> be decided, computed, or distinguished —
+and treat that boundary as the interesting part, not an embarrassment.</li>
+</ol>
+<p>If you read nothing else, read that list again on your way out. It&#39;s the through-line.</p>
+<hr>
+<h2>🚀 Getting Started</h2>
+<p>Open <code>index.html</code> in any modern web browser, or serve the folder with any static file server:</p>
+<pre><code class="language-bash">npx serve .
+# or
+python -m http.server
+</code></pre>
+<p>Then navigate to the URL shown in your terminal (e.g. <code>http://localhost:3000</code> for <code>serve</code>, <code>http://localhost:8000</code> for
+Python).</p>
+<p>Everything runs <strong>client-side</strong>. No build step, no server, no account. The heavier labs lean on
+<a href="https://www.tensorflow.org/js" target="_blank" rel="noopener">TensorFlow.js</a> (loaded from a CDN) for GPU-accelerated tensors and automatic
+differentiation; the rest is plain HTML, CSS, and JavaScript.</p>
+<hr>
+<h2>🗺 A Guided Tour</h2>
+<p>Read this section like a museum walk. You can wander in any order, but the rooms are arranged so each one sets up
+the next.</p>
+<h3>Room 1 — Warm-Ups: The Classics</h3>
+<p>Start where everyone starts. The <a href="#-short-demonstrations">short demonstrations</a> — the <strong>Mandelbrot Set</strong>, the
+<strong>Prime Number Sieve</strong>, <strong>Fourier Series</strong>, and the <strong>Collatz Conjecture</strong> — are the familiar faces of recreational
+mathematics. They&#39;re here to calibrate the eye: simple rules, surprising structure. Each one quietly previews a
+theme the deeper labs develop. The Mandelbrot set is iteration that never settles; Fourier series is <em>building a
+shape out of simpler motions</em>; primes and Collatz are <em>discrete processes hiding continuous-looking patterns</em>. Hold
+those thoughts.</p>
+<h3>Room 2 — When Lattices Stop Behaving</h3>
+<p>A lattice is the most orderly object in mathematics: a perfect grid, the same in every direction. Three labs ask
+what happens when you <em>break</em> that perfection in principled ways.</p>
+<ul>
+<li><p><strong><a href="../..//experiments/irrational_lattice/index.html">Irrational Lattice</a></strong> introduces a new primitive: <em>algebraic colored
+lattice fields</em>. Instead of adding random noise to a grid (structureless) or leaving it periodic (sterile), it
+deforms each point by a displacement living in a quadratic number field $\mathbb{Q}(\sqrt{D})$, then snaps back to
+the nearest lattice point. The result is <strong>deterministic, provably aperiodic, spectrally tunable</strong> disorder — and
+it&#39;s computed with pure integer arithmetic, making it embarrassingly parallel. Visually it conjures the moiré
+ghosts of Penrose tilings, <em>constrained to a square grid</em>.</p>
+</li>
+<li><p><strong><a href="../..//experiments/Pentagon_Lattice_Geometry/index.html">Pentagonal Lattice Geometry</a></strong> takes the opposite tack: a
+pentagon <em>can&#39;t</em> tile the plane (its angles don&#39;t divide 360°), so what if you let it fail upward into a
+<strong>multi-sheeted covering space</strong>? The payoff is genuinely strange: an emergent <strong>fractional dimension</strong> ($d \approx
+2.37$), and <strong>spinor-like holonomy</strong> — loop once around a vertex and you land on a different sheet; you must loop
+<em>twice</em> to come home, exactly like a spin-½ particle needing a 4π rotation. The pentagon turns out to sit at a
+unique algebraic crossroads, tied to the golden ratio&#39;s field $\mathbb{Q}(\sqrt{5})$.</p>
+</li>
+<li><p><strong><a href="../..//experiments/symmetry_simple/index.html">Space-Color Symmetry</a></strong> is the gentlest of the three and the most
+hypnotic. You draw on a small pixel canvas while symmetry operations (mirrors, rotations, toroidal wrapping) mirror
+your strokes — standard kaleidoscope fare. The twist: symmetry also <strong>rewires the diffusion graph</strong>, so color
+spreads along the symmetry axes as if the canvas were a quotient manifold. A moment-preserving renormalization keeps
+the colors from washing out to grey, so the pattern swirls forever.</p>
+</li>
+</ul>
+<p>The connecting thread: <strong>the algebraic structure you put in determines the geometry you get out.</strong> Pentagon&#39;s
+$\mathbb{Q}(\sqrt{5})$ gives fractional dimension; a rational field gives a clean integer lattice; two independent
+irrationals refuse to close at all. This is stated most explicitly in the Pentagon lab, but it&#39;s the same melody the
+Irrational Lattice plays.</p>
+<h3>Room 3 — Points That Arrange Themselves</h3>
+<p>Now we hand the steering wheel to an optimizer and watch points settle into configurations no human placed.</p>
+<ul>
+<li><p><strong><a href="../..//experiments/geometric-entropy/index.html">Geometric Entropy</a></strong> is the continuous cousin of the classical Erdős
+distinct-distance problem. Rather than <em>counting</em> distinct pairwise distances, it treats them as a probability
+distribution and <strong>maximizes the Shannon entropy</strong> of that distribution on a manifold — sphere, torus, cube,
+saddle, or any STL mesh you upload. The most &quot;distance-diverse&quot; arrangement emerges. Its most charming (and the
+README&#39;s word, &quot;useless&quot;) discovery: because the optimum is <em>degenerate</em> — many configurations achieve the same
+$H \approx \ln N$ — the <em>shape</em> you get is a <strong>fingerprint of the optimizer</strong>. Adam leaves noisy lattices, QQN
+leaves smooth symmetric curves, L-BFGS snaps to crystals. You can identify the optimizer from the picture.</p>
+</li>
+<li><p><strong><a href="../..//experiments/spacelike-knots/index.html">Spacelike Knots</a></strong> equips a 3D knot with a <strong>Minkowski metric</strong> — pick
+an axis to call &quot;time&quot; — and reclassifies every pair of points as timelike, spacelike, or lightlike. The over/under
+of a crossing becomes a <strong>causal inversion</strong>. The distance matrix becomes a causal diagram of a tiny relativistic
+spacetime. Physics-based optimization (edge springs + repulsion) keeps the knot from collapsing, and you can rotate
+it to extremize its causal structure.</p>
+</li>
+<li><p><strong><a href="../..//experiments/3inline/README.md">No-Three-in-Line</a></strong> (the <em>3inline</em> lab) tackles a hard combinatorial problem —
+place as many points as possible on an $n \times n$ grid so no three are collinear — by <strong>relaxing it into
+continuous space</strong>. Collinearity is penalized by an angle-based energy that diverges as any triple straightens out.
+Gradient descent crystallizes the points back onto the lattice, and a validation pass checks every triple exactly.
+It works in 3D too.</p>
+</li>
+</ul>
+<p>The thread here: <strong>hard discrete problems become tractable when you let them flow continuously</strong>, and <strong>the path
+matters</strong> — the optimizer&#39;s personality shows up in the answer.</p>
+<h3>Room 4 — Life on Top of Life</h3>
+<ul>
+<li><strong><a href="../..//experiments/layered_ca/index.html">Layered Cellular Automata</a></strong> stacks three classic systems into one feedback
+sandwich. <strong>Langton&#39;s ants</strong> crawl across a multi-color grid, their turn rules encoded in binary indexed by the
+color beneath them. The trail they paint becomes a <strong>substrate</strong>, and a selectively-activated <strong>Conway&#39;s Game of
+Life</strong> evolves only on cells the ants have &quot;activated&quot; — with positive zones that spawn life and negative zones that
+inhibit it. Highways, fractal boundaries, and competing colonies emerge from the interplay of three layers that
+each only know their own rules.</li>
+</ul>
+<p>This room is the collection&#39;s reminder that <strong>emergence needs no continuous mathematics at all</strong> — just simple
+discrete rules in conversation.</p>
+<h3>Room 5 — Learning a Shape</h3>
+<ul>
+<li><strong><a href="../..//experiments/fractal_learning/index.html">Fractal Learning</a></strong> runs the Mandelbrot warm-up in reverse. Given a
+target image, it <strong>fits an iterated function system</strong> (the recipe behind ferns and Sierpiński triangles) by
+gradient descent under a Chamfer distance metric. Instead of asking &quot;what does this fractal look like?&quot;, it asks
+&quot;what fractal <em>is</em> this?&quot;</li>
+</ul>
+<p>This closes the loop opened in Room 1: iteration forward (Mandelbrot) and iteration learned backward (Fractal
+Learning).</p>
+<h3>Room 6 — The Essays: Foundations</h3>
+<p>Where the labs play, the <a href="#-essays">essays</a> think. They&#39;re longer, written investigations into how computation and
+number meet.</p>
+<ul>
+<li><p><strong><a href="../..//essays/QQN/index.html">Quadratic Quasi-Newton (QQN)</a></strong> is the source of that mysterious third optimizer haunting
+half the labs. It interpolates between <strong>gradient descent</strong> (robust, slow) and <strong>L-BFGS</strong> (fast, fragile) by fitting
+a quadratic along the search direction. Having met its <em>behavior</em> in Geometric Entropy&#39;s fingerprints, here you meet
+its <em>theory</em>.</p>
+</li>
+<li><p><strong><a href="../..//essays/RCC/index.html">Rational Certificate Complexity (RCC)</a></strong> proposes a taxonomy of mathematical constants
+stratified by how <em>expensive</em> it is to certify their digits. Some numbers are cheap to pin down; others demand
+ever-growing work. It&#39;s a complexity theory for the constants themselves.</p>
+</li>
+<li><p><strong><a href="../..//essays/PI_RCC/index.html">The Simplest Increment: x + sin(x)</a></strong> is RCC made concrete and delightful: a
+cubic-convergent iteration for π, built from the derivative structure of a single analytic function. Each step
+roughly <em>triples</em> the number of correct digits.</p>
+</li>
+<li><p><strong><a href="../..//essays/NAM/index.html">Numbers as Machines (NAM)</a></strong> is the philosophical keystone. It reimagines every number as
+a <strong>deterministic, forkable virtual machine</strong> that emits an infinite digit stream on demand. A rational, π, $\sqrt
+2$ — each is a tiny program implementing one primitive: <code>step → (digit, next state)</code>.</p>
+</li>
+</ul>
+<h3>Room 7 — Numbers You Can Touch</h3>
+<ul>
+<li><p><strong><a href="../..//experiments/nam-calculator/README.md">nam — the interactive numbers-as-machines lab</a></strong> is the NAM essay made
+playable: a browser calculator (and matching REPL) over the <code>nam</code> library, compiled to WebAssembly. Here the
+collection&#39;s third theme — <strong>honesty about limits</strong> — becomes a literal contract printed on the screen:</p>
+<ul>
+<li>Comparison is <strong>tri-state</strong> (<code>Less | Greater | Indistinguishable</code>), because equality of infinite streams is
+undecidable — and the lab refuses to fake a definite answer.</li>
+<li>Forking a number reports its <strong>cost tier</strong> (O(1) for rationals and $\sqrt 2$, O(log n) for series like π and $e$).</li>
+<li>Changing base is a <strong>codec</strong>, not a new number — the same machine, re-projected.</li>
+<li>When a digit can&#39;t be <em>proven</em>, it renders as honest <code>pending (null)</code> rather than a fabricated guess.</li>
+</ul>
+</li>
+</ul>
+<p>This room and the NAM essay are the clearest statement of the whole site&#39;s ethic: a tool that <strong>never tells you a
+comfortable lie</strong>.</p>
+<h3>Room 8 — Physics, Honestly Approximate</h3>
+<ul>
+<li><strong><a href="../..//experiments/gravity/README.md">Relativistic 2-Body Gravity</a></strong> simulates two gravitating bodies with finite
+light speed (<strong>retarded interactions</strong>) and tunable relativistic corrections. Because gravity propagates at speed
+$c$, each body feels where the other <em>was</em>, not where it <em>is</em> — breaking Newton&#39;s third law for the instantaneous
+pair and producing orbital precession and chaos. It openly declares itself a tool for <em>intuition</em>, not a GR solver:
+another instance of the site&#39;s honesty about what it is and isn&#39;t.</li>
+</ul>
+<h3>Room 9 — Language as Camouflage</h3>
+<ul>
+<li><strong><a href="../..//experiments/wordsearch/README.md">Predictive Markov Wordsearch</a></strong> ends the tour with pure wit. Ordinary
+wordsearches hide words in <em>random</em> letters — and random noise makes real words pop out. This generator fills the
+grid with letters predicted by a <strong>Markov model</strong> trained on real text, so the background reads like plausible
+language fragments <strong>in all eight directions at once</strong>. The hidden words blend in not because the grid is bigger,
+but because the <em>noise itself looks like language</em>. Difficulty by camouflage. A clean little fusion of the
+Fourier-style &quot;build structure from statistics&quot; idea and the multi-directional thinking of the knot and lattice
+labs.</li>
+</ul>
+<hr>
+<h2>🧪 Featured Laboratories</h2>
+<p>Extended interactive studies, each accompanied by documentation describing the underlying mathematics, motivation, and
+methods.</p>
+<table>
+<thead>
+<tr>
+<th>Laboratory</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../..//experiments/Pentagon_Lattice_Geometry/index.html">Pentagonal Lattice Geometry</a></td>
+<td>Multi-sheeted covering construction where the pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/symmetry_simple/index.html">Space-Color Symmetry</a></td>
+<td>A pixel canvas where symmetry rewires the diffusion graph, producing kaleidoscope dynamics on a quotient-like manifold</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/geometric-entropy/index.html">Geometric Entropy</a></td>
+<td>A continuous analogue of the Erdős distinct-distance problem via Shannon entropy optimization</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/spacelike-knots/index.html">Spacelike Knots</a></td>
+<td>A knot equipped with a Minkowski metric, turning crossings into causal inversions</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/layered_ca/index.html">Layered Cellular Automata</a></td>
+<td>Langton&#39;s ants write a colored substrate gating where Conway&#39;s Life can live — three feedback layers</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/fractal_learning/index.html">Fractal Learning</a></td>
+<td>Inverse iterated-function-system fitting via gradient optimization under a Chamfer metric</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/irrational_lattice/index.html">Irrational Lattice</a></td>
+<td>Deterministic, algebraic &quot;colored noise&quot; for lattices — provably aperiodic, spectrally tunable</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/3inline/index.html">No-Three-in-Line</a></td>
+<td>Continuous relaxation of a classic combinatorial problem via angle-based collinearity penalties (2D &amp; 3D)</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/gravity/index.html">Relativistic 2-Body Gravity</a></td>
+<td>Retarded, relativistically-corrected two-body orbits exhibiting precession and chaos</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/wordsearch/index.html">Predictive Markov Wordsearch</a></td>
+<td>A PWA that hides words in Markov-generated filler that reads like language in all eight directions</td>
+</tr>
+</tbody></table>
+<h2>📝 Essays</h2>
+<p>Extended written investigations into the foundations of computational mathematics.</p>
+<table>
+<thead>
+<tr>
+<th>Essay</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../..//essays/QQN/index.html">Quadratic Quasi-Newton</a></td>
+<td>A new optimization algorithm interpolating between gradient descent and L-BFGS</td>
+</tr>
+<tr>
+<td><a href="../..//essays/RCC/index.html">Rational Certificate Complexity</a></td>
+<td>A computational taxonomy of mathematical constants, stratified by certificate cost</td>
+</tr>
+<tr>
+<td><a href="../..//essays/PI_RCC/index.html">The Simplest Increment: x + sin(x)</a></td>
+<td>A cubic-convergent iteration for π built from the derivative structure of an analytic function</td>
+</tr>
+<tr>
+<td><a href="../..//essays/NAM/index.html">Numbers as Machines</a></td>
+<td>A generator-based numerics library where every number is a deterministic, forkable virtual machine</td>
+</tr>
+</tbody></table>
+<h2>🧮 Short Demonstrations</h2>
+<p>Compact, self-contained demonstrations of classical mathematical concepts.</p>
+<table>
+<thead>
+<tr>
+<th>Demonstration</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../..//experiments/basic/mandelbrot.html">Mandelbrot Set</a></td>
+<td>Zoom and pan the iconic complex-plane fractal</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/basic/primes.html">Prime Number Sieve</a></td>
+<td>Animated Sieve of Eratosthenes</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/basic/fourier.html">Fourier Series</a></td>
+<td>Build waveforms from rotating circles</td>
+</tr>
+<tr>
+<td><a href="../..//experiments/basic/collatz.html">Collatz Conjecture</a></td>
+<td>Visualize the 3n+1 sequence</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>🧵 How It All Connects</h2>
+<p>A few threads tie the collection together. Pull any one and the rest follow:</p>
+<ul>
+<li><p><strong>The shared optimizers.</strong> Adam, L-BFGS, and <strong>QQN</strong> appear across Geometric Entropy, Spacelike Knots,
+No-Three-in-Line, and Fractal Learning. The QQN essay explains the algorithm; the labs let you <em>watch its
+personality</em> — most vividly in Geometric Entropy&#39;s &quot;optimizer fingerprinting,&quot; where the optimum is so degenerate
+that the optimizer&#39;s path becomes visible in the final shape.</p>
+</li>
+<li><p><strong>Algebraic number fields → geometry.</strong> $\mathbb{Q}(\sqrt{D})$ is the quiet engine behind the <strong>Irrational
+Lattice</strong> (colored aperiodic noise) and <strong>Pentagonal Lattice Geometry</strong> (fractional dimension from
+$\mathbb{Q}(\sqrt{5})$). The same field structure underlies the <strong>NAM</strong> machinery, where $\sqrt 2$ is an O(1)
+&quot;automaton-tier&quot; number precisely because its algebra is simple.</p>
+</li>
+<li><p><strong>Continuous relaxation of discrete problems.</strong> <strong>No-Three-in-Line</strong> (combinatorics → gradient descent),
+<strong>Geometric Entropy</strong> (Erdős distance counting → entropy maximization), and <strong>Fractal Learning</strong> (discrete IFS →
+differentiable fit) all share the move: replace a hard search over a discrete set with a smooth landscape you can
+flow downhill on.</p>
+</li>
+<li><p><strong>Honesty about the undecidable.</strong> <strong>NAM</strong> and its <strong>calculator</strong> make tri-state comparison and <code>pending (null)</code>
+first-class citizens. <strong>RCC</strong> quantifies the <em>cost</em> of certainty. <strong>Relativistic Gravity</strong> is upfront that it&#39;s
+qualitative, not exact. The collection consistently treats the limits of computation as features to expose, not
+flaws to hide.</p>
+</li>
+<li><p><strong>Iteration, forward and backward.</strong> <strong>Mandelbrot</strong> and <strong>Fractal Learning</strong> are the same idea facing opposite
+directions; <strong>x + sin(x)</strong> and <strong>NAM</strong> are iteration in the service of <em>numbers themselves</em>; the <strong>Layered CA</strong>
+is iteration as raw emergence.</p>
+</li>
+</ul>
+<p>Whether you arrived to zoom a fractal or to argue about decidability, there&#39;s a door for you — and they all open into
+the same building.</p>
+<h2>📚 Prior Art, References &amp; Novelty Appraisal</h2>
+<p>This section situates each piece against existing work and gives an honest assessment of what is genuinely new versus
+what is a fresh recombination of known ideas. Where something is <em>not</em> novel, it says so; where novelty is plausible
+but unverified, it is flagged as such rather than asserted.</p>
+<h3>Methodological lineage (the recurring moves)</h3>
+<ul>
+<li><strong>Continuous relaxation of discrete problems</strong> is old and deep: LP/SDP relaxations (Lovász ϑ, Goemans–Williamson
+MAX-CUT, 1995), the Hopfield–Tank neural TSP relaxation (1985), and &quot;soft&quot; differentiable combinatorics
+(e.g. Gumbel-softmax, Jang et al. 2016; differentiable sorting, Cuturi et al. 2019). The labs here apply this
+well-established lens to <em>recreational/geometric</em> problems rather than inventing the lens itself.</li>
+<li><strong>Optimizer comparison / &quot;fingerprinting&quot;</strong> intersects the loss-landscape visualization literature (Li et al.,
+<em>Visualizing the Loss Landscape of Neural Nets</em>, 2018) and basin-of-attraction studies. The specific framing —
+<em>reading the optimizer&#39;s identity off a degenerate optimum&#39;s geometry</em> — is an unusual and, as far as I can tell,
+underexplored presentation, even if the underlying phenomenon (path-dependence under degeneracy) is well known.</li>
+</ul>
+<h3>Room-by-room appraisal</h3>
+<ul>
+<li><strong>Mandelbrot / Primes / Fourier / Collatz.</strong> Purely pedagogical reimplementations of classics
+(Mandelbrot 1980; Sieve of Eratosthenes; Fourier 1822; Collatz 1937). No novelty claimed, and none should be.</li>
+<li><strong>Irrational Lattice.</strong> Closely related to <em>aperiodic order</em> and <em>cut-and-project / model sets</em> (Meyer 1972;
+de Bruijn 1981 on Penrose tilings; Baake &amp; Grimm, <em>Aperiodic Order</em>, 2013) and to lattice-displacement noise.
+The specific recipe — per-point displacement in $\mathbb{Q}(\sqrt{D})$ followed by snap-to-lattice, computed in
+exact integer arithmetic for embarrassingly-parallel, provably-aperiodic &quot;colored&quot; disorder — appears to be a
+genuinely original <em>construction</em>, even if every ingredient (quadratic fields, quasicrystals, blue/colored noise)
+is individually classical. <strong>Plausibly novel construction; utility: procedural texturing / sampling — niche.</strong></li>
+<li><strong>Pentagonal Lattice Geometry.</strong> The pentagon&#39;s non-tiling and its $\mathbb{Q}(\sqrt 5)$ / golden-ratio ties are
+textbook (Penrose 1974; Conway–Coxeter). Branched/covering-space resolutions of geometric frustration echo
+translation-surface and orbifold ideas (Thurston; Veech surfaces). The claimed <em>emergent fractional dimension
+$d\approx2.37$</em> and <em>spinor-like $4\pi$ holonomy</em> are striking but should be read as <strong>numerically observed
+properties of this specific construction</strong>, not established theorems — worth independent verification.</li>
+<li><strong>Space-Color Symmetry.</strong> Kaleidoscopic symmetry drawing is ubiquitous; the distinctive move is letting symmetry
+<strong>rewire the diffusion graph</strong> (a quotient-manifold Laplacian) with moment-preserving renormalization. Related to
+reaction–diffusion on symmetric/quotient domains (Turing 1952; graph-Laplacian diffusion). <strong>Novel framing of a
+familiar toy; utility: aesthetic.</strong></li>
+<li><strong>Geometric Entropy.</strong> Directly engages the Erdős distinct-distances problem (Erdős 1946; resolved up to logs by
+Guth–Katz 2015). Recasting it as <strong>Shannon-entropy maximization of the pairwise-distance distribution on arbitrary
+manifolds/meshes</strong> is a continuous, differentiable reformulation that I have not seen stated this way.
+<strong>Plausibly novel reformulation; primary value is conceptual/illustrative</strong> (the README&#39;s own &quot;useless&quot; caveat is
+apt — the optimum&#39;s degeneracy undercuts any single &quot;best&quot; configuration).</li>
+<li><strong>Spacelike Knots.</strong> Knot energies (Möbius energy, O&#39;Hara 1991; Freedman–He–Wang 1994) and causal-set/Lorentzian
+geometry (Bombelli–Lee–Meyer–Sorkin 1987) are both mature, but <strong>imposing a Minkowski metric on a knot so that
+crossings become causal inversions</strong> is an unusual cross-pollination. <strong>Likely novel as a juxtaposition; utility:
+intuition-building, not a research tool.</strong></li>
+<li><strong>No-Three-in-Line.</strong> The combinatorial problem is classic (Dudeney 1917; Hall–Jackson–Sudbery–Wild 1975).
+The <strong>angle-based collinearity penalty that diverges as triples straighten, plus exact validation</strong>, is a
+reasonable continuous heuristic. It will not match exhaustive/SAT methods on guarantees, and is honest about that.
+<strong>Sound engineering, modest novelty.</strong></li>
+<li><strong>Layered Cellular Automata.</strong> Langton&#39;s ant (1986) and Conway&#39;s Life (1970) are foundational; <strong>coupling them so
+the ant&#39;s trail gates where Life may evolve</strong> is a fun composite in the spirit of multi-layer/coupled CA. <strong>Novelty
+is in the coupling; utility: emergence demonstration.</strong></li>
+<li><strong>Fractal Learning.</strong> Inverse-IFS / fractal inverse problems have a real literature (Barnsley&#39;s <em>collage theorem</em>,
+1985; Vrscay; later neural approaches). Fitting an IFS by <strong>gradient descent under a Chamfer distance</strong> is a modern,
+reasonable instantiation. <strong>Technique is established in spirit; this is a clean differentiable implementation.</strong></li>
+<li><strong>QQN (Quadratic Quasi-Newton).</strong> Sits among quasi-Newton/trust-region/line-search hybrids (Nocedal–Wright,
+<em>Numerical Optimization</em>). Interpolating GD↔L-BFGS via a <strong>quadratic fit along the search direction</strong> resembles
+model-based line searches and damped/regularized Newton steps. <strong>Convergence/benchmark claims should be checked
+against standard baselines before treating it as a contribution rather than a well-motivated heuristic.</strong></li>
+<li><strong>RCC / NAM / x+sin(x).</strong> These engage real foundations: computable/constructive reals (Turing 1936; Bishop;
+exact real arithmetic — Boehm&#39;s &quot;constructive reals,&quot; and <code>iRRAM</code>/MPFR-style libraries), and irrationality/
+complexity measures of constants. <strong>NAM&#39;s generator-based &quot;number as forkable VM&quot; with tri-state comparison</strong> is a
+pedagogically excellent packaging of <em>undecidable equality of computable reals</em> — a known fact made tangible.
+The <strong>x+sin(x) cubic iteration for π</strong> is a clean, likely-known fixed-point/Householder-flavored scheme; the value
+is exposition. <strong>RCC&#39;s &quot;certificate-cost taxonomy&quot; is the most speculative essay — interesting framing, needs
+formalization to claim more.</strong></li>
+<li><strong>Relativistic 2-Body Gravity.</strong> Retarded-potential / finite-c gravity toys exist widely; it explicitly disclaims
+being a GR solver. <strong>No novelty claimed; honest intuition tool.</strong></li>
+<li><strong>Predictive Markov Wordsearch.</strong> Markov-chain text generation is textbook (Shannon 1948). The clever twist is
+using it so <strong>filler reads like language in all eight directions</strong>, making concealment a property of the <em>noise&#39;s
+statistics</em> rather than grid size. <strong>Novelty is the application/insight; utility: genuinely better puzzles.</strong></li>
+</ul>
+<h3>Bottom line</h3>
+<p>The collection&#39;s strongest original contributions are <strong>constructions and framings</strong> — the algebraic colored lattice,
+the entropy reformulation of Erdős distances, the Minkowski-metric knot, optimizer fingerprinting, and the
+tangible-undecidability NAM tooling — rather than new theorems. Several quantitative claims (Pentagon&#39;s $d\approx2.37$
+and $4\pi$ holonomy; QQN&#39;s performance) are <strong>empirical observations worth independent verification</strong>. This appraisal
+is offered in the same spirit the site advertises: prefer an honest &quot;plausibly novel, unverified&quot; over a comfortable
+overclaim.</p>
+<hr>
+<hr>
+<h2>🗂 Project Structure</h2>
+<pre><code>index.html              ← Landing page / experiment gallery
+css/
+  style.css             ← Shared stylesheet
+  home.css              ← Landing page styles
+js/
+  home.js               ← Landing page logic (README previews, modals)
+  marked.min.js         ← Markdown renderer
+  optimizer-*.js        ← Shared QQN / Adam / L-BFGS optimizers
+experiments/
+  basic/                ← Short classical demonstrations
+  3inline/              ← No-Three-in-Line continuous solver
+  Pentagon_Lattice_Geometry/  ← Multi-sheeted polygon covers
+  symmetry_simple/      ← Space-Color Symmetry
+  geometric-entropy/    ← Continuous Erdős distinct-distance
+  spacelike-knots/      ← Minkowski-metric knots
+  layered_ca/           ← Langton&#39;s ants × Conway&#39;s Life
+  fractal_learning/     ← Inverse IFS fitting
+  irrational_lattice/   ← Algebraic colored-noise lattices
+  gravity/              ← Relativistic 2-body gravity simulator
+  nam-calculator/       ← Numbers-as-machines interactive lab
+  wordsearch/           ← Predictive Markov wordsearch PWA
+essays/
+  QQN/                  ← Quadratic Quasi-Newton
+  RCC/                  ← Rational Certificate Complexity
+  PI_RCC/               ← The Simplest Increment: x + sin(x)
+  NAM/                  ← Numbers as Machines
+terraform/              ← Infrastructure for static hosting (S3 + CloudFront)
+scripts/                ← Sitemap and OG-image generation
+</code></pre>
+<h2>🛠 Implementation</h2>
+<p>Implemented in plain HTML, CSS, and JavaScript — no build step, and no dependencies beyond a couple of CDN-loaded
+libraries (MathJax, Mermaid, TensorFlow.js, and a handful of d3 modules for the geometric labs). The heavier labs use
+TensorFlow.js for GPU-accelerated automatic differentiation; the <code>nam</code> calculator runs a WebAssembly build of a C++
+library. Deployed as a static site to AWS S3 + CloudFront via Terraform.</p>
+<h2>📄 License &amp; Discussion</h2>
+<p>Every project is open source and can be cloned, forked, and changed in any way under the <strong>Apache 2.0 License</strong> — see
+<a href="../..//LICENSE">LICENSE</a>.</p>
+<p>Comments, questions, and discussions are welcome in the
+<a href="https://github.com/SimiaCryptus/Fun_With_Math/issues" target="_blank" rel="noopener">GitHub issue trackers</a>.</p>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

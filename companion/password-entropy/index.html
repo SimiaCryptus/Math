@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Password Entropy, Laboratories" />
+    <meta name="description" content="A tool to calculate the entropy of a password." />
+    <title>Password Entropy — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/password-entropy/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Password Entropy — Mathematical Explorations" />
+    <meta property="og:description" content="A tool to calculate the entropy of a password." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/password-entropy/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Password Entropy — Mathematical Explorations" />
+    <meta name="twitter:description" content="A tool to calculate the entropy of a password." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Password Entropy","description":"A tool to calculate the entropy of a password.","url":"https://math.cognotik.com/companion/password-entropy/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/password-entropy/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Password Entropy","item":"https://math.cognotik.com/companion/password-entropy/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Password Entropy</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="password-entropy">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">PE</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Password Entropy</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/password-entropy/index.html" aria-label="Open Password Entropy">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><a class="modal-source" href="https://github.com/Simiacryptus/password-entropy" target="_blank" rel="noopener">Simiacryptus/password-entropy @ a8695e9 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/password-entropy/index.html" data-share-title="Password Entropy" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpassword-entropy%2Findex.html&amp;text=Password%20Entropy%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Password Entropy on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Password%20Entropy%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpassword-entropy%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Password Entropy on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpassword-entropy%2Findex.html&amp;title=Password%20Entropy%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Password Entropy on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpassword-entropy%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Password Entropy on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Password%20Entropy%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fpassword-entropy%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Password Entropy on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">A tool to calculate the entropy of a password.</div>
+      <h1>Honest Password Entropy: How an Attacker Actually Sees Your Password</h1>
+<h2>Brief Background: The Flaw in Traditional Password Meters</h2>
+<p>For decades, we have been taught to create passwords using arbitrary complexity rules: <em>at least eight characters, one uppercase letter, one number, and one symbol</em>. Traditional password strength meters judge these passwords in one of two deeply flawed ways:</p>
+<ol>
+<li><strong>The Naive Math Approach (Shannon Entropy):</strong> Many meters calculate strength by simply looking at the length of your password and the pool of character types you used. If you type <code>P@ssw0rd123!</code>, a naive calculator sees uppercase letters, lowercase letters, numbers, and symbols, and assumes you pulled 12 characters completely at random out of a bag of 95 possible symbols. It awards the password ~78 bits of entropy—declaring it virtually uncrackable.</li>
+<li><strong>The Guesswork Approach (Ad-Hoc Penalties):</strong> Other meters realize <code>P@ssw0rd123!</code> is weak, so they subtract arbitrary points for dictionary words or common substitutions. While closer to reality, these rules are patchwork heuristics rather than rigorous math.</li>
+</ol>
+<p>In reality, human beings are terrible at being random. Meanwhile, modern attackers do not guess passwords character by character at random; they use sophisticated models of human behavior, language, and even the physical shape of your keyboard.</p>
+<hr>
+<h2>The Theory: Password Strength as Compression</h2>
+<p><strong>Honest Password Entropy</strong> replaces guesswork with a rigorous concept from information theory called <strong>Minimum Description Length (MDL)</strong>, combined with a foundational rule of cryptography known as <strong>Kerckhoffs’s Principle</strong> (which states that you must always assume the adversary knows the system and methods you are using).</p>
+<p>Instead of asking, <em>&quot;How many random combinations could make this password?&quot;</em>, this project asks:</p>
+<blockquote>
+<p><strong>&quot;What is the shortest set of instructions (in bits) required to describe this password to a smart attacker?&quot;</strong></p>
+</blockquote>
+<p>If a password can be described using a very short recipe, it has <strong>low entropy</strong> (it is easy to guess). If the shortest way to describe a password is simply to spell it out letter by letter, it has <strong>high entropy</strong> (it is genuinely random).</p>
+<h3>The Attacker’s Toolkit (Generator Modules)</h3>
+<p>We assume the attacker has a library of &quot;generators&quot; that model how humans actually think and type:</p>
+<ul>
+<li><strong>Dictionaries &amp; Word Frequencies:</strong> Choosing a word from the English language—especially a common one like <code>dragon</code> or <code>shadow</code>—takes far fewer bits of information than typing random letters.</li>
+<li><strong>Keyboard Geometry:</strong> Sliding a finger down a keyboard to type <code>qwerty</code> or <code>1qaz2wsx</code> isn&#39;t eight random characters; it is simply <em>a starting key, a direction, and a length</em>.</li>
+<li><strong>Sequences &amp; Repetitions:</strong> Patterns like <code>1234</code>, <code>abcd</code>, or <code>aaaa</code> require almost no information to describe.</li>
+<li><strong>Personal Context:</strong> Names, birth years, usernames, or slight variations of a previous password (e.g., changing <code>Summer2024!</code> to <code>Summer2025!</code>) cost an attacker almost nothing to guess if they know who you are.</li>
+<li><strong>Mutations (Transducers):</strong> Humans often take a simple word and disguise it—capitalizing the first letter or swapping <code>a</code> for <code>@</code> and <code>o</code> for <code>0</code> (L33tspeak). Our model treats these as thin layers on top of a base word rather than truly random symbols.</li>
+</ul>
+<h3>The Equation of &quot;Honest Entropy&quot;</h3>
+<p>When you type a password, the system searches through every possible combination of these generators to find the most compact recipe that builds your password.</p>
+<p>$$\text{Honest Entropy} = \text{Model Cost (the recipe)} + \text{Data Cost (the ingredients)}$$</p>
+<p>It even accounts for <strong>Transitions</strong>—because humans predictably put words first, numbers second, and a single <code>!</code> at the very end, moving between those steps in that order costs almost no extra bits.</p>
+<hr>
+<h2>Inside the Interactive Interface</h2>
+<p>The user interface is designed as an <strong>Adversarial Lab</strong> that lets you look through the eyes of a password-cracking algorithm in real time.</p>
+<h3>1. The Entropy Ledger &amp; &quot;The Human Predictability Tax&quot;</h3>
+<p>At the top of the screen, a dual-layered meter compares two numbers side by side:</p>
+<ul>
+<li><strong>The Ghost Bar (Naive Entropy):</strong> What a traditional calculator <em>thinks</em> your password is worth if it were pure random noise.</li>
+<li><strong>The Solid Bar (Honest MDL Entropy):</strong> What your password is <em>actually</em> worth once human patterns are compressed away.</li>
+<li><strong>The Human Predictability Tax:</strong> The visual gap between the two bars, showing exactly how many bits of security were lost to predictable human habits.</li>
+</ul>
+<h3>2. The Parse Tree &amp; Multi-Layer Segmentation Ribbon</h3>
+<p>Directly beneath your password, the interface breaks your text into color-coded building blocks showing the exact recipe the attacker used to compress it:</p>
+<ul>
+<li><strong>Stacked Layers:</strong> If you type <code>P@ssw0rd</code>, you won&#39;t just see a single block. You will see a vertical stack under those characters:<ol>
+<li><em>Base Layer:</em> Dictionary word <code>&quot;password&quot;</code> (~6.4 bits)</li>
+<li><em>Modifier Layer:</em> Capitalize first letter (~1.5 bits)</li>
+<li><em>Substitution Layer:</em> Swap <code>a → @</code> and <code>o → 0</code> (~3.2 bits)</li>
+</ol>
+</li>
+<li><strong>Bit-by-Bit Accounting:</strong> Every block and every arrow connecting them shows its exact cost in bits, adding up from left to right so you can see where your strength actually comes from.</li>
+</ul>
+<h3>3. The &quot;Attacker Knowledge&quot; Sandbox</h3>
+<p>Security depends entirely on what your adversary knows. This interactive panel lets you manipulate the attacker&#39;s brain in real time:</p>
+<ul>
+<li><strong>Personal Context Fields:</strong> Type in a mock name, birth year, or &quot;previous password.&quot; If your current password is a minor tweak of your &quot;previous password,&quot; you will watch the entire parse tree collapse into a single &quot;Edit Distance&quot; block costing just a few bits.</li>
+<li><strong>Sophistication Toggles:</strong> Checkboxes allow you to turn the attacker&#39;s capabilities on and off (e.g., <em>Uncheck &quot;Knows QWERTY Keyboard Layout&quot;</em> or <em>Uncheck &quot;Knows L33tspeak&quot;</em>). Watching your score jump when you blind the attacker illustrates a powerful truth: <em>your keyboard walk is only clever if the attacker has never seen a keyboard.</em></li>
+</ul>
+<h3>4. Competing Hypotheses Explorer</h3>
+<p>Because there is more than one way to interpret a string of characters, the system shows the <strong>runner-up interpretations</strong> it considered before settling on the cheapest one. Hovering over a runner-up hypothesis temporarily re-draws the visual ribbon, letting you compare different ways an algorithm attempts to break down your password.</p>
+<h3>5. Counterfactual Advisor (Smart Feedback)</h3>
+<p>Instead of generic, unhelpful rules like <em>&quot;Add a special character,&quot;</em> the advisor pinpoints the weakest link in your password&#39;s chain and calculates the single character change that will cause the biggest jump in real entropy—such as breaking a <code>1234</code> sequence in the middle or disrupting a spatial keyboard walk.</p>
+<hr>
+<h2>Why Is This Interesting?</h2>
+<ul>
+<li><strong>No Magic Numbers:</strong> Most password tools rely on arbitrary point deductions invented by their creators. Here, every single penalty is derived from pure information theory—the actual mathematical cost of encoding data.</li>
+<li><strong>Exposing the &quot;Cleverness&quot; Trap:</strong> It visually demonstrates why the tricks people think make them safe (like <code>Tr0ub4dor&amp;3</code> or <code>1qaz2wsx</code>) barely move the needle against a model that understands language and geometry.</li>
+<li><strong>Making Invisible Math Tangible:</strong> Information theory and Minimum Description Length can feel abstract. Seeing a password physically sliced into stacked layers of base words, mutations, and transition arrows turns abstract math into an intuitive visual puzzle.</li>
+</ul>
+<hr>
+<h2>Who Might Find This Useful?</h2>
+<ul>
+<li><strong>Everyday Internet Users:</strong> Anyone who wants to build a genuine intuition for what makes a passphrase strong—and learn why a four-word phrase or a password manager is vastly superior to struggling with <code>P@ssw0rd1!</code>.</li>
+<li><strong>Educators &amp; Students:</strong> Teachers of cybersecurity, cryptography, linguistics, or information theory looking for an interactive, hands-on demonstration of Shannon entropy, compression, and Kerckhoffs’s Principle.</li>
+<li><strong>Security Communicators &amp; Trainers:</strong> IT and security professionals who need a compelling visual tool to show employees <em>why</em> incremental password rotations (<code>Fall2024!</code> → <code>Winter2024!</code>) and keyboard patterns are dangerous.</li>
+<li><strong>Product Designers &amp; UX Researchers:</strong> Anyone designing authentication flows who wants to see how transparent, educational feedback can guide users toward better security habits without frustrating, arbitrary rules.</li>
+</ul>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>

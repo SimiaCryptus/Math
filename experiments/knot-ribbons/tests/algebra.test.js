@@ -26,25 +26,34 @@ test('parser', () => {
 test('taxonomy table (theory.md §7)', () => {
   assert.equal(A(4, '').k, 4); // trivial cylinder
   const ot = A(3, '', 2); // orientable twist
-  assert.equal(ot.k, 3); assert.ok(ot.pure);
+  assert.equal(ot.k, 3);
+  assert.ok(ot.pure);
   const mb = A(2, '', 3); // Möbius bisection → trefoil
-  assert.equal(mb.k, 1); assert.equal(mb.tauStr, '(1 2)');
+  assert.equal(mb.k, 1);
+  assert.equal(mb.tauStr, '(1 2)');
   assert.deepEqual(A(4, '', 1).cycleType, [2, 2]); // Möbius multi-cut
   assert.deepEqual(A(5, '', 1).cycleType, [2, 2, 1]);
   const tri = A(3, '', 3);
-  assert.equal(tri.tauStr, '(1 3)(2)'); assert.equal(tri.k, 2);
+  assert.equal(tri.tauStr, '(1 3)(2)');
+  assert.equal(tri.k, 2);
   const bor = A(3, '(s1 s2^-1)^3'); // Borromean
-  assert.ok(bor.pure); assert.equal(bor.k, 3);
+  assert.ok(bor.pure);
+  assert.equal(bor.k, 3);
   const f8 = A(3, '(s1 s2^-1)^2'); // figure-eight
-  assert.equal(f8.k, 1); assert.deepEqual(f8.cycleType, [3]);
+  assert.equal(f8.k, 1);
+  assert.deepEqual(f8.cycleType, [3]);
   const th = A(3, '(s1 s2^-1)^2', 1); // twisted hyperbolic
-  assert.equal(th.k, 2); assert.deepEqual(th.cycleType, [2, 1]);
+  assert.equal(th.k, 2);
+  assert.deepEqual(th.cycleType, [2, 1]);
   assert.equal(A(2, '', 2).k, 2); // Hopf
 });
 
 test('switching law: one generator changes k by exactly ±1', () => {
   let seed = 12345;
-  const rnd = (k) => { seed = (seed * 1103515245 + 12345) % 2 ** 31; return seed % k; };
+  const rnd = (k) => {
+    seed = (seed * 1103515245 + 12345) % 2 ** 31;
+    return seed % k;
+  };
   for (let trial = 0; trial < 500; trial++) {
     const n = 2 + rnd(9);
     const L = rnd(20);
@@ -64,7 +73,10 @@ test('Garside normal form', () => {
   eq(4, [...delta(4), ...delta(4), 1], [1, ...delta(4), ...delta(4)]);
   assert.deepEqual(normalForm([-1], 2), { p: -1, factors: [] });
   let seed = 7;
-  const rnd = (k) => { seed = (seed * 48271) % 2147483647; return seed % k; };
+  const rnd = (k) => {
+    seed = (seed * 48271) % 2147483647;
+    return seed % k;
+  };
   for (let t = 0; t < 200; t++) {
     const n = 2 + rnd(6);
     const w = Array.from({ length: rnd(15) }, () => (1 + rnd(n - 1)) * (rnd(2) ? 1 : -1));

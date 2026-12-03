@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-03T12:42:11.065Z",
+    "generatedAt": "2026-12-03T13:32:33.043Z",
     "counts": {
         "lab": 25,
         "essay": 6,
@@ -19,7 +19,7 @@
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "eb3a17955bc1991a3b3ad743f3eeadde8e335436",
+                "commit": "f87cfd461349fea65a52e16e35997eb77a27fce9",
                 "path": "quadratics/pentagon",
                 "submodule": true
             },
@@ -63,7 +63,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
                 "branch": "main",
-                "commit": "f90fe501959578724d8c5603c58424fb47f1ee40",
+                "commit": "8fc6281ea5d3cf63cde339b0577ac887fcdb4747",
                 "path": "ca/pid-ca",
                 "submodule": true
             },
@@ -149,7 +149,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
-                "commit": "f5d137de43ad598db61e796d8729f802dfd30b4c",
+                "commit": "b12bb595e5492fcd3e7da9495cf57c3ac898e67c",
                 "path": "quadratics/irrational_lattice",
                 "submodule": true
             },
@@ -212,7 +212,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/spacelike-knots.git",
                 "branch": "main",
-                "commit": "2380ab2d595165f9cf8a4dda832e61b59b4774c6",
+                "commit": "bbc5c31fd160908bfea1f970b96736aa76d7b7c4",
                 "path": "physics/spacelike-knots",
                 "submodule": true
             },
@@ -234,7 +234,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "859f35b6e240dd65724bf7f3ea4412edff430171",
+                "commit": "a4f8f5924705e462deb6b12891b0f8c8fb4bfc85",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -983,7 +983,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "689b6ebb9bf0a16c5be343c349f73245750b29cb",
+                "commit": "a60d9642c8325ab1e3bdb086110f026b5906f78e",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },

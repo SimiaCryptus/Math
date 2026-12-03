@@ -4,7 +4,9 @@ export const DEV = (() => {
   try {
     if (typeof location !== 'undefined') return new URLSearchParams(location.search).has('dev');
     if (typeof process !== 'undefined') return process.env.FDDP_DEV === '1';
-  } catch { /* capability probe only */ }
+  } catch {
+    /* capability probe only */
+  }
   return false;
 })();
 

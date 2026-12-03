@@ -9,9 +9,12 @@ import { fail } from '../core/errors.js';
 // side-channel field is needed and the decoder reproduces it exactly (D-06).
 export function quantDelta(eps) {
   switch (eps.quant.scheme) {
-    case QUANT.AFFINE_INT8: return eps.norm.quantRange / 127;
-    case QUANT.AFFINE_INT4: return eps.norm.quantRange / 7;
-    default: return 1;
+    case QUANT.AFFINE_INT8:
+      return eps.norm.quantRange / 127;
+    case QUANT.AFFINE_INT4:
+      return eps.norm.quantRange / 7;
+    default:
+      return 1;
   }
 }
 
@@ -26,8 +29,12 @@ export function quantize(u, eps, stats) {
       return { data: d, bits: 32, count: u.length, recon: Float64Array.from(d) };
     }
     if (eps.quant.bits === 16) {
-      const d = new Uint16Array(u.length), recon = new Float64Array(u.length);
-      for (let i = 0; i < u.length; i++) { d[i] = toF16(u[i]); recon[i] = fromF16(d[i]); }
+      const d = new Uint16Array(u.length),
+        recon = new Float64Array(u.length);
+      for (let i = 0; i < u.length; i++) {
+        d[i] = toF16(u[i]);
+        recon[i] = fromF16(d[i]);
+      }
       return { data: d, bits: 16, count: u.length, recon };
     }
     fail('FDDP_E_PARAM', `unquantised payload width ${eps.quant.bits} unsupported`);
@@ -38,12 +45,18 @@ export function quantize(u, eps, stats) {
   const recon = new Float64Array(u.length);
   for (let i = 0; i < u.length; i++) {
     let v = roundHalfEven(u[i] / D);
-    if (v < lim[0]) { v = lim[0]; if (stats) stats.clamp_count++; }
-    else if (v > lim[1]) { v = lim[1]; if (stats) stats.clamp_count++; }
+    if (v < lim[0]) {
+      v = lim[0];
+      if (stats) stats.clamp_count++;
+    } else if (v > lim[1]) {
+      v = lim[1];
+      if (stats) stats.clamp_count++;
+    }
     q[i] = v;
     recon[i] = v * D;
   }
-  if (scheme === QUANT.AFFINE_INT4) return { data: packNibbles(q), bits: 4, count: u.length, recon };
+  if (scheme === QUANT.AFFINE_INT4)
+    return { data: packNibbles(q), bits: 4, count: u.length, recon };
   return { data: q, bits: 8, count: u.length, recon };
 }
 
@@ -64,7 +77,7 @@ export function dequantize(bytes, byteOffset, count, eps) {
       const D = quantDelta(eps);
       for (let i = 0; i < count; i++) {
         const b = bytes[byteOffset + i];
-        out[i] = ((b & 0x80) ? b - 256 : b) * D;
+        out[i] = (b & 0x80 ? b - 256 : b) * D;
       }
       break;
     }

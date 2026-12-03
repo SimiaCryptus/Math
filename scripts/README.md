@@ -1,40 +1,46 @@
-# SEO Companion Page Generator
+# Standalone Project & SEO Page Generator
 
-`generate-seo-pages.js` produces a static, crawler-friendly companion
-site that mirrors the interactive labs and essays.
+`scripts/generate-seo-pages.cjs` produces build-time rendered, crawler-friendly
+standalone landing pages for every entry in `manifest.json`.
 
-Unlike the main site (which renders Markdown in the browser with
-`marked.js`), these pages render every README to HTML **at build time**,
-so search engines see fully-formed content with no JavaScript required.
+Each landing page mirrors the main page's project modal as a full non-embedded
+project view, sharing its HTML generation and interactive helpers with the main
+index via [`js/project-view.js`](../js/project-view.js) and
+[`js/companion-page.js`](../js/companion-page.js).
 
 ## What it generates
 
-For each lab / experiment / essay (from `experiments.json`,
-`essays.json`, falling back to `labs.json`):
+For each non-hidden entry in `manifest.json`:
 
-- `companion/<slug>/index.html` — README-based landing page with full
-  `<head>` SEO metadata (title, description, canonical, OpenGraph,
-  Twitter cards) and `TechArticle` / `Article` + `BreadcrumbList`
-  JSON-LD structured data.
-- `companion/<slug>/video.html` — a dedicated video landing page with
-  `VideoObject` structured data (only when the item declares a `video`).
+- `companion/<id>/index.html` — standalone project landing page with the site's
+  theme system, navigation, header, metadata badges, repository provenance,
+  share strip, demo video, build-time rendered Overview (description + README),
+  and (when `paper` is declared) a pre-rendered **Paper Draft** tab with
+  `?tab=paper` deep-linking. Includes full `<head>` SEO metadata (title,
+  description, canonical, OpenGraph, Twitter cards) and `TechArticle` /
+  `Article` + `BreadcrumbList` (+ optional `VideoObject`) JSON-LD.
+- `companion/<id>/video.html` — dedicated video landing page with
+  `VideoObject` structured data (only when the entry declares a `video`).
 
 Plus:
 
-- `companion/index.html` — a hub linking to every generated page.
-- `companion/sitemap.xml` — a sitemap of all generated URLs.
+- `companion/index.html` — hub page linking to every project landing page.
+- `companion/sitemap.xml` — sitemap of all generated companion URLs.
+
+Stale subdirectories in the output folder that no longer correspond to an entry
+in `manifest.json` are pruned automatically (pass `--no-prune` to keep them).
 
 ## Usage
 
 ```bash
-npm install            # installs marked (build-time only)
-npm run build:seo      # writes to ./companion
+npm run build:seo        # writes to ./companion
+npm run build:seo:prod   # writes to ./companion with https://math.cognotik.com base
 ```
 
 Options:
 
 ```bash
-node scripts/generate-seo-pages.js \
+node scripts/generate-seo-pages.cjs \
   --out companion \
   --base https://math.cognotik.com \
   --site-name "Mathematical Explorations" \
@@ -48,14 +54,4 @@ node scripts/generate-seo-pages.js \
 | `--root`      | `process.cwd()`             | Project root                     |
 | `--site-name` | `Mathematical Explorations` | Used in titles / OG / JSON-LD    |
 | `--author`    | `SimiaCryptus`              | `author` meta + JSON-LD author   |
-
-## Notes
-
-- Relative image / link URLs inside READMEs are rewritten so they still
-  resolve from each generated page back to the lab's source folder.
-- `mermaid` code blocks are preserved and rendered client-side via a
-  CDN module, loaded **only** on pages that contain a diagram.
-- The generated pages have **no runtime build dependencies** — just
-  HTML, inline CSS, and (optionally) MathJax/Mermaid from CDNs.
-- To enable LaTeX rendering on companion pages, you can add MathJax to
-  `extraHead` the same way Mermaid is handled.
+| `--no-prune`  | `false`                     | Keep stale subdirectories        |

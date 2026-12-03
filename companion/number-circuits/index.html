@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Number Circuits, Laboratories" />
+    <meta name="description" content="What is the cheapest way to build a number using only 1s, addition and multiplication? Calculate, search and explore integer complexity." />
+    <title>Number Circuits — Mathematical Explorations</title>
+    <link rel="canonical" href="https://math.cognotik.com/companion/number-circuits/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta property="og:title" content="Number Circuits — Mathematical Explorations" />
+    <meta property="og:description" content="What is the cheapest way to build a number using only 1s, addition and multiplication? Calculate, search and explore integer complexity." />
+    <meta property="og:url" content="https://math.cognotik.com/companion/number-circuits/index.html" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Number Circuits — Mathematical Explorations" />
+    <meta name="twitter:description" content="What is the cheapest way to build a number using only 1s, addition and multiplication? Calculate, search and explore integer complexity." />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/index.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Number Circuits","description":"What is the cheapest way to build a number using only 1s, addition and multiplication? Calculate, search and explore integer complexity.","url":"https://math.cognotik.com/companion/number-circuits/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/number-circuits/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Number Circuits","item":"https://math.cognotik.com/companion/number-circuits/index.html"}]}]}</script>
+    
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html?cat=lab#browse">Labs</a>
+      <a
+        class="nav-link"
+        href="https://games.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Games <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../index.html?cat=essay#browse">Essays</a>
+      <a class="nav-link" href="../../glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="../../analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="../../analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
+      <label class="sr-only" for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
+        <option value="auto">Theme: System</option>
+        <option value="dark">Dark</option>
+        <option value="dim">Dim</option>
+        <option value="midnight">Midnight</option>
+        <option value="highContrast">High contrast</option>
+        <option value="dusk">Dusk</option>
+        <option value="ocean">Ocean</option>
+        <option value="cyberpunk">Cyberpunk</option>
+        <option value="jungle">Jungle</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+        <option value="paper">Paper</option>
+        <option value="tiedye">Tie-dye</option>
+        <option value="candy">Candy</option>
+      </select>
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Fun_With_Math"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="project-page">
+      <div class="project-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span>Number Circuits</span>
+      </div>
+      <div class="modal-card project-card" data-entry-id="number-circuits">
+      <div class="modal-header">
+      <div class="modal-icon" aria-hidden="true">NC</div>
+      <div class="modal-heads">
+        <h1 class="modal-title">Number Circuits</h1>
+        
+      </div>
+      
+      <a class="modal-launch" href="../../experiments/number-circuits/index.html" aria-label="Open Number Circuits">Open <span class="arrow">→</span></a>
+      
+    </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-lab">Laboratories</span><a class="modal-source" href="https://github.com/Simiacryptus/number-circuits" target="_blank" rel="noopener">Simiacryptus/number-circuits @ cd1e5c4 ↗</a></div>
+      <div class="modal-share" id="projectShare" role="group" aria-label="Share this entry" data-share-url="https://math.cognotik.com/companion/number-circuits/index.html" data-share-title="Number Circuits" data-share-subtitle=""><span class="share-label">Share</span><button type="button" class="share-btn" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.3 4.3l-2 2a1 1 0 1 1-1.5-1.4l2-2a1 1 0 1 0-1.4-1.5l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.3-4.3l2-2a1 1 0 1 1 1.5 1.4l-2 2a1 1 0 1 0 1.4 1.5l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg><span class="share-name">Copy link</span></button><a class="share-btn" data-net="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fnumber-circuits%2Findex.html&amp;text=Number%20Circuits%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on X" aria-label="Share Number Circuits on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span class="share-name">X</span></a><a class="share-btn" data-net="bluesky" href="https://bsky.app/intent/compose?text=Number%20Circuits%20%C2%B7%20Mathematical%20Explorations%20https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fnumber-circuits%2Findex.html" target="_blank" rel="noopener" title="Share on Bluesky" aria-label="Share Number Circuits on Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.6C7.9 5.6 10.8 9.7 12 12c1.2-2.3 4.1-6.4 6.8-8.4 2-1.4 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.5 6.5-5.2 5.4-7.5-1.4-8.1-3.1l-.2-.6-.2.6c-.6 1.7-2.9 8.5-8.1 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.4-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.4 5.2-1Z"/></svg><span class="share-name">Bluesky</span></a><a class="share-btn" data-net="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fnumber-circuits%2Findex.html&amp;title=Number%20Circuits%20%C2%B7%20Mathematical%20Explorations" target="_blank" rel="noopener" title="Share on Reddit" aria-label="Share Number Circuits on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6v.6c0 3.4 3.9 6.1 8.7 6.1s8.7-2.7 8.7-6.1v-.6a2.2 2.2 0 0 0 1.3-2Zm-14.9 1.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6Zm8.7 4.1a5.7 5.7 0 0 1-3.8 1.2 5.7 5.7 0 0 1-3.8-1.2.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.2.9 4.9 4.9 0 0 0 3.2-.9.4.4 0 1 1 .6.6Zm-.3-2.5a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg><span class="share-name">Reddit</span></a><a class="share-btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fnumber-circuits%2Findex.html" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share Number Circuits on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 2.1-2.1 2.1 2.1 0 0 1-2.1 2.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.7v20.6A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.7V1.7A1.8 1.8 0 0 0 22.2 0Z"/></svg><span class="share-name">LinkedIn</span></a><a class="share-btn" data-net="email" href="mailto:?subject=Number%20Circuits%20%C2%B7%20Mathematical%20Explorations&amp;body=https%3A%2F%2Fmath.cognotik.com%2Fcompanion%2Fnumber-circuits%2Findex.html" target="_blank" rel="noopener" title="Share on Email" aria-label="Share Number Circuits on Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2Z"/></svg><span class="share-name">Email</span></a></div>
+      
+      
+      <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="entry-pitch project-intro">What is the cheapest way to build a number using only 1s, addition and multiplication? Calculate, search and explore integer complexity.</div>
+      <h1>Number Circuits</h1>
+<p><em>What is the cheapest way to build a number out of nothing but the digit 1?</em></p>
+<p>Number Circuits is a small interactive experiment that explores this question. You are given one building block, the number <strong>1</strong>, and two operations, <strong>addition</strong> and <strong>multiplication</strong>. Parentheses are allowed to group things. Nothing else is permitted: no other digits, no subtraction, no division, no powers, and no gluing digits together (so you can&#39;t write &quot;11&quot;).</p>
+<p>Every whole number can be built under these rules. The question is how <em>cheaply</em>.</p>
+<hr>
+<h2>The idea in a minute</h2>
+<p>The simplest way to build the number 6 is to add six ones together:</p>
+<pre><code>1 + 1 + 1 + 1 + 1 + 1
+</code></pre>
+<p>That uses six 1s. But there is a shorter way:</p>
+<pre><code>(1 + 1) * (1 + 1 + 1)
+</code></pre>
+<p>That is 2 times 3, which also makes 6, and it uses only <strong>five</strong> 1s.</p>
+<p>The &quot;price&quot; of an expression is simply <strong>how many 1s it contains</strong>. Operators and parentheses are free. The cheapest price at which a number can be built is called that number&#39;s <strong>minimal cost</strong>. For 6 the minimal cost is 5, and no expression with four or fewer 1s can reach 6.</p>
+<p>Here is how the first few numbers compare:</p>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cheapest cost</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>7</td>
+</tr>
+</tbody></table>
+<p>Notice that cost does not grow smoothly. The number 11 costs 8, yet the larger number 12 costs only 7, because 12 breaks neatly into factors (for example 3 × 4) while 11 does not. Prime numbers and their neighbours tend to be the awkward ones. Numbers with many small factors tend to be cheap.</p>
+<hr>
+<h2>Some patterns worth knowing</h2>
+<ul>
+<li><strong>Threes are the most efficient way to grow.</strong> Multiplying together groups of <code>(1+1+1)</code> gives the biggest numbers for the fewest 1s. With about <em>k</em> ones, the largest number you can reach is roughly 3 raised to the power <em>k/3</em>.</li>
+<li><strong>Costs grow slowly.</strong> A number <em>n</em> never needs more than about 3 × log₂(<em>n</em>) ones, and it always needs at least about 3 × log₃(<em>n</em>). Even very large numbers are therefore cheap to build compared to their size.</li>
+<li><strong>Many recipes, one answer.</strong> A given number usually has several different cheapest expressions. Some of those expressions look quite different from one another, and the project can list all of them.</li>
+<li><strong>Wasteful tricks don&#39;t help.</strong> Multiplying by 1 changes nothing but adds cost, so cheapest expressions never contain it.</li>
+</ul>
+<hr>
+<h2>What you can do with it</h2>
+<p>The page has two sections, selected with tabs at the top.</p>
+<h3>Calculator</h3>
+<p>Type an expression made of <code>1</code>, <code>+</code>, <code>*</code>, parentheses and spaces, and the calculator tells you:</p>
+<ul>
+<li>the value of the expression,</li>
+<li>its cost (how many 1s it contains),</li>
+<li>a tidied-up standard form of the expression,</li>
+<li>whether it is the cheapest possible way to make that number and, if not, what the cheapest cost is and an example of a cheaper expression,</li>
+<li>a tree diagram that shows how the expression is put together.</li>
+</ul>
+<p>If you make a typo, it shows you where the problem is.</p>
+<p>There is also a second mode. Type an ordinary whole number such as <code>47</code>, and the calculator shows you its cheapest expressions.</p>
+<h3>Browser</h3>
+<p>The browser lets you explore the whole landscape of numbers at once. You choose how far to look (for example, every number up to 1000) and press <strong>Run</strong>. A progress indicator shows how the search is going while the page stays responsive, and results appear in a table as they are found.</p>
+<p>The table lists, for each number:</p>
+<ul>
+<li>its minimal cost,</li>
+<li>how many different cheapest recipes exist,</li>
+<li>an example of one.</li>
+</ul>
+<p>You can sort the table and page through it. Clicking a row opens a detail view with every cheapest expression for that number and a breakdown of how many recipes exist at each cost, not only the cheapest.</p>
+<p>Beside the table you&#39;ll find:</p>
+<ul>
+<li><strong>A chart</strong> of cost against number, drawn together with the upper and lower theoretical limits so you can see how the real costs sit between them.</li>
+<li><strong>Records and curiosities</strong>, such as the smallest number that needs a given cost, the largest number reachable for a given cost, and which numbers are cheapest to build as a sum versus a product.</li>
+<li><strong>Export</strong> buttons to save any table as a file for use in a spreadsheet or other tools.</li>
+</ul>
+<p>Advanced options let you cap the numbers examined, limit the cost searched, and switch between a fast mode (finds costs and recipes) and an exhaustive mode (lists every distinct way of building a number, practical only for small costs).</p>
+<p><em>Note: the page uses modern web features that browsers only allow when it is opened through a web server rather than by double-clicking the file. If it appears blank, ask whoever shared it with you how to serve it locally.</em></p>
+<hr>
+<h2>Background</h2>
+<p>This puzzle is a known topic in mathematics called <strong>integer complexity</strong>. The cost of a number is its &quot;complexity&quot;, and the sequence of costs for 1, 2, 3, … is catalogued in the Online Encyclopedia of Integer Sequences as <strong>A005245</strong>. Related sequences list the smallest and largest numbers for each cost (<strong>A005520</strong> and <strong>A000792</strong>).</p>
+<p>Mathematicians have studied this question since at least the mid-twentieth century. The surprising difficulty is that the rules are so simple, yet the exact cost of a number is hard to predict in general. There are bounds, as described above, but there is no simple formula that tells you the cost of an arbitrary number. The reliable method is to search, building cheap expressions first and working upward, and that is exactly what this project does.</p>
+<p>The project also double-checks its answers against a separate classic method that works out the cost of each number from the costs of smaller numbers, so the two approaches can confirm each other.</p>
+<hr>
+<h2>Why it is interesting</h2>
+<ul>
+<li><strong>Simple rules, deep behaviour.</strong> Anyone can understand the game in a minute, yet it connects to open research questions about how addition and multiplication interact.</li>
+<li><strong>It exposes the tension between sums and products.</strong> Addition and multiplication pull in different directions. Seeing which one wins for each number gives a feel for the structure of the integers.</li>
+<li><strong>It makes the structure of numbers visible.</strong> Primes, highly factorable numbers and awkward neighbours of nice numbers leave clear fingerprints in the table and chart.</li>
+<li><strong>It is a playground.</strong> Because the rules are so small, it&#39;s easy to ask &quot;what if?&quot; questions, such as what happens if you may also use 2 or 3 as starting blocks, or if you count operators instead of 1s.</li>
+</ul>
+<hr>
+<h2>Who might find it useful</h2>
+<ul>
+<li><strong>Curious people and puzzle fans</strong>, for whom it&#39;s a game of finding the thriftiest recipe for a number.</li>
+<li><strong>Teachers and students</strong>, as a hands-on way to talk about factors, primes, growth rates, logarithms and the idea that there can be many routes to the same answer.</li>
+<li><strong>Mathematicians and hobbyist researchers</strong>, as a quick way to look at data, spot patterns and test ideas about integer complexity without writing their own tools.</li>
+<li><strong>Computer scientists</strong>, as an accessible example of how the cost of computing something can differ depending on the approach. This is close in spirit to how real arithmetic circuits are measured.</li>
+<li><strong>Anyone who enjoys recreational mathematics</strong> and wants to poke at a small system and see what it does.</li>
+</ul>
+<hr>
+<h2>Status and where it may go</h2>
+<p>This is an experiment, built up in stages: first the calculator, then the cost search and browser, then the more exhaustive counting, charts and export features.</p>
+<p>Possible future directions include:</p>
+<ul>
+<li>different ways of measuring cost (counting operations, or the depth of the expression),</li>
+<li>extra starting numbers or extra operations, compared against the basic game,</li>
+<li>allowing a sub-expression to be reused at no extra cost, which changes the answers and is closer to how real calculations are shared,</li>
+<li>saving results so that long searches are not lost when the page is closed.</li>
+</ul>
+
+    </article>
+      
+    </div>
+      <section class="project-related" aria-label="Related projects">
+        <header class="entry-group-head">
+          <h2>More Laboratories</h2>
+          <span class="entry-group-count">6</span>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="../pentagon-lattice-geometry/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Pentagonal Lattice Geometry</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A multi-sheeted covering construction in which the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy — a discrete…</div>
+          </a>
+<a class="entry-card" href="../pid-ca/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">PC</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">PID-Regulated Cellular Automaton</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
+          </a>
+<a class="entry-card" href="../geometric-entropy/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">GE</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Geometric Entropy</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
+          </a>
+<a class="entry-card" href="../irrational-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">IL</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Irrational Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A new primitive: deterministic, algebraic “colored noise” for lattices. Coordinates in ℚ(√D) deform ℤᵈ and snap back via a nearest-lattice map —…</div>
+          </a>
+<a class="entry-card" href="../spacelike-knots/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">SK</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Spacelike Knots</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike,…</div>
+          </a>
+<a class="entry-card" href="../magnet-lattice/index.html">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">ML</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Magnet Lattice</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Mathematical Explorations</a> — open source under
+        the
+        <a
+          href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >Apache 2.0 License</a
+        >
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </p>
+      <p class="footer-mark">∑</p>
+    </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script type="module" src="../../js/companion-page.js"></script>
+  </body>
+</html>
