@@ -330,10 +330,16 @@ async function loadEntries(gitContext: GitContext): Promise<LoadResult> {
             repoForDir(dir, gitContext, source, warnings, warnedRepos),
         );
 
+        // Autodiscover `docs/paper.md` if not explicitly specified in the sidecar.
+        const defaultPaper = 'docs/paper.md';
+        const paper =
+            file.paper ??
+            ((await exists(joinPosix(dir, defaultPaper))) ? defaultPaper : undefined);
 
         const entry: ManifestEntry = orderKeys(
             {
                 ...file,
+                ...(paper ? {paper} : {}),
                 section: file.section ?? legacy?.defaultSection ?? category,
                 order: file.order ?? Number.MAX_SAFE_INTEGER,
                 repo,
@@ -348,6 +354,7 @@ async function loadEntries(gitContext: GitContext): Promise<LoadResult> {
             for (const [field, value] of Object.entries({
                 href: resolved.href,
                 readme: resolved.readme,
+                paper: resolved.paper,
                 video: resolved.video,
             })) {
                 if (!value || isExternal(value)) continue;

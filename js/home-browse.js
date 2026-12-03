@@ -91,6 +91,11 @@
     return normalizePosix(`${dir}/${pathPart}`) + suffix;
   }
 
+  function dirOf(p) {
+    const idx = String(p || '').lastIndexOf('/');
+    return idx < 0 ? '' : p.slice(0, idx);
+  }
+
   /** Mirror of schema.ts `repoBrowseUrl`. */
   function repoBrowseUrl(repo, subpath) {
     if (!repo || !repo.url) return '';
@@ -120,7 +125,8 @@
     sort: 'curated',
     view: 'grid',
     expanded: new Set(), // group keys the user has expanded
-   entry: null, // id of the entry whose notes are open (bookmarkable)
+    entry: null, // id of the entry whose notes are open (bookmarkable)
+    tab: 'overview', // active modal document tab ('overview' | 'paper')
   };
 
   /** @type {Array<object>} normalized entries */
@@ -161,6 +167,7 @@
       launchLabel: raw.launchLabel || `Open ${raw.title || raw.id}`,
       href: resolveRef(dir, raw.href),
       readme: raw.readme ? resolveRef(dir, raw.readme) : '',
+      paper: raw.paper ? resolveRef(dir, raw.paper) : '',
       video: raw.video ? resolveRef(dir, raw.video) : '',
       dir,
       tags,
@@ -237,7 +244,8 @@
       : 'curated';
     state.view = params.get('view') === 'list' ? 'list' : 'grid';
     state.tags = new Set((params.get('tag') || '').split(',').filter(Boolean));
-   state.entry = params.get('entry') || null;
+    state.entry = params.get('entry') || null;
+    state.tab = params.get('tab') === 'paper' ? 'paper' : 'overview';
   }
 
   function writeUrlState(push = false) {
@@ -247,11 +255,12 @@
     if (state.sort !== 'curated') params.set('sort', state.sort);
     if (state.view !== 'grid') params.set('view', state.view);
     if (state.tags.size) params.set('tag', Array.from(state.tags).join(','));
-   if (state.entry) params.set('entry', state.entry);
+    if (state.entry) params.set('entry', state.entry);
+    if (state.entry && state.tab === 'paper') params.set('tab', 'paper');
     const qs = params.toString();
     const url = `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`;
-    if (push) history.pushState({ entry: state.entry }, '', url);
-    else history.replaceState({ entry: state.entry }, '', url);
+    if (push) history.pushState({ entry: state.entry, tab: state.tab }, '', url);
+    else history.replaceState({ entry: state.entry, tab: state.tab }, '', url);
   }
 
   const filtersActive = () => Boolean(state.q || state.cat !== 'all' || state.tags.size);
@@ -344,6 +353,7 @@
       badges.push(`<span class="entry-badge">${escapeHtml(sectionLabel)}</span>`);
     }
     if (entry.video) badges.push('<span class="entry-badge is-media">▶ demo</span>');
+    if (entry.paper) badges.push('<span class="entry-badge is-paper">paper</span>');
     if (entry.external) badges.push('<span class="entry-badge">external ↗</span>');
 
     const subtitle = entry.subtitle
@@ -544,7 +554,7 @@
     return README_CACHE.get(url);
   }
 
-  function renderMarkdown(md, entry) {
+  function renderMarkdown(md, baseDir) {
     if (!window.marked) return `<pre>${escapeHtml(md)}</pre>`;
     // Drop YAML front-matter if present.
     const body = md.replace(/^---\n[\s\S]*?\n---\n/, '');
@@ -554,7 +564,7 @@
     const holder = document.createElement('div');
     holder.innerHTML = html;
 
-    // Re-anchor relative links / images at the entry's directory.
+    // Re-anchor relative links / images at the document's directory.
     for (const node of holder.querySelectorAll('[src], [href]')) {
       const attr = node.hasAttribute('src') ? 'src' : 'href';
       const value = node.getAttribute(attr);
@@ -565,7 +575,7 @@
         }
         continue;
       }
-      node.setAttribute(attr, resolveRef(entry.dir, value));
+      node.setAttribute(attr, resolveRef(baseDir, value));
     }
 
     // Mermaid fences → <div class="mermaid">
@@ -578,16 +588,104 @@
     return holder.innerHTML;
   }
 
+  function renderModalTabs(entry) {
+    if (!el.modalTabs) return;
+    if (!entry.paper) {
+      el.modalTabs.hidden = true;
+      el.modalTabs.innerHTML = '';
+      return;
+    }
+    const tabs = [
+      { key: 'overview', label: 'Overview' },
+      { key: 'paper', label: 'Paper Draft' },
+    ];
+    el.modalTabs.hidden = false;
+    el.modalTabs.innerHTML = tabs
+      .map(
+        (t) => `
+          <button type="button" class="modal-tab" role="tab"
+                  data-tab="${t.key}"
+                  aria-controls="modalBody"
+                  aria-selected="${state.tab === t.key}">
+            ${escapeHtml(t.label)}
+          </button>`
+      )
+      .join('');
+  }
+
+  async function renderModalTabContent(entry, tab) {
+    const activeTab = tab === 'paper' && entry.paper ? 'paper' : 'overview';
+    state.tab = activeTab;
+    if (el.modalTabs && !el.modalTabs.hidden) {
+      $$('.modal-tab', el.modalTabs).forEach((btn) =>
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === activeTab))
+      );
+    }
+
+    if (activeTab === 'paper') {
+      el.modalBody.innerHTML = '<p class="readme-loading">Loading paper draft…</p>';
+      const md = await fetchReadme(entry.paper);
+      if (!el.overlay.classList.contains('open') || state.entry !== entry.id || state.tab !== 'paper')
+        return;
+      if (md == null) {
+        el.modalBody.innerHTML = `<p class="readme-loading">Paper draft unavailable — <a href="${escapeHtml(
+          entry.paper
+        )}">open the raw file</a>.</p>`;
+      } else {
+        el.modalBody.innerHTML = renderMarkdown(md, dirOf(entry.paper));
+        typesetModal();
+      }
+      return;
+    }
+
+    el.modalBody.innerHTML = entry.description
+      ? `<p class="entry-pitch" style="-webkit-line-clamp:unset;display:block">${entry.description}</p>`
+      : '';
+    if (entry.readme) {
+      el.modalBody.insertAdjacentHTML('beforeend', '<p class="readme-loading">Loading notes…</p>');
+      const md = await fetchReadme(entry.readme);
+      if (
+        !el.overlay.classList.contains('open') ||
+        state.entry !== entry.id ||
+        state.tab !== 'overview'
+      )
+        return;
+      const loading = el.modalBody.querySelector('.readme-loading');
+      if (loading) loading.remove();
+      if (md == null) {
+        el.modalBody.insertAdjacentHTML(
+          'beforeend',
+          `<p class="readme-loading">Notes unavailable — <a href="${escapeHtml(
+            entry.readme
+          )}">open the raw file</a>.</p>`
+        );
+      } else {
+        el.modalBody.insertAdjacentHTML('beforeend', renderMarkdown(md, dirOf(entry.readme)));
+        typesetModal();
+      }
+    }
+  }
+
   let lastFocus = null;
 
-  async function openModal(id, { push = true } = {}) {
+  async function openModal(id, { push = true, tab } = {}) {
     const entry = BY_ID.get(id);
     if (!entry) return;
     if (!el.overlay.classList.contains('open')) lastFocus = document.activeElement;
 
+    const activeTab =
+      entry.paper && (tab === 'paper' || (tab === undefined && state.entry === id && state.tab === 'paper'))
+        ? 'paper'
+        : 'overview';
+
     // Reflect the open entry in the URL so it can be linked / bookmarked.
-    if (state.entry !== id || !new URLSearchParams(location.search).has('entry')) {
+    if (
+      state.entry !== id ||
+      state.tab !== activeTab ||
+      !new URLSearchParams(location.search).has('entry')
+    ) {
       state.entry = id;
+      state.tab = activeTab;
       writeUrlState(push);
     }
 
@@ -621,13 +719,8 @@
       );
     }
     el.modalMeta.innerHTML = meta.join('');
-   renderShare(entry);
+    renderShare(entry);
 
-    el.modalMedia.innerHTML = entry.video
-      ? `<div class="entry-media" data-video="${escapeHtml(entry.video)}" style="all:unset">
-           <button type="button" class="featured-card-play" aria-label="Play demo"></button>
-         </div>`
-      : '';
     if (entry.video) {
       el.modalMedia.dataset.video = entry.video;
       el.modalMedia.innerHTML = `<button type="button" class="featured-card-play" aria-label="Play demo"></button>`;
@@ -639,12 +732,7 @@
       el.modalMedia.innerHTML = '';
     }
 
-     el.modalBody.innerHTML = entry.description
-       ? `<p class="entry-pitch" style="-webkit-line-clamp:unset;display:block">${entry.description}</p>`
-      : '';
-    if (entry.readme) {
-      el.modalBody.insertAdjacentHTML('beforeend', '<p class="readme-loading">Loading notes…</p>');
-    }
+    renderModalTabs(entry);
 
     el.overlay.classList.add('open');
     el.overlay.setAttribute('aria-hidden', 'false');
@@ -652,23 +740,7 @@
     el.modalCard.scrollTop = 0;
     el.modalClose.focus();
 
-    if (entry.readme) {
-      const md = await fetchReadme(entry.readme);
-      if (!el.overlay.classList.contains('open') || state.entry !== id) return;
-      const loading = el.modalBody.querySelector('.readme-loading');
-      if (loading) loading.remove();
-      if (md == null) {
-        el.modalBody.insertAdjacentHTML(
-          'beforeend',
-          `<p class="readme-loading">Notes unavailable — <a href="${escapeHtml(
-            entry.readme
-          )}">open the raw file</a>.</p>`
-        );
-      } else {
-        el.modalBody.insertAdjacentHTML('beforeend', renderMarkdown(md, entry));
-        typesetModal();
-      }
-    }
+    await renderModalTabContent(entry, activeTab);
   }
 /* ---------------------------------------------------------- *
   * Share buttons
@@ -763,6 +835,7 @@ async function onShareClick(ev) {
 
   function typesetModal() {
     if (window.MathJax && window.MathJax.typesetPromise) {
+      if (window.MathJax.typesetClear) window.MathJax.typesetClear([el.modalBody]);
       window.MathJax.typesetPromise([el.modalBody]).catch(() => {});
     }
     const diagrams = el.modalBody.querySelectorAll('.mermaid');
@@ -780,12 +853,17 @@ async function onShareClick(ev) {
     el.overlay.classList.remove('open');
     el.overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
+    if (el.modalTabs) {
+      el.modalTabs.innerHTML = '';
+      el.modalTabs.hidden = true;
+    }
     el.modalBody.innerHTML = '';
     el.modalMedia.innerHTML = '';
-   if (state.entry) {
-     state.entry = null;
-     writeUrlState();
-   }
+    state.tab = 'overview';
+    if (state.entry) {
+      state.entry = null;
+      writeUrlState();
+    }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -917,20 +995,44 @@ async function onShareClick(ev) {
 
     // Modal
     el.modalClose.addEventListener('click', closeModal);
-   if (el.modalShare) el.modalShare.addEventListener('click', onShareClick);
+    if (el.modalShare) el.modalShare.addEventListener('click', onShareClick);
+    if (el.modalTabs) {
+      el.modalTabs.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.modal-tab');
+        if (!btn || !state.entry) return;
+        const entry = BY_ID.get(state.entry);
+        const nextTab = btn.dataset.tab;
+        if (!entry || !nextTab || state.tab === nextTab) return;
+        state.tab = nextTab;
+        writeUrlState(false);
+        renderModalTabContent(entry, nextTab);
+      });
+      el.modalTabs.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+        const tabs = $$('.modal-tab', el.modalTabs);
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx < 0 || tabs.length < 2) return;
+        ev.preventDefault();
+        const next = tabs[(idx + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    }
     el.overlay.addEventListener('click', (ev) => {
       if (ev.target === el.overlay) closeModal();
     });
-   // Back / forward: restore (or dismiss) the bookmarked entry window.
-   window.addEventListener('popstate', () => {
-     const wanted = new URLSearchParams(location.search).get('entry');
-     if (wanted && BY_ID.has(wanted)) {
-       openModal(wanted, { push: false });
-     } else if (el.overlay.classList.contains('open')) {
-       state.entry = null;
-       closeModal();
-     }
-   });
+    // Back / forward: restore (or dismiss) the bookmarked entry window.
+    window.addEventListener('popstate', () => {
+      const params = new URLSearchParams(location.search);
+      const wanted = params.get('entry');
+      const tab = params.get('tab') === 'paper' ? 'paper' : 'overview';
+      if (wanted && BY_ID.has(wanted)) {
+        openModal(wanted, { push: false, tab });
+      } else if (el.overlay.classList.contains('open')) {
+        state.entry = null;
+        closeModal();
+      }
+    });
 
     // Nav category jumps
     $$('[data-jump-cat]').forEach((a) => {
@@ -1009,8 +1111,9 @@ async function onShareClick(ev) {
       modalTitle: $('#modalTitle'),
       modalSubtitle: $('#modalSubtitle'),
       modalMeta: $('#modalMeta'),
-     modalShare: $('#modalShare'),
+      modalShare: $('#modalShare'),
       modalMedia: $('#modalMedia'),
+      modalTabs: $('#modalTabs'),
       modalBody: $('#modalBody'),
       modalLaunch: $('#modalLaunch'),
       modalClose: $('#modalClose'),
@@ -1059,9 +1162,10 @@ async function onShareClick(ev) {
     // Deep link: ?entry=<id> opens that entry's notes immediately.
     const wanted = state.entry;
     if (wanted && BY_ID.has(wanted)) {
-      openModal(wanted, { push: false });
+      openModal(wanted, { push: false, tab: state.tab });
     } else if (wanted) {
       state.entry = null;
+      state.tab = 'overview';
       writeUrlState();
     }
   }

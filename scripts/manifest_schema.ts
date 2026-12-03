@@ -46,6 +46,7 @@ export const ENTRY_KEY_ORDER = [
     'category',
     'href',
     'readme',
+    'paper',
     'video',
     'thumbnail',
     'author',
@@ -114,6 +115,8 @@ export interface EntryFile {
     category?: string;
     href?: string;
     readme?: string;
+    /** Path to a paper draft (e.g. `docs/paper.md`); autodiscovered on build if present. */
+    paper?: string;
     video?: string;
     thumbnail?: string;
     author?: string;
@@ -214,13 +217,13 @@ export function isExternal(ref: string): boolean {
      return /^[a-z][a-z0-9+.-]*:/i.test(ref) || ref.startsWith('//');
 }
 /**
-  * Resolve an entry's `href`/`readme`/`video` fields (as found in a sidecar or
+  * Resolve an entry's `href`/`readme`/`paper`/`video` fields (as found in a sidecar or
   * manifest entry) against `dir`, leaving external URLs untouched.
   */
 export function resolveEntryPaths(
-     entry: Pick<EntryFile, 'href' | 'readme' | 'video'>,
+     entry: Pick<EntryFile, 'href' | 'readme' | 'paper' | 'video'>,
      dir: string,
-): {href?: string; readme?: string; video?: string} {
+): {href?: string; readme?: string; paper?: string; video?: string} {
      const resolve = (ref?: string): string | undefined => {
          if (!ref) return undefined;
          return isExternal(ref) ? ref : resolvePathRef(dir, ref);
@@ -228,6 +231,7 @@ export function resolveEntryPaths(
      return {
          href: resolve(entry.href),
          readme: resolve(entry.readme),
+         paper: resolve(entry.paper),
          video: resolve(entry.video),
      };
 }
@@ -471,7 +475,7 @@ export function validateEntryFile(entry: unknown, target: string): string[] {
     if (e.order !== undefined && typeof e.order !== 'number') {
         problems.push(`${target}: "order" must be a number`);
     }
-    for (const field of ['href', 'readme', 'video'] as const) {
+    for (const field of ['href', 'readme', 'paper', 'video'] as const) {
         if (e[field] !== undefined && typeof e[field] !== 'string') {
             problems.push(`${target}: "${field}" must be a string`);
         }

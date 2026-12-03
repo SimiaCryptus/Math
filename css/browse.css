@@ -24,8 +24,27 @@
 
 .hero-compact .hero-lede {
   font-size: clamp(0.95rem, 1.2vw, 1.08rem);
-  max-width: 680px;
-  margin-bottom: 0.9rem;
+  max-width: 720px;
+  margin-bottom: 0.75rem;
+}
+
+.hero-compact .hero-lede-sub {
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  opacity: 0.9;
+  margin-bottom: 1rem;
+}
+
+.hero-lede a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-posture {
+  opacity: 0.75;
+  font-size: 0.9em;
+  max-width: 60ch;
+  margin: 1em auto;
 }
 
 .hero-embed {
@@ -603,6 +622,10 @@
   color: var(--accent2);
   border-color: rgba(188, 140, 255, 0.3);
 }
+.entry-badge.is-paper {
+  color: #e3b341;
+  border-color: rgba(227, 179, 65, 0.35);
+}
 
 .entry-open {
   margin-left: auto;
@@ -870,6 +893,79 @@
 }
 
 
+/* ── Modal document tabs ────────────────────────────────────── */
+
+.modal-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1rem 1.75rem 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-tabs[hidden] {
+  display: none;
+}
+
+.modal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.modal-tab:hover,
+.modal-tab:focus-visible {
+  color: var(--text);
+  border-color: rgba(88, 166, 255, 0.4);
+  outline: none;
+}
+
+.modal-tab[aria-selected='true'] {
+  color: #0a0d14;
+  background: linear-gradient(135deg, var(--accent), #a78bff);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 4px 16px -6px var(--accent-glow);
+}
+
+.modal-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.modal-body th,
+.modal-body td {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+  vertical-align: top;
+}
+
+.modal-body th {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+}
+
 .modal-body .mermaid {
   background: rgba(0, 0, 0, 0.35);
   border-radius: 10px;
@@ -905,6 +1001,10 @@
 /* ── Responsive ─────────────────────────────────────────────── */
 
 @media (max-width: 760px) {
+  .modal-tabs {
+    margin: 0.85rem 1rem 0;
+  }
+
   .browse-bar {
     top: 56px;
     padding: 0.7rem 0.75rem 0.6rem;

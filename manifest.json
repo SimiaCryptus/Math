@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-11-03T12:07:47.272Z",
+    "generatedAt": "2026-12-03T12:42:11.065Z",
     "counts": {
         "lab": 25,
         "essay": 6,
@@ -14,11 +14,12 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "paper": "docs/paper.md",
             "video": "/videos/Pentagon_Lattice_Geometry.mp4",
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "e666d3b3b05e6cf3f9ba6bf5b78fcd6a709c3ef5",
+                "commit": "eb3a17955bc1991a3b3ad743f3eeadde8e335436",
                 "path": "quadratics/pentagon",
                 "submodule": true
             },
@@ -39,7 +40,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/qqn.git",
                 "branch": "main",
-                "commit": "19be2f4ff2bb5ea724115446ef464f6d78c3404b",
+                "commit": "ce3ce5566251c6838bccd7f3f2ae65783fa9aa3c",
                 "path": "optimization/QQN",
                 "submodule": true
             },
@@ -56,12 +57,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "paper": "docs/paper.md",
             "video": "/videos/pid-ca-demo.mp4",
             "order": 1,
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
                 "branch": "main",
-                "commit": "912e33665ccee88bb6f5e37a2b411ffe49f48673",
+                "commit": "f90fe501959578724d8c5603c58424fb47f1ee40",
                 "path": "ca/pid-ca",
                 "submodule": true
             },
@@ -141,12 +143,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "paper": "docs/paper.md",
             "video": "/videos/Irrational_Lattice.mp4",
             "order": 3,
             "repo": {
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
-                "commit": "47ffcd8d8498bd7b76c0a2f0c5afb6d06ef4fd23",
+                "commit": "f5d137de43ad598db61e796d8729f802dfd30b4c",
                 "path": "quadratics/irrational_lattice",
                 "submodule": true
             },
@@ -225,12 +228,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "paper": "docs/paper.md",
             "video": "/videos/demo_magnets.mp4",
             "order": 5,
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "5fe1294e6918f63fd8ecf204d5a84d6595079fdd",
+                "commit": "859f35b6e240dd65724bf7f3ea4412edff430171",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -541,6 +545,7 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "paper": "docs/paper.md",
             "order": 15,
             "repo": {
                 "url": "https://github.com/Simiacryptus/primegen.git",
@@ -649,7 +654,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3inline.git",
                 "branch": "main",
-                "commit": "2fcf973e4bc049fa1e8ad6ab0eec0c08517ce4a8",
+                "commit": "e6a2887af324a460fc5bb3c80dd472d6f1f4f909",
                 "path": "experiments/3inline",
                 "submodule": true
             },
@@ -922,7 +927,7 @@
             "license": "Apache-2.0",
             "order": 9007199254740991,
             "repo": {
-                "commit": "f415c4a5dad43cf6b8af5ef52f926944fb8378d8",
+                "commit": "52fa3544085c8bd63a0702543317733b2936a195",
                 "path": "optimization/QQN/qqn-jax",
                 "submodule": true
             },
@@ -957,7 +962,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/quadratic-volumes.git",
                 "branch": "main",
-                "commit": "23fc622a406855b8a258aba6f2a2652dfb330e82",
+                "commit": "0759ae21488e5f33a3febcc83d004be55ee069e0",
                 "path": "experiments/quadratic_volumes",
                 "submodule": true
             },
@@ -973,11 +978,12 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "paper": "docs/paper.md",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "69d54fde8927d55903be65410fd214da941bd55c",
+                "commit": "689b6ebb9bf0a16c5be343c349f73245750b29cb",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },

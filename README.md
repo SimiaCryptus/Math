@@ -1,9 +1,14 @@
 # ![Mathematical Explorations](og-image.png)
 
-A collection of original interactive mathematical experiments and essays—all running live in your browser with no
-installation required. Each lab is a small piece of in-browser mathematical research rather than a textbook
-visualization; most began as a question I'd carried for years — sometimes decades — that simply never had the
-tooling to be finished and shared.
+This site is AI-generated. It was written by an uncredentialed, self-taught person with no PhD or graduate degrees. I am
+not interested in proving that I understand this stuff to you or anyone. You are invited to call it slop and stop
+reading now.
+
+This site exists for the readers who want to explore new concepts — a breadcrumb trail left behind as I explore, with
+faith that the future will exist for someone to benefit from it. Every project is open source and can be cloned, forked,
+and changed in any way under the [Apache 2.0 License](LICENSE). Your favorite agent would be happy to discuss this math
+and make edits for you. Comments, questions, and discussions are welcome in the
+[issue trackers on GitHub](https://github.com/SimiaCryptus/Fun_With_Math/issues).
 
 🔗 **Live site:** [math.cognotik.com](https://math.cognotik.com/)
 
@@ -11,15 +16,9 @@ tooling to be finished and shared.
 
 ## ✨ What Is This?
 
-This is a working laboratory disguised as a website. Most "math visualization" sites animate things you already
-know — a Mandelbrot zoom, a Fourier wheel, a prime sieve. Those live here too, as warm-ups. But the heart of the
-collection is a set of **original investigations**: questions that were asked, attacked with code and mathematics,
-and written up honestly — including where they lead somewhere new and where they cheerfully admit they lead nowhere
-useful.
-
-A note on provenance, in the interest of honesty: none of this is generated insight. AI-assisted tooling supplied
-the leverage to close the loops, build the visualizations, and handle the publishing — but the questions, the
-intuitions, and the judgment about what was worth chasing are human.
+A collection of interactive mathematical experiments and essays running live in your browser with no installation
+required — warm-ups alongside explorations that chase strange questions with code and math, whether they lead somewhere
+new or nowhere useful.
 
 Three ideas recur across nearly everything here, and noticing them turns a grab-bag of demos into a single
 conversation:
@@ -402,6 +401,10 @@ libraries (MathJax, Mermaid, TensorFlow.js, and a handful of d3 modules for the 
 TensorFlow.js for GPU-accelerated automatic differentiation; the `nam` calculator runs a WebAssembly build of a C++
 library. Deployed as a static site to AWS S3 + CloudFront via Terraform.
 
-## 📄 License
+## 📄 License & Discussion
 
-See [LICENSE](LICENSE).
+Every project is open source and can be cloned, forked, and changed in any way under the **Apache 2.0 License** — see
+[LICENSE](LICENSE).
+
+Comments, questions, and discussions are welcome in the
+[GitHub issue trackers](https://github.com/SimiaCryptus/Fun_With_Math/issues).
