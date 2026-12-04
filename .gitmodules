@@ -164,3 +164,6 @@
 	path = experiments/quadratic_volumes
 	url = https://github.com/Simiacryptus/quadratic-volumes.git
 	branch = main
+[submodule "experiments/penrose-demo"]
+	path = experiments/penrose-demo
+	url = https://github.com/acharneski/penrose-demo.git
