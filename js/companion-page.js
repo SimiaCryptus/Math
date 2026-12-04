@@ -2,7 +2,7 @@
    js/companion-page.js
    Progressive enhancement for build-time generated standalone
    project landing pages (companion/<id>/index.html).
-   Wires Overview / Paper Draft tabs, ?tab=paper deep-linking,
+   Wires Overview / Paper Draft / Demo Series tabs, ?tab= deep-linking,
    Share strip actions, MathJax/Mermaid typesetting, and
    back-to-top scrolling using the shared js/project-view.js.
    ============================================================ */
@@ -28,9 +28,11 @@ function boot() {
       if (!btn) return;
       const baseUrl = shareEl.dataset.shareUrl || window.location.href;
       const activeTab = new URLSearchParams(window.location.search).get('tab');
+      const hasTab =
+        activeTab && activeTab !== 'overview' && panels.some((p) => p.dataset.panel === activeTab);
       const url =
-        activeTab === 'paper' && !baseUrl.includes('tab=paper')
-          ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}tab=paper`
+        hasTab && !baseUrl.includes(`tab=${encodeURIComponent(activeTab)}`)
+          ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}tab=${encodeURIComponent(activeTab)}`
           : baseUrl;
       handleShareAction(btn, {
         title: shareEl.dataset.shareTitle || document.title,
@@ -59,7 +61,7 @@ function boot() {
     }
 
     const params = new URLSearchParams(window.location.search);
-    if (active === 'paper') params.set('tab', 'paper');
+    if (active && active !== 'overview') params.set('tab', active);
     else params.delete('tab');
     const qs = params.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
@@ -81,14 +83,14 @@ function boot() {
 
     window.addEventListener('popstate', () => {
       const wanted = new URLSearchParams(window.location.search).get('tab');
-      activateTab(wanted === 'paper' ? 'paper' : 'overview', { push: false });
+      activateTab(wanted || 'overview', { push: false });
     });
   }
 
-  // Apply initial tab from URL (?tab=paper) and typeset active panel.
+  // Apply initial tab from URL (?tab=paper / ?tab=demo) and typeset active panel.
   const initialTab = new URLSearchParams(window.location.search).get('tab');
   if (panels.length) {
-    activateTab(initialTab === 'paper' ? 'paper' : 'overview', { push: false });
+    activateTab(initialTab || 'overview', { push: false });
     // If MathJax loads asynchronously after DOMContentLoaded, typeset once ready.
     const mjScript = document.getElementById('MathJax-script');
     if (mjScript) {

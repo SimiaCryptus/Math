@@ -20,6 +20,7 @@ import {
   landingPageHref,
   landingPageUrl,
   normalizeEntry,
+  renderDemoSeriesEmbedHtml,
   renderOverviewIntroHtml,
   renderProjectMetaHtml,
   renderProjectShareHtml,
@@ -60,7 +61,7 @@ const state = {
   view: 'grid',
   expanded: new Set(), // group keys the user has expanded
   entry: null, // id of the entry whose notes are open (bookmarkable)
-  tab: 'overview', // active modal document tab ('overview' | 'paper')
+  tab: 'overview', // active modal document tab ('overview' | 'paper' | 'demo')
 };
 
 /** @type {Array<object>} normalized entries */
@@ -105,6 +106,16 @@ function highlight(text, terms) {
  * URL state
  * ---------------------------------------------------------- */
 
+function parseTabParam(val) {
+  return val === 'paper' || val === 'demo' ? val : 'overview';
+}
+
+function resolveEntryTab(entry, tab) {
+  if (tab === 'paper' && entry.paper) return 'paper';
+  if (tab === 'demo' && entry.demo) return 'demo';
+  return 'overview';
+}
+
 function readUrlState() {
   const params = new URLSearchParams(location.search);
   state.q = params.get('q') || '';
@@ -116,7 +127,7 @@ function readUrlState() {
   state.view = params.get('view') === 'list' ? 'list' : 'grid';
   state.tags = new Set((params.get('tag') || '').split(',').filter(Boolean));
   state.entry = params.get('entry') || null;
-  state.tab = params.get('tab') === 'paper' ? 'paper' : 'overview';
+  state.tab = parseTabParam(params.get('tab'));
 }
 
 function writeUrlState(push = false) {
@@ -127,7 +138,7 @@ function writeUrlState(push = false) {
   if (state.view !== 'grid') params.set('view', state.view);
   if (state.tags.size) params.set('tag', Array.from(state.tags).join(','));
   if (state.entry) params.set('entry', state.entry);
-  if (state.entry && state.tab === 'paper') params.set('tab', 'paper');
+  if (state.entry && state.tab !== 'overview') params.set('tab', state.tab);
   const qs = params.toString();
   const url = `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`;
   if (push) history.pushState({ entry: state.entry, tab: state.tab }, '', url);
@@ -225,6 +236,7 @@ function cardMarkup(entry, terms) {
   }
   if (entry.video) badges.push('<span class="entry-badge is-media">▶ demo</span>');
   if (entry.paper) badges.push('<span class="entry-badge is-paper">paper</span>');
+  if (entry.demo) badges.push('<span class="entry-badge is-demo">demo series</span>');
   if (entry.external) badges.push('<span class="entry-badge">external ↗</span>');
 
   const subtitle = entry.subtitle
@@ -465,7 +477,7 @@ function renderMarkdown(md, baseDir) {
 
 function renderModalTabs(entry) {
   if (!el.modalTabs) return;
-  if (!entry.paper) {
+  if (!entry.paper && !entry.demo) {
     el.modalTabs.hidden = true;
     el.modalTabs.innerHTML = '';
     return;
@@ -483,13 +495,19 @@ function syncModalLinks(entry) {
 }
 
 async function renderModalTabContent(entry, tab) {
-  const activeTab = tab === 'paper' && entry.paper ? 'paper' : 'overview';
+  const activeTab = resolveEntryTab(entry, tab);
   state.tab = activeTab;
   syncModalLinks(entry);
+  el.modalBody.classList.toggle('is-demo-tab', activeTab === 'demo');
   if (el.modalTabs && !el.modalTabs.hidden) {
     $$('.modal-tab', el.modalTabs).forEach((btn) =>
       btn.setAttribute('aria-selected', String(btn.dataset.tab === activeTab))
     );
+  }
+
+  if (activeTab === 'demo') {
+    el.modalBody.innerHTML = renderDemoSeriesEmbedHtml(entry);
+    return;
   }
 
   if (activeTab === 'paper') {
@@ -541,11 +559,8 @@ async function openModal(id, { push = true, tab } = {}) {
   if (!entry) return;
   if (!el.overlay.classList.contains('open')) lastFocus = document.activeElement;
 
-  const activeTab =
-    entry.paper &&
-    (tab === 'paper' || (tab === undefined && state.entry === id && state.tab === 'paper'))
-      ? 'paper'
-      : 'overview';
+  const requestedTab = tab !== undefined ? tab : state.entry === id ? state.tab : 'overview';
+  const activeTab = resolveEntryTab(entry, requestedTab);
 
   // Reflect the open entry in the URL so it can be linked / bookmarked.
   if (
@@ -634,6 +649,7 @@ function closeModal() {
     el.modalTabs.innerHTML = '';
     el.modalTabs.hidden = true;
   }
+  el.modalBody.classList.remove('is-demo-tab');
   el.modalBody.innerHTML = '';
   el.modalMedia.innerHTML = '';
   state.tab = 'overview';
@@ -793,7 +809,7 @@ function bind() {
   window.addEventListener('popstate', () => {
     const params = new URLSearchParams(location.search);
     const wanted = params.get('entry');
-    const tab = params.get('tab') === 'paper' ? 'paper' : 'overview';
+    const tab = parseTabParam(params.get('tab'));
     if (wanted && BY_ID.has(wanted)) {
       openModal(wanted, { push: false, tab });
     } else if (el.overlay.classList.contains('open')) {

@@ -123,6 +123,7 @@ function toSidecar(entry: ManifestEntry): EntryFile {
         href: rebase(entry.href),
         readme: rebase(entry.readme),
         paper: rebase(entry.paper),
+        demo: rebase(entry.demo),
         video: rebase(entry.video),
     };
     // Derived on every build — never persisted unless explicitly asked for.
@@ -131,6 +132,8 @@ function toSidecar(entry: ManifestEntry): EntryFile {
     if (!KEEP_REPO) delete out.repo;
     // `docs/paper.md` is autodiscovered on build; keep only custom overrides.
     if (out.paper === 'docs/paper.md') delete out.paper;
+    // `demo/series/index.html` is autodiscovered on build; keep only custom overrides.
+    if (out.demo === 'demo/series/index.html') delete out.demo;
     // `order` defaults to MAX_SAFE_INTEGER in the manifest; that is a
     // sentinel for "unset", not a real value worth writing back.
     if (out.order === Number.MAX_SAFE_INTEGER) delete out.order;

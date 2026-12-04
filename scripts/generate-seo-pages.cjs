@@ -578,6 +578,7 @@ function buildHubPage(entries, ctx, pv) {
         ];
         if (e.video) badges.push('<span class="entry-badge is-media">▶ demo</span>');
         if (e.paper) badges.push('<span class="entry-badge is-paper">paper</span>');
+        if (e.demo) badges.push('<span class="entry-badge is-demo">demo series</span>');
         return `<article class="entry-card">
           <div class="entry-card-top">
             <span class="entry-icon" aria-hidden="true">${esc(e.icon)}</span>
@@ -749,13 +750,16 @@ async function main() {
 
   const rootPrefix = '../../';
   for (const entry of entries) {
-    entry.readmeHtml = entry.readme ? loadMarkdownHtml(args.root, entry.readme, rootPrefix, pv) : '';
+    entry.readmeHtml = entry.readme
+      ? loadMarkdownHtml(args.root, entry.readme, rootPrefix, pv)
+      : '';
     entry.paperHtml = entry.paper ? loadMarkdownHtml(args.root, entry.paper, rootPrefix, pv) : '';
   }
 
   let pageCount = 0;
   let videoCount = 0;
   let paperCount = 0;
+  let demoCount = 0;
   const validIds = new Set();
 
   for (const entry of entries) {
@@ -774,6 +778,7 @@ async function main() {
     );
     pageCount++;
     if (entry.paperHtml) paperCount++;
+    if (entry.demo) demoCount++;
 
     const videoFile = path.join(dir, 'video.html');
     if (entry.video) {
@@ -796,7 +801,9 @@ async function main() {
     'utf8'
   );
 
-  console.log(`  ${pageCount} landing pages (${paperCount} with tabbed paper drafts)`);
+  console.log(
+    `  ${pageCount} landing pages (${paperCount} with tabbed paper drafts, ${demoCount} with demo series)`
+  );
   console.log(`  ${videoCount} video pages`);
   if (pruned) console.log(`  pruned ${pruned} stale directories`);
   console.log('  1 hub page + sitemap.xml');

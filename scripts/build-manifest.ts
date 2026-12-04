@@ -336,10 +336,17 @@ async function loadEntries(gitContext: GitContext): Promise<LoadResult> {
             file.paper ??
             ((await exists(joinPosix(dir, defaultPaper))) ? defaultPaper : undefined);
 
+        // Autodiscover `demo/series/index.html` if not explicitly specified in the sidecar.
+        const defaultDemo = 'demo/series/index.html';
+        const demo =
+            file.demo ??
+            ((await exists(joinPosix(dir, defaultDemo))) ? defaultDemo : undefined);
+
         const entry: ManifestEntry = orderKeys(
             {
                 ...file,
                 ...(paper ? {paper} : {}),
+                ...(demo ? {demo} : {}),
                 section: file.section ?? legacy?.defaultSection ?? category,
                 order: file.order ?? Number.MAX_SAFE_INTEGER,
                 repo,
@@ -355,6 +362,7 @@ async function loadEntries(gitContext: GitContext): Promise<LoadResult> {
                 href: resolved.href,
                 readme: resolved.readme,
                 paper: resolved.paper,
+                demo: resolved.demo,
                 video: resolved.video,
             })) {
                 if (!value || isExternal(value)) continue;

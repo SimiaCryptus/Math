@@ -162,14 +162,14 @@ export function repoBrowseUrl(repo, subpath) {
 export function landingPageHref(entry, { rootPrefix = '', outDir = 'companion', tab = '' } = {}) {
   const id = typeof entry === 'string' ? entry : entry.id;
   const base = `${rootPrefix}${outDir}/${encodeURIComponent(id)}/index.html`;
-  return tab === 'paper' ? `${base}?tab=paper` : base;
+  return tab && tab !== 'overview' ? `${base}?tab=${encodeURIComponent(tab)}` : base;
 }
 
 export function landingPageUrl(entry, { base = SHARE_BASE, outDir = 'companion', tab = '' } = {}) {
   const origin = String(base || SHARE_BASE).replace(/\/+$/, '');
   const id = typeof entry === 'string' ? entry : entry.id;
   const url = `${origin}/${outDir}/${encodeURIComponent(id)}/index.html`;
-  return tab === 'paper' ? `${url}?tab=paper` : url;
+  return tab && tab !== 'overview' ? `${url}?tab=${encodeURIComponent(tab)}` : url;
 }
 
 export function normalizeEntry(raw) {
@@ -195,6 +195,7 @@ export function normalizeEntry(raw) {
     href: resolveRef(dir, raw.href),
     readme: raw.readme ? resolveRef(dir, raw.readme) : '',
     paper: raw.paper ? resolveRef(dir, raw.paper) : '',
+    demo: raw.demo ? resolveRef(dir, raw.demo) : '',
     video: raw.video ? resolveRef(dir, raw.video) : '',
     dir,
     tags,
@@ -252,6 +253,7 @@ export function renderProjectMetaHtml(entry) {
   }
   if (entry.video) meta.push('<span class="entry-badge is-media">▶ demo</span>');
   if (entry.paper) meta.push('<span class="entry-badge is-paper">paper</span>');
+  if (entry.demo) meta.push('<span class="entry-badge is-demo">demo series</span>');
   for (const tag of entry.tags || []) {
     meta.push(`<span class="entry-badge">${escapeHtml(tag)}</span>`);
   }
@@ -302,12 +304,11 @@ export function renderProjectShareHtml(
 }
 
 export function renderProjectTabsHtml(entry, activeTab = 'overview', { controlsFor } = {}) {
-  if (!entry.paper) return '';
-  const selected = activeTab === 'paper' ? 'paper' : 'overview';
-  const tabs = [
-    { key: 'overview', label: 'Overview' },
-    { key: 'paper', label: 'Paper Draft' },
-  ];
+  const tabs = [{ key: 'overview', label: 'Overview' }];
+  if (entry.paper) tabs.push({ key: 'paper', label: 'Paper Draft' });
+  if (entry.demo) tabs.push({ key: 'demo', label: 'Demo Series' });
+  if (tabs.length < 2) return '';
+  const selected = tabs.some((t) => t.key === activeTab) ? activeTab : 'overview';
   return tabs
     .map((t) => {
       const controls = typeof controlsFor === 'function' ? controlsFor(t.key) : 'modalBody';
@@ -316,6 +317,18 @@ export function renderProjectTabsHtml(entry, activeTab = 'overview', { controlsF
       )}" aria-selected="${selected === t.key}">${escapeHtml(t.label)}</button>`;
     })
     .join('');
+}
+
+export function renderDemoSeriesEmbedHtml(entry, { rootPrefix = '' } = {}) {
+  if (!entry.demo) return '';
+  const src = resolveSiteHref(entry.demo, rootPrefix);
+  return `<div class="demo-series-bar">
+      <span class="demo-series-hint">Interactive demo series &amp; episode walkthroughs</span>
+      <a class="demo-series-open" href="${escapeHtml(src)}" target="_blank" rel="noopener">Open full page <span class="arrow">↗</span></a>
+    </div>
+    <iframe class="demo-series-frame" src="${escapeHtml(src)}" title="${escapeHtml(
+      entry.title
+    )} demo series" loading="lazy"></iframe>`;
 }
 
 export function renderProjectMediaHtml(
@@ -398,7 +411,14 @@ export function renderProjectCardHtml(
   } = {}
 ) {
   const hasPaper = Boolean(entry.paper && paperHtml);
-  const selected = hasPaper && activeTab === 'paper' ? 'paper' : 'overview';
+  const hasDemo = Boolean(entry.demo);
+  const hasTabs = hasPaper || hasDemo;
+  const selected =
+    activeTab === 'paper' && hasPaper
+      ? 'paper'
+      : activeTab === 'demo' && hasDemo
+        ? 'demo'
+        : 'overview';
   const targetShareUrl = shareUrl || landingPageUrl(entry);
 
   const headerHtml = renderProjectHeaderHtml(entry, {
@@ -416,9 +436,10 @@ export function renderProjectCardHtml(
     rootPrefix,
     videoPageHref,
   });
-  const tabsHtml = hasPaper
+  const tabEntry = { ...entry, paper: hasPaper ? entry.paper : '' };
+  const tabsHtml = hasTabs
     ? `<div class="modal-tabs" id="projectTabs" role="tablist" aria-label="Project documents">${renderProjectTabsHtml(
-        entry,
+        tabEntry,
         selected,
         { controlsFor: (key) => `panel-${key}` }
       )}</div>`
@@ -445,6 +466,14 @@ export function renderProjectCardHtml(
     </article>`
     : '';
 
+  const demoPanel = hasDemo
+    ? `<article class="modal-body modal-body-demo project-panel" id="panel-demo" data-panel="demo" role="tabpanel" aria-labelledby="tab-demo"${
+        selected === 'demo' ? '' : ' hidden'
+      }>
+      ${renderDemoSeriesEmbedHtml(entry, { rootPrefix })}
+    </article>`
+    : '';
+
   return `<div class="modal-card project-card" data-entry-id="${escapeHtml(entry.id)}">
       ${headerHtml}
       <div class="modal-meta">${metaHtml}</div>
@@ -457,6 +486,7 @@ export function renderProjectCardHtml(
       ${tabsHtml}
       ${overviewPanel}
       ${paperPanel}
+      ${demoPanel}
     </div>`;
 }
 

@@ -59,17 +59,4 @@
       }
     }
 
-    # Upload a default index.html so the site is functional
-    resource "aws_s3_object" "index" {
-      bucket       = aws_s3_bucket.website.id
-      key          = "index.html"
-      content      = "<html><head><title>math.cognotik.com</title></head><body><h1>Welcome to math.cognotik.com</h1></body></html>"
-      content_type = "text/html"
-    }
-
-    resource "aws_s3_object" "error" {
-      bucket       = aws_s3_bucket.website.id
-      key          = "error.html"
-      content      = "<html><head><title>Error</title></head><body><h1>Page Not Found</h1></body></html>"
-      content_type = "text/html"
-    }
+    # Site content (index.html, assets, etc.) is deployed by scripts/s3-sync.cjs.

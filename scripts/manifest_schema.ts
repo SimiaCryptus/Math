@@ -47,6 +47,7 @@ export const ENTRY_KEY_ORDER = [
     'href',
     'readme',
     'paper',
+    'demo',
     'video',
     'thumbnail',
     'author',
@@ -117,6 +118,8 @@ export interface EntryFile {
     readme?: string;
     /** Path to a paper draft (e.g. `docs/paper.md`); autodiscovered on build if present. */
     paper?: string;
+    /** Path to a demo series index (e.g. `demo/series/index.html`); autodiscovered on build if present. */
+    demo?: string;
     video?: string;
     thumbnail?: string;
     author?: string;
@@ -217,13 +220,13 @@ export function isExternal(ref: string): boolean {
      return /^[a-z][a-z0-9+.-]*:/i.test(ref) || ref.startsWith('//');
 }
 /**
-  * Resolve an entry's `href`/`readme`/`paper`/`video` fields (as found in a sidecar or
+  * Resolve an entry's `href`/`readme`/`paper`/`demo`/`video` fields (as found in a sidecar or
   * manifest entry) against `dir`, leaving external URLs untouched.
   */
 export function resolveEntryPaths(
-     entry: Pick<EntryFile, 'href' | 'readme' | 'paper' | 'video'>,
+     entry: Pick<EntryFile, 'href' | 'readme' | 'paper' | 'demo' | 'video'>,
      dir: string,
-): {href?: string; readme?: string; paper?: string; video?: string} {
+): {href?: string; readme?: string; paper?: string; demo?: string; video?: string} {
      const resolve = (ref?: string): string | undefined => {
          if (!ref) return undefined;
          return isExternal(ref) ? ref : resolvePathRef(dir, ref);
@@ -232,6 +235,7 @@ export function resolveEntryPaths(
          href: resolve(entry.href),
          readme: resolve(entry.readme),
          paper: resolve(entry.paper),
+         demo: resolve(entry.demo),
          video: resolve(entry.video),
      };
 }
@@ -475,7 +479,7 @@ export function validateEntryFile(entry: unknown, target: string): string[] {
     if (e.order !== undefined && typeof e.order !== 'number') {
         problems.push(`${target}: "order" must be a number`);
     }
-    for (const field of ['href', 'readme', 'paper', 'video'] as const) {
+    for (const field of ['href', 'readme', 'paper', 'demo', 'video'] as const) {
         if (e[field] !== undefined && typeof e[field] !== 'string') {
             problems.push(`${target}: "${field}" must be a string`);
         }

@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-03T13:32:33.043Z",
+    "generatedAt": "2026-12-04T13:18:21.272Z",
     "counts": {
-        "lab": 25,
+        "lab": 26,
         "essay": 6,
         "labs": 8
     },
@@ -19,7 +19,7 @@
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "f87cfd461349fea65a52e16e35997eb77a27fce9",
+                "commit": "079a0a9117dd2fda7d5a63a421627d0b01c08ee7",
                 "path": "quadratics/pentagon",
                 "submodule": true
             },
@@ -40,7 +40,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/qqn.git",
                 "branch": "main",
-                "commit": "ce3ce5566251c6838bccd7f3f2ae65783fa9aa3c",
+                "commit": "2f9412a7e6a087717985dd9d6176a4bd5a3cb9fc",
                 "path": "optimization/QQN",
                 "submodule": true
             },
@@ -58,12 +58,13 @@
             "href": "index.html",
             "readme": "README.md",
             "paper": "docs/paper.md",
+            "demo": "demo/series/index.html",
             "video": "/videos/pid-ca-demo.mp4",
             "order": 1,
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
                 "branch": "main",
-                "commit": "8fc6281ea5d3cf63cde339b0577ac887fcdb4747",
+                "commit": "f92546609b4e2d65bb7e73625877472371704ff7",
                 "path": "ca/pid-ca",
                 "submodule": true
             },
@@ -84,7 +85,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/qqn-visuals.git",
                 "branch": "main",
-                "commit": "0ccfc3c5dd13912c775b0fabd480a8dabc38256d",
+                "commit": "c6ae25760075b95ef85fc4d6c4cc66a0bcc68032",
                 "path": "optimization/QQN-Visuals",
                 "submodule": true
             },
@@ -106,7 +107,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/geometric-entropy.git",
                 "branch": "main",
-                "commit": "56103d60562b9d9c71f3c582dd6fdeb6e5274772",
+                "commit": "ac9d3a028e195152f6fa7378a993df4a54865340",
                 "path": "physics/geometric-entropy",
                 "submodule": true
             },
@@ -126,7 +127,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/rcc.git",
                 "branch": "main",
-                "commit": "e3beb8e7ed1b1d0abfe759bab1b446def73c06f3",
+                "commit": "45c91e8060bc492fbde23060489cfd06af8802ca",
                 "path": "numbers/RCC",
                 "submodule": true
             },
@@ -149,7 +150,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
-                "commit": "b12bb595e5492fcd3e7da9495cf57c3ac898e67c",
+                "commit": "5b43f9312177361bd67b228f77a8c51f47c19eb3",
                 "path": "quadratics/irrational_lattice",
                 "submodule": true
             },
@@ -169,7 +170,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pi-rcc.git",
                 "branch": "main",
-                "commit": "70ac68c2b2cb2f99b83985d35af8e0b94862f258",
+                "commit": "a8f3fa35b21fcb28c4ee5119340dd2db33be0429",
                 "path": "numbers/PI_RCC",
                 "submodule": true
             },
@@ -190,7 +191,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/nam.git",
                 "branch": "main",
-                "commit": "2cf533f9b0b424ea758f711a905e71fe02f1683a",
+                "commit": "2ba3c29c86dbf3d838268c2613bfe83de5593beb",
                 "path": "numbers/NAM",
                 "submodule": true
             },
@@ -234,7 +235,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "a4f8f5924705e462deb6b12891b0f8c8fb4bfc85",
+                "commit": "40266e080d4b82fcc92c802c5ec9e8e40bfd20ba",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -254,7 +255,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tel.git",
                 "branch": "main",
-                "commit": "ee153ff784b0c3c8c3f1d8efd37e28d8621c88c6",
+                "commit": "85f3117c95f7611f8b31cc2b7342cf66ad868c7a",
                 "path": "numbers/TEL",
                 "submodule": true
             },
@@ -654,7 +655,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3inline.git",
                 "branch": "main",
-                "commit": "e6a2887af324a460fc5bb3c80dd472d6f1f4f909",
+                "commit": "420dd22ff002dec0829bd4dd2bfda1a813dc28b4",
                 "path": "experiments/3inline",
                 "submodule": true
             },
@@ -753,7 +754,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/fractal-learning.git",
                 "branch": "main",
-                "commit": "eb8c81a712b542a61481214453e8f11a776aeb92",
+                "commit": "683933bb1d586aa2332a8ea9dcbfcc631f679955",
                 "path": "experiments/fractal_learning",
                 "submodule": true
             },
@@ -906,6 +907,35 @@
             "section": "lab"
         },
         {
+            "id": "penrose-demo",
+            "title": "Penrose via Dimensional Projection",
+            "description": "Watch an ordinary 3D cubic lattice reveal itself as the shadow of a 5D hypercubic grid. By turning two extra-dimensional inclinations (θ₄, θ₅) through SO(5), the familiar cube deforms into a 3D quasiperiodic shadow whose 2D cut-and-project slice becomes an exact P3 Penrose tiling — complete with a 1D Fibonacci warmup, a live ℚ(√5) Galois-conjugate mirror, and an inverse-problem diffraction sandbox.",
+            "tags": [
+                "penrose-tiling",
+                "quasicrystals",
+                "cut-and-project",
+                "higher-dimensions",
+                "galois-conjugation",
+                "diffraction"
+            ],
+            "category": "lab",
+            "href": "index.html",
+            "readme": "README.md",
+            "demo": "demo/series/index.html",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/acharneski/penrose-demo.git",
+                "commit": "7ff831b0753fecff366ac146094693bfd8ba23ac",
+                "path": "experiments/penrose-demo",
+                "submodule": true
+            },
+            "dir": "experiments/penrose-demo",
+            "source": "experiments/penrose-demo/entry.json",
+            "section": "featured",
+            "icon": "PD",
+            "launchLabel": "Open the Penrose via Dimensional Projection lab"
+        },
+        {
             "id": "qqn-jax",
             "title": "QQN — Quadratic Quasi-Newton (JAX/Optax)",
             "description": "A pluggable JAX/Optax optimizer that blends steepest descent with a quasi-Newton oracle along a smooth quadratic path d(t) = t(1-t)(-∇f) + t²(-H∇f), letting a single line search pick the blend. No learning rate to tune. Factors optimization into four swappable axes — gradient, oracle, search, region — so L-BFGS, Newton, momentum, Barzilai-Borwein, Anderson, trust-region, OWL-QN and projected gradient all emerge as configurations.",
@@ -927,7 +957,7 @@
             "license": "Apache-2.0",
             "order": 9007199254740991,
             "repo": {
-                "commit": "52fa3544085c8bd63a0702543317733b2936a195",
+                "commit": "c1cc2c0a9614a2c2222487219c432072f69fc8e4",
                 "path": "optimization/QQN/qqn-jax",
                 "submodule": true
             },
@@ -979,11 +1009,12 @@
             "href": "index.html",
             "readme": "README.md",
             "paper": "docs/paper.md",
+            "demo": "demo/series/index.html",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "a60d9642c8325ab1e3bdb086110f026b5906f78e",
+                "commit": "aa392cb51032b229afeabc55eda7c6006d9cf765",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },
