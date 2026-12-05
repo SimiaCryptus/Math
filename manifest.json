@@ -1,10 +1,10 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-05T14:17:42.332Z",
+    "generatedAt": "2026-12-05T18:12:01.190Z",
     "counts": {
         "lab": 26,
         "essay": 6,
-        "labs": 8
+        "labs": 7
     },
     "entries": [
         {
@@ -15,16 +15,17 @@
             "href": "index.html",
             "readme": "README.md",
             "paper": "docs/paper.md",
+            "demo": "demo/series/index.html",
             "video": "/videos/Pentagon_Lattice_Geometry.mp4",
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "079a0a9117dd2fda7d5a63a421627d0b01c08ee7",
-                "path": "quadratics/pentagon",
+                "commit": "cbb50452d8968899bcdbbd0ee1a763b34c7a6d38",
+                "path": "experiments/pentagon",
                 "submodule": true
             },
-            "dir": "quadratics/pentagon",
-            "source": "quadratics/pentagon/entry.json",
+            "dir": "experiments/pentagon",
+            "source": "experiments/pentagon/entry.json",
             "section": "featured",
             "icon": "PL",
             "launchLabel": "Open the Pentagonal Lattice Geometry lab"
@@ -41,11 +42,11 @@
                 "url": "https://github.com/Simiacryptus/qqn.git",
                 "branch": "main",
                 "commit": "2f9412a7e6a087717985dd9d6176a4bd5a3cb9fc",
-                "path": "optimization/QQN",
+                "path": "experiments/QQN",
                 "submodule": true
             },
-            "dir": "optimization/QQN",
-            "source": "optimization/QQN/entry.json",
+            "dir": "experiments/QQN",
+            "source": "experiments/QQN/entry.json",
             "section": "essays",
             "icon": "QQN",
             "subtitle": "Standalone · optimization"
@@ -64,12 +65,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
                 "branch": "main",
-                "commit": "f92546609b4e2d65bb7e73625877472371704ff7",
-                "path": "ca/pid-ca",
+                "commit": "d8350d0feba6855c58bc6c830c1172468c0877aa",
+                "path": "experiments/pid-ca",
                 "submodule": true
             },
-            "dir": "ca/pid-ca",
-            "source": "ca/pid-ca/entry.json",
+            "dir": "experiments/pid-ca",
+            "source": "experiments/pid-ca/entry.json",
             "section": "featured",
             "icon": "PC",
             "launchLabel": "Open the PID-Regulated Cellular Automaton lab"
@@ -86,11 +87,11 @@
                 "url": "https://github.com/Simiacryptus/qqn-visuals.git",
                 "branch": "main",
                 "commit": "c6ae25760075b95ef85fc4d6c4cc66a0bcc68032",
-                "path": "optimization/QQN-Visuals",
+                "path": "experiments/QQN-Visuals",
                 "submodule": true
             },
-            "dir": "optimization/QQN-Visuals",
-            "source": "optimization/QQN-Visuals/entry.json",
+            "dir": "experiments/QQN-Visuals",
+            "source": "experiments/QQN-Visuals/entry.json",
             "section": "essays",
             "icon": "QQN",
             "subtitle": "Interactive · optimization"
@@ -108,11 +109,11 @@
                 "url": "https://github.com/Simiacryptus/geometric-entropy.git",
                 "branch": "main",
                 "commit": "ac9d3a028e195152f6fa7378a993df4a54865340",
-                "path": "physics/geometric-entropy",
+                "path": "experiments/geometric-entropy",
                 "submodule": true
             },
-            "dir": "physics/geometric-entropy",
-            "source": "physics/geometric-entropy/entry.json",
+            "dir": "experiments/geometric-entropy",
+            "source": "experiments/geometric-entropy/entry.json",
             "section": "featured",
             "icon": "GE"
         },
@@ -151,11 +152,11 @@
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
                 "commit": "5b43f9312177361bd67b228f77a8c51f47c19eb3",
-                "path": "quadratics/irrational_lattice",
+                "path": "experiments/irrational_lattice",
                 "submodule": true
             },
-            "dir": "quadratics/irrational_lattice",
-            "source": "quadratics/irrational_lattice/entry.json",
+            "dir": "experiments/irrational_lattice",
+            "source": "experiments/irrational_lattice/entry.json",
             "section": "featured",
             "icon": "IL"
         },
@@ -213,12 +214,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/spacelike-knots.git",
                 "branch": "main",
-                "commit": "bbc5c31fd160908bfea1f970b96736aa76d7b7c4",
-                "path": "physics/spacelike-knots",
+                "commit": "7ca37a62978bd6d115e3a2ebb1f592bdd67f5c9c",
+                "path": "experiments/spacelike-knots",
                 "submodule": true
             },
-            "dir": "physics/spacelike-knots",
-            "source": "physics/spacelike-knots/entry.json",
+            "dir": "experiments/spacelike-knots",
+            "source": "experiments/spacelike-knots/entry.json",
             "section": "featured",
             "icon": "SK"
         },
@@ -230,12 +231,13 @@
             "href": "index.html",
             "readme": "README.md",
             "paper": "docs/paper.md",
+            "demo": "demo/series/index.html",
             "video": "/videos/demo_magnets.mp4",
             "order": 5,
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "40266e080d4b82fcc92c802c5ec9e8e40bfd20ba",
+                "commit": "244c4ed36ca3959ac596ebabfda6dab48caf9af8",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -276,7 +278,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/text-block.git",
                 "branch": "main",
-                "commit": "3cbb12bcc1c4b458f111040dda9c74d4c7dd51b1",
+                "commit": "9bc6d19ceae9eaf6f5b5473fab8efd8436aeaf78",
                 "path": "experiments/text-block",
                 "submodule": true
             },
@@ -297,7 +299,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pastaponics.git",
                 "branch": "main",
-                "commit": "af082b3b2ef80b05cfa1f76ba5d969b838122d4a",
+                "commit": "50731f26bff201fbfb880f44f3a8565a3513e188",
                 "path": "experiments/pastaponics",
                 "submodule": true
             },
@@ -318,12 +320,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/layered-ca.git",
                 "branch": "main",
-                "commit": "14120e6c72cd67b203fefebbed383f2c7c08a7e7",
-                "path": "ca/layered_ca",
+                "commit": "d48eedecf42aafd0278872388f3315c670e7c7ce",
+                "path": "experiments/layered_ca",
                 "submodule": true
             },
-            "dir": "ca/layered_ca",
-            "source": "ca/layered_ca/entry.json",
+            "dir": "experiments/layered_ca",
+            "source": "experiments/layered_ca/entry.json",
             "section": "featured",
             "icon": "CA"
         },
@@ -339,12 +341,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/symmetry-simple.git",
                 "branch": "main",
-                "commit": "0f74841df9589a4de4a139c3b46d6de53c39b48c",
-                "path": "physics/symmetry_simple",
+                "commit": "f4fcbe42bfaf53aa95531600239fe11a58cb2864",
+                "path": "experiments/symmetry_simple",
                 "submodule": true
             },
-            "dir": "physics/symmetry_simple",
-            "source": "physics/symmetry_simple/entry.json",
+            "dir": "experiments/symmetry_simple",
+            "source": "experiments/symmetry_simple/entry.json",
             "section": "featured",
             "icon": "SY"
         },
@@ -372,7 +374,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/basic.git",
                 "branch": "main",
-                "commit": "b62a832af2045f25ddd050991bb8a078319b13d4",
+                "commit": "bbef1cc709b6a5278262a10bbe98a9495bc5181a",
                 "path": "experiments/basic",
                 "submodule": true
             },
@@ -425,12 +427,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chaos-garden.git",
                 "branch": "main",
-                "commit": "d55e882cd3641bfcf5d1d616da80423cfb692484",
-                "path": "physics/chaos-garden",
+                "commit": "ae0353c1eeeffa5181f4a68d1e9526744d7b0636",
+                "path": "experiments/chaos-garden",
                 "submodule": true
             },
-            "dir": "physics/chaos-garden",
-            "source": "physics/chaos-garden/entry.json",
+            "dir": "experiments/chaos-garden",
+            "source": "experiments/chaos-garden/entry.json",
             "section": "featured",
             "icon": "CG"
         },
@@ -446,7 +448,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/fractal-mosaic.git",
                 "branch": "main",
-                "commit": "2cc3e131e5fb7da28a1635a67cdf9ca2a6bbe48a",
+                "commit": "db96e9c14117e7071846d5769aea3105856aadce",
                 "path": "experiments/fractal-mosaic",
                 "submodule": true
             },
@@ -467,12 +469,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravity.git",
                 "branch": "main",
-                "commit": "040358174694a9aac5081690b485674f9756e722",
-                "path": "physics/gravity",
+                "commit": "a0d2c59e5dbc69224c1e382ba503b179627f5800",
+                "path": "experiments/gravity",
                 "submodule": true
             },
-            "dir": "physics/gravity",
-            "source": "physics/gravity/entry.json",
+            "dir": "experiments/gravity",
+            "source": "experiments/gravity/entry.json",
             "section": "featured",
             "icon": "GR",
             "launchLabel": "Open the Relativistic 2-Body Gravity lab"
@@ -488,12 +490,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/markov-analysis.git",
                 "branch": "main",
-                "commit": "80f366c3d8535e95c65710f8a8855a6393083161",
-                "path": "ca/markov-analysis",
+                "commit": "a0858bbeb69fd6f636b44248c015d763773fe5e4",
+                "path": "experiments/markov-analysis",
                 "submodule": true
             },
-            "dir": "ca/markov-analysis",
-            "source": "ca/markov-analysis/entry.json",
+            "dir": "experiments/markov-analysis",
+            "source": "experiments/markov-analysis/entry.json",
             "section": "featured",
             "icon": "MA",
             "launchLabel": "Open the Bidirectional Markov Text Analyzer lab"
@@ -509,7 +511,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-circuits.git",
                 "branch": "main",
-                "commit": "cd1e5c480f1b0fae10ce049a14e9a9298fb24f64",
+                "commit": "7029bd9335cfad8c6a2d20fdf70f402795664ce7",
                 "path": "experiments/number-circuits",
                 "submodule": true
             },
@@ -529,12 +531,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mesh.git",
                 "branch": "main",
-                "commit": "118bfa5ddecbc8f2db7b518950262b3ba51a36e8",
-                "path": "physics/mesh",
+                "commit": "ed743467e160b977d80dfea910c10c668a3e9ef0",
+                "path": "experiments/mesh",
                 "submodule": true
             },
-            "dir": "physics/mesh",
-            "source": "physics/mesh/entry.json",
+            "dir": "experiments/mesh",
+            "source": "experiments/mesh/entry.json",
             "section": "featured",
             "icon": "ME",
             "launchLabel": "Open the Constrained Mesh Enclosure Lab"
@@ -551,7 +553,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/primegen.git",
                 "branch": "main",
-                "commit": "6de3fc29b3b9adb45a027e19027e6691e25ee06e",
+                "commit": "f71000c52f9694fd1888d2fd30b4138c5d647927",
                 "path": "numbers/primegen",
                 "submodule": true
             },
@@ -572,7 +574,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/static-secrets.git",
                 "branch": "main",
-                "commit": "23b2e3b53be0a91adf04286e01eb194730e7e722",
+                "commit": "2b8bc5207eabb92ca018614b0b4ee0ceb6957726",
                 "path": "tools/static-secrets",
                 "submodule": true
             },
@@ -592,12 +594,12 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/optimization-mechanics.git",
                 "branch": "main",
-                "commit": "07292c78c2d49053c034cde8dcf95b54000cd07b",
-                "path": "optimization/optimization-mechanics",
+                "commit": "60acf54a9af489e48bc6eaeb6da22d642b46b56c",
+                "path": "experiments/optimization-mechanics",
                 "submodule": true
             },
-            "dir": "optimization/optimization-mechanics",
-            "source": "optimization/optimization-mechanics/entry.json",
+            "dir": "experiments/optimization-mechanics",
+            "source": "experiments/optimization-mechanics/entry.json",
             "section": "featured",
             "icon": "OM",
             "launchLabel": "Open the Optimization Mechanics Visualizer lab"
@@ -613,7 +615,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/nam-calculator.git",
                 "branch": "main",
-                "commit": "6f76f3420ca80b037b09648a1ede0d03d8a3140d",
+                "commit": "01c1d9f8f05b0fb3a76e974f1e949fc71f5db032",
                 "path": "numbers/nam-calculator",
                 "submodule": true
             },
@@ -634,7 +636,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/no3sieve.git",
                 "branch": "main",
-                "commit": "3b101a172d3e99395ee0cb17e627693c262356ef",
+                "commit": "1f62fb92a32617fa9cc1c0df1c0fd6d7f83b70d3",
                 "path": "experiments/no3sieve",
                 "submodule": true
             },
@@ -676,7 +678,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/cutt.git",
                 "branch": "main",
-                "commit": "f70a3f9bc9f1863e1c3d2d7796d2847282af5462",
+                "commit": "216d1f1d2fd4395b20efffce487558f1a7a9ebaa",
                 "path": "experiments/cutt",
                 "submodule": true
             },
@@ -709,7 +711,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/dihedral.git",
                 "branch": "main",
-                "commit": "4c1b84887983b1867768fa08d8cdcb857ebf07ed",
+                "commit": "519326348c971d6fca0795165da5c790870226e4",
                 "path": "experiments/dihedral",
                 "submodule": true
             },
@@ -797,7 +799,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/opt-skeleton.git",
                 "branch": "main",
-                "commit": "26f4e0424531140c8300e1a42b72258b9b719658",
+                "commit": "306a48851dab24e5ba062cb29fc3b408f7d3a987",
                 "path": "experiments/opt_skeleton",
                 "submodule": true
             },
@@ -829,7 +831,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravitic-portals.git",
                 "branch": "main",
-                "commit": "28f00cdedc6d800a63d6d815860e78416145a23c",
+                "commit": "e1ff38fb18c82c93861ea78bcee363b320f913b4",
                 "path": "experiments/gravitic-portals",
                 "submodule": true
             },
@@ -862,7 +864,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/camera-tool.git",
                 "branch": "main",
-                "commit": "62f6b385112b1a6e366ecdedaccbc0f6fc87b066",
+                "commit": "8a8d12048b061908c5eeefe345a13258fcb9dd86",
                 "path": "experiments/camera-tool",
                 "submodule": true
             },
@@ -897,7 +899,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/password-entropy.git",
                 "branch": "main",
-                "commit": "a8695e9f174279bcdc62a42c2a5ef66a267327c3",
+                "commit": "2e005bb645dbdf9d0973098a98b11fc057171058",
                 "path": "experiments/password-entropy",
                 "submodule": true
             },
@@ -936,52 +938,6 @@
             "launchLabel": "Open the Penrose via Dimensional Projection lab"
         },
         {
-            "id": "qqn-jax",
-            "title": "QQN — Quadratic Quasi-Newton (JAX/Optax)",
-            "description": "A pluggable JAX/Optax optimizer that blends steepest descent with a quasi-Newton oracle along a smooth quadratic path d(t) = t(1-t)(-∇f) + t²(-H∇f), letting a single line search pick the blend. No learning rate to tune. Factors optimization into four swappable axes — gradient, oracle, search, region — so L-BFGS, Newton, momentum, Barzilai-Borwein, Anderson, trust-region, OWL-QN and projected gradient all emerge as configurations.",
-            "tags": [
-                "optimization",
-                "jax",
-                "optax",
-                "l-bfgs",
-                "quasi-newton",
-                "line-search",
-                "trust-region",
-                "machine-learning",
-                "numerical-methods",
-                "python"
-            ],
-            "category": "labs",
-            "href": "spline_demo.html",
-            "readme": "README.md",
-            "license": "Apache-2.0",
-            "order": 9007199254740991,
-            "repo": {
-                "commit": "c1cc2c0a9614a2c2222487219c432072f69fc8e4",
-                "path": "optimization/QQN/qqn-jax",
-                "submodule": true
-            },
-            "seo": {
-                "title": "QQN: Quadratic Quasi-Newton Optimizer for JAX",
-                "description": "QQN interpolates gradient descent and L-BFGS along a quadratic path, discovering the right first-/second-order blend each iteration with no learning rate to tune. Pure-functional JAX: composes with jit, vmap, pmap and grad.",
-                "keywords": [
-                    "quadratic quasi-newton",
-                    "QQN optimizer",
-                    "JAX optimizer",
-                    "optax",
-                    "L-BFGS",
-                    "line search",
-                    "learning-rate-free optimization",
-                    "cubic Hermite spline search",
-                    "trust region",
-                    "OWL-QN"
-                ]
-            },
-            "dir": "optimization/QQN/qqn-jax",
-            "source": "optimization/QQN/qqn-jax/entry.json",
-            "section": "labs"
-        },
-        {
             "id": "quadratic_volumes",
             "title": "Quadratic Volumes",
             "pitch": "Exploring volumes defined by quadratic equations.",
@@ -992,7 +948,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/quadratic-volumes.git",
                 "branch": "main",
-                "commit": "0759ae21488e5f33a3febcc83d004be55ee069e0",
+                "commit": "9fd58a1e0adb6190b643a88d1b2d914dd5b8bfbc",
                 "path": "experiments/quadratic_volumes",
                 "submodule": true
             },
@@ -1014,7 +970,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "aa392cb51032b229afeabc55eda7c6006d9cf765",
+                "commit": "8e7b4a1c4ad6c0f70fb68e73df7ad1ade682a334",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },
