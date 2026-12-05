@@ -26,10 +26,6 @@
 	path = tools/static-secrets
 	url = https://github.com/Simiacryptus/static-secrets.git
 	branch = main
-[submodule "QQN"]
-	path = experiments/QQN
-	url = https://github.com/Simiacryptus/qqn.git
-	branch = main
 [submodule "QQN-Visuals"]
 	path = experiments/QQN-Visuals
 	url = https://github.com/Simiacryptus/qqn-visuals.git
@@ -105,10 +101,6 @@
 	path = experiments/pastaponics
 	url = https://github.com/Simiacryptus/pastaponics.git
 	branch = main
-[submodule "experiments/point-cad"]
-	path = experiments/point-cad
-	url = https://github.com/Simiacryptus/point-cad.git
-	branch = main
 [submodule "experiments/basic"]
 	path = experiments/basic
 	url = https://github.com/Simiacryptus/basic.git
@@ -136,10 +128,6 @@
 [submodule "experiments/number-circuits"]
 	path = experiments/number-circuits
 	url = https://github.com/Simiacryptus/number-circuits.git
-	branch = main
-[submodule "experiments/rotor"]
-	path = experiments/rotor
-	url = https://github.com/Simiacryptus/rotor.git
 	branch = main
 [submodule "experiments/slingshot-field"]
 	path = experiments/slingshot-field
