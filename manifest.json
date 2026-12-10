@@ -1,9 +1,9 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-05T18:12:01.190Z",
+    "generatedAt": "2026-12-10T11:08:59.783Z",
     "counts": {
         "lab": 26,
-        "essay": 6,
+        "essay": 5,
         "labs": 7
     },
     "entries": [
@@ -29,27 +29,6 @@
             "section": "featured",
             "icon": "PL",
             "launchLabel": "Open the Pentagonal Lattice Geometry lab"
-        },
-        {
-            "id": "qqn",
-            "title": "Quadratic Quasi-Newton",
-            "pitch": "A new optimization algorithm for smooth functions that interpolates between gradient descent and L-BFGS.",
-            "category": "essay",
-            "href": "index.html",
-            "readme": "README.md",
-            "order": 0,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/qqn.git",
-                "branch": "main",
-                "commit": "2f9412a7e6a087717985dd9d6176a4bd5a3cb9fc",
-                "path": "experiments/QQN",
-                "submodule": true
-            },
-            "dir": "experiments/QQN",
-            "source": "experiments/QQN/entry.json",
-            "section": "essays",
-            "icon": "QQN",
-            "subtitle": "Standalone · optimization"
         },
         {
             "id": "pid-ca",
