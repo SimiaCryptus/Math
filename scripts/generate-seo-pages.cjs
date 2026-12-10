@@ -241,6 +241,13 @@ function navBlock(rootPrefix) {
         rel="noopener"
         >Games <span class="arrow">↗</span></a
       >
+      <a
+        class="nav-link"
+        href="https://tools.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Tools <span class="arrow">↗</span></a
+      >
       <a class="nav-link" href="${rootPrefix}index.html?cat=essay#browse">Essays</a>
       <a class="nav-link" href="${rootPrefix}glossary/" target="_blank" rel="noopener"
         >Glossary <span class="arrow">↗</span></a
@@ -294,6 +301,10 @@ function footerBlock(rootPrefix) {
           rel="noopener"
           >Apache 2.0 License</a
         >
+        &middot;
+        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+        &middot;
+        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
         &middot;
         <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
           >GitHub</a
