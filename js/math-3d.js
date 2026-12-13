@@ -1,19 +1,26 @@
 /**
  * js/math-3d.js
  *
- * Interactive 3D Mathematical Observatory powered by Three.js (vendored locally).
- * Renders each exploration as a luminous 3D glass monolith arranged on a
- * touch/drag/wheel-driven momentum carousel ring, with:
- *   - Bespoke high-DPI procedural mathematical artwork per monolith
- *   - Graceful THREE.VideoTexture upgrade when a demo video is available
- *   - Orbiting 3D wireframe polyhedra / torus knots matched to each entry
- *   - Theme-reactive coordinate grid floor, ambient particle dust, and lighting
- *   - Celebratory "Surprise Me" spin animation
- *   - Clean 2D coverflow fallback when WebGL is unavailable
+ * Interactive 3D Cyberpunk Research Pinboard powered by Three.js (vendored locally).
+ * Renders each exploration as a tactile, slightly tilted 3D paper index card pinned
+ * to an architectural cyber-grid wall with glowing pushpins, cast shadows, live
+ * animated mathematical ink diagrams, and curved neon-yarn thread connections.
+ *
+ * Controls:
+ *   - Drag empty board to pan across the wall
+ *   - Scroll wheel to zoom in (close-up) or out (full board overview)
+ *   - Click any card to glide the camera to it & inspect; click focused card to open
+ *   - Hover any card to lift it off the board & illuminate its connected yarn threads
  */
 
 import * as THREE from '../lib/three/three.module.js';
-import { getEntryMeta, renderMathArtwork } from './math-artwork.js';
+import {
+  BOARD_COLUMNS,
+  THREAD_LINKS,
+  drawLivingInk,
+  getEntryMeta,
+  renderPaperCardBase,
+} from './math-artwork.js';
 
 function readThemePalette() {
   const probe = document.createElement('div');
@@ -34,7 +41,7 @@ function readThemePalette() {
   const isLight = document.documentElement.classList.contains('theme-light');
   const palette = {
     isLight,
-    canvas: sample('--color-canvas', '#0c1020'),
+    canvas: sample('--color-canvas', '#0b1020'),
     surface1: sample('--color-surface-1', '#151b30'),
     brand: sample('--color-brand', '#38bdf8'),
     accent: sample('--color-accent-2', '#a78bfa'),
@@ -45,7 +52,7 @@ function readThemePalette() {
   return palette;
 }
 
-function createFloorGridTexture(lineHex, bgHex, isLight) {
+function createWallTexture(bgHex, lineHex, isLight) {
   const size = 512;
   const c = document.createElement('canvas');
   c.width = size;
@@ -55,8 +62,17 @@ function createFloorGridTexture(lineHex, bgHex, isLight) {
   ctx.fillStyle = bgHex;
   ctx.fillRect(0, 0, size, size);
 
+  // Subtle architectural cork/blueprint grain
+  ctx.fillStyle = isLight ? 'rgba(15,23,42,0.03)' : 'rgba(255,255,255,0.025)';
+  for (let i = 0; i < 420; i++) {
+    const rx = (i * 197) % size;
+    const ry = (i * 313) % size;
+    ctx.fillRect(rx, ry, 2, 2);
+  }
+
+  // Fine grid
   ctx.strokeStyle = lineHex;
-  ctx.globalAlpha = isLight ? 0.12 : 0.14;
+  ctx.globalAlpha = isLight ? 0.11 : 0.12;
   ctx.lineWidth = 1;
   const sub = size / 8;
   for (let i = 0; i <= 8; i++) {
@@ -71,8 +87,9 @@ function createFloorGridTexture(lineHex, bgHex, isLight) {
     ctx.stroke();
   }
 
-  ctx.globalAlpha = isLight ? 0.3 : 0.44;
-  ctx.lineWidth = 2.2;
+  // Major cyber-grid intersection crosshairs
+  ctx.globalAlpha = isLight ? 0.25 : 0.34;
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
   ctx.moveTo(0, 0);
   ctx.lineTo(size, 0);
@@ -80,110 +97,116 @@ function createFloorGridTexture(lineHex, bgHex, isLight) {
   ctx.lineTo(0, size);
   ctx.stroke();
 
-  ctx.globalAlpha = isLight ? 0.48 : 0.8;
+  ctx.globalAlpha = isLight ? 0.45 : 0.65;
   ctx.fillStyle = lineHex;
   ctx.beginPath();
-  ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+  ctx.arc(0, 0, 4, 0, Math.PI * 2);
   ctx.fill();
 
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(34, 34);
+  tex.repeat.set(20, 13);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return tex;
 }
 
-function createMonolithTexture(entry, isLight) {
+function createColumnHeaderTexture(label, accent, isLight) {
   const c = document.createElement('canvas');
-  c.width = 768;
-  c.height = 512;
-  renderMathArtwork(c, entry, { isLight, showLabels: true });
+  c.width = 512;
+  c.height = 84;
+  const ctx = c.getContext('2d');
+
+  // Masking-tape / cyber-label strip
+  ctx.fillStyle = isLight ? 'rgba(255,255,255,0.88)' : 'rgba(13, 19, 36, 0.88)';
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.roundRect(6, 10, c.width - 12, c.height - 20, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  // Left neon bar
+  ctx.fillStyle = accent;
+  ctx.fillRect(14, 22, 6, c.height - 44);
+
+  ctx.font = '700 22px "JetBrains Mono", monospace';
+  ctx.fillStyle = isLight ? '#0f172a' : '#f1f5f9';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, 32, c.height / 2 + 1);
+
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return tex;
 }
 
-function makeWireframeGeometry(shape) {
-  switch (shape) {
-    case 'dodecahedron':
-      return new THREE.DodecahedronGeometry(0.55, 0);
-    case 'torusKnot':
-      return new THREE.TorusKnotGeometry(0.38, 0.11, 72, 10);
-    case 'octahedron':
-      return new THREE.OctahedronGeometry(0.55, 0);
-    case 'torus':
-      return new THREE.TorusGeometry(0.42, 0.13, 14, 42);
-    case 'icosahedron':
-    default:
-      return new THREE.IcosahedronGeometry(0.54, 0);
-  }
+function createShadowTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(64, 64, 18, 64, 64, 62);
+  g.addColorStop(0, 'rgba(0,0,0,0.48)');
+  g.addColorStop(0.65, 'rgba(0,0,0,0.22)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
 }
 
-function wrapAngle(a) {
-  const tau = Math.PI * 2;
-  let r = (a + Math.PI) % tau;
-  if (r < 0) r += tau;
-  return r - Math.PI;
+function hashAngle(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+  return ((h % 100) / 100 - 0.5) * 0.085;
 }
 
 /**
- * 2D Fallback stage when WebGL is unavailable.
+ * 2D Fallback if WebGL is unavailable.
  */
-function createFallbackStage(canvas, callbacks) {
+function createFallbackBoard(canvas, callbacks) {
   const wrap = canvas.parentElement;
   const host = document.createElement('div');
-  host.className = 'fallback-stage';
+  host.className = 'fallback-board';
   wrap.appendChild(host);
   canvas.style.display = 'none';
 
   let entries = [];
-  let activeIndex = 0;
-
   function render() {
-    if (!entries.length) {
-      host.innerHTML = '';
-      return;
-    }
-    const entry = entries[activeIndex];
-    const isLight = document.documentElement.classList.contains('theme-light');
-    const c = document.createElement('canvas');
-    c.width = 768;
-    c.height = 512;
-    renderMathArtwork(c, entry, { isLight, showLabels: true });
-    c.className = 'fallback-card-canvas';
-    c.addEventListener('click', () => callbacks.onLaunch?.(entry));
     host.innerHTML = '';
-    host.appendChild(c);
+    for (const entry of entries) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fallback-pin-card';
+      btn.textContent = entry.title;
+      btn.addEventListener('click', () => callbacks.onSelect?.(entry));
+      host.appendChild(btn);
+    }
   }
 
   return {
-    setEntries(list, initialIndex = 0) {
+    setEntries(list) {
       entries = list || [];
-      activeIndex = Math.max(0, Math.min(entries.length - 1, initialIndex));
       render();
-      if (entries[activeIndex]) callbacks.onFocusChange?.(entries[activeIndex], activeIndex);
     },
-    focusIndex(idx) {
-      if (!entries.length) return;
-      activeIndex = ((idx % entries.length) + entries.length) % entries.length;
-      render();
-      callbacks.onFocusChange?.(entries[activeIndex], activeIndex);
+    setLayout() {},
+    setThreadsVisible() {},
+    setHighlightIds() {},
+    focusEntry(id) {
+      const e = entries.find((x) => x.id === id);
+      if (e) callbacks.onSelect?.(e);
     },
-    step(delta) {
-      this.focusIndex(activeIndex + delta);
+    fitBoard() {
+      callbacks.onSelect?.(null);
     },
+    zoomBy() {},
     spinRandom() {
-      if (entries.length < 2) return;
-      let next = activeIndex;
-      while (next === activeIndex) next = Math.floor(Math.random() * entries.length);
-      this.focusIndex(next);
+      if (!entries.length) return;
+      const pick = entries[Math.floor(Math.random() * entries.length)];
+      callbacks.onSelect?.(pick);
     },
-    refreshTheme() {
-      render();
-    },
+    refreshTheme() {},
     destroy() {
       host.remove();
     },
@@ -191,9 +214,9 @@ function createFallbackStage(canvas, callbacks) {
 }
 
 /**
- * Mount the interactive Three.js 3D Observatory stage.
+ * Mount the interactive 3D Cyberpunk Pinboard Wall.
  */
-export function createMathStage(canvas, callbacks = {}) {
+export function createPinboardStage(canvas, callbacks = {}) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
@@ -203,390 +226,449 @@ export function createMathStage(canvas, callbacks = {}) {
       powerPreference: 'high-performance',
     });
   } catch {
-    return createFallbackStage(canvas, callbacks);
+    return createFallbackBoard(canvas, callbacks);
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.08;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 160);
-  camera.position.set(0, 1.45, 7.6);
-  camera.lookAt(0, 0.55, 0);
+  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
 
   let palette = readThemePalette();
   scene.background = palette.canvas.clone();
-  scene.fog = new THREE.FogExp2(palette.canvas.getHex(), 0.045);
+  scene.fog = new THREE.FogExp2(palette.canvas.getHex(), 0.015);
 
-  // Lights
-  const ambientLight = new THREE.AmbientLight(0xffffff, palette.isLight ? 1.15 : 0.72);
+  // Lighting: warm desk-lamp key + cool cyberpunk rim
+  const ambientLight = new THREE.AmbientLight(0xffffff, palette.isLight ? 1.1 : 0.78);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, palette.isLight ? 1.0 : 0.9);
-  keyLight.position.set(4, 9, 8);
+  const keyLight = new THREE.DirectionalLight(0xfff6e6, palette.isLight ? 0.9 : 0.95);
+  keyLight.position.set(6, 12, 16);
   scene.add(keyLight);
 
-  const accentLight = new THREE.PointLight(palette.brand.getHex(), 4.5, 22, 1.4);
-  accentLight.position.set(0, 2.8, 4.2);
+  const neonLight = new THREE.PointLight(palette.brand.getHex(), 4.2, 42, 1.3);
+  neonLight.position.set(-8, 6, 10);
+  scene.add(neonLight);
+
+  const accentLight = new THREE.PointLight(palette.accent.getHex(), 3.2, 40, 1.3);
+  accentLight.position.set(10, -5, 10);
   scene.add(accentLight);
 
-  const rimLight = new THREE.PointLight(palette.accent.getHex(), 2.8, 20, 1.5);
-  rimLight.position.set(-4.5, 1.8, -2.5);
-  scene.add(rimLight);
-
-  // Reflective coordinate grid floor
-  let floorTex = createFloorGridTexture(
-    `#${palette.brand.getHexString()}`,
+  // Architectural Pinboard Wall
+  let wallTex = createWallTexture(
     `#${palette.canvas.getHexString()}`,
+    `#${palette.brand.getHexString()}`,
     palette.isLight
   );
-  const floorMat = new THREE.MeshStandardMaterial({
-    map: floorTex,
-    roughness: 0.72,
-    metalness: 0.18,
+  const wallMat = new THREE.MeshStandardMaterial({
+    map: wallTex,
+    roughness: 0.88,
+    metalness: 0.08,
   });
-  const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), floorMat);
-  floorMesh.rotation.x = -Math.PI / 2;
-  floorMesh.position.y = -1.62;
-  scene.add(floorMesh);
+  const wallMesh = new THREE.Mesh(new THREE.PlaneGeometry(76, 48), wallMat);
+  wallMesh.position.z = -0.18;
+  scene.add(wallMesh);
 
-  // Ambient mathematical particle dust
-  const particleCount = 260;
-  const pPositions = new Float32Array(particleCount * 3);
-  for (let i = 0; i < particleCount; i++) {
-    const r = 4 + Math.random() * 24;
-    const theta = Math.random() * Math.PI * 2;
-    pPositions[i * 3] = Math.cos(theta) * r;
-    pPositions[i * 3 + 1] = -1 + Math.random() * 11;
-    pPositions[i * 3 + 2] = Math.sin(theta) * r - 4;
-  }
-  const particleGeo = new THREE.BufferGeometry();
-  particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-  const particleMat = new THREE.PointsMaterial({
-    color: palette.brand,
-    size: 0.085,
-    transparent: true,
-    opacity: palette.isLight ? 0.35 : 0.6,
-    depthWrite: false,
-  });
-  const particles = new THREE.Points(particleGeo, particleMat);
-  scene.add(particles);
+  // Groups
+  const headersGroup = new THREE.Group();
+  const cardsGroup = new THREE.Group();
+  const threadsGroup = new THREE.Group();
+  scene.add(headersGroup, threadsGroup, cardsGroup);
 
-  // Carousel group & orbiting geometric satellites
-  const ringGroup = new THREE.Group();
-  ringGroup.position.set(0, 0.32, 0);
-  scene.add(ringGroup);
+  const shadowTex = createShadowTexture();
 
-  const satelliteGroup = new THREE.Group();
-  satelliteGroup.position.set(0, 0.35, 0);
-  scene.add(satelliteGroup);
-
-  let satLeft = null;
-  let satRight = null;
-
-  function buildSatellites(entry) {
-    while (satelliteGroup.children.length) {
-      const child = satelliteGroup.children.pop();
-      child.geometry?.dispose();
-      child.material?.dispose();
-    }
-    if (!entry) return;
-    const meta = getEntryMeta(entry);
-    const color = new THREE.Color(entry.accent || meta.accent);
-
-    const geoA = makeWireframeGeometry(meta.shape);
-    const matA = new THREE.MeshBasicMaterial({
-      color,
-      wireframe: true,
-      transparent: true,
-      opacity: palette.isLight ? 0.38 : 0.44,
-    });
-    satLeft = new THREE.Mesh(geoA, matA);
-    satLeft.position.set(-2.95, 0.65, 1.55);
-    satelliteGroup.add(satLeft);
-
-    const geoB = new THREE.IcosahedronGeometry(0.36, 0);
-    const matB = new THREE.MeshBasicMaterial({
-      color: palette.accent,
-      wireframe: true,
-      transparent: true,
-      opacity: palette.isLight ? 0.3 : 0.34,
-    });
-    satRight = new THREE.Mesh(geoB, matB);
-    satRight.position.set(2.95, -0.35, 1.45);
-    satelliteGroup.add(satRight);
-  }
-
-  // Video texture state for the focused monolith
-  let activeVideo = null;
-  let activeVideoTex = null;
-  let videoMonolith = null;
-
-  function stopVideo() {
-    if (videoMonolith && videoMonolith.userData.artTex) {
-      videoMonolith.userData.screenMat.map = videoMonolith.userData.artTex;
-      videoMonolith.userData.screenMat.needsUpdate = true;
-    }
-    if (activeVideo) {
-      activeVideo.pause();
-      activeVideo.removeAttribute('src');
-      activeVideo.load();
-      activeVideo = null;
-    }
-    if (activeVideoTex) {
-      activeVideoTex.dispose();
-      activeVideoTex = null;
-    }
-    videoMonolith = null;
-  }
-
-  function tryStartVideo(monolith, entry) {
-    stopVideo();
-    if (!entry || !entry.video) return;
-    const vid = document.createElement('video');
-    vid.crossOrigin = 'anonymous';
-    vid.muted = true;
-    vid.loop = true;
-    vid.playsInline = true;
-    vid.preload = 'metadata';
-    vid.src = entry.video;
-
-    const onReady = () => {
-      if (activeVideo !== vid) return;
-      const tex = new THREE.VideoTexture(vid);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      activeVideoTex = tex;
-      videoMonolith = monolith;
-      monolith.userData.screenMat.map = tex;
-      monolith.userData.screenMat.needsUpdate = true;
-      vid.play().catch(() => {
-        /* autoplay blocked — keep static art */
-      });
-    };
-
-    vid.addEventListener('loadeddata', onReady, { once: true });
-    vid.addEventListener(
-      'error',
-      () => {
-        if (activeVideo === vid) stopVideo();
-      },
-      { once: true }
-    );
-    activeVideo = vid;
-  }
-
-  // Carousel state
+  // State
   let entries = [];
-  let monoliths = [];
-  let ringRadius = 6.2;
-  let angleStep = 0.5;
-  let currentAngle = 0;
-  let targetAngle = 0;
-  let velocity = 0;
-  let focusedIndex = -1;
-  let isDragging = false;
-  let pointerDownY = 0;
-  let lastPointerX = 0;
-  let draggedDistance = 0;
-  let hoverTiltX = 0;
-  let hoverTiltY = 0;
+  let cards = []; // { entry, group, pos, targetPos, baseRotZ, mesh, mat, baseCanvas, liveCanvas, liveCtx, inkBox, tex, pinMat, outlineMat }
+  let cardById = new Map();
+  let threads = []; // { aId, bId, line, mat, accent }
+  let layoutMode = 'domains';
+  let threadsVisible = true;
+  let hoveredCard = null;
+  let selectedCard = null;
+  let highlightIds = null; // Set<string> | null
   let destroyed = false;
 
-  const targetAccentColor = palette.brand.clone();
+  // Camera rig (pan X, pan Y, zoom Z)
+  const camState = {
+    x: 0,
+    y: 0.2,
+    z: 19.5,
+    tx: 0,
+    ty: 0.2,
+    tz: 19.5,
+    minZ: 5.4,
+    maxZ: 28,
+  };
+  let pointerTiltX = 0;
+  let pointerTiltY = 0;
 
-  function clearMonoliths() {
-    stopVideo();
-    for (const m of monoliths) {
-      ringGroup.remove(m);
-      m.traverse((obj) => {
-        obj.geometry?.dispose();
-        if (Array.isArray(obj.material)) obj.material.forEach((mt) => mt.dispose());
-        else obj.material?.dispose();
+  // Card dimensions
+  const CARD_W = 2.95;
+  const CARD_H = 2.02;
+
+  function clearGroup(grp) {
+    while (grp.children.length) {
+      const obj = grp.children.pop();
+      obj.traverse((child) => {
+        child.geometry?.dispose();
+        if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
+        else child.material?.dispose();
       });
-      m.userData.artTex?.dispose();
     }
-    monoliths = [];
   }
 
-  function buildMonoliths() {
-    clearMonoliths();
-    const count = entries.length;
-    if (!count) return;
+  function isDarkPaper() {
+    // Warm cream archival paper cards pop gorgeously on dark cyberpunk walls,
+    // while dark cyber-vellum cards pop cleanly on light/paper walls!
+    return palette.isLight;
+  }
 
-    // Scale ring radius gracefully with item count so cards stay spaced cleanly
-    const cardW = 3.2;
-    const cardH = 2.14;
-    const minSpacing = cardW + 0.65;
-    ringRadius = count <= 2 ? 3.4 : Math.max(4.6, (count * minSpacing) / (Math.PI * 2));
-    angleStep = (Math.PI * 2) / count;
+  function buildCards() {
+    clearGroup(cardsGroup);
+    for (const c of cards) c.tex?.dispose();
+    cards = [];
+    cardById = new Map();
 
-    // Move ring center back so the front-most card always sits at z ≈ 1.8
-    ringGroup.position.z = -(ringRadius - 1.75);
-
-    const frameGeo = new THREE.BoxGeometry(cardW + 0.14, cardH + 0.14, 0.11);
-    const screenGeo = new THREE.PlaneGeometry(cardW, cardH);
-    const rimGeo = new THREE.EdgesGeometry(frameGeo);
+    const darkPaper = isDarkPaper();
+    const cardGeo = new THREE.PlaneGeometry(CARD_W, CARD_H);
+    const shadowGeo = new THREE.PlaneGeometry(CARD_W + 0.36, CARD_H + 0.36);
+    const outlineGeo = new THREE.EdgesGeometry(
+      new THREE.BoxGeometry(CARD_W + 0.06, CARD_H + 0.06, 0.02)
+    );
+    const pinHeadGeo = new THREE.SphereGeometry(0.11, 14, 14);
+    const pinNeckGeo = new THREE.CylinderGeometry(0.024, 0.016, 0.22, 8);
 
     entries.forEach((entry, idx) => {
       const meta = getEntryMeta(entry, idx);
       const accentHex = entry.accent || meta.accent;
       const accentCol = new THREE.Color(accentHex);
 
-      const group = new THREE.Group();
-      const theta = idx * angleStep;
-      group.position.set(Math.sin(theta) * ringRadius, 0, Math.cos(theta) * ringRadius);
-      group.rotation.y = theta;
+      // Static offscreen paper base
+      const baseCanvas = document.createElement('canvas');
+      baseCanvas.width = 512;
+      baseCanvas.height = 350;
+      const inkBox = renderPaperCardBase(baseCanvas, entry, { darkPaper });
 
-      const bodyMat = new THREE.MeshStandardMaterial({
-        color: palette.isLight ? 0xe2e8f0 : 0x10182b,
-        roughness: 0.35,
-        metalness: 0.45,
+      // Live animated canvas
+      const liveCanvas = document.createElement('canvas');
+      liveCanvas.width = 512;
+      liveCanvas.height = 350;
+      const liveCtx = liveCanvas.getContext('2d');
+      liveCtx.drawImage(baseCanvas, 0, 0);
+      drawLivingInk(liveCtx, entry, inkBox.x, inkBox.y, inkBox.w, inkBox.h, idx * 0.7, {
+        darkPaper,
       });
-      const body = new THREE.Mesh(frameGeo.clone(), bodyMat);
-      group.add(body);
 
-      const artTex = createMonolithTexture(entry, palette.isLight);
-      const screenMat = new THREE.MeshBasicMaterial({ map: artTex });
-      const screen = new THREE.Mesh(screenGeo.clone(), screenMat);
-      screen.position.z = 0.062;
-      group.add(screen);
+      const tex = new THREE.CanvasTexture(liveCanvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
 
-      const rimMat = new THREE.LineBasicMaterial({
+      const group = new THREE.Group();
+      const baseRotZ = hashAngle(entry.id);
+      group.rotation.z = baseRotZ;
+
+      // Cast shadow behind paper on wall
+      const shadowMat = new THREE.MeshBasicMaterial({
+        map: shadowTex,
+        transparent: true,
+        opacity: 0.7,
+        depthWrite: false,
+      });
+      const shadowMesh = new THREE.Mesh(shadowGeo.clone(), shadowMat);
+      shadowMesh.position.set(0.09, -0.11, -0.09);
+      group.add(shadowMesh);
+
+      // Paper sheet
+      const mat = new THREE.MeshStandardMaterial({
+        map: tex,
+        roughness: 0.78,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 1,
+      });
+      const mesh = new THREE.Mesh(cardGeo.clone(), mat);
+      mesh.userData.cardId = entry.id;
+      group.add(mesh);
+
+      // Subtle glowing selection/hover rim
+      const outlineMat = new THREE.LineBasicMaterial({
         color: accentCol,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.22,
       });
-      const rim = new THREE.LineSegments(rimGeo.clone(), rimMat);
-      group.add(rim);
+      const outline = new THREE.LineSegments(outlineGeo.clone(), outlineMat);
+      outline.position.z = 0.015;
+      group.add(outline);
 
-      group.userData = {
-        index: idx,
+      // 3D Glowing Pushpin at top center
+      const pinMat = new THREE.MeshStandardMaterial({
+        color: accentCol,
+        emissive: accentCol,
+        emissiveIntensity: 0.45,
+        roughness: 0.25,
+        metalness: 0.55,
+      });
+      const pinHead = new THREE.Mesh(pinHeadGeo.clone(), pinMat);
+      pinHead.position.set(0, CARD_H * 0.5 - 0.14, 0.14);
+      pinHead.userData.cardId = entry.id;
+      group.add(pinHead);
+
+      const pinNeck = new THREE.Mesh(
+        pinNeckGeo.clone(),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.2 })
+      );
+      pinNeck.rotation.x = Math.PI / 2;
+      pinNeck.position.set(0, CARD_H * 0.5 - 0.14, 0.04);
+      group.add(pinNeck);
+
+      cardsGroup.add(group);
+
+      const record = {
+        idx,
         entry,
-        theta,
-        artTex,
-        screenMat,
-        rimMat,
+        group,
+        mesh,
+        mat,
+        outlineMat,
+        pinMat,
+        baseCanvas,
+        liveCanvas,
+        liveCtx,
+        inkBox,
+        tex,
         accentCol,
+        baseRotZ,
+        targetPos: new THREE.Vector3(),
+        phase: idx * 1.13,
       };
-      screen.userData.monolithIndex = idx;
-      body.userData.monolithIndex = idx;
-
-      ringGroup.add(group);
-      monoliths.push(group);
+      cards.push(record);
+      cardById.set(entry.id, record);
     });
 
-    frameGeo.dispose();
-    screenGeo.dispose();
-    rimGeo.dispose();
+    cardGeo.dispose();
+    shadowGeo.dispose();
+    outlineGeo.dispose();
+    pinHeadGeo.dispose();
+    pinNeckGeo.dispose();
   }
 
-  function updateFocused(idx, force = false) {
-    if (!entries.length) return;
-    const norm = ((idx % entries.length) + entries.length) % entries.length;
-    if (norm === focusedIndex && !force) return;
-    focusedIndex = norm;
-
-    const entry = entries[norm];
-    const meta = getEntryMeta(entry, norm);
-    targetAccentColor.set(entry.accent || meta.accent);
-    buildSatellites(entry);
-    if (monoliths[norm]) tryStartVideo(monoliths[norm], entry);
-    callbacks.onFocusChange?.(entry, norm);
+  function addHeaderStrip(label, accent, x, y, width = 3.25) {
+    const tex = createColumnHeaderTexture(label, accent, palette.isLight);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, 0.54), mat);
+    mesh.position.set(x, y, -0.06);
+    headersGroup.add(mesh);
   }
 
-  function focusIndex(idx, instant = false) {
-    if (!entries.length) return;
-    const norm = ((idx % entries.length) + entries.length) % entries.length;
-    const desired = -norm * angleStep;
-    const diff = wrapAngle(desired - currentAngle);
-    targetAngle = currentAngle + diff;
-    velocity = 0;
-    if (instant) currentAngle = targetAngle;
-    updateFocused(norm);
+  function computeLayout(instant = false) {
+    clearGroup(headersGroup);
+    if (!cards.length) return;
+
+    if (layoutMode === 'domains') {
+      const colGap = 3.55;
+      const rowGap = 2.48;
+      const activeCols = BOARD_COLUMNS.filter((col) =>
+        cards.some((c) => c.entry.domain === col.id)
+      );
+      const totalW = (activeCols.length - 1) * colGap;
+
+      activeCols.forEach((col, ci) => {
+        const colCards = cards.filter((c) => c.entry.domain === col.id);
+        const cx = -totalW / 2 + ci * colGap;
+        const topY = 4.9;
+        addHeaderStrip(col.label, col.accent, cx, topY + 1.48, 3.3);
+
+        colCards.forEach((c, ri) => {
+          const jitterX = Math.sin(c.idx * 2.7) * 0.09;
+          c.targetPos.set(cx + jitterX, topY - ri * rowGap, 0);
+        });
+      });
+    } else if (layoutMode === 'kind') {
+      const labs = cards.filter((c) => c.entry.category !== 'essay');
+      const essays = cards.filter((c) => c.entry.category === 'essay');
+      const gapX = 3.45;
+      const gapY = 2.45;
+
+      // Left 4 columns: Labs
+      addHeaderStrip('INTERACTIVE LABORATORIES', '#38bdf8', -4.2, 6.2, 6.2);
+      const labCols = 4;
+      labs.forEach((c, i) => {
+        const col = i % labCols;
+        const row = Math.floor(i / labCols);
+        c.targetPos.set(-9.4 + col * gapX, 4.5 - row * gapY, 0);
+      });
+
+      // Right column: Essays
+      addHeaderStrip('MATHEMATICAL ESSAYS', '#fbbf24', 6.8, 6.2, 4.4);
+      essays.forEach((c, i) => {
+        c.targetPos.set(6.8 + Math.sin(i * 1.9) * 0.14, 4.5 - i * gapY, 0);
+      });
+    } else {
+      // Constellation: radial spiral cluster wall
+      addHeaderStrip('CONCEPT CONSTELLATION · THREAD GRAPH', '#a78bfa', 0, 7.2, 7.2);
+      const n = cards.length;
+      cards.forEach((c, i) => {
+        const ring = i < 7 ? 0 : i < 17 ? 1 : 2;
+        const ringCounts = [7, 10, Math.max(1, n - 17)];
+        const ringIndex = ring === 0 ? i : ring === 1 ? i - 7 : i - 17;
+        const radiusX = ring === 0 ? 4.4 : ring === 1 ? 8.8 : 13.0;
+        const radiusY = ring === 0 ? 3.0 : ring === 1 ? 5.6 : 7.8;
+        const angle = (ringIndex / ringCounts[ring]) * Math.PI * 2 + ring * 0.45;
+        c.targetPos.set(Math.cos(angle) * radiusX, Math.sin(angle) * radiusY - 0.3, 0);
+      });
+    }
+
+    if (instant) {
+      for (const c of cards) c.group.position.copy(c.targetPos);
+    }
+    rebuildThreads();
   }
 
-  // Raycaster for clicking monoliths
+  function rebuildThreads() {
+    clearGroup(threadsGroup);
+    threads = [];
+    if (!threadsVisible) return;
+
+    for (const [aId, bId] of THREAD_LINKS) {
+      const ca = cardById.get(aId);
+      const cb = cardById.get(bId);
+      if (!ca || !cb) continue;
+
+      const pA = new THREE.Vector3(ca.targetPos.x, ca.targetPos.y + CARD_H * 0.5 - 0.14, 0.16);
+      const pB = new THREE.Vector3(cb.targetPos.x, cb.targetPos.y + CARD_H * 0.5 - 0.14, 0.16);
+      const mid = pA.clone().lerp(pB, 0.5);
+      const dist = pA.distanceTo(pB);
+      // Catenary sag downward & gentle bow forward
+      mid.y -= Math.min(1.6, 0.28 + dist * 0.08);
+      mid.z += 0.28;
+
+      const curve = new THREE.QuadraticBezierCurve3(pA, mid, pB);
+      const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(26));
+      const mat = new THREE.LineBasicMaterial({
+        color: ca.accentCol,
+        transparent: true,
+        opacity: 0.22,
+      });
+      const line = new THREE.Line(geo, mat);
+      threadsGroup.add(line);
+      threads.push({ aId, bId, line, mat });
+    }
+  }
+
+  function fitBoard() {
+    selectedCard = null;
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    camState.tx = 0;
+    camState.ty = layoutMode === 'domains' ? -0.8 : 0.2;
+    camState.tz = aspect < 1.1 ? 24.5 : 19.5;
+    callbacks.onSelect?.(null);
+  }
+
+  function focusCard(card) {
+    if (!card) {
+      fitBoard();
+      return;
+    }
+    selectedCard = card;
+    camState.tx = card.targetPos.x;
+    // Offset slightly down so the bottom Inspector dock doesn't cover the card
+    camState.ty = card.targetPos.y - 0.35;
+    camState.tz = window.innerWidth < 680 ? 8.6 : 6.6;
+    neonLight.color.copy(card.accentCol);
+    callbacks.onSelect?.(card.entry);
+  }
+
+  // Pointer & Wheel interactions
   const raycaster = new THREE.Raycaster();
   const pointerNdc = new THREE.Vector2();
+  let isPanning = false;
+  let lastX = 0;
+  let lastY = 0;
+  let dragDist = 0;
+
+  function hitCard(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointerNdc, camera);
+    const hits = raycaster.intersectObjects(cardsGroup.children, true);
+    for (const h of hits) {
+      const id = h.object.userData.cardId;
+      if (id && cardById.has(id)) return cardById.get(id);
+    }
+    return null;
+  }
 
   function onPointerDown(e) {
     if (e.button !== undefined && e.button !== 0) return;
-    isDragging = true;
-    pointerDownY = e.clientY;
-    lastPointerX = e.clientX;
-    draggedDistance = 0;
-    velocity = 0;
+    isPanning = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    dragDist = 0;
     canvas.style.cursor = 'grabbing';
     canvas.setPointerCapture?.(e.pointerId);
   }
 
   function onPointerMove(e) {
-    hoverTiltX = (e.clientX / window.innerWidth - 0.5) * 2;
-    hoverTiltY = (e.clientY / window.innerHeight - 0.5) * 2;
-    if (!isDragging || !entries.length) return;
-    const dx = e.clientX - lastPointerX;
-    lastPointerX = e.clientX;
-    draggedDistance += Math.abs(dx);
-    const sensitivity = Math.max(0.0022, 0.0045 * (12 / Math.max(6, entries.length)));
-    const delta = dx * sensitivity;
-    currentAngle += delta;
-    targetAngle = currentAngle;
-    velocity = delta;
+    pointerTiltX = (e.clientX / window.innerWidth - 0.5) * 2;
+    pointerTiltY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+    if (isPanning) {
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      dragDist += Math.hypot(dx, dy);
+
+      // Scale pan speed by camera distance so dragging feels 1:1 with the wall
+      const panScale = camState.tz * 0.00145;
+      camState.tx = Math.max(-16, Math.min(16, camState.tx - dx * panScale));
+      camState.ty = Math.max(-11, Math.min(9, camState.ty + dy * panScale));
+      return;
+    }
+
+    const hit = hitCard(e.clientX, e.clientY);
+    if (hit !== hoveredCard) {
+      hoveredCard = hit;
+      canvas.style.cursor = hit ? 'pointer' : 'grab';
+    }
   }
 
   function onPointerUp(e) {
-    if (!isDragging) return;
-    isDragging = false;
-    canvas.style.cursor = 'grab';
+    if (!isPanning) return;
+    isPanning = false;
     canvas.releasePointerCapture?.(e.pointerId);
 
-    if (!entries.length) return;
+    const hit = hitCard(e.clientX, e.clientY);
+    canvas.style.cursor = hit ? 'pointer' : 'grab';
 
-    // Click (minimal drag): raycast monoliths
-    if (draggedDistance < 8 && Math.abs(e.clientY - pointerDownY) < 12) {
-      const rect = canvas.getBoundingClientRect();
-      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(monoliths, true);
-      if (hits.length) {
-        const hitIdx = hits[0].object.userData.monolithIndex;
-        if (typeof hitIdx === 'number') {
-          if (hitIdx === focusedIndex) {
-            callbacks.onLaunch?.(entries[hitIdx]);
-          } else {
-            focusIndex(hitIdx);
-          }
-          return;
+    if (dragDist < 7) {
+      if (hit) {
+        if (selectedCard === hit) {
+          callbacks.onLaunch?.(hit.entry);
+        } else {
+          focusCard(hit);
         }
+      } else if (selectedCard) {
+        fitBoard();
       }
     }
-
-    // Momentum snap to nearest monolith
-    const projected = currentAngle + velocity * 10;
-    const snappedIdx = Math.round(-projected / angleStep);
-    focusIndex(snappedIdx);
   }
 
-  let wheelLock = 0;
   function onWheel(e) {
-    if (!entries.length) return;
-    const now = performance.now();
-    if (now - wheelLock < 180) return;
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(delta) < 8) return;
-    wheelLock = now;
-    focusIndex(focusedIndex + (delta > 0 ? 1 : -1));
+    e.preventDefault();
+    const delta = e.deltaY * 0.012;
+    camState.tz = Math.max(camState.minZ, Math.min(camState.maxZ, camState.tz + delta));
   }
 
   function onResize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
     camera.aspect = w / h;
-    // Pull camera back slightly on narrow portrait screens so the monolith fits nicely
-    camera.position.z = w < 640 ? 9.4 : 7.6;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
@@ -594,12 +676,35 @@ export function createMathStage(canvas, callbacks = {}) {
   canvas.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
-  canvas.addEventListener('wheel', onWheel, { passive: true });
+  canvas.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('resize', onResize);
   onResize();
 
+  // Animation loop with staggered living-ink updates
   const clock = new THREE.Clock();
   let rafId = 0;
+  let roundRobinIdx = 0;
+  let lastFocusInkTime = 0;
+
+  function refreshCardInk(card, elapsed) {
+    const darkPaper = isDarkPaper();
+    const { liveCtx, baseCanvas, inkBox, entry } = card;
+    liveCtx.drawImage(
+      baseCanvas,
+      inkBox.x,
+      inkBox.y,
+      inkBox.w,
+      inkBox.h,
+      inkBox.x,
+      inkBox.y,
+      inkBox.w,
+      inkBox.h
+    );
+    drawLivingInk(liveCtx, entry, inkBox.x, inkBox.y, inkBox.w, inkBox.h, elapsed + card.phase, {
+      darkPaper,
+    });
+    card.tex.needsUpdate = true;
+  }
 
   function animate() {
     if (destroyed) return;
@@ -607,120 +712,165 @@ export function createMathStage(canvas, callbacks = {}) {
     const dt = Math.min(clock.getDelta(), 0.05);
     const elapsed = clock.elapsedTime;
 
-    if (!isDragging) {
-      const diff = targetAngle - currentAngle;
-      currentAngle += diff * Math.min(1, dt * 8.5);
+    // Smooth camera pan/zoom + subtle parallax tilt
+    camState.x += (camState.tx - camState.x) * Math.min(1, dt * 7.5);
+    camState.y += (camState.ty - camState.y) * Math.min(1, dt * 7.5);
+    camState.z += (camState.tz - camState.z) * Math.min(1, dt * 7.5);
+
+    const parallax = selectedCard ? 0.14 : 0.35;
+    camera.position.set(
+      camState.x + pointerTiltX * parallax,
+      camState.y - pointerTiltY * parallax * 0.7,
+      camState.z
+    );
+    camera.lookAt(camState.x, camState.y, 0);
+
+    // Animate living ink: focused/hovered at ~30fps, background cards round-robin 2/frame
+    const priorityCard = selectedCard || hoveredCard;
+    if (priorityCard && elapsed - lastFocusInkTime > 0.032) {
+      refreshCardInk(priorityCard, elapsed);
+      lastFocusInkTime = elapsed;
+    }
+    if (cards.length) {
+      for (let k = 0; k < 2; k++) {
+        const c = cards[roundRobinIdx % cards.length];
+        roundRobinIdx = (roundRobinIdx + 1) % cards.length;
+        if (c !== priorityCard) refreshCardInk(c, elapsed);
+      }
     }
 
-    ringGroup.rotation.y = currentAngle;
+    // Card motion: gentle paper breath, hover lift, search spotlight
+    const activeId = selectedCard?.entry.id || hoveredCard?.entry.id || null;
+    for (const c of cards) {
+      const isFocused = c === selectedCard;
+      const isHovered = c === hoveredCard;
+      const isHighlighted = !highlightIds || highlightIds.has(c.entry.id);
 
-    // Gentle hover breathing & focus emphasis
-    monoliths.forEach((m, idx) => {
-      const isFocused = idx === focusedIndex;
-      const targetScale = isFocused ? 1.08 : 0.9;
-      m.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), dt * 7);
-      const bob = isFocused ? Math.sin(elapsed * 1.9) * 0.055 : 0;
-      m.position.y += (bob - m.position.y) * dt * 6;
-      m.userData.rimMat.opacity = isFocused ? 0.98 : 0.28;
-    });
+      const targetZ = isFocused
+        ? 0.52
+        : isHovered
+          ? 0.34
+          : isHighlighted && highlightIds
+            ? 0.25
+            : 0;
+      c.group.position.x += (c.targetPos.x - c.group.position.x) * Math.min(1, dt * 7);
+      c.group.position.y += (c.targetPos.y - c.group.position.y) * Math.min(1, dt * 7);
+      c.group.position.z += (targetZ - c.group.position.z) * Math.min(1, dt * 9);
 
-    // Orbiting geometric satellites
-    if (satLeft) {
-      satLeft.rotation.x = elapsed * 0.42;
-      satLeft.rotation.y = elapsed * 0.58;
-      satLeft.position.y = 0.65 + Math.sin(elapsed * 1.3) * 0.16;
+      // Subtle living paper flutter
+      const flutter = Math.sin(elapsed * 1.4 + c.phase) * 0.012;
+      const targetRotZ = isFocused ? 0 : c.baseRotZ + (isHovered ? 0 : flutter * 0.4);
+      c.group.rotation.z += (targetRotZ - c.group.rotation.z) * Math.min(1, dt * 8);
+      c.group.rotation.x = isHovered || isFocused ? -0.04 : flutter;
+
+      // Spotlight opacity & glowing pin/rim
+      const targetOpacity = isHighlighted ? 1 : 0.26;
+      c.mat.opacity += (targetOpacity - c.mat.opacity) * Math.min(1, dt * 8);
+      c.outlineMat.opacity =
+        isFocused || isHovered ? 0.96 : highlightIds && isHighlighted ? 0.78 : 0.2;
+      c.pinMat.emissiveIntensity = isFocused || isHovered ? 1.35 : 0.45;
     }
-    if (satRight) {
-      satRight.rotation.x = -elapsed * 0.5;
-      satRight.rotation.z = elapsed * 0.35;
-      satRight.position.y = -0.35 + Math.cos(elapsed * 1.1) * 0.14;
+
+    // Illuminate connected cyberpunk yarn threads
+    for (const th of threads) {
+      const connected = activeId && (th.aId === activeId || th.bId === activeId);
+      const targetOp = activeId ? (connected ? 0.95 : 0.07) : 0.24;
+      th.mat.opacity += (targetOp - th.mat.opacity) * Math.min(1, dt * 8);
     }
-
-    // Smooth camera parallax & accent light tint
-    const camTargetX = hoverTiltX * 0.36;
-    const camTargetY = 1.42 - hoverTiltY * 0.2;
-    camera.position.x += (camTargetX - camera.position.x) * dt * 3.5;
-    camera.position.y += (camTargetY - camera.position.y) * dt * 3.5;
-    camera.lookAt(0, 0.45, 0);
-
-    accentLight.color.lerp(targetAccentColor, dt * 4);
-    particles.rotation.y = elapsed * 0.018;
 
     renderer.render(scene, camera);
   }
   animate();
 
   return {
-    setEntries(list, initialIndex = 0) {
+    setEntries(list) {
       entries = list || [];
-      buildMonoliths();
-      if (entries.length) {
-        const clamped = Math.max(0, Math.min(entries.length - 1, initialIndex));
-        currentAngle = -clamped * angleStep;
-        targetAngle = currentAngle;
-        updateFocused(clamped, true);
-      } else {
-        focusedIndex = -1;
-        buildSatellites(null);
-      }
+      buildCards();
+      computeLayout(true);
+      fitBoard();
     },
 
-    focusIndex(idx) {
-      focusIndex(idx, false);
+    setLayout(mode) {
+      if (mode === layoutMode) return;
+      layoutMode = mode;
+      computeLayout(false);
+      if (selectedCard) focusCard(selectedCard);
+      else fitBoard();
     },
 
-    step(delta) {
-      if (!entries.length) return;
-      focusIndex(focusedIndex + delta, false);
+    setThreadsVisible(visible) {
+      threadsVisible = Boolean(visible);
+      rebuildThreads();
+    },
+
+    setHighlightIds(idSet) {
+      highlightIds = idSet && idSet.size ? idSet : null;
+    },
+
+    focusEntry(id) {
+      const card = cardById.get(id);
+      if (card) focusCard(card);
+    },
+
+    fitBoard,
+
+    zoomBy(delta) {
+      camState.tz = Math.max(camState.minZ, Math.min(camState.maxZ, camState.tz + delta));
     },
 
     spinRandom() {
-      if (entries.length < 2) return;
-      let next = focusedIndex;
-      while (next === focusedIndex) next = Math.floor(Math.random() * entries.length);
-      // Spin at least 1 extra full revolution for theatrical delight
-      const desired = -next * angleStep;
-      const diff = wrapAngle(desired - currentAngle);
-      targetAngle = currentAngle + diff - Math.PI * 2;
-      updateFocused(next);
+      if (!cards.length) return;
+      const pool = cards.length > 1 ? cards.filter((c) => c !== selectedCard) : cards;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      focusCard(pick);
     },
 
     refreshTheme() {
       palette = readThemePalette();
       scene.background = palette.canvas.clone();
-      scene.fog = new THREE.FogExp2(palette.canvas.getHex(), 0.045);
-      ambientLight.intensity = palette.isLight ? 1.15 : 0.72;
-      particleMat.color.copy(palette.brand);
-      particleMat.opacity = palette.isLight ? 0.35 : 0.6;
+      scene.fog = new THREE.FogExp2(palette.canvas.getHex(), 0.015);
+      ambientLight.intensity = palette.isLight ? 1.1 : 0.78;
+      neonLight.color.copy(palette.brand);
+      accentLight.color.copy(palette.accent);
 
-      floorTex.dispose();
-      floorTex = createFloorGridTexture(
-        `#${palette.brand.getHexString()}`,
+      wallTex.dispose();
+      wallTex = createWallTexture(
         `#${palette.canvas.getHexString()}`,
+        `#${palette.brand.getHexString()}`,
         palette.isLight
       );
-      floorMat.map = floorTex;
-      floorMat.needsUpdate = true;
+      wallMat.map = wallTex;
+      wallMat.needsUpdate = true;
 
-      // Re-render monolith artwork textures to match light/dark theme
-      monoliths.forEach((m) => {
-        const newTex = createMonolithTexture(m.userData.entry, palette.isLight);
-        m.userData.artTex?.dispose();
-        m.userData.artTex = newTex;
-        if (videoMonolith !== m) {
-          m.userData.screenMat.map = newTex;
-          m.userData.screenMat.needsUpdate = true;
-        }
-      });
-
-      if (entries[focusedIndex]) buildSatellites(entries[focusedIndex]);
+      // Repaint paper card bases & headers for the new theme
+      const darkPaper = isDarkPaper();
+      for (const c of cards) {
+        renderPaperCardBase(c.baseCanvas, c.entry, { darkPaper });
+        c.liveCtx.drawImage(c.baseCanvas, 0, 0);
+        drawLivingInk(
+          c.liveCtx,
+          c.entry,
+          c.inkBox.x,
+          c.inkBox.y,
+          c.inkBox.w,
+          c.inkBox.h,
+          clock.elapsedTime + c.phase,
+          { darkPaper }
+        );
+        c.tex.needsUpdate = true;
+      }
+      computeLayout(true);
     },
 
     destroy() {
       destroyed = true;
       cancelAnimationFrame(rafId);
-      stopVideo();
-      clearMonoliths();
+      clearGroup(headersGroup);
+      clearGroup(threadsGroup);
+      clearGroup(cardsGroup);
+      for (const c of cards) c.tex?.dispose();
+      wallTex.dispose();
+      shadowTex.dispose();
       canvas.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);

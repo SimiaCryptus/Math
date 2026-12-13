@@ -1,21 +1,22 @@
 /**
  * js/math-gateway.js
  *
- * Orchestrates the Mathematical Explorations 3D Observatory Gateway:
- *   - Loads manifest.json and enriches entries with procedural math metadata
- *   - Mounts the Three.js 3D Observatory Stage (js/math-3d.js) with 2D fallback
- *   - Drives the Top Nav Popouts (Reference, Theme Swatch Picker, About/Sister Sites),
- *     Floating Filter Strip, Bottom Exploration Deck + Filmstrip Dock,
- *     All-Explorations Visual Library Drawer, and Notes/Paper/Demo Showcase Modal
- *     (with MathJax & Mermaid rendering).
+ * Orchestrates the Mathematical Explorations 3D Cyberpunk Research Pinboard:
+ *   - Loads manifest.json and enriches entries with domain, formula, and living-ink metadata
+ *   - Mounts the Three.js 3D Pinboard Wall (js/math-3d.js) with 2D fallback
+ *   - Drives the Top HUD (inline board search spotlight, layout switcher,
+ *     Reference / Theme Swatch / About popouts), Floating Pinned Card Inspector
+ *     (with clickable Connected Thread jumps), Bottom-Right Board Controls,
+ *     Full Catalog List Drawer, and Notes/Paper/Demo Showcase Modal.
  */
 
-import { createMathStage } from './math-3d.js';
+import { createPinboardStage } from './math-3d.js';
 import {
   clearThumbCache,
+  drawLivingInk,
   getEntryMeta,
+  getRelatedIds,
   getThumbDataUrl,
-  renderMathArtwork,
 } from './math-artwork.js';
 import {
   curatedCompare,
@@ -49,15 +50,15 @@ const FILTERS = [
   { id: 'dynamics', label: 'Dynamics', test: (e) => e.domain === 'dynamics' },
   { id: 'optimization', label: 'Optimization', test: (e) => e.domain === 'optimization' },
   { id: 'number-theory', label: 'Number Theory', test: (e) => e.domain === 'number-theory' },
+  { id: 'information', label: 'Information', test: (e) => e.domain === 'information' },
   { id: 'paper', label: 'With Paper', test: (e) => Boolean(e.paper) },
   { id: 'demo', label: 'Demo Series', test: (e) => Boolean(e.demo) },
 ];
 
 /* ── Application State ── */
 let ALL_ENTRIES = [];
-let FILTERED_ENTRIES = [];
 let CURRENT_ENTRY = null;
-let ACTIVE_FILTER = 'all';
+let THREADS_ON = true;
 let DRAWER_FILTER = 'all';
 let DRAWER_SORT = 'curated';
 let SEARCH_QUERY = '';
@@ -69,31 +70,14 @@ const DOC_CACHE = new Map();
 const dom = {};
 
 function cacheDom() {
-  dom.canvas = $('#observatory-canvas');
-  dom.prevBtn = $('#btn-prev-entry');
-  dom.nextBtn = $('#btn-next-entry');
+  dom.canvas = $('#pinboard-canvas');
 
-  // Deck
-  dom.deckThumb = $('#deck-thumb');
-  dom.deckDomain = $('#deck-domain');
-  dom.deckKind = $('#deck-kind');
-  dom.deckFormula = $('#deck-formula');
-  dom.deckCounter = $('#deck-counter');
-  dom.deckTitle = $('#deck-title');
-  dom.deckPitch = $('#deck-pitch');
-  dom.deckLaunch = $('#deck-launch');
-  dom.deckLaunchLabel = $('#deck-launch-label');
-  dom.deckNotes = $('#deck-notes');
-  dom.deckPaper = $('#deck-paper');
-  dom.deckDemo = $('#deck-demo');
-  dom.deckShare = $('#deck-share');
-  dom.filmstrip = $('#filmstrip');
-
-  // Top nav
+  // Top HUD
+  dom.boardSearch = $('#board-search');
+  dom.boardSearchClear = $('#board-search-clear');
+  dom.layoutBtns = Array.from(document.querySelectorAll('[data-layout]'));
   dom.openCatalogBtn = $('#open-catalog-btn');
-  dom.randomBtn = $('#random-entry-btn');
   dom.shareSiteBtn = $('#share-site-btn');
-  dom.filterStrip = $('#filter-strip');
   dom.gestureHint = $('#gesture-hint');
 
   // Popouts
@@ -103,7 +87,31 @@ function cacheDom() {
     { toggle: $('#about-toggle'), menu: $('#about-menu') },
   ];
 
-  // Catalog Drawer
+  // Board Controls (bottom-right)
+  dom.btnFitBoard = $('#btn-fit-board');
+  dom.btnZoomIn = $('#btn-zoom-in');
+  dom.btnZoomOut = $('#btn-zoom-out');
+  dom.btnToggleThreads = $('#btn-toggle-threads');
+  dom.btnSurprise = $('#btn-surprise');
+
+  // Selected Card Inspector (bottom center, shown when a card is pinned/focused)
+  dom.inspector = $('#card-inspector');
+  dom.inspThumb = $('#inspector-thumb');
+  dom.inspDomain = $('#inspector-domain');
+  dom.inspKind = $('#inspector-kind');
+  dom.inspFormula = $('#inspector-formula');
+  dom.inspTitle = $('#inspector-title');
+  dom.inspPitch = $('#inspector-pitch');
+  dom.inspThreads = $('#inspector-threads');
+  dom.inspLaunch = $('#inspector-launch');
+  dom.inspLaunchLabel = $('#inspector-launch-label');
+  dom.inspNotes = $('#inspector-notes');
+  dom.inspPaper = $('#inspector-paper');
+  dom.inspDemo = $('#inspector-demo');
+  dom.inspShare = $('#inspector-share');
+  dom.inspClose = $('#inspector-close');
+
+  // Catalog List Drawer
   dom.drawer = $('#catalog-drawer');
   dom.drawerClose = $('#catalog-close');
   dom.drawerSearch = $('#catalog-search');
@@ -153,7 +161,7 @@ async function shareUrl(title, text, url) {
     await navigator.clipboard.writeText(url);
     showToast('Link copied to clipboard');
   } catch {
-    /* user cancelled or clipboard blocked */
+    /* user cancelled */
   }
 }
 
@@ -166,7 +174,17 @@ function launchEntry(entry) {
   }
 }
 
-/* ── Popout Management ── */
+function paintMiniCanvas(canvas, entry) {
+  if (!canvas || !entry) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const darkPaper = document.documentElement.classList.contains('theme-light');
+  ctx.fillStyle = darkPaper ? '#12192b' : '#faf6ec';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  drawLivingInk(ctx, entry, 0, 0, canvas.width, canvas.height, 1.4, { darkPaper });
+}
+
+/* ── Popouts ── */
 function closeAllPopouts(except = null) {
   for (const p of dom.popouts) {
     if (p === except || !p.toggle || !p.menu) continue;
@@ -187,11 +205,10 @@ function wirePopouts() {
     });
     p.menu.addEventListener('click', (e) => e.stopPropagation());
   }
-
   document.addEventListener('click', () => closeAllPopouts());
 }
 
-/* ── Load & Enrich Catalog ── */
+/* ── Load Catalog ── */
 async function loadCatalog() {
   const res = await fetch(MANIFEST_URL);
   if (!res.ok) throw new Error(`Manifest load failed (${res.status})`);
@@ -206,7 +223,6 @@ async function loadCatalog() {
       domain: meta.domain,
       domainLabel: meta.domainLabel,
       formula: meta.formula,
-      shape: meta.shape,
       art: meta.art,
       plainPitch: plainText(base.description, 220),
       repoUrl: normalizeRepoUrl(base.repo?.url || ''),
@@ -238,103 +254,74 @@ function emitItemListJsonLd(entries) {
   document.head.appendChild(script);
 }
 
-/* ── Filter Strip & Filmstrip ── */
-function applyStageFilter(filterId, initialEntryId = null) {
-  ACTIVE_FILTER = filterId;
-  const f = FILTERS.find((item) => item.id === filterId) || FILTERS[0];
-  FILTERED_ENTRIES = f.test ? ALL_ENTRIES.filter(f.test) : [...ALL_ENTRIES];
+/* ── Inline Board Search Spotlight ── */
+function applyBoardSearch(query) {
+  const q = query.trim().toLowerCase();
+  if (dom.boardSearchClear) dom.boardSearchClear.hidden = !q;
 
-  renderFilterStrip();
-  renderFilmstrip();
-
-  let startIdx = 0;
-  if (initialEntryId) {
-    const found = FILTERED_ENTRIES.findIndex((e) => e.id === initialEntryId);
-    if (found >= 0) startIdx = found;
-  } else if (CURRENT_ENTRY) {
-    const found = FILTERED_ENTRIES.findIndex((e) => e.id === CURRENT_ENTRY.id);
-    if (found >= 0) startIdx = found;
+  if (!q) {
+    stage?.setHighlightIds(null);
+    return;
   }
 
-  stage?.setEntries(FILTERED_ENTRIES, startIdx);
+  const terms = q.split(/\s+/).filter(Boolean);
+  const matches = ALL_ENTRIES.filter((e) => terms.every((t) => e.haystack.includes(t)));
+  const idSet = new Set(matches.map((e) => e.id));
+  stage?.setHighlightIds(idSet);
+
+  if (matches.length === 1) {
+    stage?.focusEntry(matches[0].id);
+  }
 }
 
-function renderFilterStrip() {
-  if (!dom.filterStrip) return;
-  dom.filterStrip.innerHTML = FILTERS.map((f) => {
-    const count = f.test ? ALL_ENTRIES.filter(f.test).length : ALL_ENTRIES.length;
-    if (count === 0 && f.id !== 'all') return '';
-    const active = f.id === ACTIVE_FILTER;
-    return `<button type="button" class="filter-chip${active ? ' is-active' : ''}" data-filter="${escapeHtml(f.id)}" aria-pressed="${active}">
-      <span>${escapeHtml(f.label)}</span>
-      <span class="filter-chip-count">${count}</span>
-    </button>`;
-  }).join('');
-
-  dom.filterStrip.querySelectorAll('.filter-chip').forEach((btn) => {
-    btn.addEventListener('click', () => applyStageFilter(btn.dataset.filter));
-  });
-}
-
-function renderFilmstrip() {
-  if (!dom.filmstrip) return;
-  dom.filmstrip.innerHTML = FILTERED_ENTRIES.map((entry, idx) => {
-    const active = CURRENT_ENTRY && entry.id === CURRENT_ENTRY.id;
-    return `<button type="button" class="filmstrip-item${active ? ' is-active' : ''}" data-idx="${idx}" style="--item-accent:${escapeHtml(entry.accent)}" title="${escapeHtml(entry.title)}">
-      <span class="filmstrip-glyph" aria-hidden="true">${escapeHtml(entry.icon || '∑')}</span>
-      <span class="filmstrip-label">${escapeHtml(entry.title)}</span>
-    </button>`;
-  }).join('');
-
-  dom.filmstrip.querySelectorAll('.filmstrip-item').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.idx);
-      stage?.focusIndex(idx);
-    });
-  });
-}
-
-function syncFilmstripActive(index) {
-  if (!dom.filmstrip) return;
-  const items = dom.filmstrip.querySelectorAll('.filmstrip-item');
-  items.forEach((item, i) => {
-    const isAct = i === index;
-    item.classList.toggle('is-active', isAct);
-    if (isAct) {
-      item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
-  });
-}
-
-/* ── Bottom Control Deck ── */
-function updateDeck(entry, index) {
+/* ── Pinned Card Inspector ── */
+function updateInspector(entry) {
   CURRENT_ENTRY = entry;
-  if (!entry) return;
+  if (!dom.inspector) return;
+
+  if (!entry) {
+    dom.inspector.hidden = true;
+    return;
+  }
 
   document.documentElement.style.setProperty('--entry-accent', entry.accent);
+  paintMiniCanvas(dom.inspThumb, entry);
 
-  // Render crisp mini procedural artwork on deck canvas
-  if (dom.deckThumb) {
-    const isLight = document.documentElement.classList.contains('theme-light');
-    renderMathArtwork(dom.deckThumb, entry, { isLight, showLabels: false });
-  }
-
-  dom.deckDomain.textContent = entry.domainLabel;
-  dom.deckKind.textContent = entry.category === 'essay' ? 'Essay' : 'Interactive Lab';
-  dom.deckFormula.textContent = entry.formula;
-  dom.deckCounter.textContent = `${index + 1} / ${FILTERED_ENTRIES.length}`;
-  dom.deckTitle.textContent = entry.title;
-  dom.deckPitch.textContent =
+  dom.inspDomain.textContent = entry.domainLabel;
+  dom.inspKind.textContent = entry.category === 'essay' ? 'Essay' : 'Interactive Lab';
+  dom.inspFormula.textContent = entry.formula;
+  dom.inspTitle.textContent = entry.title;
+  dom.inspPitch.textContent =
     entry.plainPitch || 'Interactive mathematical exploration running natively in your browser.';
 
-  dom.deckLaunch.href = entry.href || '#';
-  dom.deckLaunchLabel.textContent = entry.category === 'essay' ? 'READ ESSAY' : 'OPEN LAB';
-  dom.deckLaunch.setAttribute('aria-label', entry.launchLabel || `Open ${entry.title}`);
+  dom.inspLaunch.href = entry.href || '#';
+  dom.inspLaunchLabel.textContent = entry.category === 'essay' ? 'READ ESSAY' : 'OPEN LAB';
+  dom.inspLaunch.setAttribute('aria-label', entry.launchLabel || `Open ${entry.title}`);
 
-  dom.deckPaper.hidden = !entry.paper;
-  dom.deckDemo.hidden = !entry.demo;
+  dom.inspPaper.hidden = !entry.paper;
+  dom.inspDemo.hidden = !entry.demo;
 
-  syncFilmstripActive(index);
+  // Render clickable connected-thread jumps
+  const relIds = getRelatedIds(entry.id);
+  const relEntries = relIds.map((id) => ALL_ENTRIES.find((e) => e.id === id)).filter(Boolean);
+
+  if (relEntries.length && dom.inspThreads) {
+    dom.inspThreads.hidden = false;
+    dom.inspThreads.innerHTML = `<span class="threads-label">Threads:</span>${relEntries
+      .map(
+        (re) =>
+          `<button type="button" class="thread-jump" data-jump="${escapeHtml(re.id)}" style="--jump-accent:${escapeHtml(re.accent)}">↳ ${escapeHtml(re.title)}</button>`
+      )
+      .join('')}`;
+    dom.inspThreads.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => stage?.focusEntry(btn.dataset.jump));
+    });
+  } else if (dom.inspThreads) {
+    dom.inspThreads.hidden = true;
+    dom.inspThreads.innerHTML = '';
+  }
+
+  dom.inspector.hidden = false;
 }
 
 /* ── Catalog Visual Library Drawer ── */
@@ -389,22 +376,22 @@ function renderDrawerGrid() {
   }
 
   if (dom.drawerCount) {
-    dom.drawerCount.textContent = `${items.length} of ${ALL_ENTRIES.length} explorations`;
+    dom.drawerCount.textContent = `${items.length} of ${ALL_ENTRIES.length} pinned notes`;
   }
 
   if (!items.length) {
     dom.drawerGrid.innerHTML = `<div class="catalog-empty">
       <p class="catalog-empty-glyph">∅</p>
-      <p>No explorations match that filter.</p>
+      <p>No pinned notes match that filter.</p>
     </div>`;
     return;
   }
 
-  const isLight = document.documentElement.classList.contains('theme-light');
+  const darkPaper = document.documentElement.classList.contains('theme-light');
 
   dom.drawerGrid.innerHTML = items
     .map((entry) => {
-      const thumb = getThumbDataUrl(entry, { isLight, width: 420, height: 220 });
+      const thumb = getThumbDataUrl(entry, { darkPaper, width: 420, height: 220 });
       const badges = [
         `<span class="card-badge">${escapeHtml(entry.domainLabel)}</span>`,
         entry.category === 'essay' ? '<span class="card-badge card-badge-alt">Essay</span>' : '',
@@ -426,7 +413,7 @@ function renderDrawerGrid() {
           <div class="catalog-card-actions">
             <a class="card-btn-primary" href="${escapeHtml(entry.href)}">${entry.category === 'essay' ? 'Read →' : 'Open →'}</a>
             <button type="button" class="card-btn-ghost" data-action="notes">Notes</button>
-            <button type="button" class="card-btn-ghost" data-action="focus" title="Show on 3D Observatory">3D</button>
+            <button type="button" class="card-btn-ghost" data-action="focus" title="Locate on 3D Pinboard">Pin</button>
           </div>
         </div>
       </article>`;
@@ -439,9 +426,7 @@ function renderDrawerGrid() {
     card.querySelectorAll('[data-action="focus"]').forEach((el) => {
       el.addEventListener('click', () => {
         closeDrawer();
-        const idx = FILTERED_ENTRIES.findIndex((e) => e.id === entry.id);
-        if (idx >= 0) stage?.focusIndex(idx);
-        else applyStageFilter('all', entry.id);
+        stage?.focusEntry(entry.id);
       });
     });
     card.querySelector('[data-action="notes"]')?.addEventListener('click', () => {
@@ -476,19 +461,13 @@ function openShowcase(entry, tab = 'overview') {
   modalEntry = entry;
   modalTab = tab;
 
-  const isLight = document.documentElement.classList.contains('theme-light');
-  if (dom.modalThumb) {
-    renderMathArtwork(dom.modalThumb, entry, { isLight, showLabels: false });
-  }
-
+  paintMiniCanvas(dom.modalThumb, entry);
   dom.modalTitle.textContent = entry.title;
   dom.modalSub.textContent = `${entry.domainLabel} · ${entry.formula}`;
   dom.modalLaunch.href = entry.href || '#';
   dom.modalLaunch.textContent = entry.category === 'essay' ? '▶ Read Essay' : '▶ Open Lab';
 
-  if (dom.modalPage) {
-    dom.modalPage.href = landingPageHref(entry);
-  }
+  if (dom.modalPage) dom.modalPage.href = landingPageHref(entry);
   if (dom.modalRepo) {
     if (entry.repoUrl) {
       dom.modalRepo.href = entry.repoUrl;
@@ -579,19 +558,59 @@ function syncUrl(entryId, tab) {
   history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}`);
 }
 
-/* ── Keyboard & UI Wiring ── */
+/* ── Controls & Keyboard Wiring ── */
 function wireControls() {
   wirePopouts();
 
-  dom.prevBtn?.addEventListener('click', () => stage?.step(-1));
-  dom.nextBtn?.addEventListener('click', () => stage?.step(1));
+  // Inline board search spotlight
+  dom.boardSearch?.addEventListener('input', (e) => applyBoardSearch(e.target.value));
+  dom.boardSearchClear?.addEventListener('click', () => {
+    if (dom.boardSearch) dom.boardSearch.value = '';
+    applyBoardSearch('');
+    dom.boardSearch?.focus();
+  });
 
+  // Board layout switcher
+  dom.layoutBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.layout;
+      dom.layoutBtns.forEach((b) => {
+        const act = b === btn;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
+      stage?.setLayout(mode);
+    });
+  });
+
+  // Board controls (bottom-right)
+  dom.btnFitBoard?.addEventListener('click', () => stage?.fitBoard());
+  dom.btnZoomIn?.addEventListener('click', () => stage?.zoomBy(-3.2));
+  dom.btnZoomOut?.addEventListener('click', () => stage?.zoomBy(3.2));
+  dom.btnToggleThreads?.addEventListener('click', () => {
+    THREADS_ON = !THREADS_ON;
+    dom.btnToggleThreads.classList.toggle('is-active', THREADS_ON);
+    dom.btnToggleThreads.setAttribute('aria-pressed', String(THREADS_ON));
+    stage?.setThreadsVisible(THREADS_ON);
+  });
+  dom.btnSurprise?.addEventListener('click', () => stage?.spinRandom());
+
+  // Inspector actions
+  dom.inspClose?.addEventListener('click', () => stage?.fitBoard());
+  dom.inspNotes?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'overview'));
+  dom.inspPaper?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'paper'));
+  dom.inspDemo?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'demo'));
+  dom.inspShare?.addEventListener('click', () => {
+    if (!CURRENT_ENTRY) return;
+    shareUrl(CURRENT_ENTRY.title, CURRENT_ENTRY.plainPitch, landingPageUrl(CURRENT_ENTRY));
+  });
+
+  // Drawer
   dom.openCatalogBtn?.addEventListener('click', openDrawer);
   dom.drawerClose?.addEventListener('click', closeDrawer);
   dom.drawer?.addEventListener('click', (e) => {
     if (e.target === dom.drawer) closeDrawer();
   });
-
   dom.drawerSearch?.addEventListener('input', (e) => {
     SEARCH_QUERY = e.target.value;
     renderDrawerGrid();
@@ -601,19 +620,7 @@ function wireControls() {
     renderDrawerGrid();
   });
 
-  dom.randomBtn?.addEventListener('click', () => {
-    closeAllPopouts();
-    stage?.spinRandom();
-  });
-
-  dom.deckNotes?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'overview'));
-  dom.deckPaper?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'paper'));
-  dom.deckDemo?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'demo'));
-  dom.deckShare?.addEventListener('click', () => {
-    if (!CURRENT_ENTRY) return;
-    shareUrl(CURRENT_ENTRY.title, CURRENT_ENTRY.plainPitch, landingPageUrl(CURRENT_ENTRY));
-  });
-
+  // Site share
   dom.shareSiteBtn?.addEventListener('click', () => {
     closeAllPopouts();
     shareUrl(
@@ -623,6 +630,7 @@ function wireControls() {
     );
   });
 
+  // Showcase modal
   dom.modalClose?.addEventListener('click', closeShowcase);
   dom.modal?.addEventListener('click', (e) => {
     if (e.target === dom.modal) closeShowcase();
@@ -636,24 +644,24 @@ function wireControls() {
     );
   });
 
-  // Hide gesture hint after first interaction
-  const dismissHint = () => {
-    if (dom.gestureHint) dom.gestureHint.classList.add('is-hidden');
-  };
-  dom.canvas?.addEventListener('pointerdown', dismissHint, { once: true });
+  // Dismiss hint on first pan/click
+  dom.canvas?.addEventListener(
+    'pointerdown',
+    () => {
+      if (dom.gestureHint) dom.gestureHint.classList.add('is-hidden');
+    },
+    { once: true }
+  );
 
-  // Theme change -> refresh 3D observatory & cached thumbnails
+  // Theme change -> refresh 3D pinboard paper & headers
   document.addEventListener('themechange', () => {
     clearThumbCache();
     stage?.refreshTheme();
-    if (CURRENT_ENTRY && dom.deckThumb) {
-      const isLight = document.documentElement.classList.contains('theme-light');
-      renderMathArtwork(dom.deckThumb, CURRENT_ENTRY, { isLight, showLabels: false });
-    }
+    if (CURRENT_ENTRY) paintMiniCanvas(dom.inspThumb, CURRENT_ENTRY);
     if (!dom.drawer.hidden) renderDrawerGrid();
   });
 
-  // Global keyboard shortcuts
+  // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
@@ -661,7 +669,13 @@ function wireControls() {
     if (e.key === 'Escape') {
       if (!dom.modal.hidden) closeShowcase();
       else if (!dom.drawer.hidden) closeDrawer();
-      else closeAllPopouts();
+      else if (typing) {
+        document.activeElement.blur();
+      } else if (CURRENT_ENTRY) {
+        stage?.fitBoard();
+      } else {
+        closeAllPopouts();
+      }
       return;
     }
 
@@ -669,21 +683,21 @@ function wireControls() {
 
     if (e.key === '/') {
       e.preventDefault();
-      openDrawer();
+      dom.boardSearch?.focus();
     } else if (!dom.modal.hidden || !dom.drawer.hidden) {
       return;
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      stage?.step(-1);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      stage?.step(1);
-    } else if (e.key === 'Enter' && CURRENT_ENTRY) {
-      launchEntry(CURRENT_ENTRY);
+    } else if (e.key === '0') {
+      stage?.fitBoard();
+    } else if (e.key === '+' || e.key === '=') {
+      stage?.zoomBy(-3);
+    } else if (e.key === '-') {
+      stage?.zoomBy(3);
     } else if (e.key === 'r' || e.key === 'R') {
       stage?.spinRandom();
     } else if ((e.key === 'i' || e.key === 'I') && CURRENT_ENTRY) {
       openShowcase(CURRENT_ENTRY, 'overview');
+    } else if (e.key === 'Enter' && CURRENT_ENTRY) {
+      launchEntry(CURRENT_ENTRY);
     } else if (e.key === 't' || e.key === 'T') {
       dom.popouts[1]?.toggle?.click();
     }
@@ -698,31 +712,28 @@ async function init() {
   try {
     await loadCatalog();
   } catch (err) {
-    if (dom.deckTitle) dom.deckTitle.textContent = 'Could not load catalog';
-    if (dom.deckPitch) dom.deckPitch.textContent = String(err.message || err);
+    showToast(`Catalog error: ${err.message || err}`);
     return;
   }
 
-  stage = createMathStage(dom.canvas, {
-    onFocusChange: (entry, idx) => updateDeck(entry, idx),
+  stage = createPinboardStage(dom.canvas, {
+    onSelect: (entry) => updateInspector(entry),
     onLaunch: (entry) => launchEntry(entry),
   });
+  stage.setEntries(ALL_ENTRIES);
 
-  // Respect URL deep-links (?cat=..., ?q=..., ?entry=..., ?tab=...)
+  // Deep-link support (?q=..., ?entry=..., ?tab=...)
   const params = new URLSearchParams(location.search);
-  const initialCat = params.get('cat');
   const initialQ = params.get('q');
   const initialEntryId = params.get('entry');
   const initialTab = params.get('tab') || 'overview';
 
-  const startFilter = initialCat && FILTERS.some((f) => f.id === initialCat) ? initialCat : 'all';
-  applyStageFilter(startFilter, initialEntryId);
-
-  if (initialQ) {
-    SEARCH_QUERY = initialQ;
-    if (dom.drawerSearch) dom.drawerSearch.value = initialQ;
-    openDrawer();
-  } else if (initialEntryId) {
+  if (initialQ && dom.boardSearch) {
+    dom.boardSearch.value = initialQ;
+    applyBoardSearch(initialQ);
+  }
+  if (initialEntryId) {
+    stage.focusEntry(initialEntryId);
     const found = ALL_ENTRIES.find((e) => e.id === initialEntryId);
     if (found) openShowcase(found, initialTab);
   }

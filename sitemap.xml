@@ -319,12 +319,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://math.cognotik.com/experiments/spacelike-knots/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://math.cognotik.com/analysis/knowledge/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -518,18 +512,6 @@
   </url>
   <url>
     <loc>https://math.cognotik.com/companion/slingshot-field/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://math.cognotik.com/companion/spacelike-knots/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://math.cognotik.com/companion/spacelike-knots/video.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

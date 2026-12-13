@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-13T20:59:59.677Z",
+    "generatedAt": "2026-12-13T21:46:04.963Z",
     "counts": {
-        "lab": 18,
+        "lab": 17,
         "essay": 5,
         "labs": 3
     },
@@ -180,27 +180,6 @@
             "section": "essays",
             "icon": "NAM",
             "subtitle": "Trilogy III · the executable substrate"
-        },
-        {
-            "id": "spacelike-knots",
-            "title": "Spacelike Knots",
-            "pitch": "A knot equipped with a Minkowski metric, turning crossings into causal inversions. The distance matrix becomes a causal diagram: timelike, spacelike, and null separations color-coded across the whole knot.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "video": "/videos/Spacelike_Knots.mp4",
-            "order": 4,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/spacelike-knots.git",
-                "branch": "main",
-                "commit": "f0d658ecbcdc18715daf4a079583493b4f1e8a48",
-                "path": "experiments/spacelike-knots",
-                "submodule": true
-            },
-            "dir": "experiments/spacelike-knots",
-            "source": "experiments/spacelike-knots/entry.json",
-            "section": "featured",
-            "icon": "SK"
         },
         {
             "id": "magnet-lattice",

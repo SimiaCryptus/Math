@@ -1,12 +1,47 @@
 /**
  * js/math-artwork.js
  *
- * Procedural high-DPI mathematical artwork, domain metadata, signature formulas,
- * and accent palettes for every entry in Mathematical Explorations.
- * Used by:
- *   - js/math-3d.js (3D Observatory monolith screens & 3D orbiting polyhedra)
- *   - js/math-gateway.js (Play Deck emblem, Filmstrip tiles, Catalog Library cards)
+ * Tactile "living paper" card renderer, domain swimlanes, research thread
+ * connections, and time-animated mathematical ink diagrams for the
+ * Mathematical Explorations 3D Cyberpunk Pinboard.
  */
+
+export const BOARD_COLUMNS = [
+  { id: 'geometry', label: '01 // GEOMETRY & TOPOLOGY', accent: '#38bdf8' },
+  { id: 'dynamics', label: '02 // DYNAMICS & PHYSICS', accent: '#2dd4bf' },
+  { id: 'optimization', label: '03 // OPTIMIZATION', accent: '#f472b6' },
+  { id: 'number-theory', label: '04 // NUMBER THEORY', accent: '#fbbf24' },
+  { id: 'information', label: '05 // INFORMATION & CRYPTO', accent: '#a78bfa' },
+];
+
+/**
+ * Curated conceptual connections rendered as glowing catenary threads
+ * across the 3D cyberpunk pinboard.
+ */
+export const THREAD_LINKS = [
+  ['pentagon-lattice-geometry', 'penrose-demo'],
+  ['pentagon-lattice-geometry', 'irrational-lattice'],
+  ['penrose-demo', 'irrational-lattice'],
+  ['geometric-entropy', 'dihedral-attractors'],
+  ['dihedral-attractors', 'mesh'],
+  ['geometric-entropy', 'opt-skeleton'],
+  ['qqn-visuals', 'optimization-mechanics'],
+  ['optimization-mechanics', 'opt-skeleton'],
+  ['pid-ca', 'layered-ca'],
+  ['gravity', 'slingshot-field'],
+  ['gravity', 'gravitic-portals'],
+  ['slingshot-field', 'gravitic-portals'],
+  ['rcc', 'pi-rcc'],
+  ['pi-rcc', 'nam'],
+  ['nam', 'nam-calculator'],
+  ['rcc', 'tel'],
+  ['primegen', 'number-circuits'],
+  ['primegen', 'rcc'],
+  ['markov-analysis', 'password-entropy'],
+  ['password-entropy', 'static-secrets'],
+  ['spacelike-knots', 'gravity'],
+  ['magnet-lattice', 'pid-ca'],
+];
 
 export const ENTRY_META = {
   'pentagon-lattice-geometry': {
@@ -14,7 +49,6 @@ export const ENTRY_META = {
     domain: 'geometry',
     domainLabel: 'Geometry',
     formula: 'd ≈ 2.37 · 2π → 4π',
-    shape: 'dodecahedron',
     art: 'pentagon',
   },
   'pid-ca': {
@@ -22,7 +56,6 @@ export const ENTRY_META = {
     domain: 'dynamics',
     domainLabel: 'Dynamics',
     formula: 'u = Kₚe + Kᵢ∫e + K_d ė',
-    shape: 'torus',
     art: 'pid',
   },
   'qqn-visuals': {
@@ -30,7 +63,6 @@ export const ENTRY_META = {
     domain: 'optimization',
     domainLabel: 'Optimization',
     formula: 'x(t) = (1-t)²x₀ + 2t(1-t)x₁ + t²x₂',
-    shape: 'torusKnot',
     art: 'contours',
   },
   'geometric-entropy': {
@@ -38,7 +70,6 @@ export const ENTRY_META = {
     domain: 'geometry',
     domainLabel: 'Geometry',
     formula: 'H(D) = −∑ p(r) log p(r)',
-    shape: 'icosahedron',
     art: 'entropy',
   },
   rcc: {
@@ -46,7 +77,6 @@ export const ENTRY_META = {
     domain: 'number-theory',
     domainLabel: 'Number Theory',
     formula: 'L(ε) = Θ(log 1/ε)',
-    shape: 'octahedron',
     art: 'certificates',
   },
   'irrational-lattice': {
@@ -54,7 +84,6 @@ export const ENTRY_META = {
     domain: 'geometry',
     domainLabel: 'Geometry',
     formula: 'ℚ(√D) ↦ ℤᵈ',
-    shape: 'icosahedron',
     art: 'lattice',
   },
   'pi-rcc': {
@@ -62,7 +91,6 @@ export const ENTRY_META = {
     domain: 'number-theory',
     domainLabel: 'Number Theory',
     formula: 'xₙ₊₁ = xₙ + sin(xₙ) → π',
-    shape: 'torus',
     art: 'pisin',
   },
   nam: {
@@ -70,7 +98,6 @@ export const ENTRY_META = {
     domain: 'number-theory',
     domainLabel: 'Number Theory',
     formula: 'ℕ → {d₀, d₁, d₂, …}',
-    shape: 'octahedron',
     art: 'stream',
   },
   'spacelike-knots': {
@@ -78,7 +105,6 @@ export const ENTRY_META = {
     domain: 'geometry',
     domainLabel: 'Topology',
     formula: 'ds² = −c²dt² + dx²',
-    shape: 'torusKnot',
     art: 'knot',
   },
   'magnet-lattice': {
@@ -86,7 +112,6 @@ export const ENTRY_META = {
     domain: 'dynamics',
     domainLabel: 'Dynamics',
     formula: 'τᵢ = μᵢ × ∑ Bⱼ(rᵢⱼ)',
-    shape: 'octahedron',
     art: 'magnets',
   },
   tel: {
@@ -94,7 +119,6 @@ export const ENTRY_META = {
     domain: 'number-theory',
     domainLabel: 'Number Theory',
     formula: 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ',
-    shape: 'dodecahedron',
     art: 'ladder',
   },
   'layered-ca': {
@@ -102,7 +126,6 @@ export const ENTRY_META = {
     domain: 'dynamics',
     domainLabel: 'Dynamics',
     formula: 'Ant → Substrate ↔ Life',
-    shape: 'octahedron',
     art: 'ca',
   },
   gravity: {
@@ -110,15 +133,13 @@ export const ENTRY_META = {
     domain: 'dynamics',
     domainLabel: 'Physics',
     formula: 'F(t) = G m₁m₂ / r(t − r/c)²',
-    shape: 'torus',
     art: 'orbits',
   },
   'markov-analysis': {
     accent: '#fb7185',
     domain: 'information',
     domainLabel: 'Information',
-    formula: 'I(wᵢ) = −log₂ P(wᵢ | wᵢ₋ₙ…wᵢ₊ₙ)',
-    shape: 'icosahedron',
+    formula: 'I(wᵢ) = −log₂ P(wᵢ | ctx)',
     art: 'markov',
   },
   'number-circuits': {
@@ -126,7 +147,6 @@ export const ENTRY_META = {
     domain: 'number-theory',
     domainLabel: 'Number Theory',
     formula: '‖n‖ = min{ ‖a‖+‖b‖ }',
-    shape: 'octahedron',
     art: 'circuits',
   },
   mesh: {
@@ -134,7 +154,6 @@ export const ENTRY_META = {
     domain: 'geometry',
     domainLabel: 'Geometry',
     formula: '∇E(M) ∩ Ω_keepout = ∅',
-    shape: 'icosahedron',
     art: 'mesh',
   },
   primegen: {
@@ -142,7 +161,6 @@ export const ENTRY_META = {
     domain: 'number-theory',
     domainLabel: 'Number Theory',
     formula: '∏ (1 − 1/p) · CRT ⊥',
-    shape: 'torus',
     art: 'primes',
   },
   'static-secrets': {
@@ -150,7 +168,6 @@ export const ENTRY_META = {
     domain: 'information',
     domainLabel: 'Cryptography',
     formula: 'AES-GCM(K, M) → C',
-    shape: 'octahedron',
     art: 'cipher',
   },
   'optimization-mechanics': {
@@ -158,7 +175,6 @@ export const ENTRY_META = {
     domain: 'optimization',
     domainLabel: 'Optimization',
     formula: 'θₜ₊₁ = θₜ − η H⁻¹∇L(θₜ)',
-    shape: 'torusKnot',
     art: 'contours',
   },
   'nam-calculator': {
@@ -166,7 +182,6 @@ export const ENTRY_META = {
     domain: 'number-theory',
     domainLabel: 'Number Theory',
     formula: 'VM(x) ⊕ VM(y) → stream',
-    shape: 'octahedron',
     art: 'stream',
   },
   'dihedral-attractors': {
@@ -174,7 +189,6 @@ export const ENTRY_META = {
     domain: 'geometry',
     domainLabel: 'Geometry',
     formula: 'E(θ) = ∑ Φ(θₑ)',
-    shape: 'dodecahedron',
     art: 'dihedral',
   },
   'opt-skeleton': {
@@ -182,7 +196,6 @@ export const ENTRY_META = {
     domain: 'optimization',
     domainLabel: 'Optimization',
     formula: 'f(p) = (p − 2)² · 2n pts',
-    shape: 'icosahedron',
     art: 'wells',
   },
   'gravitic-portals': {
@@ -190,7 +203,6 @@ export const ENTRY_META = {
     domain: 'dynamics',
     domainLabel: 'Physics',
     formula: 'g_μν : Portal A ↔ B',
-    shape: 'torus',
     art: 'portals',
   },
   'password-entropy': {
@@ -198,7 +210,6 @@ export const ENTRY_META = {
     domain: 'information',
     domainLabel: 'Information',
     formula: 'H = L · log₂ |Σ| bits',
-    shape: 'octahedron',
     art: 'cipher',
   },
   'penrose-demo': {
@@ -206,7 +217,6 @@ export const ENTRY_META = {
     domain: 'geometry',
     domainLabel: 'Geometry',
     formula: 'ℤ⁵ → SO(5) → P3 Tiling',
-    shape: 'dodecahedron',
     art: 'penrose',
   },
   'slingshot-field': {
@@ -214,7 +224,6 @@ export const ENTRY_META = {
     domain: 'dynamics',
     domainLabel: 'Physics',
     formula: 'Δv = 2u + v_∞ · ω×r',
-    shape: 'torus',
     art: 'orbits',
   },
 };
@@ -246,186 +255,152 @@ export function getEntryMeta(entry, index = 0) {
     domain: entry.category === 'essay' ? 'number-theory' : 'geometry',
     domainLabel: entry.category === 'essay' ? 'Essay' : 'Mathematics',
     formula: entry.icon || '∑',
-    shape: 'icosahedron',
     art: 'lattice',
   };
 }
 
-function drawGridBg(ctx, w, h, accent, isLight) {
-  const grad = ctx.createRadialGradient(w * 0.5, h * 0.36, 10, w * 0.5, h * 0.5, w * 0.78);
-  if (isLight) {
-    grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.55, '#eef3fb');
-    grad.addColorStop(1, '#dce5f4');
-  } else {
-    grad.addColorStop(0, '#131d36');
-    grad.addColorStop(0.58, '#0b1020');
-    grad.addColorStop(1, '#060812');
+export function getRelatedIds(entryId) {
+  const out = [];
+  for (const [a, b] of THREAD_LINKS) {
+    if (a === entryId) out.push(b);
+    else if (b === entryId) out.push(a);
   }
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-
-  // Accent atmospheric glow
-  const glow = ctx.createRadialGradient(w * 0.5, h * 0.42, 4, w * 0.5, h * 0.42, w * 0.46);
-  glow.addColorStop(0, `${accent}${isLight ? '30' : '44'}`);
-  glow.addColorStop(0.6, `${accent}${isLight ? '0c' : '14'}`);
-  glow.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, w, h);
-
-  // Subtle coordinate grid
-  ctx.save();
-  ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.06)' : 'rgba(226, 232, 240, 0.06)';
-  ctx.lineWidth = 1;
-  const step = Math.max(24, Math.round(w / 14));
-  for (let x = step; x < w; x += step) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
-    ctx.stroke();
-  }
-  for (let y = step; y < h; y += step) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-  }
-  ctx.restore();
+  return out;
 }
 
-function drawMotif(ctx, art, cx, cy, r, accent, isLight, seed) {
+/**
+ * Draw the animated mathematical "living ink" diagram inside a bounding box
+ * (x, y, w, h) at animation time `t` (seconds).
+ */
+export function drawLivingInk(ctx, entry, x, y, w, h, t = 0, { darkPaper = false } = {}) {
+  const meta = getEntryMeta(entry);
+  const accent = entry.accent || meta.accent;
+  const seed = hashString(entry.id || entry.title || 'math');
   const rand = seededRand(seed);
-  const ink = isLight ? '#0f172a' : '#eef4ff';
-  const muted = isLight ? 'rgba(15,23,42,0.28)' : 'rgba(226,232,240,0.3)';
-  ctx.save();
+  const cx = x + w * 0.5;
+  const cy = y + h * 0.5;
+  const r = Math.min(w, h) * 0.43;
+  const ink = darkPaper ? '#e2e8f0' : '#182132';
+  const faint = darkPaper ? 'rgba(226,232,240,0.22)' : 'rgba(24,33,50,0.18)';
 
-  switch (art) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+
+  // Subtle living glow behind ink
+  const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, r * 1.45);
+  glow.addColorStop(0, `${accent}${darkPaper ? '28' : '22'}`);
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(x, y, w, h);
+
+  switch (meta.art) {
     case 'pentagon': {
-      // Multi-sheeted pentagonal covering rings
       for (let ring = 0; ring < 4; ring++) {
-        const rr = r * (0.3 + ring * 0.22);
-        const rot = ring * 0.22 - Math.PI / 2;
+        const rr = r * (0.28 + ring * 0.24) * (1 + Math.sin(t * 1.2 + ring) * 0.04);
+        const rot = ring * 0.28 + t * (ring % 2 === 0 ? 0.28 : -0.22) - Math.PI / 2;
         ctx.beginPath();
         for (let i = 0; i <= 5; i++) {
           const a = rot + (i * Math.PI * 2) / 5;
-          const x = cx + Math.cos(a) * rr;
-          const y = cy + Math.sin(a) * rr;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          const px = cx + Math.cos(a) * rr;
+          const py = cy + Math.sin(a) * rr;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
         }
         ctx.strokeStyle = ring % 2 === 0 ? accent : ink;
         ctx.globalAlpha = 0.85 - ring * 0.14;
-        ctx.lineWidth = 2.4 - ring * 0.3;
+        ctx.lineWidth = 2.1 - ring * 0.25;
         ctx.stroke();
-
-        // Petals at vertices
-        for (let i = 0; i < 5; i++) {
-          const a = rot + (i * Math.PI * 2) / 5;
-          const vx = cx + Math.cos(a) * rr;
-          const vy = cy + Math.sin(a) * rr;
-          ctx.beginPath();
-          ctx.arc(vx, vy, 3.5, 0, Math.PI * 2);
-          ctx.fillStyle = accent;
-          ctx.fill();
-        }
       }
       break;
     }
 
     case 'pid': {
-      // Concentric damped PID interference waves
       const cols = 15;
-      const rows = 11;
-      const cellW = (r * 1.9) / cols;
-      const cellH = (r * 1.45) / rows;
-      const x0 = cx - (cols * cellW) / 2;
-      const y0 = cy - (rows * cellH) / 2;
+      const rows = 8;
+      const cw = (w * 0.9) / cols;
+      const ch = (h * 0.86) / rows;
+      const x0 = cx - (cols * cw) / 2;
+      const y0 = cy - (rows * ch) / 2;
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) {
           const dx = i - (cols - 1) / 2;
           const dy = j - (rows - 1) / 2;
           const dist = Math.hypot(dx, dy);
-          const v = Math.sin(dist * 1.15) * Math.exp(-dist * 0.14);
-          const alpha = Math.max(0.08, Math.min(0.95, 0.45 + v * 0.55));
-          ctx.fillStyle = v > 0 ? accent : ink;
-          ctx.globalAlpha = alpha * (v > 0 ? 0.9 : 0.35);
-          const pad = 2;
-          ctx.beginPath();
-          ctx.roundRect(
-            x0 + i * cellW + pad,
-            y0 + j * cellH + pad,
-            cellW - pad * 2,
-            cellH - pad * 2,
-            3
-          );
-          ctx.fill();
+          const wave = Math.sin(dist * 1.15 - t * 2.8) * Math.exp(-dist * 0.11);
+          ctx.fillStyle = wave > 0 ? accent : ink;
+          ctx.globalAlpha = Math.max(0.08, Math.min(0.9, 0.35 + Math.abs(wave) * 0.65));
+          ctx.fillRect(x0 + i * cw + 2, y0 + j * ch + 2, cw - 4, ch - 4);
         }
       }
       break;
     }
 
     case 'contours': {
-      // Rugged 2D loss contours + curved quasi-Newton descent path
-      for (let k = 1; k <= 7; k++) {
+      for (let k = 1; k <= 6; k++) {
         ctx.beginPath();
-        const rx = r * (0.16 * k);
-        const ry = r * (0.11 * k);
-        ctx.ellipse(cx + r * 0.15, cy - r * 0.05, rx, ry, -0.35, 0, Math.PI * 2);
-        ctx.strokeStyle = k <= 3 ? accent : muted;
-        ctx.globalAlpha = 0.78 - k * 0.07;
-        ctx.lineWidth = k === 2 ? 2.2 : 1.3;
+        ctx.ellipse(cx + r * 0.2, cy, r * 0.19 * k, r * 0.12 * k, -0.32, 0, Math.PI * 2);
+        ctx.strokeStyle = k <= 2 ? accent : faint;
+        ctx.globalAlpha = 0.8 - k * 0.08;
+        ctx.lineWidth = k === 2 ? 2 : 1.2;
         ctx.stroke();
       }
-      // Descent trajectory curve
+      // Animated descent path + moving probe dot
       ctx.globalAlpha = 1;
       ctx.beginPath();
-      ctx.moveTo(cx - r * 0.85, cy + r * 0.55);
-      ctx.bezierCurveTo(
-        cx - r * 0.35,
-        cy + r * 0.65,
-        cx - r * 0.2,
-        cy - r * 0.4,
-        cx + r * 0.15,
-        cy - r * 0.05
-      );
+      const p0 = [cx - r * 1.15, cy + r * 0.52];
+      const p1 = [cx - r * 0.4, cy + r * 0.72];
+      const p2 = [cx - r * 0.25, cy - r * 0.55];
+      const p3 = [cx + r * 0.2, cy];
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 3.2;
+      ctx.lineWidth = 2.6;
       ctx.stroke();
 
-      // Sample points along curve
-      const pts = [
-        [cx - r * 0.85, cy + r * 0.55],
-        [cx - r * 0.42, cy + r * 0.36],
-        [cx - r * 0.14, cy - r * 0.1],
-        [cx + r * 0.15, cy - r * 0.05],
-      ];
-      pts.forEach(([px, py], idx) => {
-        ctx.beginPath();
-        ctx.arc(px, py, idx === pts.length - 1 ? 6 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = idx === pts.length - 1 ? ink : accent;
-        ctx.fill();
-      });
+      const u = (t * 0.32) % 1;
+      const omt = 1 - u;
+      const bx =
+        omt * omt * omt * p0[0] +
+        3 * omt * omt * u * p1[0] +
+        3 * omt * u * u * p2[0] +
+        u * u * u * p3[0];
+      const by =
+        omt * omt * omt * p0[1] +
+        3 * omt * omt * u * p1[1] +
+        3 * omt * u * u * p2[1] +
+        u * u * u * p3[1];
+      ctx.beginPath();
+      ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = ink;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(bx, by, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
       break;
     }
 
     case 'entropy': {
-      // Points on manifold with pairwise distance web
       const pts = [];
-      const n = 14;
+      const n = 12;
       for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + rand() * 0.35;
-        const rad = r * (0.28 + rand() * 0.64);
-        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
+        const baseA = (i / n) * Math.PI * 2 + rand() * 0.4;
+        const baseR = r * (0.34 + rand() * 0.56);
+        const a = baseA + Math.sin(t * 0.8 + i) * 0.14;
+        const rr = baseR + Math.cos(t * 1.1 + i * 1.7) * 5;
+        pts.push([cx + Math.cos(a) * rr * 1.25, cy + Math.sin(a) * rr * 0.9]);
       }
       for (let i = 0; i < n; i++) {
         for (let j = i + 1; j < n; j++) {
           const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
-          if (d < r * 0.92) {
+          if (d < r * 1.08) {
             ctx.beginPath();
             ctx.moveTo(pts[i][0], pts[i][1]);
             ctx.lineTo(pts[j][0], pts[j][1]);
             ctx.strokeStyle = accent;
-            ctx.globalAlpha = Math.max(0.06, 0.5 - d / (r * 2));
+            ctx.globalAlpha = Math.max(0.08, 0.55 - d / (r * 2));
             ctx.lineWidth = 1.2;
             ctx.stroke();
           }
@@ -434,12 +409,8 @@ function drawMotif(ctx, art, cx, cy, r, accent, isLight, seed) {
       ctx.globalAlpha = 1;
       for (const [px, py] of pts) {
         ctx.beginPath();
-        ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+        ctx.arc(px, py, 3.6, 0, Math.PI * 2);
         ctx.fillStyle = ink;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = accent;
         ctx.fill();
       }
       break;
@@ -447,93 +418,87 @@ function drawMotif(ctx, art, cx, cy, r, accent, isLight, seed) {
 
     case 'lattice':
     case 'penrose': {
-      // Quasicrystal / Penrose star projection lines
-      const dirs = art === 'penrose' ? 5 : 6;
-      ctx.lineWidth = 1.4;
+      const dirs = meta.art === 'penrose' ? 5 : 6;
+      const phase = t * 0.18;
       for (let d = 0; d < dirs; d++) {
-        const angle = (d * Math.PI) / dirs + 0.15;
+        const angle = (d * Math.PI) / dirs + phase * 0.25;
         const nx = Math.cos(angle);
         const ny = Math.sin(angle);
         const px = -ny;
         const py = nx;
-        for (let k = -3; k <= 3; k++) {
-          const offset = (k + (d % 2 === 0 ? 0.18 : -0.11)) * (r * 0.25);
+        for (let k = -2; k <= 2; k++) {
+          const offset = (k + Math.sin(phase + d) * 0.18) * (r * 0.34);
           ctx.beginPath();
-          ctx.moveTo(cx + nx * offset - px * r * 1.1, cy + ny * offset - py * r * 1.1);
-          ctx.lineTo(cx + nx * offset + px * r * 1.1, cy + ny * offset + py * r * 1.1);
-          ctx.strokeStyle = k === 0 ? accent : muted;
-          ctx.globalAlpha = k === 0 ? 0.85 : 0.45;
+          ctx.moveTo(cx + nx * offset - px * r * 1.5, cy + ny * offset - py * r * 1.5);
+          ctx.lineTo(cx + nx * offset + px * r * 1.5, cy + ny * offset + py * r * 1.5);
+          ctx.strokeStyle = k === 0 ? accent : faint;
+          ctx.globalAlpha = k === 0 ? 0.85 : 0.55;
+          ctx.lineWidth = k === 0 ? 1.8 : 1.1;
           ctx.stroke();
         }
       }
-      // Highlight central star polygon
       ctx.globalAlpha = 0.95;
       ctx.beginPath();
       for (let i = 0; i <= dirs * 2; i++) {
-        const a = (i * Math.PI) / dirs;
-        const rr = i % 2 === 0 ? r * 0.56 : r * 0.26;
-        const x = cx + Math.cos(a) * rr;
-        const y = cy + Math.sin(a) * rr;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        const a = (i * Math.PI) / dirs + phase;
+        const rr = i % 2 === 0 ? r * 0.62 : r * 0.28;
+        const px = cx + Math.cos(a) * rr;
+        const py = cy + Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.4;
       ctx.stroke();
       break;
     }
 
     case 'knot': {
-      // Trefoil knot with causal crossing highlights
       ctx.beginPath();
-      const steps = 180;
+      const steps = 140;
       for (let i = 0; i <= steps; i++) {
-        const t = (i / steps) * Math.PI * 2;
-        const x = cx + (Math.sin(t) + 2 * Math.sin(2 * t)) * r * 0.31;
-        const y = cy + (Math.cos(t) - 2 * Math.cos(2 * t)) * r * 0.31;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        const u = (i / steps) * Math.PI * 2;
+        const px = cx + (Math.sin(u + t * 0.5) + 2 * Math.sin(2 * u)) * r * 0.31;
+        const py = cy + (Math.cos(u) - 2 * Math.cos(2 * u - t * 0.4)) * r * 0.29;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 4;
-      ctx.globalAlpha = 0.92;
+      ctx.lineWidth = 3.4;
       ctx.stroke();
 
-      // Light-cone diagonals
-      ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = faint;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(cx - r * 0.9, cy - r * 0.9);
-      ctx.lineTo(cx + r * 0.9, cy + r * 0.9);
-      ctx.moveTo(cx + r * 0.9, cy - r * 0.9);
-      ctx.lineTo(cx - r * 0.9, cy + r * 0.9);
+      ctx.moveTo(x + 12, y + 10);
+      ctx.lineTo(x + w - 12, y + h - 10);
+      ctx.moveTo(x + w - 12, y + 10);
+      ctx.lineTo(x + 12, y + h - 10);
       ctx.stroke();
       ctx.setLineDash([]);
       break;
     }
 
     case 'magnets': {
-      // Grid of rotating magnetic dipoles
-      const cols = 7;
-      const rows = 5;
-      const spX = (r * 1.8) / (cols - 1);
-      const spY = (r * 1.3) / (rows - 1);
+      const cols = 8;
+      const rows = 4;
+      const spX = (w * 0.84) / (cols - 1);
+      const spY = (h * 0.72) / (rows - 1);
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) {
-          const x = cx - r * 0.9 + i * spX;
-          const y = cy - r * 0.65 + j * spY;
-          const a = Math.atan2(y - cy, x - cx) + Math.PI * 0.5 + Math.sin(i * 0.7) * 0.4;
+          const px = x + w * 0.08 + i * spX;
+          const py = y + h * 0.14 + j * spY;
+          const a = Math.atan2(py - cy, px - cx) + t * 0.9 + Math.sin(i * 0.8 + t) * 0.5;
           const len = spX * 0.34;
           ctx.beginPath();
-          ctx.moveTo(x - Math.cos(a) * len, y - Math.sin(a) * len);
-          ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
+          ctx.moveTo(px - Math.cos(a) * len, py - Math.sin(a) * len);
+          ctx.lineTo(px + Math.cos(a) * len, py + Math.sin(a) * len);
           ctx.strokeStyle = accent;
-          ctx.globalAlpha = 0.85;
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.2;
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(x + Math.cos(a) * len, y + Math.sin(a) * len, 3, 0, Math.PI * 2);
+          ctx.arc(px + Math.cos(a) * len, py + Math.sin(a) * len, 2.8, 0, Math.PI * 2);
           ctx.fillStyle = ink;
           ctx.fill();
         }
@@ -542,52 +507,59 @@ function drawMotif(ctx, art, cx, cy, r, accent, isLight, seed) {
     }
 
     case 'orbits': {
-      // Relativistic precessing rosette orbit
       ctx.beginPath();
-      const steps = 320;
+      const steps = 220;
+      const rot = t * 0.22;
       for (let i = 0; i <= steps; i++) {
-        const t = (i / steps) * Math.PI * 8;
-        const rad = r * (0.48 + 0.36 * Math.cos(t * 0.87));
-        const x = cx + Math.cos(t) * rad;
-        const y = cy + Math.sin(t) * rad * 0.78;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        const u = (i / steps) * Math.PI * 6;
+        const rad = r * (0.48 + 0.38 * Math.cos(u * 0.86));
+        const px = cx + Math.cos(u + rot) * rad * 1.25;
+        const py = cy + Math.sin(u + rot) * rad * 0.82;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
       ctx.strokeStyle = accent;
-      ctx.globalAlpha = 0.82;
-      ctx.lineWidth = 1.9;
+      ctx.globalAlpha = 0.78;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
 
-      // Central mass
+      // Orbiting body
+      const bA = t * 1.9;
+      const bRad = r * (0.48 + 0.38 * Math.cos(bA * 0.86));
       ctx.globalAlpha = 1;
       ctx.beginPath();
-      ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+      ctx.arc(
+        cx + Math.cos(bA + rot) * bRad * 1.25,
+        cy + Math.sin(bA + rot) * bRad * 0.82,
+        4.5,
+        0,
+        Math.PI * 2
+      );
+      ctx.fillStyle = accent;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6.5, 0, Math.PI * 2);
       ctx.fillStyle = ink;
       ctx.fill();
-      ctx.beginPath();
-      ctx.arc(cx, cy, 15, 0, Math.PI * 2);
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
       break;
     }
 
     case 'primes': {
-      // Orthogonal periodic prime exclusion waves
       const waves = [2, 3, 5, 7];
       waves.forEach((p, idx) => {
-        const yBase = cy - r * 0.55 + idx * (r * 0.36);
+        const yBase = y + h * (0.2 + idx * 0.2);
         ctx.beginPath();
-        for (let i = 0; i <= 120; i++) {
-          const u = i / 120;
-          const x = cx - r * 0.95 + u * r * 1.9;
-          const y = yBase + Math.sin(u * Math.PI * 2 * p) * (r * 0.11);
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+        for (let i = 0; i <= 90; i++) {
+          const u = i / 90;
+          const px = x + w * 0.06 + u * w * 0.88;
+          const py = yBase + Math.sin(u * Math.PI * 2 * p - t * (1.2 + idx * 0.3)) * (h * 0.08);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
         }
         ctx.strokeStyle = idx === 0 ? accent : ink;
-        ctx.globalAlpha = 0.9 - idx * 0.16;
-        ctx.lineWidth = idx === 0 ? 2.6 : 1.7;
+        ctx.globalAlpha = 0.88 - idx * 0.16;
+        ctx.lineWidth = idx === 0 ? 2.4 : 1.5;
         ctx.stroke();
       });
       break;
@@ -596,21 +568,20 @@ function drawMotif(ctx, art, cx, cy, r, accent, isLight, seed) {
     case 'ca':
     case 'markov':
     case 'cipher': {
-      // Structured matrix / heatmap mosaic
-      const cols = 12;
-      const rows = 8;
-      const wCell = (r * 1.9) / cols;
-      const hCell = (r * 1.35) / rows;
-      const x0 = cx - (cols * wCell) / 2;
-      const y0 = cy - (rows * hCell) / 2;
+      const cols = 14;
+      const rows = 6;
+      const cw = (w * 0.88) / cols;
+      const ch = (h * 0.82) / rows;
+      const x0 = cx - (cols * cw) / 2;
+      const y0 = cy - (rows * ch) / 2;
+      const pulse = Math.floor(t * 2.5);
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) {
-          const v = rand();
-          ctx.fillStyle = v > 0.62 ? accent : ink;
-          ctx.globalAlpha = v > 0.62 ? 0.3 + v * 0.65 : 0.08 + v * 0.22;
-          ctx.beginPath();
-          ctx.roundRect(x0 + i * wCell + 2, y0 + j * hCell + 2, wCell - 4, hCell - 4, 3);
-          ctx.fill();
+          const base = rand();
+          const active = (i * 7 + j * 13 + pulse) % 11 === 0;
+          ctx.fillStyle = base > 0.62 || active ? accent : ink;
+          ctx.globalAlpha = active ? 0.95 : base > 0.62 ? 0.5 : 0.14;
+          ctx.fillRect(x0 + i * cw + 2, y0 + j * ch + 2, cw - 4, ch - 4);
         }
       }
       break;
@@ -618,94 +589,79 @@ function drawMotif(ctx, art, cx, cy, r, accent, isLight, seed) {
 
     case 'dihedral':
     case 'mesh': {
-      // Wireframe triangulated shell
       const ring1 = [];
       const ring2 = [];
-      const n = 8;
+      const n = 7;
       for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        ring1.push([cx + Math.cos(a) * r * 0.82, cy + Math.sin(a) * r * 0.62]);
+        const a = (i / n) * Math.PI * 2 + t * 0.24;
+        ring1.push([cx + Math.cos(a) * r * 1.15, cy + Math.sin(a) * r * 0.78]);
         const b = a + Math.PI / n;
-        ring2.push([cx + Math.cos(b) * r * 0.42, cy + Math.sin(b) * r * 0.34]);
+        const breathe = 0.44 + Math.sin(t * 1.4 + i) * 0.07;
+        ring2.push([cx + Math.cos(b) * r * breathe * 1.1, cy + Math.sin(b) * r * breathe * 0.8]);
       }
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 1.7;
+      ctx.lineWidth = 1.6;
       for (let i = 0; i < n; i++) {
         const next = (i + 1) % n;
-        ctx.globalAlpha = 0.78;
+        ctx.globalAlpha = 0.8;
         ctx.beginPath();
         ctx.moveTo(ring1[i][0], ring1[i][1]);
         ctx.lineTo(ring1[next][0], ring1[next][1]);
         ctx.lineTo(ring2[i][0], ring2[i][1]);
         ctx.closePath();
         ctx.stroke();
-
-        ctx.globalAlpha = 0.5;
-        ctx.beginPath();
-        ctx.moveTo(ring2[i][0], ring2[i][1]);
-        ctx.lineTo(ring2[next][0], ring2[next][1]);
-        ctx.lineTo(cx, cy);
-        ctx.stroke();
       }
       break;
     }
 
     case 'portals': {
-      // Paired warp portals with connecting geodesics
-      const lx = cx - r * 0.52;
-      const rx = cx + r * 0.52;
-      for (let k = -3; k <= 3; k++) {
+      const lx = cx - r * 0.72;
+      const rx = cx + r * 0.72;
+      for (let k = -2; k <= 2; k++) {
         ctx.beginPath();
-        ctx.moveTo(lx, cy + k * r * 0.14);
-        ctx.quadraticCurveTo(cx, cy + k * r * 0.36, rx, cy - k * r * 0.14);
+        const bend = Math.sin(t * 1.5 + k) * r * 0.18;
+        ctx.moveTo(lx, cy + k * r * 0.18);
+        ctx.quadraticCurveTo(cx, cy + k * r * 0.35 + bend, rx, cy - k * r * 0.18);
         ctx.strokeStyle = accent;
-        ctx.globalAlpha = 0.55;
+        ctx.globalAlpha = 0.65;
         ctx.lineWidth = 1.6;
         ctx.stroke();
       }
       [lx, rx].forEach((px, idx) => {
         ctx.globalAlpha = 1;
         ctx.beginPath();
-        ctx.ellipse(px, cy, r * 0.18, r * 0.52, 0, 0, Math.PI * 2);
+        ctx.ellipse(px, cy, r * 0.22, r * 0.6, 0, 0, Math.PI * 2);
         ctx.strokeStyle = idx === 0 ? accent : ink;
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 2.6;
         ctx.stroke();
       });
       break;
     }
 
-    case 'pisin':
-    case 'certificates':
-    case 'stream':
-    case 'ladder':
-    case 'circuits':
-    case 'wells':
     default: {
-      // Number theory / iterative convergence spiral & nodes
+      // Number theory convergence spiral + animated certificate nodes
       ctx.beginPath();
-      const steps = 160;
+      const steps = 130;
       for (let i = 0; i <= steps; i++) {
         const u = i / steps;
-        const a = u * Math.PI * 6;
-        const rad = r * (0.1 + 0.82 * u);
-        const x = cx + Math.cos(a) * rad;
-        const y = cy + Math.sin(a) * rad * 0.8;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        const a = u * Math.PI * 5 + t * 0.35;
+        const rad = r * (0.12 + 0.82 * u);
+        const px = cx + Math.cos(a) * rad * 1.2;
+        const py = cy + Math.sin(a) * rad * 0.82;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
       ctx.strokeStyle = accent;
-      ctx.globalAlpha = 0.82;
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.2;
       ctx.stroke();
 
-      for (let k = 1; k <= 7; k++) {
-        const u = k / 7;
-        const a = u * Math.PI * 6;
-        const rad = r * (0.1 + 0.82 * u);
+      for (let k = 1; k <= 6; k++) {
+        const u = k / 6;
+        const a = u * Math.PI * 5 + t * 0.35;
+        const rad = r * (0.12 + 0.82 * u);
         ctx.beginPath();
-        ctx.arc(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad * 0.8, 4.5, 0, Math.PI * 2);
+        ctx.arc(cx + Math.cos(a) * rad * 1.2, cy + Math.sin(a) * rad * 0.82, 4, 0, Math.PI * 2);
         ctx.fillStyle = ink;
-        ctx.globalAlpha = 0.95;
         ctx.fill();
       }
       break;
@@ -716,85 +672,158 @@ function drawMotif(ctx, art, cx, cy, r, accent, isLight, seed) {
 }
 
 /**
- * Paint a full high-DPI monolith/card canvas for an exploration.
+ * Paint the static tactile paper card base (offscreen cacheable).
+ * Returns the inner viewport rectangle `{ x, y, w, h }` where `drawLivingInk` renders.
  */
-export function renderMathArtwork(canvas, entry, { isLight = false, showLabels = true } = {}) {
+export function renderPaperCardBase(canvas, entry, { darkPaper = false } = {}) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return { x: 24, y: 80, w: 464, h: 170 };
   const w = canvas.width;
   const h = canvas.height;
   const meta = getEntryMeta(entry);
   const accent = entry.accent || meta.accent;
-  const seed = hashString(entry.id || entry.title || 'math');
 
-  drawGridBg(ctx, w, h, accent, isLight);
-
-  // Draw the bespoke mathematical visualization
-  const motifCenterY = showLabels ? h * 0.43 : h * 0.5;
-  const motifRadius = Math.min(w, h) * (showLabels ? 0.34 : 0.4);
-  drawMotif(ctx, meta.art, w * 0.5, motifCenterY, motifRadius, accent, isLight, seed);
-
-  if (showLabels) {
-    // Top subtle badge pill (Domain + Formula)
-    ctx.save();
-    ctx.font = `600 ${Math.round(w * 0.029)}px "JetBrains Mono", monospace`;
-    ctx.fillStyle = accent;
-    ctx.textAlign = 'left';
-    ctx.fillText(meta.domainLabel.toUpperCase(), w * 0.06, h * 0.09);
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = isLight ? 'rgba(15,23,42,0.62)' : 'rgba(226,232,240,0.68)';
-    ctx.fillText(meta.formula, w * 0.94, h * 0.09);
-
-    // Bottom gradient scrim for crisp title legibility
-    const scrim = ctx.createLinearGradient(0, h * 0.65, 0, h);
-    scrim.addColorStop(0, 'rgba(0,0,0,0)');
-    scrim.addColorStop(1, isLight ? 'rgba(241,245,249,0.94)' : 'rgba(6,8,18,0.92)');
-    ctx.fillStyle = scrim;
-    ctx.fillRect(0, h * 0.65, w, h * 0.35);
-
-    // Title
-    ctx.textAlign = 'left';
-    ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
-    const titleSize = Math.round(w * 0.052);
-    ctx.font = `700 ${titleSize}px "Fraunces", Georgia, serif`;
-    const title = entry.title || entry.id;
-    const maxW = w * 0.88;
-    const words = title.split(/\s+/);
-    const lines = [];
-    let line = '';
-    for (const word of words) {
-      const test = line ? `${line} ${word}` : word;
-      if (ctx.measureText(test).width > maxW && line) {
-        lines.push(line);
-        line = word;
-      } else {
-        line = test;
-      }
-    }
-    if (line) lines.push(line);
-    const displayLines = lines.slice(0, 2);
-    const baseY = h * 0.87 - (displayLines.length - 1) * titleSize * 1.15;
-    displayLines.forEach((ln, i) => {
-      ctx.fillText(ln, w * 0.06, baseY + i * titleSize * 1.18, maxW);
-    });
-
-    // Subtle accent bar at bottom edge
-    ctx.fillStyle = accent;
-    ctx.fillRect(w * 0.06, h * 0.94, w * 0.18, 3);
-    ctx.restore();
+  // Tactile index-card paper surface (warm cream archival card or dark cyber-vellum)
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  if (darkPaper) {
+    bg.addColorStop(0, '#182034');
+    bg.addColorStop(1, '#101625');
+  } else {
+    bg.addColorStop(0, '#faf6ec');
+    bg.addColorStop(1, '#f0e9d8');
   }
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle graph-paper ruling
+  ctx.save();
+  ctx.strokeStyle = darkPaper ? 'rgba(148, 163, 184, 0.08)' : 'rgba(51, 65, 85, 0.075)';
+  ctx.lineWidth = 1;
+  const step = 22;
+  for (let gx = step; gx < w; gx += step) {
+    ctx.beginPath();
+    ctx.moveTo(gx, 0);
+    ctx.lineTo(gx, h);
+    ctx.stroke();
+  }
+  for (let gy = step; gy < h; gy += step) {
+    ctx.beginPath();
+    ctx.moveTo(0, gy);
+    ctx.lineTo(w, gy);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Top color index-card stripe
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, w, 7);
+
+  // Red/accent margin line like a classic index card
+  ctx.fillStyle = `${accent}${darkPaper ? '55' : '66'}`;
+  ctx.fillRect(0, 56, w, 1.5);
+
+  // Header metadata: domain stamp & formula
+  ctx.save();
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillStyle = darkPaper ? accent : '#0f172a';
+  ctx.textAlign = 'left';
+  ctx.fillText(
+    `${entry.category === 'essay' ? 'ESSAY' : 'LAB'} · ${meta.domainLabel.toUpperCase()}`,
+    22,
+    36
+  );
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = darkPaper ? 'rgba(226,232,240,0.68)' : 'rgba(30,41,59,0.66)';
+  ctx.font = '600 13px "JetBrains Mono", monospace';
+  ctx.fillText(meta.formula, w - 22, 36);
+  ctx.restore();
+
+  // Living ink recessed paper frame
+  const inkBox = { x: 20, y: 68, w: w - 40, h: Math.round(h * 0.48) };
+  ctx.save();
+  ctx.fillStyle = darkPaper ? 'rgba(8, 12, 24, 0.55)' : 'rgba(255, 255, 255, 0.65)';
+  ctx.strokeStyle = darkPaper ? 'rgba(148, 163, 184, 0.18)' : 'rgba(15, 23, 42, 0.14)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(inkBox.x, inkBox.y, inkBox.w, inkBox.h, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Card title (Fraunces serif)
+  ctx.save();
+  const titleY = inkBox.y + inkBox.h + 30;
+  ctx.fillStyle = darkPaper ? '#f8fafc' : '#0f172a';
+  ctx.font = '700 22px "Fraunces", georgia, serif';
+  ctx.textAlign = 'left';
+  const maxW = w - 44;
+  const words = (entry.title || entry.id).split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxW && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  lines.slice(0, 2).forEach((ln, i) => {
+    ctx.fillText(ln, 22, titleY + i * 26, maxW);
+  });
+
+  // Bottom badges (PAPER / DEMO / VIDEO)
+  const tags = [];
+  if (entry.paper) tags.push('PAPER');
+  if (entry.demo) tags.push('DEMO');
+  if (entry.video) tags.push('VIDEO');
+  if (tags.length) {
+    ctx.font = '700 11px "JetBrains Mono", monospace';
+    let tx = 22;
+    const ty = h - 16;
+    for (const tag of tags) {
+      const tw = ctx.measureText(tag).width + 14;
+      ctx.fillStyle = `${accent}${darkPaper ? '2e' : '24'}`;
+      ctx.beginPath();
+      ctx.roundRect(tx, ty - 13, tw, 18, 4);
+      ctx.fill();
+      ctx.fillStyle = darkPaper ? accent : '#0f172a';
+      ctx.fillText(tag, tx + 7, ty);
+      tx += tw + 6;
+    }
+  }
+
+  // Subtle folded paper corner at bottom-right
+  ctx.beginPath();
+  ctx.moveTo(w - 22, h);
+  ctx.lineTo(w, h - 22);
+  ctx.lineTo(w, h);
+  ctx.closePath();
+  ctx.fillStyle = darkPaper ? 'rgba(0,0,0,0.45)' : 'rgba(15,23,42,0.14)';
+  ctx.fill();
+
+  ctx.restore();
+  return inkBox;
 }
 
+/**
+ * Convenience static thumbnail generator for the Catalog List drawer & Inspector.
+ */
 const THUMB_CACHE = new Map();
 
-export function getThumbDataUrl(entry, { isLight = false, width = 440, height = 260 } = {}) {
-  const key = `${entry.id}:${isLight ? 'L' : 'D'}:${width}x${height}`;
+export function getThumbDataUrl(entry, { darkPaper = false, width = 440, height = 220 } = {}) {
+  const key = `${entry.id}:${darkPaper ? 'D' : 'P'}:${width}x${height}`;
   if (THUMB_CACHE.has(key)) return THUMB_CACHE.get(key);
   const c = document.createElement('canvas');
   c.width = width;
   c.height = height;
-  renderMathArtwork(c, entry, { isLight, showLabels: false });
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = darkPaper ? '#12192b' : '#faf6ec';
+  ctx.fillRect(0, 0, width, height);
+  drawLivingInk(ctx, entry, 0, 0, width, height, 1.2, { darkPaper });
   const url = c.toDataURL('image/png');
   THUMB_CACHE.set(key, url);
   return url;

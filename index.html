@@ -14,9 +14,9 @@
     />
     <meta
       name="description"
-      content="Mathematical Explorations — an interactive 3D observatory of open-source (Apache 2.0) browser math experiments, visualizations, and essays."
+      content="Mathematical Explorations — a living 3D cyberpunk research pinboard of open-source (Apache 2.0) browser math experiments, visualizations, and essays."
     />
-    <title>Mathematical Explorations — Interactive 3D Math Observatory</title>
+    <title>Mathematical Explorations — Living Research Pinboard</title>
     <link rel="canonical" href="https://math.cognotik.com/" />
     <meta name="theme-color" content="#0a0a14" />
     <meta name="color-scheme" content="dark light" />
@@ -66,14 +66,14 @@
       rel="stylesheet"
     />
 
-    <!-- Design tokens first, then Observatory Gateway stylesheet -->
+    <!-- Design tokens first, then Pinboard stylesheet -->
     <link rel="stylesheet" href="css/themes.css" />
     <link rel="stylesheet" href="css/math-gateway.css" />
 
-    <!-- Applies the stored theme before first paint (no palette flash) -->
+    <!-- Applies stored theme before first paint -->
     <script src="js/theme.js"></script>
 
-    <!-- Prime the manifest fetch as early as possible -->
+    <!-- Prime manifest fetch early -->
     <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
     <script src="/lib/marked.min.js" defer></script>
     <script src="js/index.js"></script>
@@ -84,7 +84,7 @@
     ></script>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js" defer></script>
 
-    <!-- Structured data: WebSite + Organization; ItemList emitted at runtime -->
+    <!-- Structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -132,16 +132,12 @@
   </head>
 
   <body>
-    <!-- ── Full-Viewport Three.js 3D Observatory Stage ── -->
-    <main
-      id="observatory-stage"
-      class="observatory-stage"
-      aria-label="Interactive 3D Mathematical Observatory"
-    >
+    <!-- ── Full-Viewport 3D Cyberpunk Pinboard Wall ── -->
+    <main id="pinboard-stage" class="pinboard-stage" aria-label="Interactive 3D Research Pinboard">
       <canvas
-        id="observatory-canvas"
-        class="observatory-canvas"
-        aria-label="3D Mathematical Explorations Carousel"
+        id="pinboard-canvas"
+        class="pinboard-canvas"
+        aria-label="3D Mathematical Research Pinboard"
       ></canvas>
       <div class="stage-vignette" aria-hidden="true"></div>
     </main>
@@ -153,30 +149,60 @@
         <span class="brand-text">Mathematical Explorations</span>
       </a>
 
+      <!-- Inline Spotlight Search -->
+      <div class="board-search-wrap">
+        <span class="board-search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="board-search">Spotlight cards on board</label>
+        <input
+          id="board-search"
+          type="search"
+          class="board-search-input"
+          placeholder="Spotlight board… (/)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button
+          type="button"
+          class="board-search-clear"
+          id="board-search-clear"
+          aria-label="Clear spotlight"
+          hidden
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Board Layout Switcher -->
+      <div class="layout-switcher" role="group" aria-label="Board layout">
+        <button
+          type="button"
+          class="layout-btn is-active"
+          data-layout="domains"
+          aria-pressed="true"
+        >
+          Scrum Wall
+        </button>
+        <button type="button" class="layout-btn" data-layout="kind" aria-pressed="false">
+          Labs / Essays
+        </button>
+        <button type="button" class="layout-btn" data-layout="constellation" aria-pressed="false">
+          Constellation
+        </button>
+      </div>
+
       <span class="nav-spacer"></span>
 
       <button
         type="button"
-        class="nav-pill nav-pill-accent"
+        class="nav-pill"
         id="open-catalog-btn"
-        title="Browse full catalog &amp; search (/)"
+        title="Open flat searchable catalog grid"
       >
         <span aria-hidden="true">▦</span>
-        <span>Catalog</span>
-        <kbd>/</kbd>
+        <span class="hide-mobile">List</span>
       </button>
 
-      <button
-        type="button"
-        class="nav-pill"
-        id="random-entry-btn"
-        title="Spin the observatory to a random exploration (R)"
-      >
-        <span aria-hidden="true">✦</span>
-        <span class="hide-mobile">Surprise Me</span>
-      </button>
-
-      <!-- Reference Popout (Glossary, Theory, Knowledge, Companion Directory) -->
+      <!-- Reference Popout -->
       <div class="nav-popout">
         <button
           type="button"
@@ -263,7 +289,7 @@
         </div>
       </div>
 
-      <!-- Theme Popout (Self-previewing swatch grid) -->
+      <!-- Theme Popout -->
       <div class="nav-popout">
         <button
           type="button"
@@ -331,7 +357,7 @@
               <span class="popout-row-left">
                 <span class="popout-row-icon" aria-hidden="true">⇪</span>
                 <span>
-                  <span class="popout-row-label">Share Observatory</span>
+                  <span class="popout-row-label">Share Pinboard</span>
                   <span class="popout-row-sub">Copy link or share</span>
                 </span>
               </span>
@@ -393,113 +419,113 @@
       </div>
     </header>
 
-    <!-- ── Floating Domain / Category Filter Strip ── -->
-    <nav class="filter-strip" id="filter-strip" aria-label="Filter explorations by domain"></nav>
-
-    <!-- ── Subtle Controls Hint ── -->
+    <!-- ── Subtle Board Controls Hint ── -->
     <div class="gesture-hint" id="gesture-hint" aria-hidden="true">
-      Drag or scroll to spin · Click center screen to open · Press / for catalog
+      Drag to pan · Scroll to zoom · Hover for threads · Click card to inspect
     </div>
 
-    <!-- ── Side Chevrons ── -->
-    <button
-      type="button"
-      class="stage-chevron stage-chevron-prev"
-      id="btn-prev-entry"
-      aria-label="Previous exploration"
-      title="Previous exploration (←)"
-    >
-      ‹
-    </button>
-    <button
-      type="button"
-      class="stage-chevron stage-chevron-next"
-      id="btn-next-entry"
-      aria-label="Next exploration"
-      title="Next exploration (→)"
-    >
-      ›
-    </button>
+    <!-- ── Bottom-Right Board Controls ── -->
+    <div class="board-controls" role="toolbar" aria-label="Pinboard controls">
+      <button type="button" class="board-ctrl-btn" id="btn-fit-board" title="Fit full board (0)">
+        Fit
+      </button>
+      <button type="button" class="board-ctrl-btn" id="btn-zoom-out" title="Zoom out (-)">−</button>
+      <button type="button" class="board-ctrl-btn" id="btn-zoom-in" title="Zoom in (+)">+</button>
+      <button
+        type="button"
+        class="board-ctrl-btn is-active"
+        id="btn-toggle-threads"
+        aria-pressed="true"
+        title="Toggle glowing thread connections"
+      >
+        Threads
+      </button>
+      <button
+        type="button"
+        class="board-ctrl-btn"
+        id="btn-surprise"
+        title="Jump to a random pinned card (R)"
+      >
+        ✦ Random
+      </button>
+    </div>
 
-    <!-- ── Bottom Exploration Deck + Filmstrip Dock ── -->
-    <section class="observatory-dock" aria-label="Selected exploration controls">
-      <div class="explore-deck" id="explore-deck">
-        <div class="deck-thumb-wrap" aria-hidden="true">
-          <canvas id="deck-thumb" class="deck-thumb" width="144" height="144"></canvas>
+    <!-- ── Floating Pinned Card Inspector (Bottom Center, shown on selection) ── -->
+    <section class="card-inspector" id="card-inspector" aria-label="Selected pinned card" hidden>
+      <div class="inspector-main">
+        <div class="inspector-thumb-wrap" aria-hidden="true">
+          <canvas id="inspector-thumb" class="inspector-thumb" width="136" height="136"></canvas>
         </div>
 
-        <div class="deck-info">
-          <div class="deck-meta">
-            <span class="deck-domain" id="deck-domain">Mathematics</span>
-            <span class="deck-kind" id="deck-kind">Interactive Lab</span>
-            <span class="deck-formula" id="deck-formula">∑</span>
-            <span class="deck-counter" id="deck-counter"></span>
+        <div class="inspector-info">
+          <div class="inspector-meta">
+            <span class="deck-domain" id="inspector-domain">Geometry</span>
+            <span class="deck-kind" id="inspector-kind">Interactive Lab</span>
+            <span class="deck-formula" id="inspector-formula">∑</span>
           </div>
-          <h1 class="deck-title" id="deck-title">Loading Observatory…</h1>
-          <p class="deck-pitch" id="deck-pitch">
-            Open-source interactive mathematical experiments and visualizations running natively in
-            your browser.
-          </p>
+          <h1 class="inspector-title" id="inspector-title">Exploration</h1>
+          <p class="inspector-pitch" id="inspector-pitch"></p>
         </div>
 
-        <div class="deck-actions">
-          <a class="btn-launch-hero" id="deck-launch" href="#">
+        <div class="inspector-actions">
+          <a class="btn-launch-hero" id="inspector-launch" href="#">
             <span aria-hidden="true">▶</span>
-            <span id="deck-launch-label">OPEN LAB</span>
+            <span id="inspector-launch-label">OPEN LAB</span>
           </a>
 
           <div class="deck-secondary">
             <button
               type="button"
               class="deck-btn"
-              id="deck-notes"
+              id="inspector-notes"
               title="Read notes, paper &amp; demos (I)"
             >
-              <span aria-hidden="true">📖</span>
-              <span>Notes</span>
+              Notes
             </button>
-
             <button
               type="button"
               class="deck-btn"
-              id="deck-paper"
+              id="inspector-paper"
               title="Read mathematical paper"
               hidden
             >
-              <span aria-hidden="true">📄</span>
-              <span class="hide-mobile">Paper</span>
+              Paper
             </button>
-
             <button
               type="button"
               class="deck-btn"
-              id="deck-demo"
-              title="Watch narrated Demo Series"
+              id="inspector-demo"
+              title="Watch Demo Series"
               hidden
             >
-              <span aria-hidden="true">🎞</span>
-              <span class="hide-mobile">Demo</span>
+              Demo
             </button>
-
             <button
               type="button"
               class="deck-btn"
-              id="deck-share"
-              title="Share this exploration"
-              aria-label="Share this exploration"
+              id="inspector-share"
+              title="Share"
+              aria-label="Share"
             >
-              <span aria-hidden="true">⇪</span>
+              ⇪
+            </button>
+            <button
+              type="button"
+              class="deck-btn"
+              id="inspector-close"
+              title="Back to full board (Esc)"
+              aria-label="Back to full board"
+            >
+              ✕
             </button>
           </div>
         </div>
       </div>
 
-      <div class="filmstrip-wrap" aria-label="Quick exploration selector">
-        <div class="filmstrip" id="filmstrip"></div>
-      </div>
+      <div class="inspector-threads" id="inspector-threads" hidden></div>
     </section>
 
-    <!-- ── All-Explorations Visual Catalog Drawer ── -->
+    <!-- ── All-Explorations Flat Catalog Drawer ── -->
     <div
       class="overlay-backdrop"
       id="catalog-drawer"
@@ -511,7 +537,7 @@
       <div class="catalog-panel">
         <div class="catalog-header">
           <div>
-            <h2 class="catalog-title">Mathematical Explorations</h2>
+            <h2 class="catalog-title">Pinned Research Notes</h2>
             <div class="catalog-count" id="catalog-count">Loading…</div>
           </div>
 
@@ -622,7 +648,7 @@
       <div style="padding: 2rem; max-width: 62ch; margin: 4rem auto; color: #eef2ff">
         <h1>Mathematical Explorations</h1>
         <p>
-          This interactive 3D observatory is rendered from
+          This interactive 3D research pinboard is rendered from
           <a href="manifest.json">manifest.json</a> and requires JavaScript. You can also browse the
           static <a href="companion/index.html">companion directory</a>.
         </p>

@@ -62,10 +62,6 @@
 	path = experiments/pid-ca
 	url = https://github.com/Simiacryptus/pid-ca.git
 	branch = main
-[submodule "spacelike-knots"]
-	path = experiments/spacelike-knots
-	url = https://github.com/Simiacryptus/spacelike-knots.git
-	branch = main
 [submodule "pentagon"]
 	path = experiments/pentagon
 	url = git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git
