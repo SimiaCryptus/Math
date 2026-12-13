@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-13T21:46:04.963Z",
+    "generatedAt": "2026-12-13T22:40:29.641Z",
     "counts": {
-        "lab": 17,
+        "lab": 16,
         "essay": 5,
         "labs": 3
     },
@@ -520,26 +520,6 @@
             "dir": "experiments/gravitic-portals",
             "source": "experiments/gravitic-portals/entry.json",
             "section": "labs"
-        },
-        {
-            "id": "password-entropy",
-            "title": "Password Entropy",
-            "pitch": "A tool to calculate the entropy of a password.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "order": 9007199254740991,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/password-entropy.git",
-                "branch": "main",
-                "commit": "2e005bb645dbdf9d0973098a98b11fc057171058",
-                "path": "experiments/password-entropy",
-                "submodule": true
-            },
-            "dir": "experiments/password-entropy",
-            "source": "experiments/password-entropy/entry.json",
-            "icon": "PE",
-            "section": "lab"
         },
         {
             "id": "penrose-demo",

@@ -32,6 +32,33 @@ import {
 
 const MANIFEST_URL = 'manifest.json';
 
+const PROD_ORIGIN = 'https://math.cognotik.com/';
+
+function resolveFallbackVideoUrl(url) {
+  if (!url || /^https?:\/\//i.test(url)) return '';
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    return `${PROD_ORIGIN}${url.replace(/^\/+/, '')}`;
+  }
+  return '';
+}
+
+function attachVideoFallback(videoEl, rawUrl, onFinalError) {
+  let triedFallback = false;
+  const onErr = () => {
+    const fb = !triedFallback ? resolveFallbackVideoUrl(rawUrl) : '';
+    if (fb) {
+      triedFallback = true;
+      videoEl.src = fb;
+      videoEl.load();
+      return;
+    }
+    videoEl.removeEventListener('error', onErr);
+    onFinalError?.();
+  };
+  videoEl.addEventListener('error', onErr);
+  return () => videoEl.removeEventListener('error', onErr);
+}
+
 const $ = (sel, root = document) => root.querySelector(sel);
 
 function normalizeRepoUrl(url) {
@@ -51,6 +78,7 @@ const FILTERS = [
   { id: 'optimization', label: 'Optimization', test: (e) => e.domain === 'optimization' },
   { id: 'number-theory', label: 'Number Theory', test: (e) => e.domain === 'number-theory' },
   { id: 'information', label: 'Information', test: (e) => e.domain === 'information' },
+  { id: 'video', label: 'Has Video', test: (e) => Boolean(e.video) },
   { id: 'paper', label: 'With Paper', test: (e) => Boolean(e.paper) },
   { id: 'demo', label: 'Demo Series', test: (e) => Boolean(e.demo) },
 ];
@@ -97,6 +125,8 @@ function cacheDom() {
   // Selected Card Inspector (bottom center, shown when a card is pinned/focused)
   dom.inspector = $('#card-inspector');
   dom.inspThumb = $('#inspector-thumb');
+  dom.inspVideo = $('#inspector-video');
+  dom.inspVideoExpand = $('#inspector-video-expand');
   dom.inspDomain = $('#inspector-domain');
   dom.inspKind = $('#inspector-kind');
   dom.inspFormula = $('#inspector-formula');
@@ -106,6 +136,7 @@ function cacheDom() {
   dom.inspLaunch = $('#inspector-launch');
   dom.inspLaunchLabel = $('#inspector-launch-label');
   dom.inspNotes = $('#inspector-notes');
+  dom.inspVideoBtn = $('#inspector-video-btn');
   dom.inspPaper = $('#inspector-paper');
   dom.inspDemo = $('#inspector-demo');
   dom.inspShare = $('#inspector-share');
@@ -274,18 +305,84 @@ function applyBoardSearch(query) {
   }
 }
 
+let inspectorRaf = 0;
+
+function stopInspectorPreview() {
+  if (inspectorRaf) {
+    cancelAnimationFrame(inspectorRaf);
+    inspectorRaf = 0;
+  }
+  if (dom.inspVideo) {
+    dom.inspVideo.pause();
+    dom.inspVideo.removeAttribute('src');
+    dom.inspVideo.load();
+    dom.inspVideo.hidden = true;
+  }
+  if (dom.inspVideoExpand) dom.inspVideoExpand.hidden = true;
+  if (dom.inspThumb) dom.inspThumb.hidden = false;
+}
+
+function startInspectorPreview(entry) {
+  stopInspectorPreview();
+  if (!entry) return;
+
+  // Start animated mathematical canvas preview immediately
+  let t0 = performance.now();
+  const loopCanvas = () => {
+    if (CURRENT_ENTRY !== entry || !dom.inspThumb || dom.inspThumb.hidden) return;
+    const sec = (performance.now() - t0) * 0.001;
+    const ctx = dom.inspThumb.getContext('2d');
+    if (ctx) {
+      const darkPaper = document.documentElement.classList.contains('theme-light');
+      ctx.fillStyle = darkPaper ? '#12192b' : '#f8f9fc';
+      ctx.fillRect(0, 0, dom.inspThumb.width, dom.inspThumb.height);
+      drawLivingInk(ctx, entry, 0, 0, dom.inspThumb.width, dom.inspThumb.height, sec, {
+        darkPaper,
+      });
+    }
+    inspectorRaf = requestAnimationFrame(loopCanvas);
+  };
+  loopCanvas();
+
+  // If entry has a demo video, upgrade seamlessly to live looping video playback
+  if (entry.video && dom.inspVideo) {
+    const vid = dom.inspVideo;
+    const onReady = () => {
+      if (CURRENT_ENTRY !== entry) return;
+      if (inspectorRaf) {
+        cancelAnimationFrame(inspectorRaf);
+        inspectorRaf = 0;
+      }
+      if (dom.inspThumb) dom.inspThumb.hidden = true;
+      vid.hidden = false;
+      if (dom.inspVideoExpand) dom.inspVideoExpand.hidden = false;
+      vid.play().catch(() => {});
+    };
+    vid.addEventListener('loadeddata', onReady, { once: true });
+    attachVideoFallback(vid, entry.video, () => {
+      if (CURRENT_ENTRY !== entry) return;
+      vid.hidden = true;
+      if (dom.inspVideoExpand) dom.inspVideoExpand.hidden = true;
+      if (dom.inspThumb) dom.inspThumb.hidden = false;
+    });
+    vid.src = entry.video;
+    vid.load();
+  }
+}
+
 /* ── Pinned Card Inspector ── */
 function updateInspector(entry) {
   CURRENT_ENTRY = entry;
   if (!dom.inspector) return;
 
   if (!entry) {
+    stopInspectorPreview();
     dom.inspector.hidden = true;
     return;
   }
 
   document.documentElement.style.setProperty('--entry-accent', entry.accent);
-  paintMiniCanvas(dom.inspThumb, entry);
+  startInspectorPreview(entry);
 
   dom.inspDomain.textContent = entry.domainLabel;
   dom.inspKind.textContent = entry.category === 'essay' ? 'Essay' : 'Interactive Lab';
@@ -298,6 +395,7 @@ function updateInspector(entry) {
   dom.inspLaunchLabel.textContent = entry.category === 'essay' ? 'READ ESSAY' : 'OPEN LAB';
   dom.inspLaunch.setAttribute('aria-label', entry.launchLabel || `Open ${entry.title}`);
 
+  if (dom.inspVideoBtn) dom.inspVideoBtn.hidden = !entry.video;
   dom.inspPaper.hidden = !entry.paper;
   dom.inspDemo.hidden = !entry.demo;
 
@@ -365,7 +463,11 @@ function renderDrawerGrid() {
     items = items.filter((e) => terms.every((t) => e.haystack.includes(t)));
   }
 
-  if (DRAWER_SORT === 'az') items.sort((a, b) => a.title.localeCompare(b.title));
+  if (DRAWER_SORT === 'video') {
+    items.sort(
+      (a, b) => Number(Boolean(b.video)) - Number(Boolean(a.video)) || curatedCompare(a, b)
+    );
+  } else if (DRAWER_SORT === 'az') items.sort((a, b) => a.title.localeCompare(b.title));
   else if (DRAWER_SORT === 'za') items.sort((a, b) => b.title.localeCompare(a.title));
   else if (DRAWER_SORT === 'paper') {
     items.sort(
@@ -394,6 +496,7 @@ function renderDrawerGrid() {
       const thumb = getThumbDataUrl(entry, { darkPaper, width: 420, height: 220 });
       const badges = [
         `<span class="card-badge">${escapeHtml(entry.domainLabel)}</span>`,
+        entry.video ? '<span class="card-badge">▶ Video</span>' : '',
         entry.category === 'essay' ? '<span class="card-badge card-badge-alt">Essay</span>' : '',
         entry.paper ? '<span class="card-badge card-badge-doc">Paper</span>' : '',
         entry.demo ? '<span class="card-badge card-badge-doc">Demo</span>' : '',
@@ -401,9 +504,14 @@ function renderDrawerGrid() {
         .filter(Boolean)
         .join('');
 
+      const videoMarkup = entry.video
+        ? `<video class="catalog-card-video" muted loop playsinline preload="none" data-src="${escapeHtml(entry.video)}"></video>`
+        : '';
+
       return `<article class="catalog-card" style="--card-accent:${escapeHtml(entry.accent)}" data-id="${escapeHtml(entry.id)}">
         <div class="catalog-card-media" data-action="focus">
           <img src="${thumb}" alt="" loading="lazy" />
+          ${videoMarkup}
           <span class="catalog-card-formula">${escapeHtml(entry.formula)}</span>
         </div>
         <div class="catalog-card-body">
@@ -433,6 +541,30 @@ function renderDrawerGrid() {
       closeDrawer();
       openShowcase(entry, 'overview');
     });
+
+    // Hover-play demo video inside catalog cards
+    const vid = card.querySelector('.catalog-card-video');
+    if (vid) {
+      card.addEventListener('mouseenter', () => {
+        if (!vid.src && vid.dataset.src) {
+          attachVideoFallback(vid, vid.dataset.src);
+          vid.src = vid.dataset.src;
+          vid.addEventListener(
+            'loadeddata',
+            () => {
+              vid.classList.add('is-ready');
+              vid.play().catch(() => {});
+            },
+            { once: true }
+          );
+        } else if (vid.classList.contains('is-ready')) {
+          vid.play().catch(() => {});
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        vid.pause();
+      });
+    }
   });
 }
 
@@ -520,6 +652,8 @@ async function renderShowcaseTab(entry, tab) {
     dom.modalBody.innerHTML = `<div class="showcase-video-wrap">
       <video controls playsinline autoplay muted loop src="${escapeHtml(entry.video)}"></video>
     </div>`;
+    const modalVid = dom.modalBody.querySelector('video');
+    if (modalVid) attachVideoFallback(modalVid, entry.video);
     return;
   }
 
@@ -598,6 +732,8 @@ function wireControls() {
   // Inspector actions
   dom.inspClose?.addEventListener('click', () => stage?.fitBoard());
   dom.inspNotes?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'overview'));
+  dom.inspVideoBtn?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'video'));
+  dom.inspVideoExpand?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'video'));
   dom.inspPaper?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'paper'));
   dom.inspDemo?.addEventListener('click', () => openShowcase(CURRENT_ENTRY, 'demo'));
   dom.inspShare?.addEventListener('click', () => {

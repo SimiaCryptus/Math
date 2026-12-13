@@ -453,8 +453,18 @@
     <!-- ── Floating Pinned Card Inspector (Bottom Center, shown on selection) ── -->
     <section class="card-inspector" id="card-inspector" aria-label="Selected pinned card" hidden>
       <div class="inspector-main">
-        <div class="inspector-thumb-wrap" aria-hidden="true">
-          <canvas id="inspector-thumb" class="inspector-thumb" width="136" height="136"></canvas>
+        <div class="inspector-preview-wrap" id="inspector-preview-wrap">
+          <canvas id="inspector-thumb" class="inspector-thumb" width="320" height="180"></canvas>
+          <video id="inspector-video" class="inspector-video" muted loop playsinline hidden></video>
+          <button
+            type="button"
+            class="inspector-preview-badge"
+            id="inspector-video-expand"
+            title="Watch demo video in full modal"
+            hidden
+          >
+            ▶ LIVE VIDEO ⤢
+          </button>
         </div>
 
         <div class="inspector-info">
@@ -481,6 +491,15 @@
               title="Read notes, paper &amp; demos (I)"
             >
               Notes
+            </button>
+            <button
+              type="button"
+              class="deck-btn"
+              id="inspector-video-btn"
+              title="Watch demo video"
+              hidden
+            >
+              Video
             </button>
             <button
               type="button"
@@ -557,6 +576,7 @@
           <label class="sr-only" for="catalog-sort">Sort explorations</label>
           <select id="catalog-sort" class="catalog-sort" title="Sort order">
             <option value="curated">Curated</option>
+            <option value="video">Has Video</option>
             <option value="az">Title A–Z</option>
             <option value="za">Title Z–A</option>
             <option value="paper">Has Paper</option>

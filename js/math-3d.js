@@ -156,6 +156,110 @@ function createShadowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
+const PROD_ORIGIN = 'https://math.cognotik.com/';
+
+function resolveFallbackVideoUrl(url) {
+  if (!url || /^https?:\/\//i.test(url)) return '';
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    return `${PROD_ORIGIN}${url.replace(/^\/+/, '')}`;
+  }
+  return '';
+}
+
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+/**
+ * Smoothly crossfade and expand a playing project video over the paper note
+ * as `blend` progresses from 0 (paper ink diagram) to 1 (full-bleed note video).
+ */
+function drawVideoTransition(ctx, source, inkBox, cardW, cardH, blend, accent) {
+  if (blend <= 0.01) return false;
+  const sw = source.videoWidth || source.width;
+  const sh = source.videoHeight || source.height;
+  if (!sw || !sh) return false;
+
+  // Expand smoothly from the recessed inkBox out across the note body as you zoom in
+  const expand = Math.max(0, Math.min(1, (blend - 0.18) / 0.82));
+  const rx = lerp(inkBox.x, 8, expand);
+  const ry = lerp(inkBox.y, 12, expand);
+  const rw = lerp(inkBox.w, cardW - 16, expand);
+  const rh = lerp(inkBox.h, cardH - 24, expand);
+  const radius = lerp(8, 6, expand);
+
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, blend);
+  ctx.beginPath();
+  ctx.roundRect(rx, ry, rw, rh, radius);
+  ctx.clip();
+
+  const scale = Math.max(rw / sw, rh / sh);
+  const dw = sw * scale;
+  const dh = sh * scale;
+  const dx = rx + (rw - dw) * 0.5;
+  const dy = ry + (rh - dh) * 0.5;
+  ctx.drawImage(source, dx, dy, dw, dh);
+
+  // Bottom translucent title scrim when expanded so the note remains readable
+  if (expand > 0.25) {
+    const scrim = ctx.createLinearGradient(0, ry + rh * 0.62, 0, ry + rh);
+    scrim.addColorStop(0, 'rgba(6, 10, 22, 0)');
+    scrim.addColorStop(1, 'rgba(6, 10, 22, 0.86)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(rx, ry + rh * 0.62, rw, rh * 0.38);
+  }
+
+  // Glowing live-demo indicator pill
+  const label = '● LIVE';
+  ctx.font = '700 11px "JetBrains Mono", monospace';
+  const tw = ctx.measureText(label).width + 14;
+  ctx.fillStyle = 'rgba(6, 10, 22, 0.82)';
+  ctx.beginPath();
+  ctx.roundRect(rx + rw - tw - 8, ry + 8, tw, 20, 5);
+  ctx.fill();
+  ctx.fillStyle = accent;
+  ctx.fillText(label, rx + rw - tw - 1, ry + 22);
+
+  ctx.restore();
+  return true;
+}
+
+function attachCardVideo(record) {
+  if (!record.entry.video) return;
+  const vid = document.createElement('video');
+  vid.crossOrigin = 'anonymous';
+  vid.muted = true;
+  vid.loop = true;
+  vid.playsInline = true;
+  vid.preload = 'metadata';
+  vid.src = record.entry.video;
+
+  let triedFallback = false;
+
+  vid.addEventListener(
+    'loadeddata',
+    () => {
+      record.videoReady = true;
+    },
+    { once: true }
+  );
+
+  vid.addEventListener('error', () => {
+    const fb = !triedFallback ? resolveFallbackVideoUrl(record.entry.video) : '';
+    if (fb) {
+      triedFallback = true;
+      vid.src = fb;
+      vid.load();
+      return;
+    }
+    record.videoFailed = true;
+    record.videoEl = null;
+  });
+
+  record.videoEl = vid;
+}
+
 function hashAngle(str) {
   let h = 0;
   for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
@@ -329,7 +433,14 @@ export function createPinboardStage(canvas, callbacks = {}) {
 
   function buildCards() {
     clearGroup(cardsGroup);
-    for (const c of cards) c.tex?.dispose();
+    for (const c of cards) {
+      if (c.videoEl) {
+        c.videoEl.pause();
+        c.videoEl.removeAttribute('src');
+        c.videoEl.load();
+      }
+      c.tex?.dispose();
+    }
     cards = [];
     cardById = new Map();
 
@@ -444,7 +555,13 @@ export function createPinboardStage(canvas, callbacks = {}) {
         baseRotZ,
         targetPos: new THREE.Vector3(),
         phase: idx * 1.13,
+        videoEl: null,
+        videoReady: false,
+        videoFailed: false,
+        videoBlend: 0,
+        lastVideoDraw: 0,
       };
+      attachCardVideo(record);
       cards.push(record);
       cardById.set(entry.id, record);
     });
@@ -680,30 +797,110 @@ export function createPinboardStage(canvas, callbacks = {}) {
   window.addEventListener('resize', onResize);
   onResize();
 
-  // Animation loop with staggered living-ink updates
+  // Animation loop with zoom-driven paper-to-video transitions + living ink
   const clock = new THREE.Clock();
   let rafId = 0;
   let roundRobinIdx = 0;
   let lastFocusInkTime = 0;
 
-  function refreshCardInk(card, elapsed) {
+  function renderNoteComposite(card, elapsed) {
     const darkPaper = isDarkPaper();
-    const { liveCtx, baseCanvas, inkBox, entry } = card;
-    liveCtx.drawImage(
-      baseCanvas,
-      inkBox.x,
-      inkBox.y,
-      inkBox.w,
-      inkBox.h,
-      inkBox.x,
-      inkBox.y,
-      inkBox.w,
-      inkBox.h
-    );
-    drawLivingInk(liveCtx, entry, inkBox.x, inkBox.y, inkBox.w, inkBox.h, elapsed + card.phase, {
-      darkPaper,
-    });
+    const { liveCtx, baseCanvas, liveCanvas, inkBox, entry } = card;
+    const blend = card.videoBlend;
+
+    // Paint paper base + living ink underneath (skipped only if fully opaque expanded video)
+    if (blend < 0.99 || !card.videoEl || card.videoEl.readyState < 2) {
+      liveCtx.drawImage(baseCanvas, 0, 0);
+      drawLivingInk(liveCtx, entry, inkBox.x, inkBox.y, inkBox.w, inkBox.h, elapsed + card.phase, {
+        darkPaper,
+      });
+    }
+
+    // Smoothly crossfade & expand the live project video over the note
+    if (blend > 0.01 && card.videoEl && !card.videoFailed && card.videoEl.readyState >= 2) {
+      drawVideoTransition(
+        liveCtx,
+        card.videoEl,
+        inkBox,
+        liveCanvas.width,
+        liveCanvas.height,
+        blend,
+        entry.accent
+      );
+
+      // Re-draw crisp title over the bottom scrim when video has expanded over the note
+      if (blend > 0.45) {
+        liveCtx.save();
+        liveCtx.globalAlpha = Math.min(1, (blend - 0.45) / 0.45);
+        liveCtx.fillStyle = '#f8fafc';
+        liveCtx.font = '700 20px "Fraunces", georgia, serif';
+        liveCtx.fillText(entry.title, 20, liveCanvas.height - 26, liveCanvas.width - 40);
+        liveCtx.restore();
+      }
+    }
+
     card.tex.needsUpdate = true;
+  }
+
+  function updateZoomDrivenVideos(dt, elapsed) {
+    // Compute zoom-proximity target blend for every video-enabled note
+    const candidates = [];
+    for (const c of cards) {
+      if (!c.videoEl || c.videoFailed) {
+        c.videoBlend = 0;
+        continue;
+      }
+      const isFocused = c === selectedCard;
+      const isHovered = c === hoveredCard;
+      const dx = c.group.position.x - camState.x;
+      const dy = c.group.position.y - camState.y;
+      const distXY = Math.hypot(dx, dy);
+
+      // Zoom factor: starts transitioning in once camera zooms closer than z=16,
+      // reaches full video by z=9.5 for notes within the visible region.
+      const zoomFactor = Math.max(0, Math.min(1, (16.2 - camState.z) / 6.8));
+      const viewRadius = camState.z * 0.58;
+      const spatialFactor = Math.max(0, Math.min(1, 1 - distXY / Math.max(4.5, viewRadius)));
+      let target = zoomFactor * spatialFactor;
+      if (isFocused) target = 1;
+      else if (isHovered) target = Math.max(target, 0.92);
+
+      candidates.push({ card: c, target, distXY, isPriority: isFocused || isHovered });
+    }
+
+    // Play up to 4 nearest/active video notes simultaneously when zoomed in
+    candidates.sort(
+      (a, b) =>
+        Number(b.isPriority) - Number(a.isPriority) || b.target - a.target || a.distXY - b.distXY
+    );
+
+    candidates.forEach((item, rank) => {
+      const c = item.card;
+      const active = rank < 4 && item.target > 0.08;
+      const desiredBlend = active ? item.target : 0;
+
+      if (active) {
+        if (c.videoEl.paused) {
+          c.videoEl.play().catch(() => {
+            /* autoplay blocked until user gesture */
+          });
+        }
+      } else if (c.videoBlend < 0.02 && !c.videoEl.paused) {
+        c.videoEl.pause();
+      }
+
+      const prevBlend = c.videoBlend;
+      c.videoBlend += (desiredBlend - c.videoBlend) * Math.min(1, dt * 6.5);
+      if (Math.abs(c.videoBlend) < 0.004) c.videoBlend = 0;
+
+      // Redraw at ~30fps while video is visible or transitioning
+      if (c.videoBlend > 0.01 || prevBlend > 0.01) {
+        if (elapsed - c.lastVideoDraw > 0.032) {
+          renderNoteComposite(c, elapsed);
+          c.lastVideoDraw = elapsed;
+        }
+      }
+    });
   }
 
   function animate() {
@@ -725,17 +922,20 @@ export function createPinboardStage(canvas, callbacks = {}) {
     );
     camera.lookAt(camState.x, camState.y, 0);
 
-    // Animate living ink: focused/hovered at ~30fps, background cards round-robin 2/frame
+    // Update zoom-driven video transitions across nearby notes
+    updateZoomDrivenVideos(dt, elapsed);
+
+    // Animate living ink on non-video / zoomed-out notes
     const priorityCard = selectedCard || hoveredCard;
-    if (priorityCard && elapsed - lastFocusInkTime > 0.032) {
-      refreshCardInk(priorityCard, elapsed);
+    if (priorityCard && priorityCard.videoBlend <= 0.01 && elapsed - lastFocusInkTime > 0.032) {
+      renderNoteComposite(priorityCard, elapsed);
       lastFocusInkTime = elapsed;
     }
     if (cards.length) {
       for (let k = 0; k < 2; k++) {
         const c = cards[roundRobinIdx % cards.length];
         roundRobinIdx = (roundRobinIdx + 1) % cards.length;
-        if (c !== priorityCard) refreshCardInk(c, elapsed);
+        if (c !== priorityCard && c.videoBlend <= 0.01) renderNoteComposite(c, elapsed);
       }
     }
 
@@ -846,18 +1046,7 @@ export function createPinboardStage(canvas, callbacks = {}) {
       const darkPaper = isDarkPaper();
       for (const c of cards) {
         renderPaperCardBase(c.baseCanvas, c.entry, { darkPaper });
-        c.liveCtx.drawImage(c.baseCanvas, 0, 0);
-        drawLivingInk(
-          c.liveCtx,
-          c.entry,
-          c.inkBox.x,
-          c.inkBox.y,
-          c.inkBox.w,
-          c.inkBox.h,
-          clock.elapsedTime + c.phase,
-          { darkPaper }
-        );
-        c.tex.needsUpdate = true;
+        renderNoteComposite(c, clock.elapsedTime);
       }
       computeLayout(true);
     },
