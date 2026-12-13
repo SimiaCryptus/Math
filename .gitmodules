@@ -1,25 +1,25 @@
 [submodule "NAM"]
-	path = numbers/NAM
+	path = essays/NAM
 	url = https://github.com/Simiacryptus/nam.git
 	branch = main
 [submodule "PI_RCC"]
-	path = numbers/PI_RCC
+	path = essays/PI_RCC
 	url = https://github.com/Simiacryptus/pi-rcc.git
 	branch = main
 [submodule "RCC"]
-	path = numbers/RCC
+	path = essays/RCC
 	url = https://github.com/Simiacryptus/rcc.git
 	branch = main
 [submodule "TEL"]
-	path = numbers/TEL
+	path = essays/TEL
 	url = https://github.com/Simiacryptus/tel.git
 	branch = main
 [submodule "nam-calculator"]
-	path = numbers/nam-calculator
+	path = essays/nam-calculator
 	url = https://github.com/Simiacryptus/nam-calculator.git
 	branch = main
 [submodule "primegen"]
-	path = numbers/primegen
+	path = essays/primegen
 	url = https://github.com/Simiacryptus/primegen.git
 	branch = main
 [submodule "static-secrets"]
@@ -27,7 +27,7 @@
 	url = https://github.com/Simiacryptus/static-secrets.git
 	branch = main
 [submodule "QQN-Visuals"]
-	path = experiments/QQN-Visuals
+	path = essays/QQN-Visuals
 	url = https://github.com/Simiacryptus/qqn-visuals.git
 	branch = main
 [submodule "geometric-entropy"]
@@ -55,7 +55,7 @@
 	url = https://github.com/Simiacryptus/mesh.git
 	branch = main
 [submodule "optimization-mechanics"]
-	path = experiments/optimization-mechanics
+	path = essays/optimization-mechanics
 	url = https://github.com/Simiacryptus/optimization-mechanics.git
 	branch = main
 [submodule "pid-ca"]
