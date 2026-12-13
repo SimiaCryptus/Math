@@ -1,67 +1,91 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta
+      name="keywords"
+      content="mathematical visualization, interactive math, computational mathematics, pentagon lattice, irrational lattice, cellular automata, knot theory, geometric entropy, fractal learning, quasi-Newton optimization, number theory, in-browser math research"
+    />
+    <meta
+      name="description"
+      content="Mathematical Explorations — an interactive 3D observatory of open-source (Apache 2.0) browser math experiments, visualizations, and essays."
+    />
+    <title>Mathematical Explorations — Interactive 3D Math Observatory</title>
+    <link rel="canonical" href="https://math.cognotik.com/" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="SimiaCryptus" />
-  <meta name="keywords"
-    content="mathematical visualization, interactive math, computational mathematics, pentagon lattice, irrational lattice, cellular automata, knot theory, geometric entropy, fractal learning, quasi-Newton optimization, number theory, in-browser math research" />
-  <meta name="description"
-    content="Mathematical Explorations — an AI-generated, open-source (Apache 2.0) breadcrumb trail of interactive math experiments and concepts, left behind for readers who want to explore." />
-  <title>Mathematical Explorations</title>
-  <link rel="canonical" href="https://math.cognotik.com/" />
-  <meta name="theme-color" content="#0a0a14" />
-  <meta name="color-scheme" content="dark light" />
-  <!-- Favicons / site icon -->
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
-  <link rel="shortcut icon" href="icon.png" />
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Mathematical Explorations" />
-  <meta property="og:title" content="Mathematical Explorations — Open-Source Interactive Math Explorations" />
-  <meta property="og:description"
-    content="An AI-generated, Apache 2.0 open-source breadcrumb trail of interactive math experiments and concepts — clone it, fork it, or explore it with your favorite agent." />
-  <meta property="og:url" content="https://math.cognotik.com/" />
-  <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
-  <meta property="og:image:alt" content="Mathematical Explorations — interactive mathematical visualizations" />
-  <meta property="og:locale" content="en_US" />
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Mathematical Explorations — Open-Source Math Explorations" />
-  <meta name="twitter:description"
-    content="An AI-generated, Apache 2.0 open-source breadcrumb trail of interactive math experiments and concepts for readers who want to explore." />
-  <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+    <!-- Favicons / site icon -->
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+    <link rel="shortcut icon" href="icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-  <!-- Design tokens first, so the sheets below can consume them -->
-  <link rel="stylesheet" href="css/themes.css" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/home.css" />
-  <link rel="stylesheet" href="css/videos.css" />
-  <link rel="stylesheet" href="css/browse.css" />
-  <!-- Maps --color-* tokens onto the legacy variable names; must be last -->
-  <link rel="stylesheet" href="css/theme-bridge.css" />
-  <!-- Applies the stored theme before first paint (no palette flash) -->
-  <script src="js/theme.js"></script>
-  <!-- Prime the manifest fetch as early as possible -->
-  <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
-  <script src="/lib/marked.min.js"></script>
-  <!-- MathJax configuration must be set before the library loads -->
-  <script src="js/index.js"></script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <!-- Structured data: WebSite + Organization; the ItemList is emitted at
-         runtime by js/home-browse.js straight from manifest.json. -->
-  <script type="application/ld+json">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mathematical Explorations" />
+    <meta
+      property="og:title"
+      content="Mathematical Explorations — Open-Source Interactive Math Explorations"
+    />
+    <meta
+      property="og:description"
+      content="An AI-generated, Apache 2.0 open-source breadcrumb trail of interactive math experiments and concepts — clone it, fork it, or explore it with your favorite agent."
+    />
+    <meta property="og:url" content="https://math.cognotik.com/" />
+    <meta property="og:image" content="https://math.cognotik.com/og-image.png" />
+    <meta
+      property="og:image:alt"
+      content="Mathematical Explorations — interactive mathematical visualizations"
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Mathematical Explorations — Open-Source Math Explorations"
+    />
+    <meta
+      name="twitter:description"
+      content="An AI-generated, Apache 2.0 open-source breadcrumb trail of interactive math experiments and concepts for readers who want to explore."
+    />
+    <meta name="twitter:image" content="https://math.cognotik.com/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Design tokens first, then Observatory Gateway stylesheet -->
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/math-gateway.css" />
+
+    <!-- Applies the stored theme before first paint (no palette flash) -->
+    <script src="js/theme.js"></script>
+
+    <!-- Prime the manifest fetch as early as possible -->
+    <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
+    <script src="/lib/marked.min.js" defer></script>
+    <script src="js/index.js"></script>
+    <script
+      id="mathjax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js" defer></script>
+
+    <!-- Structured data: WebSite + Organization; ItemList emitted at runtime -->
+    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -105,235 +129,506 @@
         ]
       }
     </script>
-</head>
+  </head>
 
-<body>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="aurora" aria-hidden="true">
-    <div class="aurora-blob aurora-blob-1"></div>
-    <div class="aurora-blob aurora-blob-2"></div>
-    <div class="aurora-blob aurora-blob-3"></div>
-  </div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+  <body>
+    <!-- ── Full-Viewport Three.js 3D Observatory Stage ── -->
+    <main
+      id="observatory-stage"
+      class="observatory-stage"
+      aria-label="Interactive 3D Mathematical Observatory"
+    >
+      <canvas
+        id="observatory-canvas"
+        class="observatory-canvas"
+        aria-label="3D Mathematical Explorations Carousel"
+      ></canvas>
+      <div class="stage-vignette" aria-hidden="true"></div>
+    </main>
 
-  <nav>
-    <!-- primary navigation -->
-    <a class="brand" href="index.html">
-      <span class="brand-glyph">∑</span>
-      <span class="brand-text">Mathematical Explorations</span>
-    </a>
-    <span class="spacer"></span>
-    <a class="nav-link nav-section-link" href="#browse" data-jump-cat="lab">Labs</a>
-    <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener"
-      aria-label="Visit Cognotik Games — playable sister projects, now hosted at games.cognotik.com">Games <span
-        class="arrow">↗</span></a>
-    <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener"
-      aria-label="Visit Cognotik Tools — browser-based utilities at tools.cognotik.com">Tools <span
-        class="arrow">↗</span></a>
-    <a class="nav-link nav-section-link" href="#browse" data-jump-cat="essay">Essays</a>
-    <a class="nav-link" href="glossary/" target="_blank" rel="noopener"
-      aria-label="Visit the Mathematical Explorations Glossary — companion reference for concepts and notation used in the labs">Glossary
-      <span class="arrow">↗</span></a>
-    <a class="nav-link" href="analysis/theory/index.html" target="_blank" rel="noopener"
-      aria-label="Open the Theory Browser — analysis viewer for the underlying mathematical write-ups">Theory <span
-        class="arrow">↗</span></a>
-    <a class="nav-link" href="analysis/knowledge/index.html" target="_blank" rel="noopener">Knowledge <span
-        class="arrow">↗</span></a>
-    <label class="sr-only" for="themeSelect">Colour theme</label>
-    <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
-      <option value="auto">Theme: System</option>
-      <option value="dark">Dark</option>
-      <option value="dim">Dim</option>
-      <option value="midnight">Midnight</option>
-      <option value="highContrast">High contrast</option>
-      <option value="dusk">Dusk</option>
-      <option value="ocean">Ocean</option>
-      <option value="cyberpunk">Cyberpunk</option>
-      <option value="jungle">Jungle</option>
-      <option value="sunset">Sunset</option>
-      <option value="light">Light</option>
-      <option value="paper">Paper</option>
-      <option value="tiedye">Tie-dye</option>
-      <option value="candy">Candy</option>
-    </select>
-    <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
-      aria-label="View Mathematical Explorations source on GitHub">GitHub <span class="arrow">↗</span></a>
-  </nav>
+    <!-- ── Floating Top Navigation Bar ── -->
+    <header class="gateway-nav">
+      <a class="gateway-brand" href="index.html" aria-label="Mathematical Explorations Home">
+        <span class="brand-glyph" aria-hidden="true">∑</span>
+        <span class="brand-text">Mathematical Explorations</span>
+      </a>
 
-  <section class="hero hero-compact">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      AI-generated · open source (Apache 2.0) · runs in your browser
-    </div>
+      <span class="nav-spacer"></span>
 
-    <div class="hero-embed" data-pidca data-pidca-controls="none" data-pidca-autoplay="true" data-pidca-lazy="true"
-      data-pidca-interactive="false" data-pidca-status="false">
-      <script type="application/json" data-pidca-config>
-          {
-            "gridWidth": 332,
-            "gridHeight": 113,
-            "boundary": "fixed",
-            "radius": 2,
-            "neighborMetric": "sum",
-            "targetMode": "text",
-            "target": 0,
-            "textFieldText": "MATHEMATICAL\nEXPLORATIONS",
-            "textFieldFit": 95,
-            "textFieldValue": 4.2,
-            "kp": -0.22,
-            "ki": 0.01,
-            "kd": -0.27,
-            "integralMin": -5,
-            "integralMax": 5,
-            "stateMin": -1,
-            "seed": 544851,
-            "vRest": -43.5,
-            "vThreshold": -43.5,
-            "vClose": -62,
-            "kCoupling": 0.042
-          }
-        </script>
-    </div>
-    <script type="module" src="./js/embed.js"></script>
+      <button
+        type="button"
+        class="nav-pill nav-pill-accent"
+        id="open-catalog-btn"
+        title="Browse full catalog &amp; search (/)"
+      >
+        <span aria-hidden="true">▦</span>
+        <span>Catalog</span>
+        <kbd>/</kbd>
+      </button>
 
-    <p class="hero-lede">
-      This site exists for the curious readers who want to explore new concepts — a breadcrumb
-      trail left behind as I explore various concepts. Every project is open source and can be cloned, forked, and
-      changed
-      in any way under the
-      <a href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE" target="_blank" rel="noopener">Apache
-        2.0 License</a>. Your favorite agent would be happy to discuss this math and make improvements with you,
-      should you wish to continue the journey. Comments, questions, and discussions are welcome in
-      the
-      <a href="https://github.com/SimiaCryptus/Fun_With_Math/issues" target="_blank" rel="noopener">issue trackers on
-        GitHub</a>.
-    </p>
+      <button
+        type="button"
+        class="nav-pill"
+        id="random-entry-btn"
+        title="Spin the observatory to a random exploration (R)"
+      >
+        <span aria-hidden="true">✦</span>
+        <span class="hide-mobile">Surprise Me</span>
+      </button>
 
-    <p class="hero-hint"><kbd>/</kbd> to search · <kbd>Esc</kbd> to clear</p>
-  </section>
+      <!-- Reference Popout (Glossary, Theory, Knowledge, Companion Directory) -->
+      <div class="nav-popout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="ref-toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="ref-menu"
+          title="Glossary, Theory &amp; Knowledge tools"
+        >
+          <span aria-hidden="true">∂</span>
+          <span class="hide-mobile">Reference</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
 
-  <!-- ── Browse: search / filter / sort ─────────────────────── -->
-  <section id="browse" class="browse" aria-label="Browse all experiments">
-    <div class="browse-bar" id="browseBar">
-      <div class="browse-row browse-row-main">
-        <div class="search-field">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <label class="sr-only" for="searchInput">Search experiments</label>
-          <input id="searchInput" type="search" class="search-input" placeholder="Search titles, topics, tags…"
-            autocomplete="off" spellcheck="false" />
-          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
-            ✕
-          </button>
+        <div
+          class="nav-popout-panel"
+          id="ref-menu"
+          role="dialog"
+          aria-label="Mathematical reference tools"
+          hidden
+        >
+          <div class="popout-header">
+            <p class="popout-section-title">Reference &amp; Theory</p>
+            <p class="popout-blurb">
+              Companion notation, cross-linked theory write-ups, and static directory.
+            </p>
+          </div>
+          <div class="popout-links">
+            <a class="popout-action-row" href="glossary/" target="_blank" rel="noopener">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">α</span>
+                <span>
+                  <span class="popout-row-label">Glossary</span>
+                  <span class="popout-row-sub">Concepts, terms &amp; notation</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="analysis/theory/index.html"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">∫</span>
+                <span>
+                  <span class="popout-row-label">Theory Browser</span>
+                  <span class="popout-row-sub">Analysis of mathematical write-ups</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="analysis/knowledge/index.html"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">◈</span>
+                <span>
+                  <span class="popout-row-label">Knowledge Graph</span>
+                  <span class="popout-row-sub">Connected concepts across labs</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="popout-action-row" href="companion/index.html">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">☰</span>
+                <span>
+                  <span class="popout-row-label">Static Directory</span>
+                  <span class="popout-row-sub">Standalone companion index pages</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
+      </div>
 
-        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Filter by category">
-          <!-- Populated by js/home-browse.js -->
+      <!-- Theme Popout (Self-previewing swatch grid) -->
+      <div class="nav-popout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="theme-toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="theme-popout-menu"
+          title="Colour theme (T)"
+        >
+          <span class="theme-swatch-dot" aria-hidden="true"></span>
+          <span class="hide-mobile">Theme</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div
+          class="nav-popout-panel nav-popout-theme"
+          id="theme-popout-menu"
+          role="dialog"
+          aria-label="Colour theme"
+          hidden
+        >
+          <div
+            class="theme-menu-inline"
+            id="theme-menu"
+            role="menu"
+            aria-label="Colour theme"
+          ></div>
         </div>
+      </div>
 
-        <div class="browse-tools">
-          <label class="sr-only" for="sortSelect">Sort order</label>
-          <select id="sortSelect" class="tool-select" title="Sort order">
-            <option value="curated">Curated</option>
-            <option value="az">Title A–Z</option>
-            <option value="za">Title Z–A</option>
-            <option value="media">Has demo video</option>
-          </select>
-          <div class="view-toggle" role="group" aria-label="Layout density">
-            <button type="button" data-view="grid" class="view-btn" title="Gallery view">
-              ▦
+      <!-- About & Sister Sites Popout -->
+      <div class="nav-popout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="about-toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="about-menu"
+          title="About Mathematical Explorations &amp; sister sites"
+        >
+          <span aria-hidden="true">ⓘ</span>
+          <span class="hide-mobile">About</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div
+          class="nav-popout-panel"
+          id="about-menu"
+          role="dialog"
+          aria-label="About Mathematical Explorations"
+          hidden
+        >
+          <div class="popout-header">
+            <p class="popout-section-title">Mathematical Explorations</p>
+            <p class="popout-blurb">
+              AI-generated, open-source (Apache 2.0) breadcrumb trail of interactive math
+              experiments — clone it, fork it, or explore it with your favorite agent.
+            </p>
+          </div>
+
+          <div class="popout-links">
+            <button type="button" class="popout-action-row" id="share-site-btn">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⇪</span>
+                <span>
+                  <span class="popout-row-label">Share Observatory</span>
+                  <span class="popout-row-sub">Copy link or share</span>
+                </span>
+              </span>
             </button>
-            <button type="button" data-view="list" class="view-btn" title="Compact list">
-              ☰
+
+            <div class="popout-divider" aria-hidden="true"></div>
+
+            <a
+              class="popout-action-row"
+              href="https://games.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⚄</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Games</span>
+                  <span class="popout-row-sub">games.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="https://tools.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⚙</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Tools</span>
+                  <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="popout-divider" aria-hidden="true"></div>
+
+            <a
+              class="popout-action-row"
+              href="https://github.com/SimiaCryptus/Fun_With_Math"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⌘</span>
+                <span>
+                  <span class="popout-row-label">GitHub Source</span>
+                  <span class="popout-row-sub">SimiaCryptus/Fun_With_Math · Apache 2.0</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Floating Domain / Category Filter Strip ── -->
+    <nav class="filter-strip" id="filter-strip" aria-label="Filter explorations by domain"></nav>
+
+    <!-- ── Subtle Controls Hint ── -->
+    <div class="gesture-hint" id="gesture-hint" aria-hidden="true">
+      Drag or scroll to spin · Click center screen to open · Press / for catalog
+    </div>
+
+    <!-- ── Side Chevrons ── -->
+    <button
+      type="button"
+      class="stage-chevron stage-chevron-prev"
+      id="btn-prev-entry"
+      aria-label="Previous exploration"
+      title="Previous exploration (←)"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="stage-chevron stage-chevron-next"
+      id="btn-next-entry"
+      aria-label="Next exploration"
+      title="Next exploration (→)"
+    >
+      ›
+    </button>
+
+    <!-- ── Bottom Exploration Deck + Filmstrip Dock ── -->
+    <section class="observatory-dock" aria-label="Selected exploration controls">
+      <div class="explore-deck" id="explore-deck">
+        <div class="deck-thumb-wrap" aria-hidden="true">
+          <canvas id="deck-thumb" class="deck-thumb" width="144" height="144"></canvas>
+        </div>
+
+        <div class="deck-info">
+          <div class="deck-meta">
+            <span class="deck-domain" id="deck-domain">Mathematics</span>
+            <span class="deck-kind" id="deck-kind">Interactive Lab</span>
+            <span class="deck-formula" id="deck-formula">∑</span>
+            <span class="deck-counter" id="deck-counter"></span>
+          </div>
+          <h1 class="deck-title" id="deck-title">Loading Observatory…</h1>
+          <p class="deck-pitch" id="deck-pitch">
+            Open-source interactive mathematical experiments and visualizations running natively in
+            your browser.
+          </p>
+        </div>
+
+        <div class="deck-actions">
+          <a class="btn-launch-hero" id="deck-launch" href="#">
+            <span aria-hidden="true">▶</span>
+            <span id="deck-launch-label">OPEN LAB</span>
+          </a>
+
+          <div class="deck-secondary">
+            <button
+              type="button"
+              class="deck-btn"
+              id="deck-notes"
+              title="Read notes, paper &amp; demos (I)"
+            >
+              <span aria-hidden="true">📖</span>
+              <span>Notes</span>
+            </button>
+
+            <button
+              type="button"
+              class="deck-btn"
+              id="deck-paper"
+              title="Read mathematical paper"
+              hidden
+            >
+              <span aria-hidden="true">📄</span>
+              <span class="hide-mobile">Paper</span>
+            </button>
+
+            <button
+              type="button"
+              class="deck-btn"
+              id="deck-demo"
+              title="Watch narrated Demo Series"
+              hidden
+            >
+              <span aria-hidden="true">🎞</span>
+              <span class="hide-mobile">Demo</span>
+            </button>
+
+            <button
+              type="button"
+              class="deck-btn"
+              id="deck-share"
+              title="Share this exploration"
+              aria-label="Share this exploration"
+            >
+              <span aria-hidden="true">⇪</span>
             </button>
           </div>
         </div>
       </div>
 
-      <div class="browse-row browse-row-tags" id="tagRow" hidden>
-        <span class="tag-row-label">Topics</span>
-        <div class="tag-chips" id="tagChips"></div>
-        <button type="button" class="tag-more" id="tagMore" hidden>more ▾</button>
+      <div class="filmstrip-wrap" aria-label="Quick exploration selector">
+        <div class="filmstrip" id="filmstrip"></div>
       </div>
+    </section>
 
-      <div class="browse-row browse-row-status">
-        <p class="browse-status" id="browseStatus" role="status" aria-live="polite">
-          Loading manifest…
-        </p>
-        <button type="button" class="reset-btn" id="resetFilters" hidden>Reset filters</button>
+    <!-- ── All-Explorations Visual Catalog Drawer ── -->
+    <div
+      class="overlay-backdrop"
+      id="catalog-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="All Mathematical Explorations"
+      hidden
+    >
+      <div class="catalog-panel">
+        <div class="catalog-header">
+          <div>
+            <h2 class="catalog-title">Mathematical Explorations</h2>
+            <div class="catalog-count" id="catalog-count">Loading…</div>
+          </div>
+
+          <div class="catalog-search-wrap">
+            <span class="catalog-search-icon" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="catalog-search">Search explorations</label>
+            <input
+              id="catalog-search"
+              type="search"
+              class="catalog-search"
+              placeholder="Search titles, domains, formulas, tags…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <label class="sr-only" for="catalog-sort">Sort explorations</label>
+          <select id="catalog-sort" class="catalog-sort" title="Sort order">
+            <option value="curated">Curated</option>
+            <option value="az">Title A–Z</option>
+            <option value="za">Title Z–A</option>
+            <option value="paper">Has Paper</option>
+            <option value="demo">Has Demo Series</option>
+          </select>
+
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="catalog-close"
+            aria-label="Close catalog"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="catalog-filters" id="catalog-filters"></div>
+        <div class="catalog-grid" id="catalog-grid"></div>
       </div>
     </div>
 
-    <div id="entryGroups" class="entry-groups">
-      <!-- Populated from manifest.json by js/home-browse.js -->
+    <!-- ── Notes, Paper & Demo Showcase Modal ── -->
+    <div
+      class="overlay-backdrop"
+      id="showcase-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Exploration Notes"
+      hidden
+    >
+      <div class="showcase-panel">
+        <div class="showcase-header">
+          <div class="showcase-thumb-wrap" aria-hidden="true">
+            <canvas id="showcase-thumb" class="showcase-thumb" width="96" height="96"></canvas>
+          </div>
+          <div class="showcase-heads">
+            <h2 class="showcase-title" id="showcase-title">Exploration</h2>
+            <p class="showcase-sub" id="showcase-sub"></p>
+          </div>
+          <div class="showcase-header-actions">
+            <a class="btn-launch-hero" id="showcase-launch" href="#">▶ Open Lab</a>
+            <a class="deck-btn" id="showcase-page" href="#" title="Open standalone companion page"
+              >Page ↗</a
+            >
+            <a
+              class="deck-btn"
+              id="showcase-repo"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View source on GitHub"
+              hidden
+              >GitHub ↗</a
+            >
+            <button
+              type="button"
+              class="deck-btn"
+              id="showcase-share"
+              title="Share this exploration"
+              aria-label="Share this exploration"
+            >
+              ⇪
+            </button>
+            <button
+              type="button"
+              class="modal-close-btn"
+              id="showcase-close"
+              aria-label="Close notes"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="showcase-tabs"
+          id="showcase-tabs"
+          role="tablist"
+          aria-label="Exploration documents"
+        ></div>
+        <div class="showcase-body" id="showcase-body" role="tabpanel"></div>
+      </div>
     </div>
 
-    <div class="empty-state" id="emptyState" hidden>
-      <p class="empty-glyph" aria-hidden="true">∅</p>
-      <p class="empty-title">No entries match that query.</p>
-      <p class="empty-sub">Try a broader term, or clear the active filters.</p>
-      <button type="button" class="reset-btn" id="emptyReset">Reset filters</button>
-    </div>
+    <!-- ── Toast Notification ── -->
+    <div class="gateway-toast" id="gateway-toast" role="status" aria-live="polite" hidden></div>
 
     <noscript>
-      <p class="browse-status">
-        This index is rendered from <a href="manifest.json">manifest.json</a> and requires
-        JavaScript. The individual experiments live under <code>/experiments</code>,
-        <code>/games</code>, and <code>/essays</code>.
-      </p>
-    </noscript>
-  </section>
-
-  <footer>
-    <div class="footer-divider" aria-hidden="true"></div>
-    <p>
-      Open source under the
-      <a href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE" target="_blank" rel="noopener">Apache
-        2.0 License</a>
-      &mdash;
-      <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">clone or fork on GitHub</a>
-      &middot;
-      <a href="https://github.com/SimiaCryptus/Fun_With_Math/issues" target="_blank" rel="noopener">comments &amp;
-        discussions in the issue trackers</a>
-      &middot;
-      <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
-      &middot;
-      <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
-    </p>
-    <p class="footer-posture">
-      AI-generated breadcrumbs from a self-taught exploration, left behind with faith that someone
-      in the future will benefit from them. Bring your favorite agent to discuss the math and make
-      edits, or call it slop and move on.
-    </p>
-    <p class="footer-mark">∑</p>
-  </footer>
-  <!-- Back-to-top shortcut -->
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
-    ↑
-  </button>
-
-  <!-- Modal for expanded README view -->
-  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal-card" id="modalCard">
-      <div class="modal-header">
-        <div class="modal-icon" id="modalIcon" aria-hidden="true"></div>
-        <div class="modal-heads">
-          <h2 class="modal-title" id="modalTitle"></h2>
-          <p class="modal-subtitle" id="modalSubtitle"></p>
-        </div>
-        <a class="modal-page-link" id="modalPageLink" href="#" title="Open standalone project page">Page <span
-            class="arrow">↗</span></a>
-        <a class="modal-launch" id="modalLaunch" href="#">Open <span class="arrow">→</span></a>
-        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div style="padding: 2rem; max-width: 62ch; margin: 4rem auto; color: #eef2ff">
+        <h1>Mathematical Explorations</h1>
+        <p>
+          This interactive 3D observatory is rendered from
+          <a href="manifest.json">manifest.json</a> and requires JavaScript. You can also browse the
+          static <a href="companion/index.html">companion directory</a>.
+        </p>
       </div>
-      <div class="modal-meta" id="modalMeta"></div>
-      <div class="modal-share" id="modalShare" role="group" aria-label="Share this entry"></div>
-      <div class="modal-media" id="modalMedia"></div>
-      <div class="modal-tabs" id="modalTabs" role="tablist" aria-label="Project documents" hidden></div>
-      <div class="modal-body" id="modalBody" role="tabpanel"></div>
-    </div>
-  </div>
+    </noscript>
 
-  <script type="module" src="js/home-browse.js"></script>
-</body>
-
+    <script type="module" src="js/math-gateway.js"></script>
+  </body>
 </html>
