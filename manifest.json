@@ -1,10 +1,10 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-10T13:25:36.400Z",
+    "generatedAt": "2026-12-13T20:40:58.516Z",
     "counts": {
-        "lab": 26,
+        "lab": 18,
         "essay": 5,
-        "labs": 7
+        "labs": 3
     },
     "entries": [
         {
@@ -20,7 +20,6 @@
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "cbb50452d8968899bcdbbd0ee1a763b34c7a6d38",
                 "path": "experiments/pentagon",
                 "submodule": true
             },
@@ -44,7 +43,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
                 "branch": "main",
-                "commit": "d8350d0feba6855c58bc6c830c1172468c0877aa",
                 "path": "experiments/pid-ca",
                 "submodule": true
             },
@@ -65,7 +63,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/qqn-visuals.git",
                 "branch": "main",
-                "commit": "c6ae25760075b95ef85fc4d6c4cc66a0bcc68032",
                 "path": "experiments/QQN-Visuals",
                 "submodule": true
             },
@@ -87,7 +84,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/geometric-entropy.git",
                 "branch": "main",
-                "commit": "ac9d3a028e195152f6fa7378a993df4a54865340",
                 "path": "experiments/geometric-entropy",
                 "submodule": true
             },
@@ -107,7 +103,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/rcc.git",
                 "branch": "main",
-                "commit": "45c91e8060bc492fbde23060489cfd06af8802ca",
                 "path": "numbers/RCC",
                 "submodule": true
             },
@@ -130,7 +125,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
-                "commit": "5b43f9312177361bd67b228f77a8c51f47c19eb3",
                 "path": "experiments/irrational_lattice",
                 "submodule": true
             },
@@ -150,7 +144,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pi-rcc.git",
                 "branch": "main",
-                "commit": "a8f3fa35b21fcb28c4ee5119340dd2db33be0429",
                 "path": "numbers/PI_RCC",
                 "submodule": true
             },
@@ -171,7 +164,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/nam.git",
                 "branch": "main",
-                "commit": "2ba3c29c86dbf3d838268c2613bfe83de5593beb",
                 "path": "numbers/NAM",
                 "submodule": true
             },
@@ -193,7 +185,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/spacelike-knots.git",
                 "branch": "main",
-                "commit": "7ca37a62978bd6d115e3a2ebb1f592bdd67f5c9c",
                 "path": "experiments/spacelike-knots",
                 "submodule": true
             },
@@ -216,7 +207,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "244c4ed36ca3959ac596ebabfda6dab48caf9af8",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -236,7 +226,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tel.git",
                 "branch": "main",
-                "commit": "85f3117c95f7611f8b31cc2b7342cf66ad868c7a",
                 "path": "numbers/TEL",
                 "submodule": true
             },
@@ -244,48 +233,6 @@
             "source": "numbers/TEL/entry.json",
             "section": "essays",
             "icon": "TEL"
-        },
-        {
-            "id": "text-block",
-            "title": "Text Block",
-            "pitch": "A tool for visualizing and interacting with sorted rotations of text strings.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "video": "/videos/demo_text_block.mp4",
-            "order": 6,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/text-block.git",
-                "branch": "main",
-                "commit": "9bc6d19ceae9eaf6f5b5473fab8efd8436aeaf78",
-                "path": "experiments/text-block",
-                "submodule": true
-            },
-            "dir": "experiments/text-block",
-            "source": "experiments/text-block/entry.json",
-            "section": "featured",
-            "icon": "TB"
-        },
-        {
-            "id": "pastaponics",
-            "title": "Pastaponics",
-            "pitch": "A modular, 3D‑printed hydroponic medium enabling plant‑driven nutrient self‑regulation through spatially differentiated nutrient channels.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "video": "/videos/demo_pasta.mp4",
-            "order": 7,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/pastaponics.git",
-                "branch": "main",
-                "commit": "50731f26bff201fbfb880f44f3a8565a3513e188",
-                "path": "experiments/pastaponics",
-                "submodule": true
-            },
-            "dir": "experiments/pastaponics",
-            "source": "experiments/pastaponics/entry.json",
-            "section": "featured",
-            "icon": "PP"
         },
         {
             "id": "layered-ca",
@@ -299,7 +246,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/layered-ca.git",
                 "branch": "main",
-                "commit": "d48eedecf42aafd0278872388f3315c670e7c7ce",
                 "path": "experiments/layered_ca",
                 "submodule": true
             },
@@ -307,134 +253,6 @@
             "source": "experiments/layered_ca/entry.json",
             "section": "featured",
             "icon": "CA"
-        },
-        {
-            "id": "symmetry-simple",
-            "title": "Space-Color Symmetry",
-            "pitch": "A pixel canvas where symmetry doesn't just mirror your strokes — it rewires the diffusion graph. Heat flows along symmetry orbits, producing kaleidoscope dynamics on a quotient-like manifold.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "video": "/videos/Symmetry_Diffusion.mp4",
-            "order": 9,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/symmetry-simple.git",
-                "branch": "main",
-                "commit": "f4fcbe42bfaf53aa95531600239fe11a58cb2864",
-                "path": "experiments/symmetry_simple",
-                "submodule": true
-            },
-            "dir": "experiments/symmetry_simple",
-            "source": "experiments/symmetry_simple/entry.json",
-            "section": "featured",
-            "icon": "SY"
-        },
-        {
-            "id": "experiments-basic",
-            "title": "Basic Math Experiments",
-            "description": "A set of interactive browser experiments: the Mandelbrot set, the Sieve of Eratosthenes, Fourier series epicycles, and the Collatz conjecture.",
-            "tags": [
-                "fractals",
-                "primes",
-                "fourier",
-                "collatz",
-                "canvas",
-                "interactive",
-                "visualization"
-            ],
-            "category": "labs",
-            "href": "mandelbrot.html",
-            "readme": "/README.md",
-            "thumbnail": "/assets/thumbnails/experiments-basic.png",
-            "author": "Fun With Math",
-            "license": "MIT",
-            "date": "2024-01-01",
-            "order": 10,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/basic.git",
-                "branch": "main",
-                "commit": "bbef1cc709b6a5278262a10bbe98a9495bc5181a",
-                "path": "experiments/basic",
-                "submodule": true
-            },
-            "seo": {
-                "title": "Basic Math Experiments – Fun With Math",
-                "description": "Explore the Mandelbrot set, prime sieves, Fourier series and the Collatz conjecture in interactive, no-install browser demos.",
-                "keywords": [
-                    "mandelbrot set",
-                    "sieve of eratosthenes",
-                    "fourier series",
-                    "collatz conjecture",
-                    "math visualization"
-                ],
-                "pages": [
-                    {
-                        "href": "mandelbrot.html",
-                        "title": "Mandelbrot Set – Fun With Math",
-                        "description": "Explore the Mandelbrot Set fractal interactively in your browser."
-                    },
-                    {
-                        "href": "primes.html",
-                        "title": "Prime Number Sieve – Fun With Math",
-                        "description": "Watch the Sieve of Eratosthenes find primes interactively."
-                    },
-                    {
-                        "href": "fourier.html",
-                        "title": "Fourier Series – Fun With Math",
-                        "description": "Visualize Fourier series approximations with interactive spinning circles."
-                    },
-                    {
-                        "href": "collatz.html",
-                        "title": "Collatz Conjecture – Fun With Math",
-                        "description": "Explore the Collatz Conjecture: the 3n+1 problem visualized."
-                    }
-                ]
-            },
-            "dir": "experiments/basic",
-            "source": "experiments/basic/entry.json",
-            "section": "labs"
-        },
-        {
-            "id": "chaos-garden",
-            "title": "Chaos Garden",
-            "pitch": "An in-browser, gamified fluid dynamics simulation",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "video": "/videos/ns_flow_demo.mp4",
-            "order": 10,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/chaos-garden.git",
-                "branch": "main",
-                "commit": "ae0353c1eeeffa5181f4a68d1e9526744d7b0636",
-                "path": "experiments/chaos-garden",
-                "submodule": true
-            },
-            "dir": "experiments/chaos-garden",
-            "source": "experiments/chaos-garden/entry.json",
-            "section": "featured",
-            "icon": "CG"
-        },
-        {
-            "id": "fractal-mosaic",
-            "title": "Fractal Mosaic",
-            "pitch": "A fractal mosaic provides infinite-zoom based exploration of your album.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "video": "/videos/demo_mosaic.mp4",
-            "order": 11,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/fractal-mosaic.git",
-                "branch": "main",
-                "commit": "db96e9c14117e7071846d5769aea3105856aadce",
-                "path": "experiments/fractal-mosaic",
-                "submodule": true
-            },
-            "dir": "experiments/fractal-mosaic",
-            "source": "experiments/fractal-mosaic/entry.json",
-            "section": "featured",
-            "icon": "FM"
         },
         {
             "id": "gravity",
@@ -448,7 +266,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravity.git",
                 "branch": "main",
-                "commit": "a0d2c59e5dbc69224c1e382ba503b179627f5800",
                 "path": "experiments/gravity",
                 "submodule": true
             },
@@ -469,7 +286,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/markov-analysis.git",
                 "branch": "main",
-                "commit": "a0858bbeb69fd6f636b44248c015d763773fe5e4",
                 "path": "experiments/markov-analysis",
                 "submodule": true
             },
@@ -490,7 +306,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-circuits.git",
                 "branch": "main",
-                "commit": "7029bd9335cfad8c6a2d20fdf70f402795664ce7",
                 "path": "experiments/number-circuits",
                 "submodule": true
             },
@@ -510,7 +325,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mesh.git",
                 "branch": "main",
-                "commit": "ed743467e160b977d80dfea910c10c668a3e9ef0",
                 "path": "experiments/mesh",
                 "submodule": true
             },
@@ -532,7 +346,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/primegen.git",
                 "branch": "main",
-                "commit": "f71000c52f9694fd1888d2fd30b4138c5d647927",
                 "path": "numbers/primegen",
                 "submodule": true
             },
@@ -553,7 +366,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/static-secrets.git",
                 "branch": "main",
-                "commit": "2b8bc5207eabb92ca018614b0b4ee0ceb6957726",
                 "path": "tools/static-secrets",
                 "submodule": true
             },
@@ -573,7 +385,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/optimization-mechanics.git",
                 "branch": "main",
-                "commit": "60acf54a9af489e48bc6eaeb6da22d642b46b56c",
                 "path": "experiments/optimization-mechanics",
                 "submodule": true
             },
@@ -594,7 +405,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/nam-calculator.git",
                 "branch": "main",
-                "commit": "01c1d9f8f05b0fb3a76e974f1e949fc71f5db032",
                 "path": "numbers/nam-calculator",
                 "submodule": true
             },
@@ -603,67 +413,6 @@
             "section": "featured",
             "icon": "NM",
             "launchLabel": "Open the nam interactive calculator"
-        },
-        {
-            "id": "no3sieve",
-            "title": "No-Three-in-Line: A Visual Theory Explorer",
-            "pitch": "An infinite-canvas explorer for the no-three-in-line rule under deterministic greedy growth: ring-major Chebyshev order, forced empty strips, finite-horizon collinearity, density fields, top-K windows, and paranoid verification.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "order": 20,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/no3sieve.git",
-                "branch": "main",
-                "commit": "1f62fb92a32617fa9cc1c0df1c0fd6d7f83b70d3",
-                "path": "experiments/no3sieve",
-                "submodule": true
-            },
-            "dir": "experiments/no3sieve",
-            "source": "experiments/no3sieve/entry.json",
-            "section": "featured",
-            "icon": "N3",
-            "launchLabel": "Open the No-Three-in-Line Visual Theory Explorer"
-        },
-        {
-            "id": "3inline",
-            "title": "No-Three-in-Line Explorer",
-            "pitch": "An interactive laboratory for the classic no-three-in-line problem: place ~2n points on an n×n grid so no three are collinear along any rational slope. Solve it by hand with instant collinearity feedback, or watch an entropic simulated-annealing solver with parabola warm starts, sublattice mutations, and a tabu list search for dense configurations — all powered by an incremental line index for fast O(k) move checks.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "order": 21,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/3inline.git",
-                "branch": "main",
-                "commit": "420dd22ff002dec0829bd4dd2bfda1a813dc28b4",
-                "path": "experiments/3inline",
-                "submodule": true
-            },
-            "dir": "experiments/3inline",
-            "source": "experiments/3inline/entry.json",
-            "section": "featured",
-            "icon": "3L",
-            "launchLabel": "Open the No-Three-in-Line Explorer lab"
-        },
-        {
-            "id": "cutt",
-            "title": "Coupled Uncertain Theory Trees",
-            "description": "A new approach to decision tree learning that incorporates uncertainty and coupling between features.",
-            "category": "labs",
-            "href": "index.html",
-            "readme": "README.md",
-            "order": 9007199254740991,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/cutt.git",
-                "branch": "main",
-                "commit": "216d1f1d2fd4395b20efffce487558f1a7a9ebaa",
-                "path": "experiments/cutt",
-                "submodule": true
-            },
-            "dir": "experiments/cutt",
-            "source": "experiments/cutt/entry.json",
-            "section": "labs"
         },
         {
             "id": "dihedral-attractors",
@@ -690,7 +439,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/dihedral.git",
                 "branch": "main",
-                "commit": "519326348c971d6fca0795165da5c790870226e4",
                 "path": "experiments/dihedral",
                 "submodule": true
             },
@@ -708,51 +456,6 @@
             },
             "dir": "experiments/dihedral",
             "source": "experiments/dihedral/entry.json",
-            "section": "labs"
-        },
-        {
-            "id": "fractal-learning",
-            "title": "Fitting Point Clouds with Iterated Transforms",
-            "description": "An interactive TensorFlow.js lab that reverse-engineers an iterated function system from a target point cloud: a handful of affine transforms are enumerated to a fixed depth (commutative multisets via binary powers, or ordered words) and tuned by gradient descent against a symmetric Chamfer loss. Draw or load a target shape, pick the number of transforms and the depth, and watch a random constellation self-organize into the outline you asked for.",
-            "tags": [
-                "fractals",
-                "iterated-function-systems",
-                "ifs",
-                "chamfer-distance",
-                "gradient-descent",
-                "autodiff",
-                "tensorflow-js",
-                "point-clouds",
-                "optimization",
-                "inverse-problems",
-                "generative-art",
-                "interactive"
-            ],
-            "category": "labs",
-            "href": "index.html",
-            "readme": "README.md",
-            "order": 9007199254740991,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/fractal-learning.git",
-                "branch": "main",
-                "commit": "683933bb1d586aa2332a8ea9dcbfcc631f679955",
-                "path": "experiments/fractal_learning",
-                "submodule": true
-            },
-            "seo": {
-                "keywords": [
-                    "iterated function system",
-                    "IFS inverse problem",
-                    "fractal compression",
-                    "Barnsley fern",
-                    "Chamfer loss",
-                    "differentiable fractals",
-                    "point cloud fitting",
-                    "TensorFlow.js"
-                ]
-            },
-            "dir": "experiments/fractal_learning",
-            "source": "experiments/fractal_learning/entry.json",
             "section": "labs"
         },
         {
@@ -778,7 +481,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/opt-skeleton.git",
                 "branch": "main",
-                "commit": "306a48851dab24e5ba062cb29fc3b408f7d3a987",
                 "path": "experiments/opt_skeleton",
                 "submodule": true
             },
@@ -810,61 +512,11 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravitic-portals.git",
                 "branch": "main",
-                "commit": "bc5e2c92af2cec57c8756ee78a3a1a86d97394d7",
                 "path": "experiments/gravitic-portals",
                 "submodule": true
             },
             "dir": "experiments/gravitic-portals",
             "source": "experiments/gravitic-portals/entry.json",
-            "section": "labs"
-        },
-        {
-            "id": "camera-tool",
-            "title": "Laser-Damage Camera Correction",
-            "description": "An offline, installable PWA that profiles a camera sensor to find dead, stuck, hot and noisy pixels — including whole laser-burn patches — then infills the damage from healthy neighbours so a wounded sensor keeps taking clean photos. Everything runs on-device; no frame ever leaves the browser.",
-            "tags": [
-                "pwa",
-                "camera",
-                "image-processing",
-                "computer-vision",
-                "sensor-repair",
-                "laser-damage",
-                "offline",
-                "javascript",
-                "webrtc",
-                "canvas"
-            ],
-            "category": "labs",
-            "href": "index.html",
-            "readme": "README.md",
-            "author": "Nick Sullivan",
-            "license": "MIT",
-            "order": 9007199254740991,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/camera-tool.git",
-                "branch": "main",
-                "commit": "8a8d12048b061908c5eeefe345a13258fcb9dd86",
-                "path": "experiments/camera-tool",
-                "submodule": true
-            },
-            "seo": {
-                "title": "Laser-Damage Camera Correction — Profile and Repair a Damaged Sensor In-Browser",
-                "description": "Profile your camera to map dead, stuck and hot pixels, then automatically infill the damage from healthy neighbours. A privacy-preserving, offline-capable PWA for laser-damaged and hot-pixel-afflicted sensors.",
-                "keywords": [
-                    "dead pixel repair",
-                    "hot pixel correction",
-                    "stuck pixel fix",
-                    "laser damaged camera sensor",
-                    "camera defect map",
-                    "sensor calibration",
-                    "dark frame analysis",
-                    "pixel interpolation",
-                    "progressive web app",
-                    "client-side image processing"
-                ]
-            },
-            "dir": "experiments/camera-tool",
-            "source": "experiments/camera-tool/entry.json",
             "section": "labs"
         },
         {
@@ -878,7 +530,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/password-entropy.git",
                 "branch": "main",
-                "commit": "2e005bb645dbdf9d0973098a98b11fc057171058",
                 "path": "experiments/password-entropy",
                 "submodule": true
             },
@@ -906,7 +557,6 @@
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/acharneski/penrose-demo.git",
-                "commit": "4d1e4ded26068eff9cc86d3552ddc359e98a2f83",
                 "path": "experiments/penrose-demo",
                 "submodule": true
             },
@@ -915,26 +565,6 @@
             "section": "featured",
             "icon": "PD",
             "launchLabel": "Open the Penrose via Dimensional Projection lab"
-        },
-        {
-            "id": "quadratic_volumes",
-            "title": "Quadratic Volumes",
-            "pitch": "Exploring volumes defined by quadratic equations.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "order": 9007199254740991,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/quadratic-volumes.git",
-                "branch": "main",
-                "commit": "9fd58a1e0adb6190b643a88d1b2d914dd5b8bfbc",
-                "path": "experiments/quadratic_volumes",
-                "submodule": true
-            },
-            "dir": "experiments/quadratic_volumes",
-            "source": "experiments/quadratic_volumes/entry.json",
-            "section": "featured",
-            "icon": "QV"
         },
         {
             "id": "slingshot-field",
@@ -949,7 +579,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "8e7b4a1c4ad6c0f70fb68e73df7ad1ade682a334",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },

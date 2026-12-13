@@ -30,14 +30,6 @@
 	path = experiments/QQN-Visuals
 	url = https://github.com/Simiacryptus/qqn-visuals.git
 	branch = main
-[submodule "3inline"]
-	path = experiments/3inline
-	url = https://github.com/Simiacryptus/3inline.git
-	branch = main
-[submodule "fractal_learning"]
-	path = experiments/fractal_learning
-	url = https://github.com/Simiacryptus/fractal-learning.git
-	branch = main
 [submodule "geometric-entropy"]
 	path = experiments/geometric-entropy
 	url = https://github.com/Simiacryptus/geometric-entropy.git
@@ -62,10 +54,6 @@
 	path = experiments/mesh
 	url = https://github.com/Simiacryptus/mesh.git
 	branch = main
-[submodule "no3sieve"]
-	path = experiments/no3sieve
-	url = https://github.com/Simiacryptus/no3sieve.git
-	branch = main
 [submodule "optimization-mechanics"]
 	path = experiments/optimization-mechanics
 	url = https://github.com/Simiacryptus/optimization-mechanics.git
@@ -78,36 +66,12 @@
 	path = experiments/spacelike-knots
 	url = https://github.com/Simiacryptus/spacelike-knots.git
 	branch = main
-[submodule "symmetry_simple"]
-	path = experiments/symmetry_simple
-	url = https://github.com/Simiacryptus/symmetry-simple.git
-	branch = main
 [submodule "pentagon"]
 	path = experiments/pentagon
 	url = git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git
-[submodule "fractal-mosaic"]
-	path = experiments/fractal-mosaic
-	url = https://github.com/Simiacryptus/fractal-mosaic.git
-	branch = main
-[submodule "chaos-garden"]
-	path = experiments/chaos-garden
-	url = https://github.com/Simiacryptus/chaos-garden.git
-	branch = main
 [submodule "experiments/magnet-lattice"]
 	path = experiments/magnet-lattice
 	url = https://github.com/Simiacryptus/magnet-lattice.git
-	branch = main
-[submodule "experiments/pastaponics"]
-	path = experiments/pastaponics
-	url = https://github.com/Simiacryptus/pastaponics.git
-	branch = main
-[submodule "experiments/basic"]
-	path = experiments/basic
-	url = https://github.com/Simiacryptus/basic.git
-	branch = main
-[submodule "experiments/camera-tool"]
-	path = experiments/camera-tool
-	url = https://github.com/Simiacryptus/camera-tool.git
 	branch = main
 [submodule "experiments/dihedral"]
 	path = experiments/dihedral
@@ -116,10 +80,6 @@
 [submodule "experiments/opt_skeleton"]
 	path = experiments/opt_skeleton
 	url = https://github.com/Simiacryptus/opt-skeleton.git
-	branch = main
-[submodule "experiments/text-block"]
-	path = experiments/text-block
-	url = https://github.com/Simiacryptus/text-block.git
 	branch = main
 [submodule "experiments/gravitic-portals"]
 	path = experiments/gravitic-portals
@@ -136,14 +96,6 @@
 [submodule "experiments/password-entropy"]
 	path = experiments/password-entropy
 	url = https://github.com/Simiacryptus/password-entropy.git
-	branch = main
-[submodule "experiments/cutt"]
-	path = experiments/cutt
-	url = https://github.com/Simiacryptus/cutt.git
-	branch = main
-[submodule "experiments/quadratic_volumes"]
-	path = experiments/quadratic_volumes
-	url = https://github.com/Simiacryptus/quadratic-volumes.git
 	branch = main
 [submodule "experiments/penrose-demo"]
 	path = experiments/penrose-demo
