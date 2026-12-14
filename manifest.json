@@ -1,10 +1,10 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-13T22:40:29.641Z",
+    "generatedAt": "2026-12-13T22:50:07.156Z",
     "counts": {
-        "lab": 16,
+        "lab": 15,
         "essay": 5,
-        "labs": 3
+        "labs": 2
     },
     "entries": [
         {
@@ -66,11 +66,11 @@
                 "url": "https://github.com/Simiacryptus/qqn-visuals.git",
                 "branch": "main",
                 "commit": "c6ae25760075b95ef85fc4d6c4cc66a0bcc68032",
-                "path": "experiments/QQN-Visuals",
+                "path": "essays/QQN-Visuals",
                 "submodule": true
             },
-            "dir": "experiments/QQN-Visuals",
-            "source": "experiments/QQN-Visuals/entry.json",
+            "dir": "essays/QQN-Visuals",
+            "source": "essays/QQN-Visuals/entry.json",
             "section": "essays",
             "icon": "QQN",
             "subtitle": "Interactive · optimization"
@@ -108,11 +108,11 @@
                 "url": "https://github.com/Simiacryptus/rcc.git",
                 "branch": "main",
                 "commit": "45c91e8060bc492fbde23060489cfd06af8802ca",
-                "path": "numbers/RCC",
+                "path": "essays/RCC",
                 "submodule": true
             },
-            "dir": "numbers/RCC",
-            "source": "numbers/RCC/entry.json",
+            "dir": "essays/RCC",
+            "source": "essays/RCC/entry.json",
             "section": "essays",
             "icon": "RCC",
             "subtitle": "Trilogy I · the foundational vocabulary"
@@ -151,11 +151,11 @@
                 "url": "https://github.com/Simiacryptus/pi-rcc.git",
                 "branch": "main",
                 "commit": "a8f3fa35b21fcb28c4ee5119340dd2db33be0429",
-                "path": "numbers/PI_RCC",
+                "path": "essays/PI_RCC",
                 "submodule": true
             },
-            "dir": "numbers/PI_RCC",
-            "source": "numbers/PI_RCC/entry.json",
+            "dir": "essays/PI_RCC",
+            "source": "essays/PI_RCC/entry.json",
             "section": "essays",
             "icon": "PI_RCC",
             "subtitle": "Trilogy II · stress-testing the boundary"
@@ -172,11 +172,11 @@
                 "url": "https://github.com/Simiacryptus/nam.git",
                 "branch": "main",
                 "commit": "2ba3c29c86dbf3d838268c2613bfe83de5593beb",
-                "path": "numbers/NAM",
+                "path": "essays/NAM",
                 "submodule": true
             },
-            "dir": "numbers/NAM",
-            "source": "numbers/NAM/entry.json",
+            "dir": "essays/NAM",
+            "source": "essays/NAM/entry.json",
             "section": "essays",
             "icon": "NAM",
             "subtitle": "Trilogy III · the executable substrate"
@@ -216,11 +216,11 @@
                 "url": "https://github.com/Simiacryptus/tel.git",
                 "branch": "main",
                 "commit": "85f3117c95f7611f8b31cc2b7342cf66ad868c7a",
-                "path": "numbers/TEL",
+                "path": "essays/TEL",
                 "submodule": true
             },
-            "dir": "numbers/TEL",
-            "source": "numbers/TEL/entry.json",
+            "dir": "essays/TEL",
+            "source": "essays/TEL/entry.json",
             "section": "essays",
             "icon": "TEL"
         },
@@ -266,27 +266,6 @@
             "section": "featured",
             "icon": "GR",
             "launchLabel": "Open the Relativistic 2-Body Gravity lab"
-        },
-        {
-            "id": "markov-analysis",
-            "title": "Bidirectional Markov Text Analyzer",
-            "pitch": "Build a language model from your own corpus, then watch another text light up token-by-token by how <em>surprising</em> it is. Forward and backward order-n Markov models are merged into a single surprise heatmap, with click-to-replace predictions, add-k smoothing, backoff, and live perplexity.",
-            "category": "lab",
-            "href": "index.html",
-            "readme": "README.md",
-            "order": 13,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/markov-analysis.git",
-                "branch": "main",
-                "commit": "a0858bbeb69fd6f636b44248c015d763773fe5e4",
-                "path": "experiments/markov-analysis",
-                "submodule": true
-            },
-            "dir": "experiments/markov-analysis",
-            "source": "experiments/markov-analysis/entry.json",
-            "section": "featured",
-            "icon": "MA",
-            "launchLabel": "Open the Bidirectional Markov Text Analyzer lab"
         },
         {
             "id": "number-circuits",
@@ -342,11 +321,11 @@
                 "url": "https://github.com/Simiacryptus/primegen.git",
                 "branch": "main",
                 "commit": "f71000c52f9694fd1888d2fd30b4138c5d647927",
-                "path": "numbers/primegen",
+                "path": "essays/primegen",
                 "submodule": true
             },
-            "dir": "numbers/primegen",
-            "source": "numbers/primegen/entry.json",
+            "dir": "essays/primegen",
+            "source": "essays/primegen/entry.json",
             "section": "featured",
             "icon": "PF",
             "launchLabel": "Open the Prime Sieve as a Stack of Orthogonal Periodic Fields lab"
@@ -383,11 +362,11 @@
                 "url": "https://github.com/Simiacryptus/optimization-mechanics.git",
                 "branch": "main",
                 "commit": "60acf54a9af489e48bc6eaeb6da22d642b46b56c",
-                "path": "experiments/optimization-mechanics",
+                "path": "essays/optimization-mechanics",
                 "submodule": true
             },
-            "dir": "experiments/optimization-mechanics",
-            "source": "experiments/optimization-mechanics/entry.json",
+            "dir": "essays/optimization-mechanics",
+            "source": "essays/optimization-mechanics/entry.json",
             "section": "featured",
             "icon": "OM",
             "launchLabel": "Open the Optimization Mechanics Visualizer lab"
@@ -404,11 +383,11 @@
                 "url": "https://github.com/Simiacryptus/nam-calculator.git",
                 "branch": "main",
                 "commit": "01c1d9f8f05b0fb3a76e974f1e949fc71f5db032",
-                "path": "numbers/nam-calculator",
+                "path": "essays/nam-calculator",
                 "submodule": true
             },
-            "dir": "numbers/nam-calculator",
-            "source": "numbers/nam-calculator/entry.json",
+            "dir": "essays/nam-calculator",
+            "source": "essays/nam-calculator/entry.json",
             "section": "featured",
             "icon": "NM",
             "launchLabel": "Open the nam interactive calculator"
@@ -456,49 +435,6 @@
             },
             "dir": "experiments/dihedral",
             "source": "experiments/dihedral/entry.json",
-            "section": "labs"
-        },
-        {
-            "id": "opt-skeleton",
-            "title": "Geometric Entropy Lab — No-Three-in-Line",
-            "description": "A continuous relaxation of the no-three-in-line problem: line-centered potential wells with a non-monotonic population-fitness response f(p) = (p - 2)^2 attract points until a line holds two and repel once it holds three. Annealed Gaussian well width, a cosine lattice-snapping potential and TensorFlow.js optimizers (SGD / Adam / L-BFGS) crystallize points onto the n x n grid, with discrete integer verification of every configuration.",
-            "tags": [
-                "no-three-in-line",
-                "combinatorial-geometry",
-                "continuous-relaxation",
-                "potential-wells",
-                "gradient-descent",
-                "annealing",
-                "tensorflow-js",
-                "visualization"
-            ],
-            "category": "labs",
-            "href": "index.html",
-            "readme": "idea.md",
-            "author": "Wesley Roberts",
-            "license": "MIT",
-            "order": 9007199254740991,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/opt-skeleton.git",
-                "branch": "main",
-                "commit": "306a48851dab24e5ba062cb29fc3b408f7d3a987",
-                "path": "experiments/opt_skeleton",
-                "submodule": true
-            },
-            "seo": {
-                "title": "Geometric Entropy Lab: Entropic Search for the No-Three-in-Line Problem",
-                "description": "Interactive TensorFlow.js lab relaxing the no-three-in-line problem into a differentiable potential landscape, using population-fitness wells, annealed sigma schedules and lattice snapping to search for 2n-point grid configurations.",
-                "keywords": [
-                    "no three in line problem",
-                    "population fitness response",
-                    "continuous relaxation",
-                    "lattice potential",
-                    "entropic search",
-                    "tensorflow.js optimization"
-                ]
-            },
-            "dir": "experiments/opt_skeleton",
-            "source": "experiments/opt_skeleton/entry.json",
             "section": "labs"
         },
         {
