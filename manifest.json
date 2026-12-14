@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-13T22:50:07.156Z",
+    "generatedAt": "2026-12-14T13:59:40.810Z",
     "counts": {
-        "lab": 15,
+        "lab": 14,
         "essay": 5,
         "labs": 2
     },
@@ -16,7 +16,7 @@
             "readme": "README.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
-            "video": "/videos/Pentagon_Lattice_Geometry.mp4",
+            "video": "demo/demo.mp4",
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
@@ -39,7 +39,7 @@
             "readme": "README.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
-            "video": "/videos/pid-ca-demo.mp4",
+            "video": "demo/demo.mp4",
             "order": 1,
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
@@ -82,12 +82,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
-            "video": "/videos/Geometric_Entropy.mp4",
+            "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 2,
             "repo": {
                 "url": "https://github.com/Simiacryptus/geometric-entropy.git",
                 "branch": "main",
-                "commit": "ac9d3a028e195152f6fa7378a993df4a54865340",
+                "commit": "ebdc02cbf807a41c8bc2930571c36c58ba9fd4e4",
                 "path": "experiments/geometric-entropy",
                 "submodule": true
             },
@@ -125,12 +126,13 @@
             "href": "index.html",
             "readme": "README.md",
             "paper": "docs/paper.md",
-            "video": "/videos/Irrational_Lattice.mp4",
+            "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 3,
             "repo": {
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
-                "commit": "5b43f9312177361bd67b228f77a8c51f47c19eb3",
+                "commit": "3a150b2cc06dc27a47459900de35a328c285d13b",
                 "path": "experiments/irrational_lattice",
                 "submodule": true
             },
@@ -190,12 +192,12 @@
             "readme": "README.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
-            "video": "/videos/demo_magnets.mp4",
+            "video": "demo/demo.mp4",
             "order": 5,
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "244c4ed36ca3959ac596ebabfda6dab48caf9af8",
+                "commit": "f317a2713a497f07256e7049e5be4f99bb2944de",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -231,12 +233,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
-            "video": "/videos/Binary_Coded_Layered_Autonoma.mp4",
+            "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 8,
             "repo": {
                 "url": "https://github.com/Simiacryptus/layered-ca.git",
                 "branch": "main",
-                "commit": "d48eedecf42aafd0278872388f3315c670e7c7ce",
+                "commit": "3248b3cc0a0e17c63c13b7d9f07a7c7789c87531",
                 "path": "experiments/layered_ca",
                 "submodule": true
             },
@@ -252,12 +255,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
-            "video": "/videos/Relativistic_Gravity.mp4",
+            "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 12,
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravity.git",
                 "branch": "main",
-                "commit": "a0d2c59e5dbc69224c1e382ba503b179627f5800",
+                "commit": "78521a7b5007238d1c380e4c2743f8ec0837d97c",
                 "path": "experiments/gravity",
                 "submodule": true
             },
@@ -274,11 +278,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 13,
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-circuits.git",
                 "branch": "main",
-                "commit": "7029bd9335cfad8c6a2d20fdf70f402795664ce7",
+                "commit": "9179285bf2c5aaeaa2cfcc457b3b6bdcfbc4192d",
                 "path": "experiments/number-circuits",
                 "submodule": true
             },
@@ -294,11 +300,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 14,
             "repo": {
                 "url": "https://github.com/Simiacryptus/mesh.git",
                 "branch": "main",
-                "commit": "ed743467e160b977d80dfea910c10c668a3e9ef0",
+                "commit": "102f18f91e912fa8f69b06ef54162c9a134f1cad",
                 "path": "experiments/mesh",
                 "submodule": true
             },
@@ -329,26 +337,6 @@
             "section": "featured",
             "icon": "PF",
             "launchLabel": "Open the Prime Sieve as a Stack of Orthogonal Periodic Fields lab"
-        },
-        {
-            "id": "static-secrets",
-            "title": "Static Secrets",
-            "pitch": "Publish encrypted content anywhere and decrypt it entirely in your browser. The host serves opaque bytes; only you hold the key.",
-            "category": "lab",
-            "href": "index.html?url=https%3A%2F%2Fmath.cognotik.com%2Ftools%2Fstatic-secrets%2Fdemo-site%2Findex.ssec",
-            "readme": "README.md",
-            "order": 16,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/static-secrets.git",
-                "branch": "main",
-                "commit": "2b8bc5207eabb92ca018614b0b4ee0ceb6957726",
-                "path": "tools/static-secrets",
-                "submodule": true
-            },
-            "dir": "tools/static-secrets",
-            "source": "tools/static-secrets/entry.json",
-            "section": "featured",
-            "icon": "🔒"
         },
         {
             "id": "optimization-mechanics",
@@ -413,11 +401,13 @@
             "category": "labs",
             "href": "index.html",
             "readme": "README.md",
+            "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/dihedral.git",
                 "branch": "main",
-                "commit": "519326348c971d6fca0795165da5c790870226e4",
+                "commit": "e6685a87db3fb1ad195d07e9cdc04481e6bc6de6",
                 "path": "experiments/dihedral",
                 "submodule": true
             },
@@ -445,11 +435,13 @@
             "category": "labs",
             "href": "index.html",
             "readme": "README.md",
+            "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravitic-portals.git",
                 "branch": "main",
-                "commit": "bc5e2c92af2cec57c8756ee78a3a1a86d97394d7",
+                "commit": "9c96150eb3dc5e2092a516c77db1c4ac1e4c63cb",
                 "path": "experiments/gravitic-portals",
                 "submodule": true
             },
@@ -473,10 +465,11 @@
             "href": "index.html",
             "readme": "README.md",
             "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/acharneski/penrose-demo.git",
-                "commit": "4d1e4ded26068eff9cc86d3552ddc359e98a2f83",
+                "commit": "3a00058b4443b37fc32a08d42421cfeb2ff05432",
                 "path": "experiments/penrose-demo",
                 "submodule": true
             },
@@ -495,6 +488,7 @@
             "readme": "README.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
