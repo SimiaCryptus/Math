@@ -1,0 +1,397 @@
+/* ============================================================
+   css/cognotik-ring.css
+   Shared Cognotik Web Ring navigation widget & static footer bar
+   Consistent across:
+     games.cognotik.com · math.cognotik.com ·
+     tools.cognotik.com · essays.cognotik.com
+   Theme-reactive via css/themes.css semantic tokens.
+   ============================================================ */
+
+.cognotik-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-sans, Inter, system-ui, -apple-system, sans-serif);
+}
+
+.cognotik-ring-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--hud-glass, rgba(18, 22, 40, 0.82));
+  border: 1px solid var(--hud-border, rgba(148, 163, 184, 0.28));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+
+.cognotik-ring-pill:hover,
+.cognotik-ring-pill:focus-within {
+  border-color: color-mix(in oklch, var(--color-brand, #38bdf8) 55%, transparent);
+}
+
+.cognotik-ring-step,
+.cognotik-ring-toggle {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--color-text, #eef2ff);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.cognotik-ring-step {
+  width: 26px;
+  font-size: 0.96rem;
+  color: var(--color-text-muted, #94a3b8);
+}
+
+.cognotik-ring-step:hover,
+.cognotik-ring-step:focus-visible {
+  background: color-mix(in oklch, var(--color-brand, #38bdf8) 16%, transparent);
+  color: var(--color-text, #eef2ff);
+  outline: none;
+}
+
+.cognotik-ring-toggle {
+  padding: 0 9px;
+  border-left: 1px solid
+    color-mix(in oklch, var(--hud-border, rgba(148, 163, 184, 0.28)) 65%, transparent);
+  border-right: 1px solid
+    color-mix(in oklch, var(--hud-border, rgba(148, 163, 184, 0.28)) 65%, transparent);
+  white-space: nowrap;
+}
+
+.cognotik-ring-toggle:hover,
+.cognotik-ring-toggle:focus-visible,
+.cognotik-ring-toggle[aria-expanded='true'] {
+  background: color-mix(in oklch, var(--color-brand, #38bdf8) 18%, transparent);
+  outline: none;
+}
+
+.cognotik-ring-mark {
+  font-size: 0.9rem;
+  color: var(--color-brand, #38bdf8);
+  line-height: 1;
+}
+
+.cognotik-ring-caret {
+  font-size: 0.65rem;
+  opacity: 0.72;
+  transition: transform 0.16s ease;
+}
+
+.cognotik-ring-toggle[aria-expanded='true'] .cognotik-ring-caret {
+  transform: rotate(180deg);
+}
+
+/* ── Ring Popover Panel ── */
+.cognotik-ring-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  border-radius: 16px;
+  background: var(--hud-glass-strong, rgba(18, 22, 40, 0.95));
+  border: 1px solid var(--hud-border, rgba(148, 163, 184, 0.28));
+  backdrop-filter: blur(20px);
+  box-shadow: var(--hud-shadow, 0 18px 48px rgba(0, 0, 0, 0.45));
+  padding: 12px;
+  z-index: 90;
+  color: var(--color-text, #eef2ff);
+}
+
+.cognotik-ring-panel[data-align='left'] {
+  left: 0;
+  right: auto;
+}
+
+.cognotik-ring-head {
+  padding: 2px 4px 10px;
+  border-bottom: 1px solid
+    color-mix(in oklch, var(--hud-border, rgba(148, 163, 184, 0.28)) 70%, transparent);
+  margin-bottom: 8px;
+}
+
+.cognotik-ring-title {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand, #38bdf8);
+}
+
+.cognotik-ring-sub {
+  margin: 3px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--color-text-muted, #94a3b8);
+}
+
+.cognotik-ring-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cognotik-ring-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--color-text, #eef2ff);
+  border: 1px solid transparent;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    transform 0.14s ease;
+}
+
+.cognotik-ring-item:hover,
+.cognotik-ring-item:focus-visible {
+  background: color-mix(in oklch, var(--ring-accent, var(--color-brand, #38bdf8)) 14%, transparent);
+  border-color: color-mix(
+    in oklch,
+    var(--ring-accent, var(--color-brand, #38bdf8)) 36%,
+    transparent
+  );
+  outline: none;
+}
+
+.cognotik-ring-item.is-current {
+  background: color-mix(in oklch, var(--ring-accent, var(--color-brand, #38bdf8)) 16%, transparent);
+  border-color: color-mix(
+    in oklch,
+    var(--ring-accent, var(--color-brand, #38bdf8)) 48%,
+    transparent
+  );
+}
+
+.cognotik-ring-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cognotik-ring-glyph {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ring-accent, var(--color-brand, #38bdf8));
+  background: color-mix(in oklch, var(--ring-accent, var(--color-brand, #38bdf8)) 15%, transparent);
+  border: 1px solid
+    color-mix(in oklch, var(--ring-accent, var(--color-brand, #38bdf8)) 32%, transparent);
+}
+
+.cognotik-ring-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cognotik-ring-item-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cognotik-ring-item-meta {
+  font-size: 0.7rem;
+  color: var(--color-text-muted, #94a3b8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cognotik-ring-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  color: var(--ring-accent, var(--color-brand, #38bdf8));
+  background: color-mix(in oklch, var(--ring-accent, var(--color-brand, #38bdf8)) 16%, transparent);
+}
+
+.cognotik-ring-ext {
+  font-size: 0.8rem;
+  color: var(--color-text-muted, #94a3b8);
+  flex-shrink: 0;
+}
+
+.cognotik-ring-actions {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid
+    color-mix(in oklch, var(--hud-border, rgba(148, 163, 184, 0.28)) 70%, transparent);
+}
+
+.cognotik-ring-act {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid
+    color-mix(in oklch, var(--hud-border, rgba(148, 163, 184, 0.28)) 85%, transparent);
+  background: color-mix(in oklch, var(--color-surface-1, #121628) 55%, transparent);
+  color: var(--color-text, #eef2ff);
+  font: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.cognotik-ring-act:hover,
+.cognotik-ring-act:focus-visible {
+  background: color-mix(in oklch, var(--color-brand, #38bdf8) 16%, transparent);
+  border-color: color-mix(in oklch, var(--color-brand, #38bdf8) 46%, transparent);
+  outline: none;
+}
+
+/* ── Static Footer Web Ring Bar (for companion & article pages) ── */
+.cognotik-ring-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  max-width: 780px;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-surface-1, #121628) 65%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-border, #334155) 55%, transparent);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.cognotik-ring-footer-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #94a3b8);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cognotik-ring-footer-nodes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+}
+
+.cognotik-ring-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--color-text, #eef2ff);
+  border: 1px solid transparent;
+  font-weight: 500;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.cognotik-ring-footer-link:hover,
+.cognotik-ring-footer-link:focus-visible {
+  background: color-mix(in oklch, var(--color-brand, #38bdf8) 14%, transparent);
+  border-color: color-mix(in oklch, var(--color-brand, #38bdf8) 38%, transparent);
+  outline: none;
+}
+
+.cognotik-ring-footer-link.is-current {
+  font-weight: 700;
+  color: var(--color-brand, #38bdf8);
+  background: color-mix(in oklch, var(--color-brand, #38bdf8) 14%, transparent);
+  border-color: color-mix(in oklch, var(--color-brand, #38bdf8) 40%, transparent);
+}
+
+.cognotik-ring-footer-nav {
+  color: var(--color-text-muted, #94a3b8);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 3px 8px;
+  border-radius: 8px;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.cognotik-ring-footer-nav:hover,
+.cognotik-ring-footer-nav:focus-visible {
+  background: color-mix(in oklch, var(--color-brand, #38bdf8) 14%, transparent);
+  color: var(--color-text, #eef2ff);
+  outline: none;
+}
+
+/* ── Responsive ── */
+@media (width <= 960px) {
+  .cognotik-ring-label {
+    display: none;
+  }
+}
+
+@media (width <= 640px) {
+  .cognotik-ring-step {
+    display: none;
+  }
+
+  .cognotik-ring-toggle {
+    border-left: 0;
+    border-right: 0;
+    padding: 0 10px;
+  }
+}

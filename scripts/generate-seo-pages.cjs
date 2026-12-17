@@ -210,6 +210,7 @@ function headBlock({
     <link rel="stylesheet" href="${rootPrefix}css/videos.css" />
     <link rel="stylesheet" href="${rootPrefix}css/browse.css" />
     <link rel="stylesheet" href="${rootPrefix}css/theme-bridge.css" />
+    <link rel="stylesheet" href="${rootPrefix}css/cognotik-ring.css" />
     <script src="${rootPrefix}js/theme.js"></script>
 ${mathTags}
 ${mermaidTag}
@@ -248,7 +249,14 @@ function navBlock(rootPrefix) {
         rel="noopener"
         >Tools <span class="arrow">↗</span></a
       >
-      <a class="nav-link" href="${rootPrefix}index.html?cat=essay#browse">Essays</a>
+      <a
+        class="nav-link"
+        href="https://essays.cognotik.com/"
+        target="_blank"
+        rel="noopener"
+        >Essays <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="${rootPrefix}index.html?cat=essay#browse">Math Essays</a>
       <a class="nav-link" href="${rootPrefix}glossary/" target="_blank" rel="noopener"
         >Glossary <span class="arrow">↗</span></a
       >
@@ -292,6 +300,17 @@ function navBlock(rootPrefix) {
 function footerBlock(rootPrefix) {
   return `    <footer>
       <div class="footer-divider" aria-hidden="true"></div>
+      <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+        <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Previous: Cognotik Games">← Games</a>
+        <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+        <span class="cognotik-ring-footer-nodes">
+          <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+          <a class="cognotik-ring-footer-link is-current" href="https://math.cognotik.com/" aria-current="page"><span aria-hidden="true">∑</span> Math</a>
+          <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+          <a class="cognotik-ring-footer-link" href="https://essays.cognotik.com/"><span aria-hidden="true">§</span> Essays</a>
+        </span>
+        <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Next: Cognotik Tools">Tools →</a>
+      </nav>
       <p>
         Part of <a href="${rootPrefix}index.html">Mathematical Explorations</a> — open source under
         the
@@ -302,9 +321,11 @@ function footerBlock(rootPrefix) {
           >Apache 2.0 License</a
         >
         &middot;
+        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+        &middot;
         <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
         &middot;
-        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+        <a href="https://essays.cognotik.com/" target="_blank" rel="noopener">Essays ↗</a>
         &middot;
         <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
           >GitHub</a

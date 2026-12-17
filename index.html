@@ -69,6 +69,7 @@
     <!-- Design tokens first, then Pinboard stylesheet -->
     <link rel="stylesheet" href="css/themes.css" />
     <link rel="stylesheet" href="css/math-gateway.css" />
+    <link rel="stylesheet" href="css/cognotik-ring.css" />
 
     <!-- Applies stored theme before first paint -->
     <script src="js/theme.js"></script>
@@ -76,6 +77,7 @@
     <!-- Prime manifest fetch early -->
     <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
     <script src="/lib/marked.min.js" defer></script>
+    <script src="js/cognotik-ring.js" defer></script>
     <script src="js/index.js"></script>
     <script
       id="mathjax-script"
@@ -113,8 +115,9 @@
             "url": "https://math.cognotik.com/",
             "sameAs": [
               "https://github.com/SimiaCryptus/Fun_With_Math",
-              "https://tools.cognotik.com/",
               "https://games.cognotik.com/",
+              "https://tools.cognotik.com/",
+              "https://essays.cognotik.com/",
               "https://aol.cognotik.com/"
             ]
           },
@@ -321,6 +324,9 @@
         </div>
       </div>
 
+      <!-- Cognotik Web Ring -->
+      <div data-cognotik-ring="nav" data-ring-current="math"></div>
+
       <!-- About & Sister Sites Popout -->
       <div class="nav-popout">
         <button
@@ -388,10 +394,26 @@
               rel="noopener"
             >
               <span class="popout-row-left">
-                <span class="popout-row-icon" aria-hidden="true">⚙</span>
+                <span class="popout-row-icon" aria-hidden="true">⬡</span>
                 <span>
                   <span class="popout-row-label">Cognotik Tools</span>
                   <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="https://essays.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">§</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Essays</span>
+                  <span class="popout-row-sub">essays.cognotik.com</span>
                 </span>
               </span>
               <span class="popout-row-ext" aria-hidden="true">↗</span>
