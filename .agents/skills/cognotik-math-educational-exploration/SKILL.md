@@ -1,5 +1,5 @@
 ---
-name: educational-exploration
+name: cognotik-math-educational-exploration
 description: >-
   Use this skill when the user wants to turn a project, experiment, or lab in
   this repository into a complete educational exploration. Captures needed
@@ -17,8 +17,8 @@ empirically tested headless CLI, a catalog of confirmed phenomena, hands-on UI
 experiments for readers, and an automated Playwright narrated video and HTML
 walkthrough series.
 
-This skill builds on the code-grounded rigor of `analyze-experiment` and the
-recording pipeline of `playwright-demo-series`, oriented around teaching,
+This skill builds on the code-grounded rigor of `cognotik-math-analyze-experiment` and the
+recording pipeline of `cognotik-math-playwright-demo-series`, oriented around teaching,
 discovery, and interactive demonstration rather than academic paper writing.
 
 ## Output Layout
@@ -50,7 +50,7 @@ Rules for existing files:
 - Never overwrite root documents (`README.md`, `idea.md`, `plan.md`,
   `theory.md`, `paper.md`) or existing `docs/algorithm-and-math.md`,
   `docs/prior-work.md`, `docs/cli-plan.md`, and `docs/research-agenda.md`.
-- If `analyze-experiment` documents already exist in `<experiment_dir>/docs/`,
+- If `cognotik-math-analyze-experiment` documents already exist in `<experiment_dir>/docs/`,
   read and build on them (e.g., reuse the math specification and CLI strategy)
   rather than redoing work from scratch.
 - If the user asks to stop at a specific milestone (for example, planning only or
@@ -162,16 +162,16 @@ Key requirements:
 ### Phase 6: Execute the Playwright Educational Video Series
 
 Read and follow the
-[playwright-demo-series](../playwright-demo-series/SKILL.md) skill (and its
-templates in `../playwright-demo-series/resources/` and patterns in
-`../playwright-demo-series/references/episode-patterns.md`), together with the
+[cognotik-math-playwright-demo-series](../cognotik-math-playwright-demo-series/SKILL.md) skill (and its
+templates in `../cognotik-math-playwright-demo-series/resources/` and patterns in
+`../cognotik-math-playwright-demo-series/references/episode-patterns.md`), together with the
 simulation-specific guidance in
 [references/video-series-guide.md](./references/video-series-guide.md).
 
 Key requirements:
 
 - Scaffold `<experiment_dir>/e2e/` and `<experiment_dir>/demo/` by copying the
-  reusable templates from `../playwright-demo-series/resources/` (do not invent
+  reusable templates from `../cognotik-math-playwright-demo-series/resources/` (do not invent
   a parallel recording stack).
 - Build `e2e/fixtures/demoHarness.ts` to serve the experiment locally on an
   ephemeral port, prerender TTS lines, and handle deterministic seeding.

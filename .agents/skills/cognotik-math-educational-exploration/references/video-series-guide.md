@@ -10,7 +10,7 @@ Target artifacts:
 ## Purpose
 
 Plan and execute a cohesive multi-episode educational video and screenshot
-walkthrough series using the `playwright-demo-series` architecture. Each
+walkthrough series using the `cognotik-math-playwright-demo-series` architecture. Each
 episode teaches a concept from `01-background.md`, drives the live web UI to
 CLI-confirmed parameter settings from `02-cli-and-discovery.md` and
 `03-phenomena-catalog.md`, explains the unfolding phenomenon in plain language,
@@ -69,14 +69,14 @@ video stays crisp, watchable, and well-paced).
 
 ---
 
-## Part B: Executing with `playwright-demo-series`
+## Part B: Executing with `cognotik-math-playwright-demo-series`
 
-Always reuse the canonical `playwright-demo-series` stack—do **not** build a
+Always reuse the canonical `cognotik-math-playwright-demo-series` stack—do **not** build a
 parallel recording pipeline:
 
-1. Read [../../playwright-demo-series/SKILL.md](../../playwright-demo-series/SKILL.md)
-   and [../../playwright-demo-series/references/episode-patterns.md](../../playwright-demo-series/references/episode-patterns.md).
-1. Copy the reusable templates from `../../playwright-demo-series/resources/`
+1. Read [../../cognotik-math-playwright-demo-series/SKILL.md](../../cognotik-math-playwright-demo-series/SKILL.md)
+   and [../../cognotik-math-playwright-demo-series/references/episode-patterns.md](../../cognotik-math-playwright-demo-series/references/episode-patterns.md).
+1. Copy the reusable templates from `../../cognotik-math-playwright-demo-series/resources/`
    into `<experiment_dir>/e2e/` and `<experiment_dir>/demo/`:
    - `playwright.config.ts`, `narrator.ts`, `demoReport.ts`,
      `buildSeriesIndex.ts`

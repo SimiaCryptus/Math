@@ -10,7 +10,7 @@ essential mathematics needed to understand what the project simulates and why
 its behaviors are surprising.
 
 If `<experiment_dir>/docs/algorithm-and-math.md` already exists (from
-`analyze-experiment`), treat it as a technical reference and translate its
+`cognotik-math-analyze-experiment`), treat it as a technical reference and translate its
 formalism into an accessible, intuition-first narrative rather than duplicating
 it verbatim.
 

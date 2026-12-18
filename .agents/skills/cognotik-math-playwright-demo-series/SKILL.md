@@ -1,5 +1,5 @@
 ---
-name: playwright-demo-series
+name: cognotik-math-playwright-demo-series
 description: >-
   Use this skill when creating or replicating an automated Playwright-driven
   narrated demo video, screenshot walkthrough report, or multi-episode demo

@@ -1,5 +1,5 @@
 ---
-name: analyze-experiment
+name: cognotik-math-analyze-experiment
 description: >-
   Use this skill when the user asks to analyze an experiment or lab in this
   repository. Produces four structured documents in the experiment's docs/
