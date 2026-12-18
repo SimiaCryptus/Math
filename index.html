@@ -69,7 +69,6 @@
     <!-- Design tokens first, then Pinboard stylesheet -->
     <link rel="stylesheet" href="css/themes.css" />
     <link rel="stylesheet" href="css/math-gateway.css" />
-    <link rel="stylesheet" href="css/cognotik-ring.css" />
 
     <!-- Applies stored theme before first paint -->
     <script src="js/theme.js"></script>
@@ -77,7 +76,6 @@
     <!-- Prime manifest fetch early -->
     <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
     <script src="/lib/marked.min.js" defer></script>
-    <script src="js/cognotik-ring.js" defer></script>
     <script src="js/index.js"></script>
     <script
       id="mathjax-script"
@@ -172,24 +170,6 @@
           hidden
         >
           ✕
-        </button>
-      </div>
-
-      <!-- Board Layout Switcher -->
-      <div class="layout-switcher" role="group" aria-label="Board layout">
-        <button
-          type="button"
-          class="layout-btn is-active"
-          data-layout="domains"
-          aria-pressed="true"
-        >
-          Scrum Wall
-        </button>
-        <button type="button" class="layout-btn" data-layout="kind" aria-pressed="false">
-          Labs / Essays
-        </button>
-        <button type="button" class="layout-btn" data-layout="constellation" aria-pressed="false">
-          Constellation
         </button>
       </div>
 
@@ -292,40 +272,67 @@
         </div>
       </div>
 
-      <!-- Theme Popout -->
+      <!-- Settings Popout (View + Colour Theme) -->
       <div class="nav-popout">
         <button
           type="button"
           class="nav-pill nav-popout-toggle"
-          id="theme-toggle"
+          id="settings-toggle"
           aria-haspopup="true"
           aria-expanded="false"
-          aria-controls="theme-popout-menu"
-          title="Colour theme (T)"
+          aria-controls="settings-menu"
+          title="View &amp; theme settings (T)"
         >
-          <span class="theme-swatch-dot" aria-hidden="true"></span>
-          <span class="hide-mobile">Theme</span>
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
           <span class="popout-arrow" aria-hidden="true">▾</span>
         </button>
 
         <div
-          class="nav-popout-panel nav-popout-theme"
-          id="theme-popout-menu"
+          class="nav-popout-panel nav-popout-settings"
+          id="settings-menu"
           role="dialog"
-          aria-label="Colour theme"
+          aria-label="Pinboard settings"
           hidden
         >
-          <div
-            class="theme-menu-inline"
-            id="theme-menu"
-            role="menu"
-            aria-label="Colour theme"
-          ></div>
+          <div class="popout-section">
+            <p class="popout-section-title">View</p>
+            <div class="layout-switcher" role="group" aria-label="Board layout">
+              <button
+                type="button"
+                class="layout-btn is-active"
+                data-layout="domains"
+                aria-pressed="true"
+              >
+                Scrum Wall
+              </button>
+              <button type="button" class="layout-btn" data-layout="kind" aria-pressed="false">
+                Labs / Essays
+              </button>
+              <button
+                type="button"
+                class="layout-btn"
+                data-layout="constellation"
+                aria-pressed="false"
+              >
+                Constellation
+              </button>
+            </div>
+          </div>
+
+          <div class="popout-divider" aria-hidden="true"></div>
+
+          <div class="popout-section">
+            <div
+              class="theme-menu-inline"
+              id="theme-menu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
         </div>
       </div>
-
-      <!-- Cognotik Web Ring -->
-      <div data-cognotik-ring="nav" data-ring-current="math"></div>
 
       <!-- About & Sister Sites Popout -->
       <div class="nav-popout">

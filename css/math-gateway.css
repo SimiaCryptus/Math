@@ -344,6 +344,28 @@ body {
   width: min(390px, calc(100vw - 24px));
 }
 
+.nav-popout-settings {
+  width: min(390px, calc(100vw - 24px));
+  max-height: min(78vh, 560px);
+  overflow-y: auto;
+}
+
+.popout-section {
+  padding: 2px 0;
+}
+
+.nav-popout-settings .layout-switcher {
+  display: flex;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.nav-popout-settings .layout-btn {
+  flex: 1;
+  text-align: center;
+  padding: 0 8px;
+}
+
 .popout-header {
   padding: 4px 6px 10px;
 }
@@ -1286,8 +1308,7 @@ body {
 
 /* ── Responsive ── */
 @media (width <= 880px) {
-  .hide-mobile,
-  .layout-switcher {
+  .hide-mobile {
     display: none;
   }
 

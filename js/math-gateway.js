@@ -111,7 +111,7 @@ function cacheDom() {
   // Popouts
   dom.popouts = [
     { toggle: $('#ref-toggle'), menu: $('#ref-menu') },
-    { toggle: $('#theme-toggle'), menu: $('#theme-popout-menu') },
+    { toggle: $('#settings-toggle'), menu: $('#settings-menu') },
     { toggle: $('#about-toggle'), menu: $('#about-menu') },
   ];
 
