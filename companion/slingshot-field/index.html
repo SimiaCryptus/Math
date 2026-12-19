@@ -48,7 +48,7 @@
       src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
     ></script>
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Slingshot Field","description":"Gravitational slingshot effect in a rotating field.","url":"https://math.cognotik.com/companion/slingshot-field/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/slingshot-field/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Slingshot Field","item":"https://math.cognotik.com/companion/slingshot-field/index.html"}]},{"@type":"VideoObject","name":"Slingshot Field — demonstration","description":"Gravitational slingshot effect in a rotating field.","thumbnailUrl":"https://math.cognotik.com/og-image.png","contentUrl":"https://math.cognotik.com/experiments/slingshot-field/demo/demo.mp4","uploadDate":"2026-12-18"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Slingshot Field","description":"Gravitational slingshot effect in a rotating field.","url":"https://math.cognotik.com/companion/slingshot-field/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/companion/slingshot-field/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://math.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Slingshot Field","item":"https://math.cognotik.com/companion/slingshot-field/index.html"}]},{"@type":"VideoObject","name":"Slingshot Field — demonstration","description":"Gravitational slingshot effect in a rotating field.","thumbnailUrl":"https://math.cognotik.com/og-image.png","contentUrl":"https://math.cognotik.com/experiments/slingshot-field/demo/demo.mp4","uploadDate":"2026-12-19"}]}</script>
     
   </head>
   <body>
@@ -491,15 +491,15 @@ Post-processing computes the $2\times 2$ Hessian $H = \nabla_\xi^2\Delta E$ via 
 <h2>5. Experimental Results</h2>
 <h3>5.1 High-Resolution Encounter Field Atlas (Suite S1)</h3>
 <p>Figure 1 displays the four primary diagnostic fields for Earth–Moon at $C_{\text{l2open}} = 3.09215$ ($N = 256^2$, rendered directly via <code>cli.mjs render</code>), and Figure 2 pairs the local velocity-operator deflection $\delta_{\text{eff}}$ with normalized energy sensitivity $\kappa_E$.</p>
-<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig1-atlas-encounter.png" alt="Figure 1: Encounter Field Atlas"></p>
+<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig1-atlas-encounter.webp" alt="Figure 1: Encounter Field Atlas"></p>
 <p><em>Figure 1: Four-panel encounter field atlas for Earth–Moon at $C</em>{\text{l2open}}$ ($N = 256^2$): outcome classification $\ell$ (gray = direct exit, orange = multi-pass, red = collision), inertial energy exchange $\Delta E = \Delta h$, Hessian signature of $\Delta E$ (blue = min, red = max, green = saddle), and crossing-corrected FTLE $\sigma$._</p>
-<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig2-atlas-extra.png" alt="Figure 2: Velocity-Operator Deflection and Normalized Energy Sensitivity"></p>
+<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig2-atlas-extra.webp" alt="Figure 2: Velocity-Operator Deflection and Normalized Energy Sensitivity"></p>
 <p><em>Figure 2: Local velocity-exchange operator effective deflection $\delta</em>{\text{eff}}$ from polar decomposition $A = Q(\delta_{\text{eff}})S$ (left) alongside normalized energy sensitivity $\kappa_E = |\nabla_\xi\Delta E|^2 / \operatorname{tr}(g_\Phi)$ (right) for Earth–Moon at $C_{\text{l2open}}$ ($N = 256^2$)._</p>
 <p>The atlas immediately reveals the geometric organization of three-body slingshots: broad, smooth energy-gain and energy-loss lobes (<code>dE</code>) sit inside direct-exit basins separated by sharp collision bands (<code>outcome</code>) and intricate, filamentary multi-pass braids lined by bright FTLE separatrices (<code>ftle</code>). Crucially, the largest coherent $|\Delta E|$ lobes sit <em>away</em> from the brightest FTLE ridges, while $\kappa_E$ highlights where energy gradient aligns with phase-space stretching versus where trajectory sensitivity is wasted on transverse divergence.</p>
 <hr>
 <h3>5.2 Neck-Transition Phase Diagram and Operator-Flip Ablation (Suites S2 &amp; S4, H2)</h3>
 <p>Sweeping 21 Jacobi levels across $C \in [C_{L_3} - 0.08,, C_{L_1} + 0.02]$ ($[2.9321, 3.2083]$) in the Earth–Moon system maps the full phase transition across the $L_3$, $L_2$, and $L_1$ Hill necks (Figure 3).</p>
-<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig3-neck-phase.png" alt="Figure 3: Neck-Transition Phase Diagram and Operator-Flip Ablation"></p>
+<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig3-neck-phase.webp" alt="Figure 3: Neck-Transition Phase Diagram and Operator-Flip Ablation"></p>
 <p><em>Figure 3: Top: Manifold outcome fractions across 21 Jacobi levels spanning $C</em>{L_3} - 0.08$ to $C_{L_1} + 0.02$ (Earth–Moon, $N = 96^2$). Bottom: Orientation-reversing fraction ($\det A \le 0$) for the full operator $A$ versus the $\partial\tau/\partial\mathbf{v} = 0$ ablation (Suite S4, H2), overlaid with patched-conic $\operatorname{RMSE}(\Delta E)$._</p>
 <p>As $C$ increases toward $C_{L_2} = 3.1722$ and $C_{L_1} = 3.1883$:</p>
 <ul>
@@ -592,7 +592,7 @@ Post-processing computes the $2\times 2$ Hessian $H = \nabla_\xi^2\Delta E$ via 
 | <strong>Earth–Moon</strong> | 24,806 (21,382) | <strong><code>-0.295</code></strong> <code>[-0.398, -0.175]</code> | <strong>16.8%</strong> | <code>0.6934</code> | <code>1.474</code> |
 | <strong>Sun–Jupiter</strong> | 32,644 (26,419) | <strong><code>-0.188</code></strong> <code>[-0.286, -0.081]</code> | <strong>12.7%</strong> | <code>0.2719</code> | <code>1.604</code> |
 | <strong>Sun–Earth</strong> | 30,818 (25,494) | <strong><code>-0.219</code></strong> <code>[-0.314, -0.129]</code> | <strong>23.0%</strong> | <code>0.0400</code> | <code>1.813</code> |</p>
-<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig4-h1-colocation.png" alt="Figure 4: Joint Energy Exchange vs. FTLE Sensitivity"></p>
+<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig4-h1-colocation.webp" alt="Figure 4: Joint Energy Exchange vs. FTLE Sensitivity"></p>
 <p><em>Figure 4: Joint distribution of inertial energy exchange $|\Delta E|$ versus crossing-corrected FTLE $\sigma$ across Earth–Moon, Sun–Jupiter, and Sun–Earth at $C</em>{\text{l2open}}$ ($N = 192^2$; blue = direct exits, orange = multi-pass exits). The green shaded region highlights high-gain, low-sensitivity slingshot corridors ($|\Delta E| \ge \text{p90}$, $\sigma \le \text{p60}$)._</p>
 <p><strong>H1 receives a nuanced / partial verdict.</strong> On the one hand, the qualitative physical hypothesis is strongly supported: across all three systems, $|\Delta E|$ is <em>negatively</em> correlated with $\sigma_{\text{FTLE}}$ ($\rho_s \in [-0.295, -0.188]$, with all 95% block-bootstrap CIs strictly below zero), refuting the strawman view that maximum energy gain requires riding chaotic invariant-manifold ridges. High-gain, low-sensitivity basins exist in every system. On the other hand, the fraction of top-decile $|\Delta E|$ exits below $\text{p60}$ FTLE clears the pre-registered $20%$ bar in Sun–Earth ($23.0%$) but sits slightly below it in Earth–Moon ($16.8%$) and Sun–Jupiter ($12.7%$), because a substantial share of extreme-gain slingshots occupy moderate-FTLE ($\text{p60}\text{–}\text{p85}$) boundary layers just outside the main chaotic ridges.</p>
 <hr>
@@ -666,7 +666,7 @@ Post-processing computes the $2\times 2$ Hessian $H = \nabla_\xi^2\Delta E$ via 
 <td align="center"><strong>$1.3\times$</strong></td>
 </tr>
 </tbody></table>
-<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig5-scaling-convergence.png" alt="Figure 5: Patched-Conic Scaling in Mass Ratio and Horizon/Grid Convergence"></p>
+<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig5-scaling-convergence.webp" alt="Figure 5: Patched-Conic Scaling in Mass Ratio and Horizon/Grid Convergence"></p>
 <p><em>Figure 5: Left: Log–log scaling of patched-conic $\operatorname{RMSE}(\Delta E</em>{\text{CR3BP}} - \Delta E_{\text{pc}})$ across $\mu \in [3\times 10^{-6}, 5\times 10^{-2}]$, comparing the high-energy power-law regime ($\gamma = 0.642, R^2 = 0.9996$) against the neck-open regime. Right: Finite-horizon $T \in {10, 20, 40, 80}$ convergence of exit, multi-pass, and captured fractions (Earth–Moon, $C_{\text{l2open}}$, $N = 96^2$)._</p>
 <p><strong>H3 is confirmed.</strong> In the high-energy regime, log–log OLS regression yields an exceptionally clean power law:
 $$\operatorname{RMSE}(\Delta E_{\text{CR3BP}} - \Delta E_{\text{pc}}) \propto \mu^{0.642}, \qquad R^2 = 0.9996,$$
@@ -675,7 +675,7 @@ closely tracking the theoretical Hill-limit scaling $\Delta E \sim \mu^{2/3} \ap
 <hr>
 <h3>5.5 Powered Spaceship Burn-Manifold Leverage and Pareto Frontier (Suite S5, H4)</h3>
 <p>Suite S5 maps the powered burn manifold $(t_b, \theta)$ in Earth–Moon across three initial orbit presets—<code>p2orbit</code> (circular orbit about $P_2$ at $0.4,r_H$), <code>p1cross</code> ($P_1$ orbit grazing the Hill sphere at $r = 1 - 1.5,r_H$), and <code>p1outer</code> ($P_1$ orbit just outside $P_2$ at $r = 1 + 1.5,r_H$)—for $|\Delta v| \in {0.005, 0.01, 0.02, 0.05, 0.1}$ ($T = 15$).</p>
-<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig6-ship-burn-atlas.png" alt="Figure 6: Powered Spaceship Burn-Manifold Atlas"></p>
+<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig6-ship-burn-atlas.webp" alt="Figure 6: Powered Spaceship Burn-Manifold Atlas"></p>
 <p><em>Figure 6: Powered burn manifold $(t_b/\text{span}, \theta)$ for Earth–Moon <code>p1cross</code> ($|\Delta v| = 0.05$, $T = 15$, $N = 96^2$), showing coast outcome (orange = Hill-sphere pass, red = collision), gravitational coast energy exchange $\Delta E</em>{\text{coast}}$, and burn sensitivity FTLE $\sigma$._</p>
 <table>
 <thead>
@@ -717,7 +717,7 @@ closely tracking the theoretical Hill-limit scaling $\Delta E \sim \mu^{2/3} \ap
 <td align="center"><code>6.08×</code> (<code>0.3347</code>)</td>
 </tr>
 </tbody></table>
-<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig7-ship-pareto.png" alt="Figure 7: Powered Burn Leverage Scaling and Pareto Frontier"></p>
+<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig7-ship-pareto.webp" alt="Figure 7: Powered Burn Leverage Scaling and Pareto Frontier"></p>
 <p><em>Figure 7: Left: Peak gravitational leverage $L_g = \Delta E</em>{\text{coast}}/|\Delta v|$ versus impulse magnitude $|\Delta v|$ across <code>p2orbit</code>, <code>p1cross</code>, and <code>p1outer</code>. Right: Non-dominated $(\sigma_{\text{FTLE}}, L_g)$ Pareto frontier on <code>p1cross</code> ($|\Delta v| = 0.05$, 18 Pareto-optimal burns)._</p>
 <p><strong>H4 is confirmed.</strong> Peak gravitational leverage scales nearly inversely with impulse size on <code>p1cross</code>:
 $$\max L_g \propto |\Delta v|^{-0.984}, \qquad R^2 = 0.985,$$
@@ -725,7 +725,7 @@ reaching <strong>$147.1\times$</strong> on <code>p1cross</code> and <strong>$216
 <hr>
 <h3>5.6 Numerical Robustness Probes (Suite S6)</h3>
 <p>Suite S6 verifies that our phase-diagram and operator diagnostics are insensitive to the outer escape cutoff $k_{\text{far}}$ and Sundman regularization softening $\varepsilon_2$ (Earth–Moon, $C_{\text{l2open}}$, $N = 96^2$, $T = 25$):</p>
-<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig8-robustness.png" alt="Figure 8: Numerical Robustness Probes"></p>
+<p><img src="../../experiments/slingshot-field/results/research-agenda/figures/fig8-robustness.webp" alt="Figure 8: Numerical Robustness Probes"></p>
 <p><em>Figure 8: Left: Direct-exit and multi-pass fractions across outer radius multiplier $k</em>{\text{far}} \in {1.5, 2, 3, 5}$. Right: Maximum Jacobi drift across Sundman softening fractions $\varepsilon_2 / \min(\rho, r_H) \in {0, 0.05, 0.1, 0.2}$._</p>
 <ul>
 <li><strong>Outer-radius invariance ($k_{\text{far}}$):</strong> Across $k_{\text{far}} \in {1.5, 2.0, 3.0, 5.0}$, every single grid cell retains its exact classification (<code>nExit = 5346</code>, <code>nMultipass = 845</code>, <code>nCollision = 3025</code>, <code>nCaptured = 0</code>, <code>fracFlip = 0.4696</code>), confirming that $k_{\text{far}} = 2$ cleanly separates true exits from temporary Hill-sphere loops at $C_{\text{l2open}}$.</li>
@@ -756,7 +756,7 @@ reaching <strong>$147.1\times$</strong> on <code>p1cross</code> and <strong>$216
 <ul>
 <li><strong>Interactive HTML Report:</strong> <a href="../../experiments/slingshot-field/results/research-agenda/report.html">results/research-agenda/report.html</a></li>
 <li><strong>Machine-Readable Results:</strong> <a href="../../experiments/slingshot-field/results/research-agenda/results.json">results/research-agenda/results.json</a></li>
-<li><strong>Rendered Figures (8 PNGs):</strong> <code>results/research-agenda/figures/fig1-atlas-encounter.png</code> through <code>fig8-robustness.png</code></li>
+<li><strong>Rendered Figures (8 PNGs):</strong> <code>results/research-agenda/figures/fig1-atlas-encounter.webp</code> through <code>fig8-robustness.webp</code></li>
 <li><strong>Sweep &amp; Atlas Artifacts:</strong> <code>results/research-agenda/data/</code></li>
 </ul>
 <hr>
