@@ -5,7 +5,7 @@ resource "aws_cloudfront_response_headers_policy" "security_headers" {
 
   security_headers_config {
     content_security_policy {
-      content_security_policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.cognotik.com; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://*.cognotik.com https://cdn.jsdelivr.net; frame-src 'self' blob: https://*.cognotik.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+      content_security_policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://*.cognotik.com https://cdn.jsdelivr.net https://unpkg.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.cognotik.com; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://*.cognotik.com https://cdn.jsdelivr.net https://unpkg.com https://esm.sh; frame-src 'self' blob: https://*.cognotik.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
       override                = true
     }
 

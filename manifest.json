@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-19T18:25:31.797Z",
+    "generatedAt": "2026-12-19T21:59:33.829Z",
     "counts": {
         "lab": 14,
         "essay": 5,
@@ -20,7 +20,7 @@
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "6ab7a8d1c8d227cc5e2069bf83b9cabba823c0e9",
+                "commit": "1f97095222e7206aabc6145ed7502b402fecd764",
                 "path": "experiments/pentagon",
                 "submodule": true
             },
@@ -44,7 +44,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
                 "branch": "main",
-                "commit": "2caf656199bb153390270016fc23dfb9f1d72e8c",
+                "commit": "7f820a5ce49d40873387aec1e5fb8d922a18d2ad",
                 "path": "experiments/pid-ca",
                 "submodule": true
             },
@@ -65,7 +65,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/qqn-visuals.git",
                 "branch": "main",
-                "commit": "8b88b728fe20afcc8db420aa09aab9876eab864d",
+                "commit": "4a3f5064e66151a81a1a48aa281692cf70857983",
                 "path": "essays/QQN-Visuals",
                 "submodule": true
             },
@@ -88,7 +88,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/geometric-entropy.git",
                 "branch": "main",
-                "commit": "49833eb0061a20c7524fd08a3b12f2e3ca5a91b5",
+                "commit": "9b9d597a960df96af2d38566f7572fb71a630af6",
                 "path": "experiments/geometric-entropy",
                 "submodule": true
             },
@@ -108,7 +108,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/rcc.git",
                 "branch": "main",
-                "commit": "a09ffece87e641734d025c6a834bebd7a5fbf460",
+                "commit": "6007068aa7ea566ca9bd30d3fb0152ffe83c7b4f",
                 "path": "essays/RCC",
                 "submodule": true
             },
@@ -132,7 +132,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
-                "commit": "a0d1b8394cb4e9251b788c7988cef88d8caab104",
+                "commit": "e7eca3dfec0393e6ce98f5819011ba32071ca5fd",
                 "path": "experiments/irrational_lattice",
                 "submodule": true
             },
@@ -152,7 +152,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pi-rcc.git",
                 "branch": "main",
-                "commit": "42af43a0f0862c030a62db439f8e9a9d14e6105d",
+                "commit": "b650c188cc1bf51ca7c887e368c5eed3ff8c7a5d",
                 "path": "essays/PI_RCC",
                 "submodule": true
             },
@@ -173,7 +173,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/nam.git",
                 "branch": "main",
-                "commit": "8b9e50a0f68488454d587d473910db121025b5fa",
+                "commit": "543747a795c90848f482b31627f76a6ebde6958c",
                 "path": "essays/NAM",
                 "submodule": true
             },
@@ -197,7 +197,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "da8522fb05d0ef8c529608deb029a1a8e3284119",
+                "commit": "5a496391a29a8cccd0abc9d7ed6297025ae72d18",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -217,7 +217,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tel.git",
                 "branch": "main",
-                "commit": "418e0efef039c7b8b5b69cbabb07e73f9b21358a",
+                "commit": "4d3029777e7ffec5e39ae4d4231f3a190e0a3566",
                 "path": "essays/TEL",
                 "submodule": true
             },
@@ -239,7 +239,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/layered-ca.git",
                 "branch": "main",
-                "commit": "38f513ca77d62ef06649a64f71f7021b18464392",
+                "commit": "9f153e0711db96338e8eab8294a0d8569b212459",
                 "path": "experiments/layered_ca",
                 "submodule": true
             },
@@ -261,7 +261,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravity.git",
                 "branch": "main",
-                "commit": "1d19dd34676e43a240f0f6f8d5cf990ebdb982b2",
+                "commit": "7369a43e99363945a36841daa9251720f7d7dacd",
                 "path": "experiments/gravity",
                 "submodule": true
             },
@@ -284,7 +284,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-circuits.git",
                 "branch": "main",
-                "commit": "8ca201e0f87d94fa2bec9da112a0f05087fa21fa",
+                "commit": "bb8798991c4d0ede886e63cbb21edecb9e820249",
                 "path": "experiments/number-circuits",
                 "submodule": true
             },
@@ -306,7 +306,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mesh.git",
                 "branch": "main",
-                "commit": "22c24ad6409582bb2834bb6bb9a1db749ad1d2ca",
+                "commit": "deae0165e37c44014bfd212e880af77dc164ca61",
                 "path": "experiments/mesh",
                 "submodule": true
             },
@@ -328,7 +328,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/primegen.git",
                 "branch": "main",
-                "commit": "16aa9816a815ecf8fb08c471d2610945b134cbb8",
+                "commit": "06d37f7437d1d2539bba83acf8bba83934a60244",
                 "path": "essays/primegen",
                 "submodule": true
             },
@@ -349,7 +349,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/optimization-mechanics.git",
                 "branch": "main",
-                "commit": "76f84f90c801779f353e20d49227bf2df43a7fb1",
+                "commit": "5830db67f048da4c178d8bd80d0fc0d0ca386149",
                 "path": "essays/optimization-mechanics",
                 "submodule": true
             },
@@ -370,7 +370,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/nam-calculator.git",
                 "branch": "main",
-                "commit": "d1219e5193d2c5b59dea03f4889424e33a165ae9",
+                "commit": "54e135d9a9045a9380f7c9a68544e1b5e48e92ab",
                 "path": "essays/nam-calculator",
                 "submodule": true
             },
@@ -407,7 +407,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/dihedral.git",
                 "branch": "main",
-                "commit": "e0b20e2cfdc8597a2276da1c9c56711866803dcd",
+                "commit": "c7fc9fcac5e9b5f9bbd4aeb7ede0afc75b854801",
                 "path": "experiments/dihedral",
                 "submodule": true
             },
@@ -441,7 +441,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravitic-portals.git",
                 "branch": "main",
-                "commit": "44bd6cf7f11f0ea481f338f06a69808facc27f7a",
+                "commit": "60318b66d79c840b5db72e456b5c8f34419f8570",
                 "path": "experiments/gravitic-portals",
                 "submodule": true
             },
@@ -469,7 +469,7 @@
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/acharneski/penrose-demo.git",
-                "commit": "e82409820f21f7c841962b828f3a43f7bb83f32a",
+                "commit": "0e6f5862a9761b3e5967c9292673cb0ad5aec101",
                 "path": "experiments/penrose-demo",
                 "submodule": true
             },
@@ -493,7 +493,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "f6b034178af310d14c5b629dd01b6b95f21f9567",
+                "commit": "560a7ba19204c9248bd63782ec4ab04ca8b262d7",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },
