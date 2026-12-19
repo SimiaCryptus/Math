@@ -25,7 +25,7 @@
  *   --root=<path>     repository root (default: parent of scripts/)
  *   --base=<url>      site origin used for canonical/OG urls
  *                     (default: https://math.cognotik.com)
- *   --image=<path>    fallback social image (default: /assets/og-image.png)
+ *   --image=<path>    fallback social image (default: /og-image.png)
  *   --site-name=<s>   og:site_name (default: Mathematical Explorations)
  *   --twitter=<@user> twitter:site handle (optional)
  *   --only=<a,b,c>    restrict to these entry ids
@@ -84,7 +84,7 @@ if (flag('help')) {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(opt('root', path.join(HERE, '..')));
 const BASE = opt('base', 'https://math.cognotik.com').replace(/\/+$/, '');
-const IMAGE = opt('image', '/assets/og-image.png');
+const IMAGE = opt('image', '/og-image.png');
 const SITE_NAME = opt('site-name', 'Mathematical Explorations');
 const TWITTER = opt('twitter', '');
 const ONLY = listOpt('only');
@@ -232,7 +232,7 @@ function renderRegion(f: Facets, indent: string): string {
 
     const jsonLd: Record<string, unknown> = {
         '@context': 'https://schema.org',
-        '@type': SCHEMA_TYPE[f.category],
+        '@type': SCHEMA_TYPE[f.category] ?? 'WebApplication',
         name: f.title,
         headline: f.title,
         description: f.description,
