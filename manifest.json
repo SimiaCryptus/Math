@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-19T21:59:33.829Z",
+    "generatedAt": "2026-12-20T01:32:43.496Z",
     "counts": {
         "lab": 14,
         "essay": 5,
@@ -20,7 +20,7 @@
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "1f97095222e7206aabc6145ed7502b402fecd764",
+                "commit": "b5a359c35f166a0e85cff3b4a55742c29257393e",
                 "path": "experiments/pentagon",
                 "submodule": true
             },
@@ -44,7 +44,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
                 "branch": "main",
-                "commit": "7f820a5ce49d40873387aec1e5fb8d922a18d2ad",
+                "commit": "4c0c40626be0be4ad39c53c88a84af9734bfe283",
                 "path": "experiments/pid-ca",
                 "submodule": true
             },
@@ -65,7 +65,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/qqn-visuals.git",
                 "branch": "main",
-                "commit": "4a3f5064e66151a81a1a48aa281692cf70857983",
+                "commit": "0256863509466175b06609153540cb0e490e8c55",
                 "path": "essays/QQN-Visuals",
                 "submodule": true
             },
@@ -132,7 +132,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
-                "commit": "e7eca3dfec0393e6ce98f5819011ba32071ca5fd",
+                "commit": "ca46a4390e707a0dbe376d514a8aecf87e34d1ba",
                 "path": "experiments/irrational_lattice",
                 "submodule": true
             },
@@ -173,7 +173,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/nam.git",
                 "branch": "main",
-                "commit": "543747a795c90848f482b31627f76a6ebde6958c",
+                "commit": "1a862bfd4748353162a4a69a837f145db1f5feb6",
                 "path": "essays/NAM",
                 "submodule": true
             },
@@ -197,7 +197,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "5a496391a29a8cccd0abc9d7ed6297025ae72d18",
+                "commit": "f71e93e246af005ab7ec05b29e2d37667ac64116",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -217,7 +217,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tel.git",
                 "branch": "main",
-                "commit": "4d3029777e7ffec5e39ae4d4231f3a190e0a3566",
+                "commit": "e46a0fc954db6f584bc7b361bc441ef2451c0bfc",
                 "path": "essays/TEL",
                 "submodule": true
             },
@@ -284,7 +284,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-circuits.git",
                 "branch": "main",
-                "commit": "bb8798991c4d0ede886e63cbb21edecb9e820249",
+                "commit": "bf8030fe390fe2a47c635a820716a4627e11114c",
                 "path": "experiments/number-circuits",
                 "submodule": true
             },
@@ -306,7 +306,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mesh.git",
                 "branch": "main",
-                "commit": "deae0165e37c44014bfd212e880af77dc164ca61",
+                "commit": "d9f067f832f4f8d7dcf44476806e7f8b5d6a0997",
                 "path": "experiments/mesh",
                 "submodule": true
             },
@@ -328,7 +328,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/primegen.git",
                 "branch": "main",
-                "commit": "06d37f7437d1d2539bba83acf8bba83934a60244",
+                "commit": "067ce86c84f014911dbe617ee3de77d212c0a5f1",
                 "path": "essays/primegen",
                 "submodule": true
             },
@@ -349,7 +349,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/optimization-mechanics.git",
                 "branch": "main",
-                "commit": "5830db67f048da4c178d8bd80d0fc0d0ca386149",
+                "commit": "de8808d6d21aa0c27b8f6d8445567d31e476f949",
                 "path": "essays/optimization-mechanics",
                 "submodule": true
             },
@@ -370,7 +370,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/nam-calculator.git",
                 "branch": "main",
-                "commit": "54e135d9a9045a9380f7c9a68544e1b5e48e92ab",
+                "commit": "3c95ee43ae2b6ec8900d2ab0646b9432f7f0f24a",
                 "path": "essays/nam-calculator",
                 "submodule": true
             },
@@ -407,7 +407,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/dihedral.git",
                 "branch": "main",
-                "commit": "c7fc9fcac5e9b5f9bbd4aeb7ede0afc75b854801",
+                "commit": "18f7b5c37de61bc9acb3e9d6609b30fab576cffd",
                 "path": "experiments/dihedral",
                 "submodule": true
             },
@@ -469,7 +469,7 @@
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/acharneski/penrose-demo.git",
-                "commit": "0e6f5862a9761b3e5967c9292673cb0ad5aec101",
+                "commit": "31b425e72db703967a2670fa89fbc61c75e4c00a",
                 "path": "experiments/penrose-demo",
                 "submodule": true
             },
@@ -493,7 +493,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "560a7ba19204c9248bd63782ec4ab04ca8b262d7",
+                "commit": "be2cc9d266cad89e2a5e352da11b3e45e01c10cd",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },
