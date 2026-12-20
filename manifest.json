@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-20T13:53:12.002Z",
+    "generatedAt": "2026-12-20T15:05:54.501Z",
     "counts": {
         "lab": 14,
         "essay": 5,
@@ -20,7 +20,7 @@
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "89b16a747a337a744b5dec536e1300d6cc1747f6",
+                "commit": "437e557f790c58a17c35e6b9cae8e529f80b30cc",
                 "path": "experiments/pentagon",
                 "submodule": true
             },
@@ -197,7 +197,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "a95820a5ba51a149583c729004d556cb3d670657",
+                "commit": "f53c2e2184b7b280e36a1ce9a0d703b9b3cee3e5",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
