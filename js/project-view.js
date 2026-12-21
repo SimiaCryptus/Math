@@ -161,14 +161,14 @@ export function repoBrowseUrl(repo, subpath) {
 
 export function landingPageHref(entry, { rootPrefix = '', outDir = 'companion', tab = '' } = {}) {
   const id = typeof entry === 'string' ? entry : entry.id;
-  const base = `${rootPrefix}${outDir}/${encodeURIComponent(id)}/index.html`;
+  const base = `${rootPrefix}${outDir}/${encodeURIComponent(id)}/`;
   return tab && tab !== 'overview' ? `${base}?tab=${encodeURIComponent(tab)}` : base;
 }
 
 export function landingPageUrl(entry, { base = SHARE_BASE, outDir = 'companion', tab = '' } = {}) {
   const origin = String(base || SHARE_BASE).replace(/\/+$/, '');
   const id = typeof entry === 'string' ? entry : entry.id;
-  const url = `${origin}/${outDir}/${encodeURIComponent(id)}/index.html`;
+  const url = `${origin}/${outDir}/${encodeURIComponent(id)}/`;
   return tab && tab !== 'overview' ? `${url}?tab=${encodeURIComponent(tab)}` : url;
 }
 

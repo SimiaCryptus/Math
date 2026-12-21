@@ -1128,6 +1128,9 @@ body {
 }
 
 .card-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 32px;
   padding: 0 10px;
   border-radius: 9px;
@@ -1135,6 +1138,7 @@ body {
   background: transparent;
   color: var(--color-text-muted);
   font: 600 0.76rem / 1 var(--font-sans);
+  text-decoration: none;
   cursor: pointer;
 }
 

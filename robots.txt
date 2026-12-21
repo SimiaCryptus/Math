@@ -2,9 +2,13 @@
 User-agent: *
 Allow: /
 
-# Disallow build/config noise (in case they are ever served)
+# Disallow internal dev tools and build/config noise (in case they are ever served)
+Disallow: /manifest-editor.html
 Disallow: /node_modules/
 Disallow: /test/
+Disallow: /scripts/
+Disallow: /terraform/
+Disallow: /logs/
 Disallow: /package.json
 Disallow: /package-lock.json
 

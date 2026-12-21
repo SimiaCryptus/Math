@@ -192,12 +192,25 @@ function headBlock({
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${esc(canonical)}" />
-    ${image ? `<meta property="og:image" content="${esc(image)}" />` : ''}
+    ${
+      image
+        ? `<meta property="og:image" content="${esc(image)}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(title)}" />`
+        : ''
+    }
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    ${image ? `<meta name="twitter:image" content="${esc(image)}" />` : ''}
+    ${
+      image
+        ? `<meta name="twitter:image" content="${esc(image)}" />
+    <meta name="twitter:image:alt" content="${esc(title)}" />`
+        : ''
+    }
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -227,14 +240,30 @@ function ambientBackdrop() {
     <div class="grid-overlay" aria-hidden="true"></div>`;
 }
 
-function navBlock(rootPrefix) {
+function navBlock(rootPrefix, outDir = 'companion') {
   return `    <nav>
-      <a class="brand" href="${rootPrefix}index.html">
+      <a class="brand" href="${rootPrefix}">
         <span class="brand-glyph">∑</span>
         <span class="brand-text">Mathematical Explorations</span>
       </a>
       <span class="spacer"></span>
-      <a class="nav-link" href="${rootPrefix}index.html?cat=lab#browse">Labs</a>
+      <a class="nav-link" href="${rootPrefix}">Pinboard</a>
+      <a class="nav-link" href="${rootPrefix}${outDir}/">Directory</a>
+      <a class="nav-link" href="${rootPrefix}${outDir}/#group-lab">Labs</a>
+      <a class="nav-link" href="${rootPrefix}${outDir}/#group-essay">Math Essays</a>
+      <a class="nav-link" href="${rootPrefix}glossary/" target="_blank" rel="noopener"
+        >Glossary <span class="arrow">↗</span></a
+      >
+      <a class="nav-link" href="${rootPrefix}analysis/theory/index.html" target="_blank" rel="noopener"
+        >Theory <span class="arrow">↗</span></a
+      >
+      <a
+        class="nav-link"
+        href="${rootPrefix}analysis/knowledge/index.html"
+        target="_blank"
+        rel="noopener"
+        >Knowledge <span class="arrow">↗</span></a
+      >
       <a
         class="nav-link"
         href="https://games.cognotik.com/"
@@ -255,20 +284,6 @@ function navBlock(rootPrefix) {
         target="_blank"
         rel="noopener"
         >Essays <span class="arrow">↗</span></a
-      >
-      <a class="nav-link" href="${rootPrefix}index.html?cat=essay#browse">Math Essays</a>
-      <a class="nav-link" href="${rootPrefix}glossary/" target="_blank" rel="noopener"
-        >Glossary <span class="arrow">↗</span></a
-      >
-      <a class="nav-link" href="${rootPrefix}analysis/theory/index.html" target="_blank" rel="noopener"
-        >Theory <span class="arrow">↗</span></a
-      >
-      <a
-        class="nav-link"
-        href="${rootPrefix}analysis/knowledge/index.html"
-        target="_blank"
-        rel="noopener"
-        >Knowledge <span class="arrow">↗</span></a
       >
       <label class="sr-only" for="themeSelect">Colour theme</label>
       <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
@@ -383,8 +398,8 @@ function buildLandingPage(entry, ctx, related, pv) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Projects',
-            item: `${ctx.base}/${ctx.out}/index.html`,
+            name: 'Directory',
+            item: `${ctx.base}/${ctx.out}/`,
           },
           { '@type': 'ListItem', position: 3, name: entry.title, item: canonical },
         ],
@@ -423,7 +438,7 @@ function buildLandingPage(entry, ctx, related, pv) {
         <div class="entry-grid">
           ${related
             .map(
-              (r) => `<a class="entry-card" href="../${encodeURIComponent(r.id)}/index.html">
+              (r) => `<a class="entry-card" href="../${encodeURIComponent(r.id)}/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">${esc(r.icon)}</span>
               <div class="entry-heads">
@@ -466,12 +481,12 @@ ${head}
   </head>
   <body>
 ${ambientBackdrop()}
-${navBlock(rootPrefix)}
+${navBlock(rootPrefix, ctx.out)}
     <main class="project-page">
       <div class="project-crumbs" aria-label="Breadcrumb">
-        <a href="${rootPrefix}index.html">Home</a>
+        <a href="${rootPrefix}">Home</a>
         <span class="crumb-sep" aria-hidden="true">›</span>
-        <a href="../index.html">Projects</a>
+        <a href="../">Directory</a>
         <span class="crumb-sep" aria-hidden="true">›</span>
         <span>${esc(entry.title)}</span>
       </div>
@@ -547,12 +562,14 @@ ${head}
   </head>
   <body>
 ${ambientBackdrop()}
-${navBlock(rootPrefix)}
+${navBlock(rootPrefix, ctx.out)}
     <main class="project-page">
       <div class="project-crumbs" aria-label="Breadcrumb">
-        <a href="${rootPrefix}index.html">Home</a>
+        <a href="${rootPrefix}">Home</a>
         <span class="crumb-sep" aria-hidden="true">›</span>
-        <a href="./index.html">${esc(entry.title)}</a>
+        <a href="../">Directory</a>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <a href="./">${esc(entry.title)}</a>
         <span class="crumb-sep" aria-hidden="true">›</span>
         <span>Video</span>
       </div>
@@ -563,7 +580,7 @@ ${navBlock(rootPrefix)}
             <h1 class="modal-title">${esc(entry.title)} — Video</h1>
             <p class="modal-subtitle">A short demonstration of the interactive project.</p>
           </div>
-          <a class="modal-page-link" href="./index.html">Notes <span class="arrow">→</span></a>
+          <a class="modal-page-link" href="./">Notes <span class="arrow">→</span></a>
           <a class="modal-launch" href="${esc(launchHref)}"${extAttrs}>Open <span class="arrow">→</span></a>
         </div>
         <div class="modal-meta">${pv.renderProjectMetaHtml(entry)}</div>
@@ -591,11 +608,11 @@ ${footerBlock(rootPrefix)}
 
 function buildHubPage(entries, ctx, pv) {
   const esc = pv.escapeHtml;
-  const canonical = `${ctx.base}/${ctx.out}/index.html`;
+  const canonical = `${ctx.base}/${ctx.out}/`;
   const rootPrefix = '../';
   const description =
     'Standalone project landing pages for every Mathematical Explorations lab and essay — full write-ups, paper drafts, demonstration videos, and links to the interactive experiments.';
-  const title = `Project Pages — ${ctx.siteName}`;
+  const title = `Directory — ${ctx.siteName}`;
 
   const sections = pv.CATEGORY_ORDER.map((cat) => {
     const list = entries.filter((e) => e.category === cat);
@@ -615,7 +632,7 @@ function buildHubPage(entries, ctx, pv) {
           <div class="entry-card-top">
             <span class="entry-icon" aria-hidden="true">${esc(e.icon)}</span>
             <div class="entry-heads">
-              <h3 class="entry-title"><a href="${encodeURIComponent(e.id)}/index.html" style="color:inherit;text-decoration:none">${esc(e.title)}</a></h3>
+              <h3 class="entry-title"><a href="${encodeURIComponent(e.id)}/" style="color:inherit;text-decoration:none">${esc(e.title)}</a></h3>
               ${e.subtitle ? `<p class="entry-sub">${esc(e.subtitle)}</p>` : ''}
             </div>
           </div>
@@ -623,7 +640,7 @@ function buildHubPage(entries, ctx, pv) {
           <div class="entry-foot">
             ${badges.join('')}
             <div class="entry-actions">
-              <a class="entry-page" href="${encodeURIComponent(e.id)}/index.html">Page</a>
+              <a class="entry-page" href="${encodeURIComponent(e.id)}/">Page</a>
               <a class="entry-open" href="${esc(launchHref)}"${extAttrs}>Open <span class="arrow">→</span></a>
             </div>
           </div>
@@ -652,6 +669,16 @@ function buildHubPage(entries, ctx, pv) {
     name: title,
     description,
     isPartOf: { '@type': 'WebSite', url: ctx.base + '/', name: ctx.siteName },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: entries.length,
+      itemListElement: entries.map((e, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: e.title,
+        url: pv.landingPageUrl(e, { base: ctx.base, outDir: ctx.out }),
+      })),
+    },
   };
 
   const head = headBlock({
@@ -674,19 +701,19 @@ ${head}
   </head>
   <body>
 ${ambientBackdrop()}
-${navBlock(rootPrefix)}
+${navBlock(rootPrefix, ctx.out)}
     <main class="hub-page">
       <div class="project-crumbs" aria-label="Breadcrumb">
-        <a href="${rootPrefix}index.html">Home</a>
+        <a href="${rootPrefix}">Home</a>
         <span class="crumb-sep" aria-hidden="true">›</span>
-        <span>Projects</span>
+        <span>Directory</span>
       </div>
       <header class="hub-header">
         <h1>Project Landing Pages</h1>
         <p>
-          Build-time rendered project pages for every lab and essay — including full write-ups,
-          tabbed paper drafts, demonstration videos, and links back to the live interactive
-          experiments.
+          Static, build-time rendered landing pages for every lab and essay — including full
+          write-ups, tabbed paper drafts, demonstration videos, and direct links to the live
+          interactive experiments.
         </p>
       </header>
       <div class="entry-groups">
@@ -700,10 +727,10 @@ ${footerBlock(rootPrefix)}
 }
 
 function buildSitemap(entries, ctx, esc) {
-  const urls = [{ loc: `${ctx.base}/${ctx.out}/index.html`, priority: '0.6' }];
+  const urls = [{ loc: `${ctx.base}/${ctx.out}/`, priority: '0.8' }];
   for (const e of entries) {
     urls.push({
-      loc: `${ctx.base}/${ctx.out}/${encodeURIComponent(e.id)}/index.html`,
+      loc: `${ctx.base}/${ctx.out}/${encodeURIComponent(e.id)}/`,
       priority: '0.8',
     });
     if (e.video) {
@@ -750,6 +777,61 @@ function pruneStaleDirs(outRoot, validIds) {
     }
   }
   return removed;
+}
+
+function syncHomePage(root, entries, ctx, pv) {
+  const indexPath = path.join(root, 'index.html');
+  if (!fs.existsSync(indexPath)) return false;
+  let html = fs.readFileSync(indexPath, 'utf8');
+  const orig = html;
+  const esc = pv.escapeHtml;
+
+  // 1. Update static ItemList JSON-LD managed block if markers exist
+  const jsonLdRe =
+    /(<!--\s*companion:jsonld:start[^>]*-->)[\s\S]*?(<!--\s*companion:jsonld:end\s*-->)/;
+  if (jsonLdRe.test(html)) {
+    const itemList = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      '@id': `${ctx.base}/#catalog`,
+      name: `${ctx.siteName} — Project Directory`,
+      numberOfItems: entries.length,
+      itemListElement: entries.map((e, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: e.title,
+        url: pv.landingPageUrl(e, { base: ctx.base, outDir: ctx.out }),
+      })),
+    };
+    const jsonBlock = JSON.stringify(itemList, null, 2)
+      .split('\n')
+      .map((line) => '      ' + line)
+      .join('\n');
+    html = html.replace(
+      jsonLdRe,
+      `$1\n    <script type="application/ld+json" id="static-catalog-jsonld">\n${jsonBlock}\n    </script>\n    $2`
+    );
+  }
+
+  // 2. Update static <noscript> landing-page links managed block if markers exist
+  const linksRe =
+    /(<!--\s*companion:links:start[^>]*-->)[\s\S]*?(<!--\s*companion:links:end\s*-->)/;
+  if (linksRe.test(html)) {
+    const listItems = entries
+      .map((e) => {
+        const href = `${ctx.out}/${encodeURIComponent(e.id)}/`;
+        const summary = e.description ? ` — ${esc(pv.plainText(e.description, 120))}` : '';
+        return `          <li><a href="${href}">${esc(e.title)}</a>${summary}</li>`;
+      })
+      .join('\n');
+    html = html.replace(linksRe, `$1\n        <ul>\n${listItems}\n        </ul>\n        $2`);
+  }
+
+  if (html !== orig) {
+    fs.writeFileSync(indexPath, html, 'utf8');
+    return true;
+  }
+  return false;
 }
 
 /* ── Main ──────────────────────────────────────────────────── */
@@ -833,12 +915,14 @@ async function main() {
     'utf8'
   );
 
+  const homeUpdated = syncHomePage(args.root, entries, ctx, pv);
+
   console.log(
     `  ${pageCount} landing pages (${paperCount} with tabbed paper drafts, ${demoCount} with demo series)`
   );
   console.log(`  ${videoCount} video pages`);
   if (pruned) console.log(`  pruned ${pruned} stale directories`);
-  console.log('  1 hub page + sitemap.xml');
+  console.log(`  1 hub page + sitemap.xml${homeUpdated ? ' + synced index.html' : ''}`);
   console.log('Done.');
 }
 

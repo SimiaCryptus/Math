@@ -135,6 +135,7 @@ function cacheDom() {
   dom.inspThreads = $('#inspector-threads');
   dom.inspLaunch = $('#inspector-launch');
   dom.inspLaunchLabel = $('#inspector-launch-label');
+  dom.inspPage = $('#inspector-page');
   dom.inspNotes = $('#inspector-notes');
   dom.inspVideoBtn = $('#inspector-video-btn');
   dom.inspPaper = $('#inspector-paper');
@@ -267,6 +268,7 @@ async function loadCatalog() {
 }
 
 function emitItemListJsonLd(entries) {
+  if (document.getElementById('static-catalog-jsonld')) return;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -394,6 +396,10 @@ function updateInspector(entry) {
   dom.inspLaunch.href = entry.href || '#';
   dom.inspLaunchLabel.textContent = entry.category === 'essay' ? 'READ ESSAY' : 'OPEN LAB';
   dom.inspLaunch.setAttribute('aria-label', entry.launchLabel || `Open ${entry.title}`);
+  if (dom.inspPage) {
+    dom.inspPage.href = landingPageHref(entry);
+    dom.inspPage.setAttribute('aria-label', `Standalone landing page for ${entry.title}`);
+  }
 
   if (dom.inspVideoBtn) dom.inspVideoBtn.hidden = !entry.video;
   dom.inspPaper.hidden = !entry.paper;
@@ -520,6 +526,7 @@ function renderDrawerGrid() {
           <p class="catalog-card-pitch">${escapeHtml(entry.plainPitch || 'Interactive mathematical study.')}</p>
           <div class="catalog-card-actions">
             <a class="card-btn-primary" href="${escapeHtml(entry.href)}">${entry.category === 'essay' ? 'Read →' : 'Open →'}</a>
+            <a class="card-btn-ghost" href="${escapeHtml(landingPageHref(entry))}" title="Open standalone landing page">Page</a>
             <button type="button" class="card-btn-ghost" data-action="notes">Notes</button>
             <button type="button" class="card-btn-ghost" data-action="focus" title="Locate on 3D Pinboard">Pin</button>
           </div>

@@ -33,7 +33,11 @@ const IGNORE_DIRS = new Set([
   'scripts',
   '.idea',
   '.vscode',
+  'terraform',
+  'logs',
 ]);
+
+const IGNORE_FILES = new Set(['offline.html', 'error.html', 'manifest-editor.html']);
 
 // Only these extensions become URLs.
 const HTML_EXT = new Set(['.html', '.htm']);
@@ -47,6 +51,7 @@ async function walk(dir, acc = []) {
       if (IGNORE_DIRS.has(entry.name)) continue;
       await walk(full, acc);
     } else if (HTML_EXT.has(path.extname(entry.name).toLowerCase())) {
+      if (IGNORE_FILES.has(entry.name)) continue;
       acc.push(full);
     }
   }
@@ -65,6 +70,9 @@ function toUrl(absFile) {
 
 function priorityFor(rel) {
   if (rel === 'index.html') return '1.0';
+  if (rel === 'companion/index.html') return '0.9';
+  if (/^companion\/[^/]+\/index\.html$/.test(rel)) return '0.85';
+  if (/^companion\/[^/]+\/video\.html$/.test(rel)) return '0.65';
   if (rel.startsWith('experiments/') && rel.endsWith('/index.html')) return '0.8';
   if (rel.startsWith('essays/') && rel.endsWith('/index.html')) return '0.8';
   if (rel.startsWith('experiments/basic/')) return '0.6';
@@ -72,7 +80,7 @@ function priorityFor(rel) {
 }
 
 function changefreqFor(rel) {
-  if (rel === 'index.html') return 'weekly';
+  if (rel === 'index.html' || rel === 'companion/index.html') return 'weekly';
   return 'monthly';
 }
 
