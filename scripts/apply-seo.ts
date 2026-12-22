@@ -37,10 +37,14 @@
  *   --help            print this banner
  */
 
+import {createRequire} from 'node:module';
 import {promises as fs} from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import {fileURLToPath} from 'node:url';
+
+const require = createRequire(import.meta.url);
+const {mapLocalPathToPublicKey, publicKeyToUrlPath} = require('./url-routes.cjs');
 
 import {
     type Category,
@@ -160,16 +164,82 @@ function toPlainText(html: string): string {
 }
 
 /** Search snippets get cut near 160 chars; cut on a word boundary. */
-function truncate(text: string, max = 200): string {
+function truncate(text: string, max = 155): string {
     if (text.length <= max) return text;
-    const cut = text.slice(0, max);
+    const cut = text.slice(0, max - 1);
     const space = cut.lastIndexOf(' ');
     return `${(space > max * 0.6 ? cut.slice(0, space) : cut).trimEnd()}…`;
 }
 
 function absoluteUrl(rootRelative: string): string {
     if (isExternal(rootRelative)) return rootRelative;
-    return `${BASE}/${rootRelative.replace(/^\/+/, '')}`;
+    const mapped = mapLocalPathToPublicKey(rootRelative);
+    if (!mapped) return `${BASE}/`;
+    return `${BASE}${publicKeyToUrlPath(mapped)}`;
+}
+
+function extractHtmlTitle(html: string): string {
+    const m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+    if (!m) return '';
+    return toPlainText(m[1]);
+}
+
+async function discoverExtraTargets(
+    entry: EntryFile,
+    dir: string,
+    primaryHrefRel: string,
+): Promise<Array<{rel: string; preserveIndexHtml: boolean; kind: 'demo-index' | 'demo-episode' | 'subpage'}>> {
+    const extras: Array<{rel: string; preserveIndexHtml: boolean; kind: 'demo-index' | 'demo-episode' | 'subpage'}> = [];
+    const seen = new Set<string>([primaryHrefRel]);
+
+    // 1. Demo series index + episode walkthrough pages
+    if (entry.demo && !isExternal(entry.demo)) {
+        const [demoRel] = splitPathSuffix(resolvePathRef(dir, entry.demo));
+        if (demoRel && /\.x?html?$/i.test(demoRel) && !seen.has(demoRel)) {
+            seen.add(demoRel);
+            extras.push({rel: demoRel, preserveIndexHtml: false, kind: 'demo-index'});
+            const demoDir = path.posix.dirname(demoRel);
+            let dirents;
+            try {
+                dirents = await fs.readdir(path.join(ROOT, demoDir), {withFileTypes: true});
+            } catch {
+                dirents = [];
+            }
+            for (const d of dirents.sort((a, b) => a.name.localeCompare(b.name))) {
+                if (!d.isDirectory() || d.name.startsWith('.')) continue;
+                const epRel = joinPosix(demoDir, d.name, 'index.html');
+                if (seen.has(epRel)) continue;
+                try {
+                    const st = await fs.stat(path.join(ROOT, epRel));
+                    if (st.isFile()) {
+                        seen.add(epRel);
+                        extras.push({rel: epRel, preserveIndexHtml: true, kind: 'demo-episode'});
+                    }
+                } catch {
+                    /* ignore */
+                }
+            }
+        }
+    }
+
+    // 2. Sibling HTML subpages in the entry's own directory (e.g. primegen/generator.html, spectrum.html, algorithm.html)
+    if (dir && dir !== '.') {
+        let dirents;
+        try {
+            dirents = await fs.readdir(path.join(ROOT, dir), {withFileTypes: true});
+        } catch {
+            dirents = [];
+        }
+        for (const d of dirents.sort((a, b) => a.name.localeCompare(b.name))) {
+            if (!d.isFile() || !/\.html?$/i.test(d.name)) continue;
+            const subRel = joinPosix(dir, d.name);
+            if (seen.has(subRel)) continue;
+            seen.add(subRel);
+            extras.push({rel: subRel, preserveIndexHtml: true, kind: 'subpage'});
+        }
+    }
+
+    return extras;
 }
 
 const SCHEMA_TYPE: Record<Category, string> = {
@@ -265,7 +335,7 @@ function patchHtml(html: string, region: string, title: string): string {
     } else if (STRIP) {
         return out;
     } else {
-        const headClose = /<\/head\s*>/i.exec(out);
+        const headClose = /[ \t]*<\/head\s*>/i.exec(out);
         if (headClose) {
             out = out.slice(0, headClose.index) + region + out.slice(headClose.index);
         } else {
@@ -342,41 +412,68 @@ async function main(): Promise<void> {
             continue;
         }
 
-        const absolute = path.resolve(ROOT, hrefRel);
-        if (!absolute.startsWith(ROOT + path.sep)) {
-            warnings.push(`${source}: refusing to write outside root: ${hrefRel}`);
-            skipped++;
-            continue;
-        }
-        const html = await fs.readFile(absolute, 'utf8').catch(() => null);
-        if (html === null) {
-            warnings.push(`${source}: target "${hrefRel}" does not exist — skipped`);
-            skipped++;
-            continue;
-        }
+        async function applyToFile(targetRel: string, facets: Facets): Promise<void> {
+            const absolute = path.resolve(ROOT, targetRel);
+            if (!absolute.startsWith(ROOT + path.sep)) {
+                warnings.push(`${source}: refusing to write outside root: ${targetRel}`);
+                skipped++;
+                return;
+            }
+            const html = await fs.readFile(absolute, 'utf8').catch(() => null);
+            if (html === null) {
+                warnings.push(`${source}: target "${targetRel}" does not exist — skipped`);
+                skipped++;
+                return;
+            }
 
-        const facets = facetsFor(entry, dir, hrefRel);
-        const indent = /\n([ \t]+)<\/head\s*>/i.exec(html)?.[1] ?? '  ';
-        const patched = patchHtml(html, STRIP ? '' : renderRegion(facets, indent), facets.title);
+            const indent = /\n([ \t]+)<\/head\s*>/i.exec(html)?.[1] ?? '  ';
+            const patched = patchHtml(html, STRIP ? '' : renderRegion(facets, indent), facets.title);
 
-        if (patched === html) {
-            unchanged++;
-            log(`  ok       ${hrefRel}`);
-            continue;
-        }
-        drift = true;
-        if (CHECK) {
-            console.error(`  DRIFT    ${hrefRel}`);
-            continue;
-        }
-        if (DRY_RUN) {
+            if (patched === html) {
+                unchanged++;
+                log(`  ok       ${targetRel}`);
+                return;
+            }
+            drift = true;
+            if (CHECK) {
+                console.error(`  DRIFT    ${targetRel}`);
+                return;
+            }
+            if (DRY_RUN) {
+                written++;
+                log(`  ${STRIP ? 'strip ' : 'update'}   ${targetRel} (dry run)`);
+                return;
+            }
+            await fs.writeFile(absolute, patched, 'utf8');
             written++;
-            log(`  ${STRIP ? 'strip ' : 'update'}   ${hrefRel} (dry run)`);
-            continue;
+            log(`  ${STRIP ? 'strip ' : 'update'}   ${targetRel}`);
         }
-        await fs.writeFile(absolute, patched, 'utf8');
-        written++;
-        log(`  ${STRIP ? 'strip ' : 'update'}   ${hrefRel}`);
+
+        const primaryFacets = facetsFor(entry, dir, hrefRel);
+        await applyToFile(hrefRel, primaryFacets);
+
+        const extras = await discoverExtraTargets(entry, dir, hrefRel);
+        for (const extra of extras) {
+            const absExtra = path.resolve(ROOT, extra.rel);
+            const rawHtml = await fs.readFile(absExtra, 'utf8').catch(() => null);
+            if (rawHtml === null) continue;
+            const pageTitle = extractHtmlTitle(rawHtml) || primaryFacets.title;
+            let extraDesc = primaryFacets.description;
+            if (extra.kind === 'demo-index') {
+                extraDesc = truncate(`Narrated demo video series and interactive walkthroughs for ${entry.title}. ${primaryFacets.description}`);
+            } else if (extra.kind === 'demo-episode') {
+                extraDesc = truncate(`${pageTitle} — narrated walkthrough episode for ${entry.title}.`);
+            } else if (pageTitle !== primaryFacets.title) {
+                extraDesc = truncate(`${pageTitle} — interactive view from ${entry.title}. ${primaryFacets.description}`);
+            }
+            const extraFacets: Facets = {
+                ...primaryFacets,
+                title: pageTitle,
+                description: extraDesc,
+                canonical: absoluteUrl(extra.rel, extra.preserveIndexHtml),
+            };
+            await applyToFile(extra.rel, extraFacets);
+        }
     }
 
     if (warnings.length) {

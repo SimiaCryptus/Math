@@ -31,6 +31,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { marked } = require('marked');
+const { mapLocalPathToPublicKey, publicKeyToUrlPath } = require('./url-routes.cjs');
 
 /* ── CLI args ──────────────────────────────────────────────── */
 
@@ -87,6 +88,39 @@ function readJSONIfExists(file) {
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
+}
+
+function fitTitle(base, siteName, maxLen = 60) {
+  const clean = String(base || '').replace(/\s+/g, ' ').trim();
+  const candidates = [
+    `${clean} — ${siteName}`,
+    `${clean} · Cognotik Math`,
+    `${clean} · Math`,
+    clean,
+  ];
+  for (const c of candidates) {
+    if (c.length <= maxLen) return c;
+  }
+  const cut = clean.slice(0, maxLen - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > maxLen * 0.55 ? cut.slice(0, space) : cut).trimEnd()}…`;
+}
+
+function fitDescription(text, pv, maxLen = 155) {
+  return pv.plainText(text, maxLen);
+}
+
+function resolveVideoPoster(root, videoRel, rootPrefix) {
+  if (videoRel) {
+    const dir = path.posix.dirname(videoRel);
+    for (const name of ['poster.webp', 'poster.png', 'poster.jpg']) {
+      const rel = dir && dir !== '.' ? `${dir}/${name}` : name;
+      if (fs.existsSync(path.join(root, rel))) {
+        return `${rootPrefix}${rel}`;
+      }
+    }
+  }
+  return `${rootPrefix}og-image.png`;
 }
 
 /* ── Markdown rendering (build-time) ───────────────────────── */
@@ -248,18 +282,18 @@ function navBlock(rootPrefix, outDir = 'companion') {
       </a>
       <span class="spacer"></span>
       <a class="nav-link" href="${rootPrefix}">Pinboard</a>
-      <a class="nav-link" href="${rootPrefix}${outDir}/">Directory</a>
-      <a class="nav-link" href="${rootPrefix}${outDir}/#group-lab">Labs</a>
-      <a class="nav-link" href="${rootPrefix}${outDir}/#group-essay">Math Essays</a>
+      <a class="nav-link" href="/directory/">Directory</a>
+      <a class="nav-link" href="/directory/#group-lab">Labs</a>
+      <a class="nav-link" href="/directory/#group-essay">Math Essays</a>
       <a class="nav-link" href="${rootPrefix}glossary/" target="_blank" rel="noopener"
         >Glossary <span class="arrow">↗</span></a
       >
-      <a class="nav-link" href="${rootPrefix}analysis/theory/index.html" target="_blank" rel="noopener"
+      <a class="nav-link" href="${rootPrefix}analysis/theory/" target="_blank" rel="noopener"
         >Theory <span class="arrow">↗</span></a
       >
       <a
         class="nav-link"
-        href="${rootPrefix}analysis/knowledge/index.html"
+        href="${rootPrefix}analysis/knowledge/"
         target="_blank"
         rel="noopener"
         >Knowledge <span class="arrow">↗</span></a
@@ -327,7 +361,7 @@ function footerBlock(rootPrefix) {
         <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Next: Cognotik Tools">Tools →</a>
       </nav>
       <p>
-        Part of <a href="${rootPrefix}index.html">Mathematical Explorations</a> — open source under
+        Part of <a href="${rootPrefix}">Mathematical Explorations</a> — open source under
         the
         <a
           href="https://github.com/SimiaCryptus/Fun_With_Math/blob/main/LICENSE"
@@ -363,17 +397,19 @@ function footerBlock(rootPrefix) {
 
 function buildLandingPage(entry, ctx, related, pv) {
   const esc = pv.escapeHtml;
-  const rootPrefix = '../../';
-  const canonical = pv.landingPageUrl(entry, { base: ctx.base, outDir: ctx.out });
+  const rootPrefix = '/';
+  const canonical = pv.landingPageUrl(entry, { base: ctx.base });
   const catMeta = pv.CATEGORY_META[entry.category] || pv.CATEGORY_META.lab;
 
   const overviewHtml = entry.readmeHtml || '';
   const paperHtml = entry.paperHtml || '';
-  let description = entry.description ? pv.plainText(entry.description, 300) : '';
-  if (!description && overviewHtml) description = pv.plainText(overviewHtml, 300);
-  if (!description) description = `${entry.title} — interactive mathematical exploration.`;
+  let description = entry.description ? fitDescription(entry.description, pv, 155) : '';
+  if (!description && overviewHtml) description = fitDescription(overviewHtml, pv, 155);
+  if (!description) {
+    description = fitDescription(`${entry.title} — interactive mathematical exploration.`, pv, 155);
+  }
 
-  const title = `${entry.title} — ${ctx.siteName}`;
+  const title = fitTitle(entry.title, ctx.siteName, 60);
   const image = `${ctx.base}/og-image.png`;
   const hasMermaid = /class="mermaid"/.test(overviewHtml) || /class="mermaid"/.test(paperHtml);
   const keywords = [entry.title, catMeta.label, ...(entry.tags || [])].filter(Boolean);
@@ -421,7 +457,7 @@ function buildLandingPage(entry, ctx, related, pv) {
   const cardHtml = pv.renderProjectCardHtml(entry, {
     rootPrefix,
     shareUrl: canonical,
-    videoPageHref: entry.video ? './video.html' : '',
+    videoPageHref: entry.video ? `/${encodeURIComponent(entry.id)}/video/` : '',
     overviewHtml,
     paperHtml,
     activeTab: 'overview',
@@ -502,15 +538,17 @@ ${footerBlock(rootPrefix)}
 
 function buildVideoPage(entry, ctx, pv) {
   const esc = pv.escapeHtml;
-  const rootPrefix = '../../';
-  const canonical = `${ctx.base}/${ctx.out}/${encodeURIComponent(entry.id)}/video.html`;
-  const landingCanonical = pv.landingPageUrl(entry, { base: ctx.base, outDir: ctx.out });
+  const rootPrefix = '/';
+  const canonical = `${ctx.base}/${encodeURIComponent(entry.id)}/video/`;
+  const landingCanonical = pv.landingPageUrl(entry, { base: ctx.base });
   const description = entry.description
-    ? pv.plainText(entry.description, 280)
-    : `Demonstration video for ${entry.title}.`;
-  const title = `${entry.title} — Video Demonstration · ${ctx.siteName}`;
+    ? fitDescription(entry.description, pv, 155)
+    : fitDescription(`Demonstration video for ${entry.title}.`, pv, 155);
+  const title = fitTitle(`${entry.title} — Video`, ctx.siteName, 60);
   const image = `${ctx.base}/og-image.png`;
-  const contentUrl = `${ctx.base}/${entry.video}`;
+  const mappedVideo = mapLocalPathToPublicKey(entry.video);
+  const posterHref = resolveVideoPoster(ctx.root, entry.video, rootPrefix);
+  const contentUrl = `${ctx.base}/${mappedVideo || entry.video}`;
   const launchHref = pv.resolveSiteHref(entry.href, rootPrefix);
   const extAttrs = entry.external ? ' target="_blank" rel="noopener"' : '';
 
@@ -567,9 +605,9 @@ ${navBlock(rootPrefix, ctx.out)}
       <div class="project-crumbs" aria-label="Breadcrumb">
         <a href="${rootPrefix}">Home</a>
         <span class="crumb-sep" aria-hidden="true">›</span>
-        <a href="../">Directory</a>
+        <a href="/directory/">Directory</a>
         <span class="crumb-sep" aria-hidden="true">›</span>
-        <a href="./">${esc(entry.title)}</a>
+        <a href="/${encodeURIComponent(entry.id)}/">${esc(entry.title)}</a>
         <span class="crumb-sep" aria-hidden="true">›</span>
         <span>Video</span>
       </div>
@@ -580,7 +618,7 @@ ${navBlock(rootPrefix, ctx.out)}
             <h1 class="modal-title">${esc(entry.title)} — Video</h1>
             <p class="modal-subtitle">A short demonstration of the interactive project.</p>
           </div>
-          <a class="modal-page-link" href="./">Notes <span class="arrow">→</span></a>
+          <a class="modal-page-link" href="/${encodeURIComponent(entry.id)}/">Notes <span class="arrow">→</span></a>
           <a class="modal-launch" href="${esc(launchHref)}"${extAttrs}>Open <span class="arrow">→</span></a>
         </div>
         <div class="modal-meta">${pv.renderProjectMetaHtml(entry)}</div>
@@ -588,13 +626,13 @@ ${navBlock(rootPrefix, ctx.out)}
           <video
             controls
             preload="metadata"
+            poster="${esc(posterHref)}"
             playsinline
-            autoplay
             muted
             loop
             aria-label="${esc(entry.title)} demonstration video"
           >
-            <source src="${esc(pv.resolveSiteHref(entry.video, rootPrefix))}" type="video/mp4" />
+            <source src="${esc(pv.resolveSiteHref(mappedVideo || entry.video, rootPrefix))}" type="video/mp4" />
           </video>
         </div>
         ${entry.description ? `<article class="modal-body">${pv.renderOverviewIntroHtml(entry)}</article>` : ''}
@@ -608,10 +646,10 @@ ${footerBlock(rootPrefix)}
 
 function buildHubPage(entries, ctx, pv) {
   const esc = pv.escapeHtml;
-  const canonical = `${ctx.base}/${ctx.out}/`;
-  const rootPrefix = '../';
+  const canonical = `${ctx.base}/directory/`;
+  const rootPrefix = '/';
   const description =
-    'Standalone project landing pages for every Mathematical Explorations lab and essay — full write-ups, paper drafts, demonstration videos, and links to the interactive experiments.';
+    'Static project landing pages for every Mathematical Explorations lab and essay — write-ups, paper drafts, demo videos, and live experiment links.';
   const title = `Directory — ${ctx.siteName}`;
 
   const sections = pv.CATEGORY_ORDER.map((cat) => {
@@ -632,7 +670,7 @@ function buildHubPage(entries, ctx, pv) {
           <div class="entry-card-top">
             <span class="entry-icon" aria-hidden="true">${esc(e.icon)}</span>
             <div class="entry-heads">
-              <h3 class="entry-title"><a href="${encodeURIComponent(e.id)}/" style="color:inherit;text-decoration:none">${esc(e.title)}</a></h3>
+              <h3 class="entry-title"><a href="/${encodeURIComponent(e.id)}/" style="color:inherit;text-decoration:none">${esc(e.title)}</a></h3>
               ${e.subtitle ? `<p class="entry-sub">${esc(e.subtitle)}</p>` : ''}
             </div>
           </div>
@@ -640,7 +678,7 @@ function buildHubPage(entries, ctx, pv) {
           <div class="entry-foot">
             ${badges.join('')}
             <div class="entry-actions">
-              <a class="entry-page" href="${encodeURIComponent(e.id)}/">Page</a>
+              <a class="entry-page" href="/${encodeURIComponent(e.id)}/">Page</a>
               <a class="entry-open" href="${esc(launchHref)}"${extAttrs}>Open <span class="arrow">→</span></a>
             </div>
           </div>
@@ -727,15 +765,15 @@ ${footerBlock(rootPrefix)}
 }
 
 function buildSitemap(entries, ctx, esc) {
-  const urls = [{ loc: `${ctx.base}/${ctx.out}/`, priority: '0.8' }];
+  const urls = [{ loc: `${ctx.base}/directory/`, priority: '0.8' }];
   for (const e of entries) {
     urls.push({
-      loc: `${ctx.base}/${ctx.out}/${encodeURIComponent(e.id)}/`,
+      loc: `${ctx.base}/${encodeURIComponent(e.id)}/`,
       priority: '0.8',
     });
     if (e.video) {
       urls.push({
-        loc: `${ctx.base}/${ctx.out}/${encodeURIComponent(e.id)}/video.html`,
+        loc: `${ctx.base}/${encodeURIComponent(e.id)}/video/`,
         priority: '0.6',
       });
     }
@@ -763,7 +801,22 @@ function loadManifestEntries(root, pv) {
   }
   return manifest.entries
     .filter((e) => e && !e.hidden && e.id && e.href && e.title)
-    .map(pv.normalizeEntry)
+    .map((raw) => {
+      const e = pv.normalizeEntry(raw);
+      if (e.href && !pv.isExternal(e.href)) {
+        const mapped = mapLocalPathToPublicKey(e.href);
+        if (mapped) e.href = publicKeyToUrlPath(mapped);
+      }
+      if (e.demo && !pv.isExternal(e.demo)) {
+        const mapped = mapLocalPathToPublicKey(e.demo);
+        if (mapped) e.demo = publicKeyToUrlPath(mapped);
+      }
+      if (e.video && !pv.isExternal(e.video)) {
+        const mapped = mapLocalPathToPublicKey(e.video);
+        if (mapped) e.video = mapped;
+      }
+      return e;
+    })
     .sort(pv.curatedCompare);
 }
 
@@ -813,13 +866,29 @@ function syncHomePage(root, entries, ctx, pv) {
     );
   }
 
-  // 2. Update static <noscript> landing-page links managed block if markers exist
+  // 2. Update static crawlable index nav (visible to JS-enabled crawlers & screen readers)
+  const staticNavRe =
+    /(<!--\s*companion:static-index:start[^>]*-->)[\s\S]*?(<!--\s*companion:static-index:end\s*-->)/;
+  if (staticNavRe.test(html)) {
+    const navLinks = entries
+      .map((e) => {
+        const href = `/${encodeURIComponent(e.id)}/`;
+        return `        <li><a href="${href}">${esc(e.title)}</a></li>`;
+      })
+      .join('\n');
+    html = html.replace(
+      staticNavRe,
+      `$1\n    <nav class="sr-only" aria-label="All Mathematical Explorations">\n      <h2>Project Directory</h2>\n      <ul>\n        <li><a href="/directory/">Complete Project Directory</a></li>\n${navLinks}\n      </ul>\n    </nav>\n    $2`
+    );
+  }
+
+  // 3. Update static <noscript> landing-page links managed block if markers exist
   const linksRe =
     /(<!--\s*companion:links:start[^>]*-->)[\s\S]*?(<!--\s*companion:links:end\s*-->)/;
   if (linksRe.test(html)) {
     const listItems = entries
       .map((e) => {
-        const href = `${ctx.out}/${encodeURIComponent(e.id)}/`;
+        const href = `/${encodeURIComponent(e.id)}/`;
         const summary = e.description ? ` — ${esc(pv.plainText(e.description, 120))}` : '';
         return `          <li><a href="${href}">${esc(e.title)}</a>${summary}</li>`;
       })
@@ -832,6 +901,43 @@ function syncHomePage(root, entries, ctx, pv) {
     return true;
   }
   return false;
+}
+
+function buildLlmsTxt(entries, ctx, pv) {
+  const lines = [
+    `# ${ctx.siteName}`,
+    '',
+    '> Open-source (Apache 2.0) interactive browser math experiments, visualizations, research notes, and essays.',
+    '',
+    `- Home (3D Research Pinboard): ${ctx.base}/`,
+    `- Static Project Directory: ${ctx.base}/directory/`,
+    `- Machine-Readable Catalog: ${ctx.base}/manifest.json`,
+    `- Mathematical Glossary: ${ctx.base}/glossary/`,
+    `- Theory Browser: ${ctx.base}/analysis/theory/`,
+    `- Knowledge Graph: ${ctx.base}/analysis/knowledge/`,
+    `- Sitemap: ${ctx.base}/sitemap.xml`,
+    '',
+  ];
+
+  for (const cat of pv.CATEGORY_ORDER) {
+    const list = entries.filter((e) => e.category === cat);
+    if (!list.length) continue;
+    const meta = pv.CATEGORY_META[cat];
+    lines.push(`## ${meta.label}`);
+    lines.push('');
+    if (meta.blurb) {
+      lines.push(meta.blurb);
+      lines.push('');
+    }
+    for (const e of list) {
+      const landingUrl = pv.landingPageUrl(e, { base: ctx.base, outDir: ctx.out });
+      const desc = e.description ? pv.plainText(e.description, 220) : '';
+      lines.push(`- [${e.title}](${landingUrl})${desc ? `: ${desc}` : ''}`);
+    }
+    lines.push('');
+  }
+
+  return lines.join('\n');
 }
 
 /* ── Main ──────────────────────────────────────────────────── */
@@ -862,7 +968,7 @@ async function main() {
     process.exit(1);
   }
 
-  const rootPrefix = '../../';
+  const rootPrefix = '/';
   for (const entry of entries) {
     entry.readmeHtml = entry.readme
       ? loadMarkdownHtml(args.root, entry.readme, rootPrefix, pv)
@@ -894,12 +1000,15 @@ async function main() {
     if (entry.paperHtml) paperCount++;
     if (entry.demo) demoCount++;
 
-    const videoFile = path.join(dir, 'video.html');
+    const legacyVideoFile = path.join(dir, 'video.html');
+    if (fs.existsSync(legacyVideoFile)) fs.unlinkSync(legacyVideoFile);
+    const videoDir = path.join(dir, 'video');
     if (entry.video) {
-      fs.writeFileSync(videoFile, buildVideoPage(entry, ctx, pv), 'utf8');
+      ensureDir(videoDir);
+      fs.writeFileSync(path.join(videoDir, 'index.html'), buildVideoPage(entry, ctx, pv), 'utf8');
       videoCount++;
-    } else if (fs.existsSync(videoFile)) {
-      fs.unlinkSync(videoFile);
+    } else if (fs.existsSync(videoDir)) {
+      fs.rmSync(videoDir, { recursive: true, force: true });
     }
   }
 
@@ -914,6 +1023,7 @@ async function main() {
     buildSitemap(entries, ctx, pv.escapeHtml),
     'utf8'
   );
+  fs.writeFileSync(path.join(args.root, 'llms.txt'), buildLlmsTxt(entries, ctx, pv), 'utf8');
 
   const homeUpdated = syncHomePage(args.root, entries, ctx, pv);
 
@@ -922,7 +1032,7 @@ async function main() {
   );
   console.log(`  ${videoCount} video pages`);
   if (pruned) console.log(`  pruned ${pruned} stale directories`);
-  console.log(`  1 hub page + sitemap.xml${homeUpdated ? ' + synced index.html' : ''}`);
+  console.log(`  1 hub page + sitemap.xml + llms.txt${homeUpdated ? ' + synced index.html' : ''}`);
   console.log('Done.');
 }
 

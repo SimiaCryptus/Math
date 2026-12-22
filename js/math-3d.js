@@ -27,15 +27,34 @@ function readThemePalette() {
   probe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;';
   document.body.appendChild(probe);
 
-  const sample = (varName, fallback) => {
-    probe.style.color = '';
-    probe.style.color = `var(${varName}, ${fallback})`;
-    const rgb = getComputedStyle(probe).color || fallback;
+  // Resolve modern CSS color spaces (e.g. oklch(...)) to sRGB bytes via a 1x1 canvas
+  // so Three.js never warns "THREE.Color: Unknown color model oklch(...)".
+  const swatch = document.createElement('canvas');
+  swatch.width = 1;
+  swatch.height = 1;
+  const swatchCtx = swatch.getContext('2d', { willReadFrequently: true });
+
+  const toThreeColor = (cssColor, fallback) => {
+    if (swatchCtx) {
+      swatchCtx.clearRect(0, 0, 1, 1);
+      swatchCtx.fillStyle = fallback;
+      swatchCtx.fillStyle = cssColor;
+      swatchCtx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = swatchCtx.getImageData(0, 0, 1, 1).data;
+      return new THREE.Color(`rgb(${r}, ${g}, ${b})`);
+    }
     try {
-      return new THREE.Color(rgb);
+      return new THREE.Color(cssColor);
     } catch {
       return new THREE.Color(fallback);
     }
+  };
+
+  const sample = (varName, fallback) => {
+    probe.style.color = '';
+    probe.style.color = `var(${varName}, ${fallback})`;
+    const computed = getComputedStyle(probe).color || fallback;
+    return toThreeColor(computed, fallback);
   };
 
   const isLight = document.documentElement.classList.contains('theme-light');

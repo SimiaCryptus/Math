@@ -6,57 +6,154 @@
       signing_behavior                  = "always"
       signing_protocol                  = "sigv4"
     }
-   # CloudFront Function to rewrite subdirectory requests to index.html
+   # CloudFront Function to canonicalize legacy paths, /index.html, and trailing slashes
    resource "aws_cloudfront_function" "rewrite_index" {
      name    = "${replace(var.domain_name, ".", "-")}-rewrite-index"
      runtime = "cloudfront-js-2.0"
-     comment = "Redirect extensionless directory URLs to trailing slash and append index.html"
+     comment = "Redirect legacy /companion, /experiments, /essays URLs; canonicalize trailing slashes; rewrite / to index.html"
      publish = true
      code    = <<-EOT
+       function buildQueryString(qs) {
+         if (!qs) return '';
+         var pairs = [];
+         for (var key in qs) {
+           var entry = qs[key];
+           if (entry.multiValue) {
+             for (var i = 0; i < entry.multiValue.length; i++) {
+               var mv = entry.multiValue[i].value;
+               pairs.push(mv ? key + '=' + mv : key);
+             }
+           } else {
+             pairs.push(entry.value ? key + '=' + entry.value : key);
+           }
+         }
+         return pairs.length > 0 ? '?' + pairs.join('&') : '';
+       }
+
+       function redirect(location) {
+         return {
+           statusCode: 301,
+           statusDescription: 'Moved Permanently',
+           headers: { location: { value: location } }
+         };
+       }
+
+       var DIR_SLUGS = {
+         'dihedral': 'dihedral-attractors',
+         'irrational_lattice': 'irrational-lattice',
+         'layered_ca': 'layered-ca',
+         'pentagon': 'pentagon-lattice-geometry',
+         'NAM': 'nam',
+         'PI_RCC': 'pi-rcc',
+         'QQN-Visuals': 'qqn-visuals',
+         'RCC': 'rcc',
+         'TEL': 'tel'
+       };
+       function normSlug(s) { return DIR_SLUGS[s] || s.toLowerCase(); }
+
        function handler(event) {
          var request = event.request;
          var uri = request.uri;
-         // If the URI ends with a slash, append index.html
+         var qs = buildQueryString(request.querystring);
+
+         // 1. Legacy /companion/* -> /directory/ or /<slug>/
+         if (uri === '/companion' || uri === '/companion/' || uri === '/companion/index.html') {
+           return redirect('/directory/' + qs);
+         }
+         if (uri.indexOf('/companion/') === 0) {
+           var cRest = uri.slice('/companion/'.length);
+           var cSlash = cRest.indexOf('/');
+           var cSlug = normSlug(cSlash === -1 ? cRest : cRest.slice(0, cSlash));
+           var cTail = cSlash === -1 ? '/' : cRest.slice(cSlash);
+           if (cTail === '/video.html' || cTail === '/video' || cTail === '/video/') {
+             return redirect('/' + cSlug + '/video/');
+           }
+           if (cTail.endsWith('/index.html')) cTail = cTail.slice(0, -'index.html'.length);
+           return redirect('/' + cSlug + cTail + qs);
+         }
+
+         // 2. Legacy /experiments/<dir>/* -> /<slug>/demos/*, /<slug>/research/, or /<slug>/explore/*
+         if (uri.indexOf('/experiments/') === 0) {
+           var eRest = uri.slice('/experiments/'.length);
+           var eSlash = eRest.indexOf('/');
+           var eDir = eSlash === -1 ? eRest : eRest.slice(0, eSlash);
+           var eTail = eSlash === -1 ? '/' : eRest.slice(eSlash);
+           var eSlug = normSlug(eDir);
+           if (eTail === '/demo' || eTail === '/demo/' || eTail === '/demo/index.html') {
+             return redirect('/' + eSlug + '/demos/');
+           }
+           if (eTail.indexOf('/demo/series') === 0) {
+             var dRest = eTail.slice('/demo/series'.length);
+             if (!dRest || dRest === '/index.html') dRest = '/';
+             else if (dRest.endsWith('/index.html')) dRest = dRest.slice(0, -'index.html'.length);
+             else if (dRest.charAt(dRest.length - 1) !== '/' && dRest.slice(dRest.lastIndexOf('/') + 1).indexOf('.') === -1) dRest += '/';
+             return redirect('/' + eSlug + '/demos' + dRest + qs);
+           }
+           if (eTail === '/results/research-agenda/report.html') {
+             return redirect('/' + eSlug + '/research/');
+           }
+           if (eTail.endsWith('/index.html')) eTail = eTail.slice(0, -'index.html'.length);
+           return redirect('/' + eSlug + '/explore' + eTail + qs);
+         }
+
+         // 3. Legacy /essays/<DIR>/* -> /<slug>/explore/* (or /primegen/theory/)
+         if (uri.indexOf('/essays/') === 0) {
+           var esRest = uri.slice('/essays/'.length);
+           var esSlash = esRest.indexOf('/');
+           var esDir = esSlash === -1 ? esRest : esRest.slice(0, esSlash);
+           var esTail = esSlash === -1 ? '/' : esRest.slice(esSlash);
+           var esSlug = normSlug(esDir);
+           if (esSlug === 'primegen' && esTail === '/analysis/theory_browser.html') {
+             return redirect('/primegen/theory/');
+           }
+           if (esTail.endsWith('/index.html')) esTail = esTail.slice(0, -'index.html'.length);
+           return redirect('/' + esSlug + '/explore' + esTail + qs);
+         }
+
+         // 4. Canonicalize explicit /index.html and extensionless paths
+         if (uri === '/index.html') return redirect('/' + qs);
+         if (uri.endsWith('/index.html')) return redirect(uri.slice(0, -'index.html'.length) + qs);
+
          if (uri.endsWith('/')) {
            request.uri += 'index.html';
            return request;
          }
-         // If the last path segment has no file extension, redirect to the trailing-slash URL
-         // so relative links (CSS, JS, images, videos) resolve against the directory.
+
          var lastSlash = uri.lastIndexOf('/');
          var lastSegment = uri.slice(lastSlash + 1);
          if (lastSegment && !lastSegment.includes('.')) {
-           var qs = '';
-           if (request.querystring) {
-             var pairs = [];
-             for (var key in request.querystring) {
-               var entry = request.querystring[key];
-               if (entry.multiValue) {
-                 for (var i = 0; i < entry.multiValue.length; i++) {
-                   var mv = entry.multiValue[i].value;
-                   pairs.push(mv ? key + '=' + mv : key);
-                 }
-               } else {
-                 pairs.push(entry.value ? key + '=' + entry.value : key);
-               }
-             }
-             if (pairs.length > 0) {
-               qs = '?' + pairs.join('&');
-             }
-           }
-           return {
-             statusCode: 301,
-             statusDescription: 'Moved Permanently',
-             headers: {
-               location: { value: uri + '/' + qs },
-             },
-           };
+           return redirect(uri + '/' + qs);
          }
          return request;
        }
      EOT
    }
 
+
+    resource "aws_cloudfront_cache_policy" "website" {
+      name        = "${replace(var.domain_name, ".", "-")}-brotli-gzip"
+      comment     = "Cache policy for ${var.domain_name} with Brotli and Gzip compression"
+      min_ttl     = 0
+      default_ttl = 3600
+      max_ttl     = 86400
+
+      parameters_in_cache_key_and_forwarded_to_origin {
+        enable_accept_encoding_brotli = true
+        enable_accept_encoding_gzip   = true
+
+        cookies_config {
+          cookie_behavior = "none"
+        }
+
+        headers_config {
+          header_behavior = "none"
+        }
+
+        query_strings_config {
+          query_string_behavior = "none"
+        }
+      }
+    }
 
     resource "aws_cloudfront_distribution" "website" {
       enabled             = true
@@ -73,28 +170,18 @@
       }
 
       default_cache_behavior {
-        allowed_methods        = ["GET", "HEAD", "OPTIONS"]
-        cached_methods         = ["GET", "HEAD"]
-        target_origin_id       = "s3-${aws_s3_bucket.website.id}"
-        viewer_protocol_policy = "redirect-to-https"
-        compress               = true
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.security_headers.id
-       function_association {
-         event_type   = "viewer-request"
-         function_arn = aws_cloudfront_function.rewrite_index.arn
-       }
+        allowed_methods            = ["GET", "HEAD", "OPTIONS"]
+        cached_methods             = ["GET", "HEAD"]
+        target_origin_id           = "s3-${aws_s3_bucket.website.id}"
+        viewer_protocol_policy     = "redirect-to-https"
+        compress                   = true
+        cache_policy_id            = aws_cloudfront_cache_policy.website.id
+        response_headers_policy_id = aws_cloudfront_response_headers_policy.security_headers.id
 
-
-        forwarded_values {
-          query_string = false
-          cookies {
-            forward = "none"
-          }
+        function_association {
+          event_type   = "viewer-request"
+          function_arn = aws_cloudfront_function.rewrite_index.arn
         }
-
-        min_ttl     = 0
-        default_ttl = 3600
-        max_ttl     = 86400
       }
 
       custom_error_response {

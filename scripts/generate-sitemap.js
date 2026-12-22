@@ -1,15 +1,20 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
      Sitemap generator for Mathematical Explorations
-     - Walks the project tree for HTML pages
-     - Emits sitemap.xml with lastmod (file mtime) + heuristic priority
+     - Driven by manifest.json + canonical top-level reference pages
+       + linked subpages (demo series episodes & interactive subviews)
+     - Excludes unlinked build/composition/research-report artifacts
      - Zero runtime dependencies (Node core only)
      Usage: node scripts/generate-sitemap.js [--base https://your.site]
      ───────────────────────────────────────────────────────────── */
 
+import { createRequire } from 'module';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+
+const require = createRequire(import.meta.url);
+const { mapLocalPathToPublicKey, publicKeyToUrlPath } = require('./url-routes.cjs');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,65 +28,36 @@ const BASE_URL = (
     : 'https://math.cognotik.com'
 ).replace(/\/+$/, '');
 
-// Directories we never want to crawl.
-const IGNORE_DIRS = new Set([
-  'node_modules',
-  '.git',
-  '.github',
-  'test',
-  'tests',
-  'scripts',
-  '.idea',
-  '.vscode',
-  'terraform',
-  'logs',
-]);
+function isExternal(u) {
+  return /^[a-z][a-z0-9+.-]*:/i.test(String(u || '')) || String(u || '').startsWith('//');
+}
 
-const IGNORE_FILES = new Set(['offline.html', 'error.html', 'manifest-editor.html']);
-
-// Only these extensions become URLs.
-const HTML_EXT = new Set(['.html', '.htm']);
-
-async function walk(dir, acc = []) {
-  const entries = await fs.readdir(dir, { withFileTypes: true });
-  for (const entry of entries) {
-    if (entry.name.startsWith('.')) continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (IGNORE_DIRS.has(entry.name)) continue;
-      await walk(full, acc);
-    } else if (HTML_EXT.has(path.extname(entry.name).toLowerCase())) {
-      if (IGNORE_FILES.has(entry.name)) continue;
-      acc.push(full);
+function normalizePosix(p) {
+  const out = [];
+  for (const part of String(p || '').split('/')) {
+    if (!part || part === '.') continue;
+    if (part === '..') {
+      if (out.length) out.pop();
+      continue;
     }
+    out.push(part);
   }
-  return acc;
+  return out.join('/');
 }
 
-function toUrl(absFile) {
-  let rel = path.relative(ROOT, absFile).split(path.sep).join('/');
-  // Pretty-print: index.html -> directory URL with trailing slash
-  if (rel === 'index.html') return BASE_URL + '/';
-  if (rel.endsWith('/index.html')) {
-    rel = rel.slice(0, -'index.html'.length);
-  }
-  return BASE_URL + '/' + rel;
+function resolveRef(dir, ref) {
+  if (!ref || isExternal(ref)) return '';
+  const clean = String(ref).split(/[?#]/)[0];
+  if (!clean) return '';
+  if (clean.startsWith('/')) return normalizePosix(clean.slice(1));
+  return normalizePosix(dir ? `${dir}/${clean}` : clean);
 }
 
-function priorityFor(rel) {
-  if (rel === 'index.html') return '1.0';
-  if (rel === 'companion/index.html') return '0.9';
-  if (/^companion\/[^/]+\/index\.html$/.test(rel)) return '0.85';
-  if (/^companion\/[^/]+\/video\.html$/.test(rel)) return '0.65';
-  if (rel.startsWith('experiments/') && rel.endsWith('/index.html')) return '0.8';
-  if (rel.startsWith('essays/') && rel.endsWith('/index.html')) return '0.8';
-  if (rel.startsWith('experiments/basic/')) return '0.6';
-  return '0.5';
-}
-
-function changefreqFor(rel) {
-  if (rel === 'index.html' || rel === 'companion/index.html') return 'weekly';
-  return 'monthly';
+function toCanonicalUrl(relFile) {
+  const rel = relFile.split(path.sep).join('/').replace(/^\/+/, '');
+  const mapped = mapLocalPathToPublicKey(rel);
+  if (!mapped) return null;
+  return BASE_URL + publicKeyToUrlPath(mapped);
 }
 
 function xmlEscape(s) {
@@ -93,23 +69,120 @@ function xmlEscape(s) {
     .replace(/'/g, '&apos;');
 }
 
+async function fileLastmod(relFile) {
+  try {
+    const stat = await fs.stat(path.join(ROOT, relFile));
+    if (!stat.isFile()) return null;
+    return stat.mtime.toISOString().split('T')[0];
+  } catch {
+    return null;
+  }
+}
+
+/** Extract local relative `.html` hrefs from an HTML file. */
+async function extractLinkedHtmlFiles(relHtmlFile) {
+  try {
+    const html = await fs.readFile(path.join(ROOT, relHtmlFile), 'utf8');
+    const dir = path.posix.dirname(relHtmlFile);
+    const out = new Set();
+    const re = /href\s*=\s*["']([^"'#?]+\.html?)(?:[?#][^"']*)?["']/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      const raw = m[1];
+      if (!raw || isExternal(raw) || raw.startsWith('/')) continue;
+      const resolved = resolveRef(dir === '.' ? '' : dir, raw);
+      if (resolved) out.add(resolved);
+    }
+    return [...out];
+  } catch {
+    return [];
+  }
+}
+
 async function main() {
-  const files = await walk(ROOT);
-  const entries = [];
-  for (const file of files) {
-    const rel = path.relative(ROOT, file).split(path.sep).join('/');
-    const stat = await fs.stat(file);
-    const lastmod = stat.mtime.toISOString().split('T')[0];
-    entries.push({
-      loc: toUrl(file),
-      lastmod,
-      priority: priorityFor(rel),
-      changefreq: changefreqFor(rel),
-    });
+  const urlMap = new Map();
+
+  async function addUrl(relFile, priority, changefreq = 'monthly') {
+    const lastmod = await fileLastmod(relFile);
+    if (!lastmod) return;
+    const loc = toCanonicalUrl(relFile);
+    if (!loc) return;
+    const existing = urlMap.get(loc);
+    if (!existing || parseFloat(priority) > parseFloat(existing.priority)) {
+      urlMap.set(loc, { loc, lastmod, priority, changefreq });
+    }
   }
 
-  // Stable, descending-priority ordering for readability.
-  entries.sort(
+  // 1. Core hub & reference pages linked from global navigation
+  await addUrl('index.html', '1.0', 'weekly');
+  await addUrl('companion/index.html', '0.9', 'weekly');
+  await addUrl('glossary/index.html', '0.7', 'monthly');
+  await addUrl('analysis/theory/index.html', '0.7', 'monthly');
+  await addUrl('analysis/knowledge/index.html', '0.7', 'monthly');
+
+  // 2. Manifest-driven companion landing pages, video pages, live apps, and linked demo series
+  const manifestPath = path.join(ROOT, 'manifest.json');
+  const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+  const manifestEntries = (manifest.entries || []).filter(
+    (e) => e && !e.hidden && e.id && e.href && e.title
+  );
+
+  for (const entry of manifestEntries) {
+    const id = encodeURIComponent(entry.id);
+    const dir = entry.dir || '';
+
+    // Companion landing page
+    const companionRel = `companion/${id}/index.html`;
+    await addUrl(companionRel, '0.85', 'monthly');
+
+    // Include linked research reports / sub-pages referenced from the companion landing page (e.g. results/*/report.html)
+    const companionLinks = await extractLinkedHtmlFiles(companionRel);
+    for (const sub of companionLinks) {
+      if (dir && !sub.startsWith(dir + '/')) continue;
+      if (sub.includes('/demo/main-video/') || sub.includes('/e2e/')) continue;
+      await addUrl(sub, '0.6', 'monthly');
+    }
+
+    // Companion video page (if present)
+    if (entry.video) {
+      await addUrl(`companion/${id}/video/index.html`, '0.65', 'monthly');
+    }
+
+    // Live experiment / essay page
+    if (entry.href && !isExternal(entry.href)) {
+      const appRel = resolveRef(dir, entry.href);
+      if (appRel) {
+        await addUrl(appRel, '0.8', 'monthly');
+        // Include direct sub-pages explicitly linked by the essay/app HTML (e.g. primegen views)
+        const subLinks = await extractLinkedHtmlFiles(appRel);
+        for (const sub of subLinks) {
+          if (dir && !sub.startsWith(dir + '/')) continue;
+          if (sub.includes('/demo/main-video/') || sub.includes('/e2e/')) continue;
+          await addUrl(sub, '0.6', 'monthly');
+        }
+      }
+    }
+
+    // Demo series index + directly linked episode walkthrough pages
+    if (entry.demo && !isExternal(entry.demo)) {
+      const demoRel = resolveRef(dir, entry.demo);
+      if (demoRel) {
+        await addUrl(demoRel, '0.7', 'monthly');
+        const seriesDirRel = path.posix.dirname(demoRel);
+        try {
+          const subs = await fs.readdir(path.join(ROOT, seriesDirRel), { withFileTypes: true });
+          for (const sub of subs) {
+            if (!sub.isDirectory()) continue;
+            await addUrl(path.posix.join(seriesDirRel, sub.name, 'index.html'), '0.55', 'monthly');
+          }
+        } catch {
+          // ignore
+        }
+      }
+    }
+  }
+
+  const entries = [...urlMap.values()].sort(
     (a, b) => parseFloat(b.priority) - parseFloat(a.priority) || a.loc.localeCompare(b.loc)
   );
 

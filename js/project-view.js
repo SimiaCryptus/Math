@@ -159,16 +159,17 @@ export function repoBrowseUrl(repo, subpath) {
   return `${baseUrl}/${verb}/${ref}/${rel}`;
 }
 
-export function landingPageHref(entry, { rootPrefix = '', outDir = 'companion', tab = '' } = {}) {
+export function landingPageHref(entry, { rootPrefix = '/', tab = '' } = {}) {
   const id = typeof entry === 'string' ? entry : entry.id;
-  const base = `${rootPrefix}${outDir}/${encodeURIComponent(id)}/`;
+  const prefix = rootPrefix === '' ? '/' : rootPrefix;
+  const base = `${prefix}${encodeURIComponent(id)}/`;
   return tab && tab !== 'overview' ? `${base}?tab=${encodeURIComponent(tab)}` : base;
 }
 
-export function landingPageUrl(entry, { base = SHARE_BASE, outDir = 'companion', tab = '' } = {}) {
+export function landingPageUrl(entry, { base = SHARE_BASE, tab = '' } = {}) {
   const origin = String(base || SHARE_BASE).replace(/\/+$/, '');
   const id = typeof entry === 'string' ? entry : entry.id;
-  const url = `${origin}/${outDir}/${encodeURIComponent(id)}/`;
+  const url = `${origin}/${encodeURIComponent(id)}/`;
   return tab && tab !== 'overview' ? `${url}?tab=${encodeURIComponent(tab)}` : url;
 }
 
@@ -237,7 +238,15 @@ export function curatedCompare(a, b) {
 export function resolveSiteHref(href, rootPrefix = '') {
   if (!href) return '#';
   if (isExternal(href) || href.startsWith('/') || href.startsWith('#')) return href;
-  return `${rootPrefix}${href}`;
+  const m = /^([^?#]*)([?#][\s\S]*)?$/.exec(href);
+  let pathPart = m ? m[1] : href;
+  const suffix = (m && m[2]) || '';
+  if (pathPart === 'index.html') {
+    pathPart = rootPrefix ? '' : './';
+  } else if (pathPart.endsWith('/index.html')) {
+    pathPart = pathPart.slice(0, -'index.html'.length);
+  }
+  return `${rootPrefix}${pathPart}${suffix}`;
 }
 
 export function renderProjectMetaHtml(entry) {

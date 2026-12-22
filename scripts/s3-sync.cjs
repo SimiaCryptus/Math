@@ -27,6 +27,7 @@ const path = require('path');
 const crypto = require('crypto');
 const ignore = require('ignore');
 const mime = require('mime-types');
+const { mapLocalPathToPublicKey } = require('./url-routes.cjs');
 const {
   S3Client,
   ListObjectsV2Command,
@@ -294,7 +295,9 @@ async function main() {
 
   for (const relPath of localFiles) {
     const fullPath = path.join(ROOT, relPath);
-    const key = relPath.split(path.sep).join('/');
+    const mappedKey = mapLocalPathToPublicKey(relPath.split(path.sep).join('/'));
+    if (!mappedKey) continue;
+    const key = mappedKey;
     const st = fs.statSync(fullPath);
     const remote = remoteObjects.get(key);
 
@@ -342,7 +345,11 @@ async function main() {
   );
 
   if (PRUNE) {
-    const localKeys = new Set(localFiles.map((f) => f.split(path.sep).join('/')));
+    const localKeys = new Set(
+      localFiles
+        .map((f) => mapLocalPathToPublicKey(f.split(path.sep).join('/')))
+        .filter(Boolean)
+    );
     const toDelete = [...remoteObjects.keys()].filter((k) => !localKeys.has(k));
 
     if (toDelete.length === 0) {
