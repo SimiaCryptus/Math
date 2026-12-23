@@ -112,6 +112,63 @@ export function normalizePosix(p) {
   return (abs ? '/' : '') + out.join('/');
 }
 
+const MATH_DIR_TO_SLUG = {
+  dihedral: 'dihedral-attractors',
+  irrational_lattice: 'irrational-lattice',
+  layered_ca: 'layered-ca',
+  pentagon: 'pentagon-lattice-geometry',
+  NAM: 'nam',
+  PI_RCC: 'pi-rcc',
+  'QQN-Visuals': 'qqn-visuals',
+  RCC: 'rcc',
+  TEL: 'tel',
+};
+
+function mathCanonicalSlug(dir) {
+  const raw = String(dir || '').trim();
+  if (MATH_DIR_TO_SLUG[raw]) return MATH_DIR_TO_SLUG[raw];
+  return raw
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+}
+
+function isLocalHost() {
+  return (
+    typeof location !== 'undefined' &&
+    (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:')
+  );
+}
+
+function toCanonicalMathUrl(relPosix) {
+  if (isLocalHost()) return relPosix;
+  const p = String(relPosix || '').replace(/^\/+/, '');
+  let m = p.match(/^experiments\/([^/]+)\/demo\/series\/(.+)$/);
+  if (m) return `/${mathCanonicalSlug(m[1])}/demos/${m[2]}`;
+  m = p.match(/^experiments\/([^/]+)\/demo\/([^/]+)$/);
+  if (m && m[2].toLowerCase() !== 'index.html') return `/${mathCanonicalSlug(m[1])}/${m[2]}`;
+  m = p.match(/^experiments\/([^/]+)\/results\/research-agenda\/(.+)$/);
+  if (m) {
+    const slug = mathCanonicalSlug(m[1]);
+    return m[2] === 'report.html' ? `/${slug}/research/` : `/${slug}/research/${m[2]}`;
+  }
+  m = p.match(/^experiments\/([^/]+)\/(.+)$/);
+  if (m) return `/${mathCanonicalSlug(m[1])}/explore/${m[2]}`;
+  m = p.match(/^essays\/([^/]+)\/(.+)$/);
+  if (m) {
+    const slug = mathCanonicalSlug(m[1]);
+    if (slug === 'primegen' && m[2].startsWith('analysis/')) {
+      const rest = m[2].slice('analysis/'.length);
+      return rest === 'theory_browser.html' ? '/primegen/theory/' : `/primegen/theory/${rest}`;
+    }
+    return `/${slug}/explore/${m[2]}`;
+  }
+  return relPosix;
+}
+
 export function resolveRef(dir, value) {
   if (!value) return '';
   if (isExternal(value)) return value;
@@ -119,9 +176,9 @@ export function resolveRef(dir, value) {
   const pathPart = m ? m[1] : value;
   const suffix = (m && m[2]) || '';
   if (pathPart.startsWith('/')) {
-    return normalizePosix(pathPart).replace(/^\/+/, '') + suffix;
+    return toCanonicalMathUrl(normalizePosix(pathPart).replace(/^\/+/, '')) + suffix;
   }
-  return normalizePosix(`${dir}/${pathPart}`) + suffix;
+  return toCanonicalMathUrl(normalizePosix(`${dir}/${pathPart}`)) + suffix;
 }
 
 export function dirOf(p) {
@@ -567,20 +624,69 @@ export function wireTablistKeys(tabsEl) {
   });
 }
 
+let _mathJaxPromise = null;
+let _mermaidPromise = null;
+
+function ensureMathJax() {
+  const win = /** @type {any} */ (window);
+  if (win.MathJax && win.MathJax.typesetPromise) return Promise.resolve(win.MathJax);
+  if (!_mathJaxPromise) {
+    _mathJaxPromise = new Promise((resolve, reject) => {
+      const existing = document.getElementById('mathjax-script');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(win.MathJax), { once: true });
+        existing.addEventListener('error', reject, { once: true });
+        return;
+      }
+      const s = document.createElement('script');
+      s.id = 'mathjax-script';
+      s.async = true;
+      s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+      s.onload = () => resolve(win.MathJax);
+      s.onerror = reject;
+      document.head.appendChild(s);
+    }).catch(() => null);
+  }
+  return _mathJaxPromise;
+}
+
+function ensureMermaid() {
+  const win = /** @type {any} */ (window);
+  if (win.mermaid) return Promise.resolve(win.mermaid);
+  if (!_mermaidPromise) {
+    _mermaidPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+      s.onload = () => resolve(win.mermaid);
+      s.onerror = reject;
+      document.head.appendChild(s);
+    }).catch(() => null);
+  }
+  return _mermaidPromise;
+}
+
 export function typesetElement(target) {
   if (!target || typeof window === 'undefined') return;
-  const win = /** @type {any} */ (window);
-  if (win.MathJax && win.MathJax.typesetPromise) {
-    if (win.MathJax.typesetClear) win.MathJax.typesetClear([target]);
-    win.MathJax.typesetPromise([target]).catch(() => {});
+  const text = target.textContent || '';
+  if (/\$\$|\$[^$\n]+\$|\\\(|\\\[/.test(text)) {
+    ensureMathJax().then((mj) => {
+      if (mj && mj.typesetPromise) {
+        if (mj.typesetClear) mj.typesetClear([target]);
+        mj.typesetPromise([target]).catch(() => {});
+      }
+    });
   }
   const diagrams = target.querySelectorAll('.mermaid:not([data-processed])');
-  if (diagrams.length && win.mermaid) {
-    try {
-      win.mermaid.initialize({ startOnLoad: false, theme: 'dark' });
-      win.mermaid.init(undefined, diagrams);
-    } catch {
-      /* diagram rendering is best-effort */
-    }
+  if (diagrams.length) {
+    ensureMermaid().then((mm) => {
+      if (!mm) return;
+      try {
+        mm.initialize({ startOnLoad: false, theme: 'dark' });
+        mm.init(undefined, diagrams);
+      } catch {
+        /* diagram rendering is best-effort */
+      }
+    });
   }
 }

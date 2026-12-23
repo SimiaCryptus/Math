@@ -83,8 +83,10 @@ function mapLocalPathToPublicKey(relPosix) {
   const essayMatch = p.match(/^essays\/([^/]+)\/(.+)$/);
   if (essayMatch) {
     const slug = canonicalSlug(essayMatch[1]);
-    if (slug === 'primegen' && essayMatch[2] === 'analysis/theory_browser.html') {
-      return 'primegen/theory/index.html';
+    if (slug === 'primegen' && essayMatch[2].startsWith('analysis/')) {
+      const rest = essayMatch[2].slice('analysis/'.length);
+      if (rest === 'theory_browser.html') return 'primegen/theory/index.html';
+      return `primegen/theory/${rest}`;
     }
     return `${slug}/explore/${essayMatch[2]}`;
   }
