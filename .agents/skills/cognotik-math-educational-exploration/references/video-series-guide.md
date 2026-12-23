@@ -104,7 +104,7 @@ Interactive math/physics labs differ from CRUD apps in a few important ways:
     page: Page,
     locator: Locator,
     value: number | string,
-    paced: boolean,
+    paced: boolean
   ): Promise<void> {
     if (paced) {
       await demoClick(page, locator, true, 250);
@@ -119,12 +119,12 @@ Interactive math/physics labs differ from CRUD apps in a few important ways:
   ```
 
 - **Letting dynamics unfold on screen:** Use `narrator.speakDuring()` while a
-  transient evolves so the narration explains *what is emerging* right as the
+  transient evolves so the narration explains _what is emerging_ right as the
   viewer watches it happen. In fast headless mode (`DEMO_VIDEO=0`), still wait
   briefly (or step the simulation deterministically) before `demo.capture()` so
   static screenshots show the real phenomenon rather than frame 0.
 - **Keep spoken cues crisp and pedagogical:** 1–2 sentences (15–30 words) per
-  beat. Explain *why* a parameter change matters, not just "now I click the
+  beat. Explain _why_ a parameter change matters, not just "now I click the
   slider."
 - **Capture before/during/after screenshots:** Every episode's HTML walkthrough
   (`demo/series/<slug>/index.html`) should read like a standalone illustrated

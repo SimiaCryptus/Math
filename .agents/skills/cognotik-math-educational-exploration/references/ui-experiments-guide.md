@@ -16,8 +16,8 @@ Further** cycle:
 
 1. **Predict:** Prompt the reader to form a hypothesis before running or
    changing a parameter (active learning dramatically improves retention).
-1. **Observe:** Give exact UI steps and tell the reader *what* to watch for
-   and *when* it appears.
+1. **Observe:** Give exact UI steps and tell the reader _what_ to watch for
+   and _when_ it appears.
 1. **Explain:** Connect the visual result back to the mechanism in
    `01-background.md` and `03-phenomena-catalog.md`.
 1. **Go Further:** Offer 2–3 bite-sized variations or mini-challenges for

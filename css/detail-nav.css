@@ -1,0 +1,345 @@
+/* ============================================================
+   css/detail-nav.css — compact detail-page top navigation bar
+   with Settings & About popouts matching the main catalog index.
+   ============================================================ */
+
+nav.detail-nav {
+  height: auto;
+  min-height: 56px;
+  padding: 0.5rem 1.25rem;
+  gap: 0.55rem;
+}
+
+nav.detail-nav .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-text, var(--text));
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  white-space: nowrap;
+}
+
+nav.detail-nav .brand:hover {
+  color: var(--color-text, var(--text));
+}
+
+nav.detail-nav .spacer {
+  flex: 1;
+  min-width: 0.5rem;
+}
+
+/* ── Nav Pills ─────────────────────────────────────────────── */
+
+nav.detail-nav .nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 34px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 82%, transparent);
+  background: color-mix(in oklab, var(--color-surface-2) 68%, transparent);
+  color: var(--color-text);
+  font: 500 0.82rem / 1 var(--font-sans, Inter, system-ui, sans-serif);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+nav.detail-nav .nav-pill:hover,
+nav.detail-nav .nav-pill:focus-visible {
+  border-color: var(--color-brand);
+  background: color-mix(in oklab, var(--color-surface-2) 96%, transparent);
+  color: var(--color-text);
+  outline: none;
+}
+
+nav.detail-nav .nav-popout-toggle[aria-expanded='true'] {
+  border-color: var(--color-brand);
+  background: color-mix(in oklab, var(--color-brand) 14%, var(--color-surface-2));
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-brand) 22%, transparent);
+}
+
+nav.detail-nav .popout-arrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  opacity: 0.72;
+  transition: transform 0.16s ease;
+}
+
+nav.detail-nav .nav-popout-toggle[aria-expanded='true'] .popout-arrow {
+  transform: rotate(180deg);
+}
+
+/* ── Popout Panels ─────────────────────────────────────────── */
+
+.nav-popout {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-popout-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1200;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(76dvh, 560px);
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 90%, transparent);
+  background: color-mix(in oklab, var(--color-surface-1) 95%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 22px 54px -12px rgb(0 0 0 / 0.55);
+  color: var(--color-text);
+}
+
+.nav-popout-panel[hidden] {
+  display: none;
+}
+
+.nav-popout-settings {
+  width: min(390px, calc(100vw - 24px));
+  padding: 14px;
+}
+
+.popout-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.popout-header {
+  padding: 4px 6px 10px;
+}
+
+.popout-section-title {
+  margin: 0 0 4px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.popout-blurb {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--color-text-muted);
+}
+
+.popout-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.popout-divider {
+  height: 1px;
+  margin: 8px 4px;
+  background: color-mix(in oklab, var(--color-border) 72%, transparent);
+}
+
+nav.detail-nav .popout-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font: 500 0.84rem / 1.25 var(--font-sans, Inter, system-ui, sans-serif);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+
+nav.detail-nav .popout-action-row:hover,
+nav.detail-nav .popout-action-row:focus-visible {
+  background: color-mix(in oklab, var(--color-surface-2) 84%, transparent);
+  border-color: color-mix(in oklab, var(--color-border) 75%, transparent);
+  color: var(--color-text);
+  outline: none;
+}
+
+.popout-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.popout-row-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-brand) 14%, var(--color-surface-2));
+  color: var(--color-brand);
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.popout-row-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.popout-row-sub {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.popout-row-ext {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+/* ── Inline Swatch Theme Grid inside Settings Popout ───────── */
+
+.theme-menu-inline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.theme-menu-title {
+  grid-column: 1 / -1;
+  margin: 2px 0 4px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 9px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  color: var(--color-text);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.18s ease;
+}
+
+.theme-option:hover,
+.theme-option:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+  outline: none;
+}
+
+.theme-option[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--color-brand);
+}
+
+.theme-option.is-auto {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-option-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.theme-option-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.theme-option-note {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+}
+
+.theme-swatches {
+  display: flex;
+  gap: 3px;
+}
+
+.theme-dot {
+  width: 14px;
+  height: 9px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.28);
+}
+
+.theme-dot-1 {
+  background: var(--color-brand);
+}
+
+.theme-dot-2 {
+  background: var(--color-accent-2);
+}
+
+.theme-dot-3 {
+  background: var(--color-success);
+}
+
+.theme-dot-4 {
+  background: var(--color-highlight);
+}
+
+.theme-dot-5 {
+  background: var(--color-warning);
+}
+
+@media (width <= 640px) {
+  nav.detail-nav {
+    padding: 0.45rem 0.75rem;
+  }
+
+  nav.detail-nav .nav-pill {
+    padding: 0 0.62rem;
+  }
+
+  nav.detail-nav .hide-mobile {
+    display: none;
+  }
+
+  .nav-popout-panel {
+    position: fixed;
+    top: 62px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}

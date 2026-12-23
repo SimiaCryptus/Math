@@ -147,6 +147,7 @@ Design 3–8 focused episodes (30–90 seconds each). For each episode:
 
    Verify all specs pass and `demo/series/index.html` plus every episode's
    `index.html` and `screenshots/*.png` are generated cleanly.
+
 2. **Single-episode recorded test:**
 
    ```bash
@@ -155,6 +156,7 @@ Design 3–8 focused episodes (30–90 seconds each). For each episode:
 
    Verify `demo/series/01-<slug>/video.mp4`, `video.srt`, and `video.vtt` exist
    and probe cleanly with `ffprobe`.
+
 3. **Full narrated series:**
 
    ```bash

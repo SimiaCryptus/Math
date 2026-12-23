@@ -58,7 +58,7 @@ interaction.
 
 1. **Determinism, Reproducibility & Observability**
    - PRNG replacement/injection plan if the codebase currently calls
-     `Math.random()` (e.g., Mulberry32 or xoshiro128** seeded by `--seed`).
+     `Math.random()` (e.g., Mulberry32 or xoshiro128\*\* seeded by `--seed`).
    - Fixed-timestep vs. frame-delta handling so results are independent of wall
      clock or FPS.
    - Run manifest (`run-meta.json`) recording git commit SHA, timestamp,

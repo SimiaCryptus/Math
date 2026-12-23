@@ -1,3 +1,8 @@
 node_modules
 dist
+lib
+experiments
+essays
+companion
+logs
 package-lock.json

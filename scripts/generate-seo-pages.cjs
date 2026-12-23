@@ -257,6 +257,7 @@ function headBlock({
     <link rel="stylesheet" href="${rootPrefix}css/videos.css" />
     <link rel="stylesheet" href="${rootPrefix}css/browse.css" />
     <link rel="stylesheet" href="${rootPrefix}css/theme-bridge.css" />
+    <link rel="stylesheet" href="${rootPrefix}css/detail-nav.css" />
     <link rel="stylesheet" href="${rootPrefix}css/cognotik-ring.css" />
     <script src="${rootPrefix}js/theme.js"></script>
 ${mathTags}
@@ -274,75 +275,158 @@ function ambientBackdrop() {
     <div class="grid-overlay" aria-hidden="true"></div>`;
 }
 
-function navBlock(rootPrefix, outDir = 'companion') {
-  return `    <nav>
-      <a class="brand" href="${rootPrefix}">
-        <span class="brand-glyph">∑</span>
+function navBlock(rootPrefix, { isHub = false } = {}) {
+  const switchLink = isHub
+    ? `<a class="nav-pill" href="${rootPrefix}" title="Open the interactive 3D Research Pinboard">
+        <span aria-hidden="true">⌂</span>
+        <span class="hide-mobile">Pinboard</span>
+      </a>`
+    : `<a class="nav-pill" href="/directory/" title="Browse static directory of all project landing pages">
+        <span aria-hidden="true">☰</span>
+        <span class="hide-mobile">Directory</span>
+      </a>`;
+  return `    <nav class="detail-nav" aria-label="Primary">
+      <a class="brand" href="${rootPrefix}" aria-label="Mathematical Explorations Home">
+        <span class="brand-glyph" aria-hidden="true">∑</span>
         <span class="brand-text">Mathematical Explorations</span>
       </a>
       <span class="spacer"></span>
-      <a class="nav-link" href="${rootPrefix}">Pinboard</a>
-      <a class="nav-link" href="/directory/">Directory</a>
-      <a class="nav-link" href="/directory/#group-lab">Labs</a>
-      <a class="nav-link" href="/directory/#group-essay">Math Essays</a>
-      <a class="nav-link" href="${rootPrefix}glossary/" target="_blank" rel="noopener"
-        >Glossary <span class="arrow">↗</span></a
-      >
-      <a class="nav-link" href="${rootPrefix}analysis/theory/" target="_blank" rel="noopener"
-        >Theory <span class="arrow">↗</span></a
-      >
-      <a
-        class="nav-link"
-        href="${rootPrefix}analysis/knowledge/"
-        target="_blank"
-        rel="noopener"
-        >Knowledge <span class="arrow">↗</span></a
-      >
-      <a
-        class="nav-link"
-        href="https://games.cognotik.com/"
-        target="_blank"
-        rel="noopener"
-        >Games <span class="arrow">↗</span></a
-      >
-      <a
-        class="nav-link"
-        href="https://tools.cognotik.com/"
-        target="_blank"
-        rel="noopener"
-        >Tools <span class="arrow">↗</span></a
-      >
-      <a
-        class="nav-link"
-        href="https://essays.cognotik.com/"
-        target="_blank"
-        rel="noopener"
-        >Essays <span class="arrow">↗</span></a
-      >
-      <label class="sr-only" for="themeSelect">Colour theme</label>
-      <select id="themeSelect" class="theme-select" title="Colour theme" aria-label="Colour theme">
-        <option value="auto">Theme: System</option>
-        <option value="dark">Dark</option>
-        <option value="dim">Dim</option>
-        <option value="midnight">Midnight</option>
-        <option value="highContrast">High contrast</option>
-        <option value="dusk">Dusk</option>
-        <option value="ocean">Ocean</option>
-        <option value="cyberpunk">Cyberpunk</option>
-        <option value="jungle">Jungle</option>
-        <option value="sunset">Sunset</option>
-        <option value="light">Light</option>
-        <option value="paper">Paper</option>
-        <option value="tiedye">Tie-dye</option>
-        <option value="candy">Candy</option>
-      </select>
-      <a
-        class="nav-link"
-        href="https://github.com/SimiaCryptus/Fun_With_Math"
-        target="_blank"
-        rel="noopener"
-        >GitHub <span class="arrow">↗</span></a
-      >
+      ${switchLink}
+      <div class="nav-popout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="settings-toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="settings-menu"
+          title="Colour theme settings (T)"
+        >
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div
+          class="nav-popout-panel nav-popout-settings"
+          id="settings-menu"
+          role="dialog"
+          aria-label="Settings"
+          hidden
+        >
+          <div class="popout-section">
+            <div
+              class="theme-menu-inline"
+              id="theme-menu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-popout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="about-toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="about-menu"
+          title="About Mathematical Explorations &amp; sister sites"
+        >
+          <span aria-hidden="true">ⓘ</span>
+          <span class="hide-mobile">About</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div
+          class="nav-popout-panel"
+          id="about-menu"
+          role="dialog"
+          aria-label="About Mathematical Explorations"
+          hidden
+        >
+          <div class="popout-header">
+            <p class="popout-section-title">Mathematical Explorations</p>
+            <p class="popout-blurb">
+              AI-generated, open-source (Apache 2.0) breadcrumb trail of interactive math
+              experiments — clone it, fork it, or explore it with your favorite agent.
+            </p>
+          </div>
+          <div class="popout-links">
+            <button type="button" class="popout-action-row" id="share-site-btn">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⇪</span>
+                <span>
+                  <span class="popout-row-label">Share Page</span>
+                  <span class="popout-row-sub">Copy link or share</span>
+                </span>
+              </span>
+            </button>
+            <div class="popout-divider" aria-hidden="true"></div>
+            <a
+              class="popout-action-row"
+              href="https://games.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⚄</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Games</span>
+                  <span class="popout-row-sub">games.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="popout-action-row"
+              href="https://tools.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⬡</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Tools</span>
+                  <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="popout-action-row"
+              href="https://essays.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">§</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Essays</span>
+                  <span class="popout-row-sub">essays.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <div class="popout-divider" aria-hidden="true"></div>
+            <a
+              class="popout-action-row"
+              href="https://github.com/SimiaCryptus/Fun_With_Math"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⌘</span>
+                <span>
+                  <span class="popout-row-label">GitHub Source</span>
+                  <span class="popout-row-sub">SimiaCryptus/Fun_With_Math · Apache 2.0</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </nav>`;
 }
 
@@ -390,7 +474,8 @@ function footerBlock(rootPrefix) {
       title="Back to top"
     >
       ↑
-    </button>`;
+    </button>
+    <script type="module" src="${rootPrefix}js/companion-page.js"></script>`;
 }
 
 /* ── Page builders ─────────────────────────────────────────── */
@@ -517,7 +602,7 @@ ${head}
   </head>
   <body>
 ${ambientBackdrop()}
-${navBlock(rootPrefix, ctx.out)}
+${navBlock(rootPrefix)}
     <main class="project-page">
       <div class="project-crumbs" aria-label="Breadcrumb">
         <a href="${rootPrefix}">Home</a>
@@ -530,7 +615,6 @@ ${navBlock(rootPrefix, ctx.out)}
 ${relatedBlock}
     </main>
 ${footerBlock(rootPrefix)}
-    <script type="module" src="${rootPrefix}js/companion-page.js"></script>
   </body>
 </html>
 `;
@@ -600,7 +684,7 @@ ${head}
   </head>
   <body>
 ${ambientBackdrop()}
-${navBlock(rootPrefix, ctx.out)}
+${navBlock(rootPrefix)}
     <main class="project-page">
       <div class="project-crumbs" aria-label="Breadcrumb">
         <a href="${rootPrefix}">Home</a>
@@ -739,7 +823,7 @@ ${head}
   </head>
   <body>
 ${ambientBackdrop()}
-${navBlock(rootPrefix, ctx.out)}
+${navBlock(rootPrefix, { isHub: true })}
     <main class="hub-page">
       <div class="project-crumbs" aria-label="Breadcrumb">
         <a href="${rootPrefix}">Home</a>
