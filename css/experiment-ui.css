@@ -1,0 +1,1230 @@
+/* ==========================================================================
+   Math/css/experiment-ui.css — Standardized UI & layout system for all
+   interactive experiments under Math/experiments/.
+   Consumes OKLCH design tokens from Math/css/themes.css (--color-*).
+   See Math/EXPERIMENT_UI_BEST_PRACTICES.md for the full specification.
+   ========================================================================== */
+
+:root {
+  /* ── Surface & Color Mapping (from Math/css/themes.css) ── */
+  --exp-bg: var(--color-canvas, #12151f);
+  --exp-surface: var(--color-surface-1, #191e2b);
+  --exp-surface-elevated: var(--color-surface-2, #22293a);
+  --exp-glass: color-mix(in oklab, var(--exp-surface) 86%, transparent);
+  --exp-glass-strong: color-mix(in oklab, var(--exp-surface) 94%, transparent);
+  --exp-border: color-mix(in oklab, var(--color-border, #5a6578) 52%, transparent);
+  --exp-border-strong: color-mix(in oklab, var(--color-border, #5a6578) 84%, transparent);
+
+  /* ── Typography & Ink ── */
+  --exp-text: var(--color-text, #edf0f7);
+  --exp-text-muted: var(--color-text-muted, #9aa4b8);
+  --exp-accent: var(--color-brand, #6aa6ff);
+  --exp-accent-hover: var(--color-brand-hover, #8abaff);
+  --exp-accent-2: var(--color-accent-2, #b48aff);
+  --exp-on-accent: var(--color-on-accent, #0f131d);
+  --exp-success: var(--color-success, #5fd38d);
+  --exp-warning: var(--color-warning, #f0b35a);
+  --exp-highlight: var(--color-highlight, #f2dd82);
+
+  /* ── Fonts ── */
+  --exp-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --exp-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
+
+  /* ── Geometry & Motion ── */
+  --exp-radius-sm: 6px;
+  --exp-radius-md: 10px;
+  --exp-radius-lg: 14px;
+  --exp-radius-pill: 999px;
+  --exp-gap-xs: 4px;
+  --exp-gap-sm: 8px;
+  --exp-gap-md: 12px;
+  --exp-gap-lg: 16px;
+  --exp-panel-width: 360px;
+  --exp-touch-min: 44px;
+  --exp-shadow: 0 18px 48px -12px rgb(0 0 0 / 0.55);
+  --exp-shadow-sm: 0 8px 24px -8px rgb(0 0 0 / 0.42);
+  --exp-blur: blur(18px) saturate(140%);
+  --exp-transition: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ── Z-Index Scale ── */
+  --exp-z-stage: 1;
+  --exp-z-hud: 100;
+  --exp-z-popup: 200;
+  --exp-z-panel: 180;
+  --exp-z-toast: 400;
+}
+
+html.theme-light {
+  --exp-glass: color-mix(in oklab, var(--exp-surface) 90%, transparent);
+  --exp-glass-strong: color-mix(in oklab, var(--exp-surface) 97%, transparent);
+  --exp-shadow: 0 14px 36px -10px rgb(0 0 0 / 0.18);
+  --exp-shadow-sm: 0 6px 18px -6px rgb(0 0 0 / 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--exp-bg);
+  color: var(--exp-text);
+  font: 400 13px / 1.45 var(--exp-font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  accent-color: var(--exp-accent);
+}
+
+/* ── Application Shell ──────────────────────────────────────────────────── */
+
+.exp-app {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--exp-bg);
+}
+
+.exp-app[data-dock='right'].is-settings-open {
+  grid-template-columns: minmax(0, 1fr) auto var(--exp-panel-width);
+}
+
+.exp-app[data-dock='left'].is-settings-open {
+  grid-template-columns: var(--exp-panel-width) auto minmax(0, 1fr);
+}
+
+.exp-stage {
+  position: relative;
+  z-index: var(--exp-z-stage);
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--exp-bg);
+}
+
+.exp-app[data-dock='left'].is-settings-open .exp-stage {
+  order: 3;
+}
+
+.exp-app[data-dock='left'].is-settings-open .exp-splitter {
+  order: 2;
+}
+
+.exp-app[data-dock='left'].is-settings-open .exp-settings-popup {
+  order: 1;
+}
+
+.exp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.exp-stage-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 10;
+  padding: 5px 10px;
+  border-radius: var(--exp-radius-pill);
+  border: 1px solid var(--exp-border);
+  background: var(--exp-glass);
+  backdrop-filter: var(--exp-blur);
+  color: var(--exp-text-muted);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  max-width: calc(100% - 28px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Floating Minimal HUD ───────────────────────────────────────────────── */
+
+.exp-hud {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: var(--exp-z-hud);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--exp-gap-sm);
+  pointer-events: none;
+}
+
+.exp-app[data-dock='right'].is-settings-open .exp-hud {
+  right: calc(var(--exp-panel-width) + 18px);
+}
+
+.exp-app[data-dock='left'].is-settings-open .exp-hud {
+  left: calc(var(--exp-panel-width) + 18px);
+}
+
+.exp-hud-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: var(--exp-radius-pill);
+  border: 1px solid var(--exp-border);
+  background: var(--exp-glass);
+  backdrop-filter: var(--exp-blur);
+  box-shadow: var(--exp-shadow-sm);
+  pointer-events: auto;
+  min-width: 0;
+}
+
+.exp-hud-title {
+  padding: 0 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+  color: var(--exp-text);
+  white-space: nowrap;
+}
+
+.exp-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--exp-radius-pill);
+  border: 1px solid transparent;
+  background: color-mix(in oklab, var(--exp-surface-elevated) 72%, transparent);
+  color: var(--exp-text);
+  font: 500 12px / 1 var(--exp-font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--exp-transition),
+    border-color var(--exp-transition),
+    color var(--exp-transition),
+    box-shadow var(--exp-transition);
+}
+
+.exp-hud-btn:hover,
+.exp-hud-btn:focus-visible {
+  border-color: var(--exp-accent);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 96%, transparent);
+  outline: none;
+}
+
+.exp-hud-btn.exp-btn-primary {
+  background: var(--exp-accent);
+  color: var(--exp-on-accent);
+  border-color: var(--exp-accent);
+  font-weight: 600;
+}
+
+.exp-hud-btn.exp-btn-primary:hover,
+.exp-hud-btn.exp-btn-primary:focus-visible {
+  background: var(--exp-accent-hover);
+  border-color: var(--exp-accent-hover);
+}
+
+.exp-settings-btn[aria-expanded='true'] {
+  border-color: var(--exp-accent);
+  background: color-mix(in oklab, var(--exp-accent) 18%, var(--exp-surface-elevated));
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--exp-accent) 24%, transparent);
+}
+
+.exp-telemetry {
+  padding: 0 8px;
+  font-family: var(--exp-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--exp-text-muted);
+  white-space: nowrap;
+}
+
+/* ── Centralized Settings Popup (Floating & Docked) ─────────────────────── */
+
+.exp-settings-popup {
+  position: fixed;
+  top: 60px;
+  right: 12px;
+  z-index: var(--exp-z-popup);
+  display: flex;
+  flex-direction: column;
+  width: var(--exp-panel-width);
+  min-width: 280px;
+  max-width: min(640px, calc(100vw - 24px));
+  height: min(620px, calc(100dvh - 76px));
+  min-height: 240px;
+  max-height: calc(100dvh - 72px);
+  border-radius: var(--exp-radius-lg);
+  border: 1px solid var(--exp-border-strong);
+  background: var(--exp-glass-strong);
+  backdrop-filter: var(--exp-blur);
+  box-shadow: var(--exp-shadow);
+  color: var(--exp-text);
+  overflow: hidden;
+}
+
+.exp-settings-popup[hidden] {
+  display: none;
+}
+
+.exp-settings-popup.is-dragging {
+  user-select: none;
+  box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.65);
+}
+
+.exp-app[data-dock='right'] .exp-settings-popup,
+.exp-app[data-dock='left'] .exp-settings-popup {
+  position: relative;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: none;
+  height: 100dvh !important;
+  max-height: 100dvh;
+  border-radius: 0;
+  border-top: 0;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.exp-app[data-dock='right'] .exp-settings-popup {
+  border-right: 0;
+}
+
+.exp-app[data-dock='left'] .exp-settings-popup {
+  border-left: 0;
+}
+
+.exp-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--exp-gap-sm);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--exp-border);
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.exp-popup-header:active {
+  cursor: grabbing;
+}
+
+.exp-app[data-dock='right'] .exp-popup-header,
+.exp-app[data-dock='left'] .exp-popup-header {
+  cursor: default;
+}
+
+.exp-popup-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exp-popup-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.exp-popup-actions .exp-hud-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--exp-radius-sm);
+}
+
+/* ── Search Filter ──────────────────────────────────────────────────────── */
+
+.exp-settings-search {
+  padding: 8px 12px 0;
+  flex-shrink: 0;
+}
+
+.exp-settings-search .exp-input {
+  width: 100%;
+}
+
+/* ── Tabs (Level 1) ─────────────────────────────────────────────────────── */
+
+.exp-tab-list {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--exp-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.exp-tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+.exp-tab {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--exp-radius-sm);
+  background: transparent;
+  color: var(--exp-text-muted);
+  font: 600 12px / 1 var(--exp-font-sans);
+  cursor: pointer;
+  transition:
+    background var(--exp-transition),
+    color var(--exp-transition),
+    border-color var(--exp-transition);
+}
+
+.exp-tab:hover,
+.exp-tab:focus-visible {
+  color: var(--exp-text);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 75%, transparent);
+  outline: none;
+}
+
+.exp-tab[aria-selected='true'] {
+  color: var(--exp-on-accent);
+  background: var(--exp-accent);
+}
+
+/* ── Scrollable Body & Collapsible Sections (Level 2) ───────────────────── */
+
+.exp-popup-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--exp-gap-sm);
+}
+
+.exp-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--exp-gap-sm);
+}
+
+.exp-tab-panel[hidden] {
+  display: none;
+}
+
+.exp-section {
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-radius-md);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 48%, transparent);
+}
+
+.exp-section[hidden] {
+  display: none;
+}
+
+.exp-section-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--exp-text-muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.exp-section-summary::-webkit-details-marker {
+  display: none;
+}
+
+.exp-section-summary::after {
+  content: '▸';
+  font-size: 11px;
+  color: var(--exp-text-muted);
+  transition: transform var(--exp-transition);
+}
+
+.exp-section[open] > .exp-section-summary {
+  color: var(--exp-text);
+}
+
+.exp-section[open] > .exp-section-summary::after {
+  transform: rotate(90deg);
+}
+
+.exp-section-body {
+  padding: 2px 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--exp-gap-sm);
+}
+
+/* ── Sticky Footer ──────────────────────────────────────────────────────── */
+
+.exp-popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--exp-gap-sm);
+  padding: 8px 12px;
+  border-top: 1px solid var(--exp-border);
+  background: color-mix(in oklab, var(--exp-surface) 92%, transparent);
+  flex-shrink: 0;
+}
+
+/* ── Standardized Form Controls ─────────────────────────────────────────── */
+
+.exp-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.exp-field[hidden] {
+  display: none;
+}
+
+.exp-field-label {
+  font-size: 12.5px;
+  color: var(--exp-text);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.exp-field-label[data-tip] {
+  text-decoration: underline dotted color-mix(in oklab, var(--exp-text-muted) 65%, transparent);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.exp-slider-row {
+  display: grid;
+  grid-template-columns: minmax(76px, auto) 1fr 48px;
+  align-items: center;
+  gap: 8px;
+}
+
+.exp-slider-row input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.exp-value {
+  font-family: var(--exp-font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--exp-accent);
+  white-space: nowrap;
+}
+
+.exp-toggle {
+  cursor: pointer;
+}
+
+.exp-toggle input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.exp-select,
+.exp-input {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--exp-radius-sm);
+  border: 1px solid var(--exp-border);
+  background: color-mix(in oklab, var(--exp-bg) 78%, var(--exp-surface));
+  color: var(--exp-text);
+  font: 400 12.5px / 1 var(--exp-font-sans);
+  min-width: 0;
+}
+
+.exp-input[type='number'] {
+  width: 84px;
+  text-align: right;
+  font-family: var(--exp-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-select:focus-visible,
+.exp-input:focus-visible {
+  outline: none;
+  border-color: var(--exp-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--exp-accent) 24%, transparent);
+}
+
+.exp-select option {
+  background: var(--exp-surface);
+  color: var(--exp-text);
+}
+
+.exp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--exp-radius-sm);
+  border: 1px solid var(--exp-border);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 84%, transparent);
+  color: var(--exp-text);
+  font: 500 12px / 1 var(--exp-font-sans);
+  cursor: pointer;
+  transition:
+    background var(--exp-transition),
+    border-color var(--exp-transition),
+    color var(--exp-transition);
+}
+
+.exp-btn:hover,
+.exp-btn:focus-visible {
+  border-color: var(--exp-accent);
+  background: color-mix(in oklab, var(--exp-accent) 14%, var(--exp-surface-elevated));
+  outline: none;
+}
+
+.exp-btn-primary {
+  background: var(--exp-accent);
+  border-color: var(--exp-accent);
+  color: var(--exp-on-accent);
+  font-weight: 600;
+}
+
+.exp-btn-primary:hover,
+.exp-btn-primary:focus-visible {
+  background: var(--exp-accent-hover);
+  border-color: var(--exp-accent-hover);
+  color: var(--exp-on-accent);
+}
+
+.exp-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--exp-text-muted);
+}
+
+.exp-btn-ghost:hover,
+.exp-btn-ghost:focus-visible {
+  color: var(--exp-text);
+  border-color: var(--exp-border);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 70%, transparent);
+}
+
+.exp-btn-danger {
+  border-color: color-mix(in oklab, var(--exp-warning) 55%, transparent);
+  color: var(--exp-warning);
+}
+
+.exp-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exp-btn-group > .exp-btn {
+  flex: 1 1 auto;
+}
+
+.exp-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.exp-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-metrics > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--exp-border) 35%, transparent);
+  font-size: 12px;
+}
+
+.exp-metrics > div:last-child {
+  border-bottom: 0;
+}
+
+.exp-metrics b {
+  font-family: var(--exp-font-mono);
+  font-weight: 500;
+  color: var(--exp-accent);
+}
+
+.exp-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--exp-text-muted);
+}
+
+.exp-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exp-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: var(--exp-radius-sm);
+  border: 1px solid var(--exp-border);
+  background: color-mix(in oklab, var(--exp-surface) 72%, transparent);
+  color: var(--exp-text);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color var(--exp-transition),
+    background var(--exp-transition);
+}
+
+.exp-link-row:hover,
+.exp-link-row:focus-visible {
+  border-color: var(--exp-accent);
+  background: color-mix(in oklab, var(--exp-accent) 12%, var(--exp-surface));
+  outline: none;
+}
+
+.exp-link-row .exp-link-arrow {
+  color: var(--exp-text-muted);
+  font-size: 11px;
+}
+
+.exp-kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--exp-border);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 80%, transparent);
+  font-family: var(--exp-font-mono);
+  font-size: 10.5px;
+  color: var(--exp-text);
+}
+
+/* ── Inline Theme Swatch Grid (wired by Math/js/theme.js) ───────────────── */
+
+.theme-menu-inline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.theme-menu-title {
+  display: none;
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 7px 8px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 9px;
+  color: var(--color-text);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  transition:
+    transform var(--exp-transition),
+    box-shadow var(--exp-transition);
+}
+
+.theme-option:hover,
+.theme-option:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.3);
+  outline: none;
+}
+
+.theme-option[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--color-brand);
+}
+
+.theme-option.is-auto {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-option-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.theme-option-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.theme-option-note {
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+}
+
+.theme-swatches {
+  display: flex;
+  gap: 3px;
+}
+
+.theme-dot {
+  width: 12px;
+  height: 8px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.28);
+}
+
+.theme-dot-1 {
+  background: var(--color-brand);
+}
+
+.theme-dot-2 {
+  background: var(--color-accent-2);
+}
+
+.theme-dot-3 {
+  background: var(--color-success);
+}
+
+.theme-dot-4 {
+  background: var(--color-highlight);
+}
+
+.theme-dot-5 {
+  background: var(--color-warning);
+}
+
+/* ── Resize Handles, Splitter & Auxiliary Floating Panels ───────────────── */
+
+.exp-resize-handle[data-resize='se'] {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  z-index: 5;
+}
+
+.exp-resize-handle[data-resize='se']::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--exp-border-strong);
+  border-bottom: 2px solid var(--exp-border-strong);
+  border-radius: 0 0 2px;
+  opacity: 0.7;
+}
+
+.exp-app[data-dock='right'] .exp-resize-handle,
+.exp-app[data-dock='left'] .exp-resize-handle {
+  display: none;
+}
+
+.exp-splitter {
+  width: 6px;
+  cursor: col-resize;
+  background: color-mix(in oklab, var(--exp-border) 35%, transparent);
+  transition: background var(--exp-transition);
+  z-index: var(--exp-z-popup);
+}
+
+.exp-splitter[hidden] {
+  display: none;
+}
+
+.exp-splitter:hover,
+.exp-splitter.is-dragging {
+  background: var(--exp-accent);
+}
+
+.exp-panel {
+  position: fixed;
+  z-index: var(--exp-z-panel);
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  min-height: 120px;
+  border-radius: var(--exp-radius-md);
+  border: 1px solid var(--exp-border-strong);
+  background: var(--exp-glass-strong);
+  backdrop-filter: var(--exp-blur);
+  box-shadow: var(--exp-shadow-sm);
+  overflow: hidden;
+}
+
+.exp-panel[hidden] {
+  display: none;
+}
+
+/* ── Tooltips & Toasts ──────────────────────────────────────────────────── */
+
+.exp-tooltip {
+  position: fixed;
+  z-index: var(--exp-z-toast);
+  max-width: 260px;
+  padding: 6px 9px;
+  border-radius: var(--exp-radius-sm);
+  border: 1px solid var(--exp-border-strong);
+  background: var(--exp-surface);
+  color: var(--exp-text);
+  font-size: 11.5px;
+  line-height: 1.4;
+  box-shadow: var(--exp-shadow-sm);
+  pointer-events: none;
+}
+
+.exp-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: var(--exp-z-toast);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--exp-radius-pill);
+  border: 1px solid var(--exp-border-strong);
+  background: var(--exp-surface);
+  color: var(--exp-text);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--exp-shadow-sm);
+  pointer-events: auto;
+}
+
+.exp-toast[hidden] {
+  display: none;
+}
+
+.exp-toast-btn {
+  padding: 2px 8px;
+  border-radius: var(--exp-radius-pill);
+  border: 1px solid var(--exp-accent);
+  background: transparent;
+  color: var(--exp-accent);
+  font: 600 11px / 1.2 var(--exp-font-sans);
+  cursor: pointer;
+}
+
+.exp-toast-btn:hover,
+.exp-toast-btn:focus-visible {
+  background: var(--exp-accent);
+  color: var(--exp-on-accent);
+  outline: none;
+}
+
+/* ── Config-Centric UI: HUD Modes, Favorites, Share Popover & Drop Zone ─── */
+
+.exp-app[data-hud='min'] .exp-hud-title,
+.exp-app[data-hud='min'] .exp-telemetry,
+.exp-app[data-hud='min'] .exp-stage-hint {
+  display: none;
+}
+
+.exp-app[data-hud='hidden'] .exp-hud,
+.exp-app[data-hud='hidden'] .exp-stage-hint {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--exp-transition);
+}
+
+.exp-app[data-hud='hidden'] .exp-hud:hover,
+.exp-app[data-hud='hidden'] .exp-hud:focus-within {
+  opacity: 1;
+}
+
+.exp-app[data-hud='hidden'] .exp-hud:hover .exp-hud-group,
+.exp-app[data-hud='hidden'] .exp-hud:focus-within .exp-hud-group {
+  pointer-events: auto;
+}
+
+.exp-fav-save-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.exp-fav-save-row .exp-input {
+  flex: 1 1 auto;
+}
+
+.exp-fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-fav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--exp-radius-sm);
+  border: 1px solid var(--exp-border);
+  background: color-mix(in oklab, var(--exp-surface) 72%, transparent);
+}
+
+.exp-fav-item.is-pinned {
+  border-color: color-mix(in oklab, var(--exp-accent) 60%, var(--exp-border));
+}
+
+.exp-fav-load {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--exp-text);
+  text-align: left;
+  font: 500 12px / 1.3 var(--exp-font-sans);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exp-fav-load:hover,
+.exp-fav-load:focus-visible {
+  color: var(--exp-accent);
+  outline: none;
+}
+
+.exp-fav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.exp-fav-actions .exp-btn {
+  height: 24px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+
+.exp-popover-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.exp-share-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: calc(var(--exp-z-popup) + 10);
+  min-width: 210px;
+  padding: 8px;
+  border-radius: var(--exp-radius-md);
+  border: 1px solid var(--exp-border-strong);
+  background: var(--exp-surface);
+  box-shadow: var(--exp-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exp-share-popover[hidden] {
+  display: none;
+}
+
+.exp-share-popover .exp-btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.exp-popover-divider {
+  height: 1px;
+  margin: 2px 0;
+  background: var(--exp-border);
+}
+
+.exp-popover-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 4px;
+  font-size: 11.5px;
+  color: var(--exp-text-muted);
+  cursor: pointer;
+}
+
+.exp-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--exp-z-toast) - 10);
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--exp-bg) 76%, transparent);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.exp-drop-overlay[hidden] {
+  display: none;
+}
+
+.exp-drop-card {
+  padding: 20px 28px;
+  border-radius: var(--exp-radius-lg);
+  border: 2px dashed var(--exp-accent);
+  background: var(--exp-surface);
+  color: var(--exp-text);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--exp-shadow);
+}
+
+/* ── Mobile Bottom Sheet (< 640px) ──────────────────────────────────────── */
+
+.exp-only-mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .exp-hide-mobile {
+    display: none !important;
+  }
+
+  .exp-only-mobile {
+    display: block;
+  }
+
+  .exp-app[data-dock] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .exp-app[data-dock].is-settings-open .exp-hud {
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+  }
+
+  .exp-hud {
+    top: max(8px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+  }
+
+  .exp-hud-title {
+    display: none;
+  }
+
+  .exp-stage-hint {
+    display: none;
+  }
+
+  .exp-splitter {
+    display: none !important;
+  }
+
+  .exp-settings-popup {
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 78dvh !important;
+    border-radius: 16px 16px 0 0 !important;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .exp-settings-popup[data-sheet-snap='half'] {
+    max-height: 48dvh !important;
+  }
+
+  .exp-settings-popup[data-sheet-snap='full'] {
+    max-height: 86dvh !important;
+  }
+
+  .exp-popup-header {
+    cursor: default;
+    padding-top: 6px;
+  }
+
+  .exp-sheet-handle {
+    width: 42px;
+    height: 5px;
+    margin: 8px auto 2px;
+    border-radius: 999px;
+    background: var(--exp-border-strong);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .exp-hud-btn,
+  .exp-tab,
+  .exp-btn,
+  .exp-section-summary {
+    min-height: var(--exp-touch-min);
+  }
+
+  .exp-hud-btn {
+    min-width: var(--exp-touch-min);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -487,6 +487,7 @@ function buildLandingPage(entry, ctx, related, pv) {
   const catMeta = pv.CATEGORY_META[entry.category] || pv.CATEGORY_META.lab;
 
   const overviewHtml = entry.readmeHtml || '';
+  const backgroundHtml = entry.backgroundHtml || '';
   const paperHtml = entry.paperHtml || '';
   let description = entry.description ? fitDescription(entry.description, pv, 155) : '';
   if (!description && overviewHtml) description = fitDescription(overviewHtml, pv, 155);
@@ -496,7 +497,10 @@ function buildLandingPage(entry, ctx, related, pv) {
 
   const title = fitTitle(entry.title, ctx.siteName, 60);
   const image = `${ctx.base}/og-image.png`;
-  const hasMermaid = /class="mermaid"/.test(overviewHtml) || /class="mermaid"/.test(paperHtml);
+  const hasMermaid =
+    /class="mermaid"/.test(overviewHtml) ||
+    /class="mermaid"/.test(backgroundHtml) ||
+    /class="mermaid"/.test(paperHtml);
   const keywords = [entry.title, catMeta.label, ...(entry.tags || [])].filter(Boolean);
 
   const jsonLd = {
@@ -544,6 +548,7 @@ function buildLandingPage(entry, ctx, related, pv) {
     shareUrl: canonical,
     videoPageHref: entry.video ? `/${encodeURIComponent(entry.id)}/video/` : '',
     overviewHtml,
+    backgroundHtml,
     paperHtml,
     activeTab: 'overview',
     siteName: ctx.siteName,
@@ -887,6 +892,15 @@ function loadManifestEntries(root, pv) {
     .filter((e) => e && !e.hidden && e.id && e.href && e.title)
     .map((raw) => {
       const e = pv.normalizeEntry(raw);
+      const localJoin = (rel) =>
+        rel && !pv.isExternal(rel)
+          ? rel.startsWith('/')
+            ? rel.replace(/^\/+/, '')
+            : path.posix.join(raw.dir || '', rel)
+          : '';
+      e._localReadme = localJoin(raw.readme);
+      e._localBackground = localJoin(raw.background);
+      e._localPaper = localJoin(raw.paper);
       if (e.href && !pv.isExternal(e.href)) {
         const mapped = mapLocalPathToPublicKey(e.href);
         if (mapped) e.href = publicKeyToUrlPath(mapped);
@@ -1054,14 +1068,20 @@ async function main() {
 
   const rootPrefix = '/';
   for (const entry of entries) {
-    entry.readmeHtml = entry.readme
-      ? loadMarkdownHtml(args.root, entry.readme, rootPrefix, pv)
+    entry.readmeHtml = entry._localReadme
+      ? loadMarkdownHtml(args.root, entry._localReadme, rootPrefix, pv)
       : '';
-    entry.paperHtml = entry.paper ? loadMarkdownHtml(args.root, entry.paper, rootPrefix, pv) : '';
+    entry.backgroundHtml = entry._localBackground
+      ? loadMarkdownHtml(args.root, entry._localBackground, rootPrefix, pv)
+      : '';
+    entry.paperHtml = entry._localPaper
+      ? loadMarkdownHtml(args.root, entry._localPaper, rootPrefix, pv)
+      : '';
   }
 
   let pageCount = 0;
   let videoCount = 0;
+  let backgroundCount = 0;
   let paperCount = 0;
   let demoCount = 0;
   const validIds = new Set();
@@ -1081,6 +1101,7 @@ async function main() {
       'utf8'
     );
     pageCount++;
+    if (entry.backgroundHtml) backgroundCount++;
     if (entry.paperHtml) paperCount++;
     if (entry.demo) demoCount++;
 
@@ -1112,7 +1133,7 @@ async function main() {
   const homeUpdated = syncHomePage(args.root, entries, ctx, pv);
 
   console.log(
-    `  ${pageCount} landing pages (${paperCount} with tabbed paper drafts, ${demoCount} with demo series)`
+    `  ${pageCount} landing pages (${backgroundCount} with background guides, ${paperCount} with tabbed paper drafts, ${demoCount} with demo series)`
   );
   console.log(`  ${videoCount} video pages`);
   if (pruned) console.log(`  pruned ${pruned} stale directories`);

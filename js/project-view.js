@@ -254,6 +254,7 @@ export function normalizeEntry(raw) {
     launchLabel: raw.launchLabel || `Open ${raw.title || raw.id}`,
     href: resolveRef(dir, raw.href),
     readme: raw.readme ? resolveRef(dir, raw.readme) : '',
+    background: raw.background ? resolveRef(dir, raw.background) : '',
     paper: raw.paper ? resolveRef(dir, raw.paper) : '',
     demo: raw.demo ? resolveRef(dir, raw.demo) : '',
     video: raw.video ? resolveRef(dir, raw.video) : '',
@@ -320,6 +321,7 @@ export function renderProjectMetaHtml(entry) {
     meta.push(`<span class="entry-badge">${escapeHtml(sectionLabel)}</span>`);
   }
   if (entry.video) meta.push('<span class="entry-badge is-media">▶ demo</span>');
+  if (entry.background) meta.push('<span class="entry-badge is-guide">guide</span>');
   if (entry.paper) meta.push('<span class="entry-badge is-paper">paper</span>');
   if (entry.demo) meta.push('<span class="entry-badge is-demo">demo series</span>');
   for (const tag of entry.tags || []) {
@@ -373,6 +375,7 @@ export function renderProjectShareHtml(
 
 export function renderProjectTabsHtml(entry, activeTab = 'overview', { controlsFor } = {}) {
   const tabs = [{ key: 'overview', label: 'Overview' }];
+  if (entry.background) tabs.push({ key: 'learn', label: 'Background & Guide' });
   if (entry.paper) tabs.push({ key: 'paper', label: 'Paper Draft' });
   if (entry.demo) tabs.push({ key: 'demo', label: 'Demo Series' });
   if (tabs.length < 2) return '';
@@ -473,20 +476,24 @@ export function renderProjectCardHtml(
     shareUrl,
     videoPageHref = '',
     overviewHtml = '',
+    backgroundHtml = '',
     paperHtml = '',
     activeTab = 'overview',
     siteName = 'Mathematical Explorations',
   } = {}
 ) {
+  const hasBackground = Boolean(entry.background && backgroundHtml);
   const hasPaper = Boolean(entry.paper && paperHtml);
   const hasDemo = Boolean(entry.demo);
-  const hasTabs = hasPaper || hasDemo;
+  const hasTabs = hasBackground || hasPaper || hasDemo;
   const selected =
-    activeTab === 'paper' && hasPaper
-      ? 'paper'
-      : activeTab === 'demo' && hasDemo
-        ? 'demo'
-        : 'overview';
+    activeTab === 'learn' && hasBackground
+      ? 'learn'
+      : activeTab === 'paper' && hasPaper
+        ? 'paper'
+        : activeTab === 'demo' && hasDemo
+          ? 'demo'
+          : 'overview';
   const targetShareUrl = shareUrl || landingPageUrl(entry);
 
   const headerHtml = renderProjectHeaderHtml(entry, {
@@ -504,7 +511,11 @@ export function renderProjectCardHtml(
     rootPrefix,
     videoPageHref,
   });
-  const tabEntry = { ...entry, paper: hasPaper ? entry.paper : '' };
+  const tabEntry = {
+    ...entry,
+    background: hasBackground ? entry.background : '',
+    paper: hasPaper ? entry.paper : '',
+  };
   const tabsHtml = hasTabs
     ? `<div class="modal-tabs" id="projectTabs" role="tablist" aria-label="Project documents">${renderProjectTabsHtml(
         tabEntry,
@@ -525,6 +536,14 @@ export function renderProjectCardHtml(
       ${introHtml}
       ${overviewHtml || fallbackOverview}
     </article>`;
+
+  const backgroundPanel = hasBackground
+    ? `<article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn"${
+        selected === 'learn' ? '' : ' hidden'
+      }>
+      ${backgroundHtml}
+    </article>`
+    : '';
 
   const paperPanel = hasPaper
     ? `<article class="modal-body project-panel" id="panel-paper" data-panel="paper" role="tabpanel" aria-labelledby="tab-paper"${
@@ -553,6 +572,7 @@ export function renderProjectCardHtml(
       ${mediaHtml}
       ${tabsHtml}
       ${overviewPanel}
+      ${backgroundPanel}
       ${paperPanel}
       ${demoPanel}
     </div>`;

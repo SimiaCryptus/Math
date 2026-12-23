@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-23T14:43:32.422Z",
+    "generatedAt": "2026-12-23T20:43:20.591Z",
     "counts": {
         "lab": 14,
         "essay": 5,
@@ -14,13 +14,14 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "38378da1b3ce28b907605406b68e4bc9848b44a3",
+                "commit": "f7370744ebd22f1d8e7cc5e2e6ebf91e17f24331",
                 "path": "experiments/pentagon",
                 "submodule": true
             },
@@ -37,6 +38,7 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
@@ -190,6 +192,7 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
@@ -197,7 +200,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "d11277d5838f18b90b704ce94e09a3dbdb5136db",
+                "commit": "b94568f970f615f450edb78be39be1f33539e7c9",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -306,7 +309,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mesh.git",
                 "branch": "main",
-                "commit": "fece89beb2c05a1a5bb306b0a453fcfe4b3ced8f",
+                "commit": "430da3635ece38be5b95b815ee0cb48066a93a52",
                 "path": "experiments/mesh",
                 "submodule": true
             },
@@ -328,7 +331,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/primegen.git",
                 "branch": "main",
-                "commit": "6c5c5f465b24462fac55c145c107c5612a876d0d",
+                "commit": "fec663268ed0113b746da555a2acafab4bcc829d",
                 "path": "essays/primegen",
                 "submodule": true
             },
@@ -441,7 +444,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravitic-portals.git",
                 "branch": "main",
-                "commit": "7c0c0ef9f90c312654f087c51b35ace0bdfdc9df",
+                "commit": "3ba6a146fb2009a2820ea69e429b8738a1866bc3",
                 "path": "experiments/gravitic-portals",
                 "submodule": true
             },
@@ -469,7 +472,7 @@
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/acharneski/penrose-demo.git",
-                "commit": "e071a26207053be7d83c61dd2876b57f23933d35",
+                "commit": "bcefffb7b3fabe1f8157b4451dc7fb759427c4d9",
                 "path": "experiments/penrose-demo",
                 "submodule": true
             },
@@ -493,7 +496,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "5153828ae5da630afc44f3187b5533adbf50deb5",
+                "commit": "858494b9627d904e17d83998a3ed085e708beeb7",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },

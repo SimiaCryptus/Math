@@ -624,6 +624,11 @@
   border-color: rgba(188, 140, 255, 0.3);
 }
 
+.entry-badge.is-guide {
+  color: var(--color-success, #3fb950);
+  border-color: color-mix(in oklab, var(--color-success, #3fb950) 38%, transparent);
+}
+
 .entry-badge.is-paper {
   color: #e3b341;
   border-color: rgba(227, 179, 65, 0.35);

@@ -46,6 +46,7 @@ export const ENTRY_KEY_ORDER = [
     'category',
     'href',
     'readme',
+    'background',
     'paper',
     'demo',
     'video',
@@ -116,6 +117,8 @@ export interface EntryFile {
     category?: string;
     href?: string;
     readme?: string;
+    /** Path to an educational background guide (e.g. `docs/education/01-background.md`); autodiscovered on build if present. */
+    background?: string;
     /** Path to a paper draft (e.g. `docs/paper.md`); autodiscovered on build if present. */
     paper?: string;
     /** Path to a demo series index (e.g. `demo/series/index.html`); autodiscovered on build if present. */
@@ -224,9 +227,9 @@ export function isExternal(ref: string): boolean {
   * manifest entry) against `dir`, leaving external URLs untouched.
   */
 export function resolveEntryPaths(
-     entry: Pick<EntryFile, 'href' | 'readme' | 'paper' | 'demo' | 'video'>,
+     entry: Pick<EntryFile, 'href' | 'readme' | 'background' | 'paper' | 'demo' | 'video'>,
      dir: string,
-): {href?: string; readme?: string; paper?: string; demo?: string; video?: string} {
+): {href?: string; readme?: string; background?: string; paper?: string; demo?: string; video?: string} {
      const resolve = (ref?: string): string | undefined => {
          if (!ref) return undefined;
          return isExternal(ref) ? ref : resolvePathRef(dir, ref);
@@ -234,6 +237,7 @@ export function resolveEntryPaths(
      return {
          href: resolve(entry.href),
          readme: resolve(entry.readme),
+         background: resolve(entry.background),
          paper: resolve(entry.paper),
          demo: resolve(entry.demo),
          video: resolve(entry.video),
@@ -479,7 +483,7 @@ export function validateEntryFile(entry: unknown, target: string): string[] {
     if (e.order !== undefined && typeof e.order !== 'number') {
         problems.push(`${target}: "order" must be a number`);
     }
-    for (const field of ['href', 'readme', 'paper', 'demo', 'video'] as const) {
+    for (const field of ['href', 'readme', 'background', 'paper', 'demo', 'video'] as const) {
         if (e[field] !== undefined && typeof e[field] !== 'string') {
             problems.push(`${target}: "${field}" must be a string`);
         }

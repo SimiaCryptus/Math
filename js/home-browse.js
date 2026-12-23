@@ -107,10 +107,11 @@ function highlight(text, terms) {
  * ---------------------------------------------------------- */
 
 function parseTabParam(val) {
-  return val === 'paper' || val === 'demo' ? val : 'overview';
+  return val === 'learn' || val === 'paper' || val === 'demo' ? val : 'overview';
 }
 
 function resolveEntryTab(entry, tab) {
+  if (tab === 'learn' && entry.background) return 'learn';
   if (tab === 'paper' && entry.paper) return 'paper';
   if (tab === 'demo' && entry.demo) return 'demo';
   return 'overview';
@@ -477,7 +478,7 @@ function renderMarkdown(md, baseDir) {
 
 function renderModalTabs(entry) {
   if (!el.modalTabs) return;
-  if (!entry.paper && !entry.demo) {
+  if (!entry.background && !entry.paper && !entry.demo) {
     el.modalTabs.hidden = true;
     el.modalTabs.innerHTML = '';
     return;
@@ -507,6 +508,22 @@ async function renderModalTabContent(entry, tab) {
 
   if (activeTab === 'demo') {
     el.modalBody.innerHTML = renderDemoSeriesEmbedHtml(entry);
+    return;
+  }
+
+  if (activeTab === 'learn') {
+    el.modalBody.innerHTML = '<p class="readme-loading">Loading background guide…</p>';
+    const md = await fetchReadme(entry.background);
+    if (!el.overlay.classList.contains('open') || state.entry !== entry.id || state.tab !== 'learn')
+      return;
+    if (md == null) {
+      el.modalBody.innerHTML = `<p class="readme-loading">Background guide unavailable — <a href="${escapeHtml(
+        entry.background
+      )}">open the raw file</a>.</p>`;
+    } else {
+      el.modalBody.innerHTML = renderMarkdown(md, dirOf(entry.background));
+      typesetModal();
+    }
     return;
   }
 
