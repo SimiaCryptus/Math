@@ -162,67 +162,7 @@
       <div class="modal-tabs" id="projectTabs" role="tablist" aria-label="Project documents"><button type="button" class="modal-tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button><button type="button" class="modal-tab" role="tab" id="tab-demo" data-tab="demo" aria-controls="panel-demo" aria-selected="false">Demo Series</button></div>
       <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
       <div class="entry-pitch project-intro">An interactive lab exploring the dynamics of gravitic portals and their effects on point clouds.</div>
-      <h1>Gravitic Portals</h1>
-<p><em>What if a portal were not a shortcut through space, but a rule about gravity itself?</em></p>
-<p>This is a math-and-physics explorer. It lets you place pairs of circular portals in a room and watch how gravity reshapes itself around them. It is the non-gamified version of the idea: there are no levels, scores or enemies. There is only the field, and you are free to poke at it.</p>
-<hr>
-<h2>The Short Version</h2>
-<p>In most portal games, a portal is a doorway. Step through one and you come out of the other. That works until gravity gets involved. Put one portal in the floor and another in the ceiling directly above it. Fall through the floor, and you reappear at the ceiling still falling. You speed up, fall again, and speed up again. Energy appears from nowhere, forever.</p>
-<p>This project avoids that problem with a different idea. A portal is a promise that two circular patches of space sit at the <strong>same gravitational potential</strong>. Potential is the quantity that gravity &quot;rolls downhill&quot; on: gravity always points in the direction the potential falls fastest. If the two patches are forced to agree, the surrounding space has to bend its gravity to make that possible. That bending is called the <strong>Correcting Field</strong>.</p>
-<p>Because the whole thing comes from a single potential, no closed loop can ever gain energy. A free-energy loop is not forbidden by a rule added on top. It is mathematically impossible.</p>
-<hr>
-<h2>Background</h2>
-<p>The mathematics is not new. A potential held at fixed values on surfaces is the setting for classical electrostatics. Two parallel metal disks held at opposite voltages form a <strong>disk capacitor</strong>, a problem studied since the 19th century. Away from any mass, gravitational and electric potentials obey the same equation (Laplace&#39;s equation), so two hundred years of electrostatics apply directly. We are borrowing that toolbox and relabelling it.</p>
-<p>The tool therefore leans on well-understood behaviour:</p>
-<ul>
-<li><strong>Between two facing disks</strong> the field runs straight between them and nearly cancels ordinary gravity.</li>
-<li><strong>At the rims</strong> the field spikes sharply, the same effect that makes lightning rods work.</li>
-<li><strong>Far away</strong> the pair looks like a weak dipole, and gravity is barely disturbed.</li>
-</ul>
-<hr>
-<h2>What You See and Do</h2>
-<p>The interface is a 3D view you can orbit around, with a control panel at the side.</p>
-<p><strong>In the scene</strong></p>
-<ul>
-<li>Translucent portal disks with a glowing rim.</li>
-<li>Optional views of the field: arrows coloured by strength, a movable slice showing a heat map of the potential or the total gravity, and streamlines flowing around the rims.</li>
-<li>A swarm of small test particles that fall through the field and pass through the portals, so you can see where gravity actually sends things.</li>
-</ul>
-<p><strong>In the panel</strong></p>
-<ul>
-<li>Drag portals, rotate them, and change their radius.</li>
-<li>Presets: floor-to-ceiling, wall-to-wall, a 45° tilt, and unequal radii.</li>
-<li>Switches to show or hide each part of the field (the gap, the rim and the far field).</li>
-<li>Switches to compare the fast approximate model with a slow, accurate reference calculation.</li>
-<li>A running readout of particle energy. It stays steady, which is the point.</li>
-</ul>
-<hr>
-<h2>What Falls Out of the Theory</h2>
-<ul>
-<li><strong>The calm chamber.</strong> A floor portal and a ceiling portal create a region between them where the Correcting Field cancels gravity. It is not gravity &quot;switched off&quot;. The field actively opposes it, so the space behaves like a neutral-buoyancy tank. How well gravity cancels depends on how far apart the portals are compared with their size.</li>
-<li><strong>Dangerous edges.</strong> The rim of every portal is a zone of intense gravity, while the middle is calm. The tool clamps the rim at a small distance so the numbers stay finite.</li>
-<li><strong>Scale change.</strong> If the two portals have different radii, the map between them must include a scale factor. Anything passing through is shrunk or enlarged. This is a geometric consequence, not an added power-up. It also raises real questions about momentum and energy. The project treats these honestly, as open problems with several candidate rules.</li>
-</ul>
-<hr>
-<h2>Why It Is Interesting</h2>
-<ul>
-<li>It shows a game-style &quot;impossible&quot; mechanic resting on real physics.</li>
-<li>It makes an abstract object, a scalar potential field, something you can look at and push around.</li>
-<li>It has honest limits. The simple formulas only approximate the true field, and the tool measures how well. To address this, the field is precomputed from an accurate numerical solution and then looked up quickly. Unequal portals and overlapping pairs are known to be rougher, and the project says so.</li>
-<li>It is deterministic: the same setup always produces the same field, so results can be shared and reproduced.</li>
-</ul>
-<hr>
-<h2>Who Might Find It Useful</h2>
-<ul>
-<li><strong>Students and teachers</strong> of electromagnetism, potential theory or classical mechanics, who want a concrete example of boundary-value problems, conservative fields and the disk capacitor.</li>
-<li><strong>Curious people</strong> who enjoy &quot;what if&quot; physics and want to see why naive portal gravity breaks.</li>
-<li><strong>Game and level designers</strong> thinking about physics-based mechanics, who want to understand the field model before it is turned into gameplay.</li>
-<li><strong>Science communicators</strong> looking for visual material on potentials, field lines and edge singularities.</li>
-</ul>
-<hr>
-<h2>Status and Related Ideas</h2>
-<p>This is an experiment under active development. A separate gamified direction, <strong>Equipotential</strong>, drops the portals entirely. In it, the walls of a room hold chosen potentials and the player solves puzzles by predicting and riding the resulting gravity. This version stays on the exploratory, non-game side.</p>
-
+      
     </article>
       
       <article class="modal-body modal-body-demo project-panel" id="panel-demo" data-panel="demo" role="tabpanel" aria-labelledby="tab-demo" hidden>

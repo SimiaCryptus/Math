@@ -162,68 +162,7 @@
       <div class="modal-tabs" id="projectTabs" role="tablist" aria-label="Project documents"><button type="button" class="modal-tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button><button type="button" class="modal-tab" role="tab" id="tab-demo" data-tab="demo" aria-controls="panel-demo" aria-selected="false">Demo Series</button></div>
       <article class="modal-body project-panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
       <div class="entry-pitch project-intro">Watch an ordinary 3D cubic lattice reveal itself as the shadow of a 5D hypercubic grid. By turning two extra-dimensional inclinations (θ₄, θ₅) through SO(5), the familiar cube deforms into a 3D quasiperiodic shadow whose 2D cut-and-project slice becomes an exact P3 Penrose tiling — complete with a 1D Fibonacci warmup, a live ℚ(√5) Galois-conjugate mirror, and an inverse-problem diffraction sandbox.</div>
-      <h1>Penrose via Dimensional Projection</h1>
-<blockquote>
-<p><em>Penrose isn&#39;t disorder. It&#39;s a cube viewed from somewhere you can&#39;t look.</em></p>
-</blockquote>
-<p>An interactive, six-stage exploration of how an ordinary 3D cubic lattice reveals itself as the shadow of a 5D hypercubic grid — and how rotating that grid along two hidden directions turns a familiar periodic slice into an exact <strong>P3 Penrose tiling</strong>.</p>
-<hr>
-<h2>The Short Version</h2>
-<p>Penrose tilings are famous for looking impossible: they cover the flat plane cleanly with just two diamond shapes (thick and thin rhombi), display crisp fivefold symmetry, and yet <strong>never repeat</strong>. At first glance they seem to rely on mysterious matching rules or hidden randomness.</p>
-<p>This lab tells a simpler, geometric story. Instead of asking you to &quot;imagine five dimensions&quot; up front, it begins with an ordinary 3D cubic lattice sliced by a glowing plane. Then it unlocks <strong>two extra angle sliders</strong> (<code>θ₄</code> and <code>θ₅</code>). As you turn them, the cube shifts in ways that no rigid 3D rotation could ever produce — because you are tilting a 5D lattice (<code>ℤ⁵</code>) so that its two previously invisible axes rotate into view. When those two angles reach <code>(1, 1)</code>, all five axes fan out into a symmetric five-pointed star, and the flat 2D slice becomes an exact Penrose tiling.</p>
-<p>Nothing random happened. The aperiodic tiling was ordinary hypercubic adjacency all along, seen at an irrational angle.</p>
-<hr>
-<h2>Brief Background</h2>
-<p>In ordinary 2D and 3D space, repeating crystal lattices can have 2-, 3-, 4-, or 6-fold rotational symmetry, never 5-fold — a classic result known as the crystallographic restriction theorem. In the 1970s, Roger Penrose discovered aperiodic tile sets with local fivefold symmetry, and in 1981 N. G. de Bruijn showed that these tilings arise naturally by <strong>cut-and-project</strong>: take a completely regular 5D cubic lattice (<code>ℤ⁵</code>), keep only the points whose perpendicular shadow falls inside a bounded acceptance window, and project the survivors onto a 2D plane.</p>
-<p>Soon after, physical <strong>quasicrystals</strong> were discovered in aluminum–manganese alloys — materials with sharp fivefold diffraction peaks that behave like real-world shadows of higher-dimensional periodic order.</p>
-<hr>
-<h2>The Six-Stage Walkthrough &amp; Interface</h2>
-<p>The workspace pairs a <strong>3D lattice shadow</strong> (drag to orbit, scroll to zoom), a <strong>2D projected slice</strong> (hover or click vertices), and an inset showing <strong>perpendicular space (<code>E⊥</code>)</strong> or the <strong>diffraction spectrum</strong>. A top stepper guides you through six chapters:</p>
-<h3>Stage 0 — Line &amp; Grid (<code>1D ← 2D</code>)</h3>
-<p>A warm-up in two dimensions before going higher. A thin strip cuts through an ordinary 2D square grid (<code>ℤ²</code>) and drops the selected points onto a 1D line.</p>
-<ul>
-<li>At a <strong>rational slope</strong> (such as <code>1/2</code>), the spacing along the line repeats periodically.</li>
-<li>At the <strong>golden slope</strong> <code>1/φ ≈ 0.6180…</code>, the strip produces the aperiodic Fibonacci sequence of Long and Short intervals — ordered, deterministic, and non-repeating.</li>
-</ul>
-<h3>Stage 1 — Ordinary Cube (<code>2D ← 3D</code>)</h3>
-<p>Start on completely familiar ground: a 3D cubic lattice (<code>ℤ³</code>) intersected by a glowing cutting slab. Points inside the slab highlight in gold and project onto the 2D plane. Ordinary <strong>Tilt X / Tilt Y</strong> sliders and slab thickness controls show how 3D periodic structure produces regular 2D patterns.</p>
-<h3>Stage 2 — Impossible Rotations (<code>3D ← 4D, 5D</code>)</h3>
-<p>The cubic lattice was always a 3D shadow of <code>ℤ⁵</code> viewed where its fourth and fifth basis vectors (<code>e₄</code>, <code>e₅</code>) had zero visible length — drawn here as <strong>ghost axes</strong>. Unlocking <strong>Rotate into Dim 4 (<code>θ₄</code>)</strong> and <strong>Rotate into Dim 5 (<code>θ₅</code>)</strong> smoothly rotates the 5D frame through <code>SO(5)</code>. Persistent colored landmark vertices stay continuously identifiable as their hidden coordinates rotate into view, showing that the lattice is never replaced or distorted — only turned.</p>
-<h3>Stage 3 — Penrose Emerges (<code>2D ← 5D</code>)</h3>
-<p>Glide <code>(θ₄, θ₅)</code> to <code>(1, 1)</code> (or click <strong>Glide to Penrose</strong>). All five basis vectors <code>e₁…e₅</code> project into a symmetric five-pointed star, and flattening the selected 2-faces of <code>ℤ⁵</code> produces an exact <strong>P3 Penrose tiling</strong> of thick (72°) and thin (36°) rhombi. The inset panel shows the decagonal acceptance window in perpendicular space <code>E⊥</code>, where adjusting the <strong>Window radius</strong> adds or trims tiles cleanly.</p>
-<h3>Stage 4 — The √5 Mirror (<code>ℚ(√5)</code>)</h3>
-<p>Hover or click any vertex in the Penrose tiling to inspect its algebraic anatomy. Each <code>ℤ⁵</code> lattice index projects to an exact number <code>a + b√5</code> in the physical plane, and flipping the sign of <code>√5</code> (<strong>Galois conjugation</strong>, <code>a + b√5 ↦ a − b√5</code>) lands the vertex at its exact coordinate inside the hidden perpendicular window <code>E⊥</code>. The inspector displays the <code>ℤ⁵</code> index, physical coordinate, conjugate coordinate, and field norm <code>a² − 5b²</code> side by side.</p>
-<h3>Stage 5 — Hide Orientation (Inverse Problem)</h3>
-<p>The epilogue flips the question around: if you only see a 2D point cloud and the 3D parent lattice is veiled, can you still tell that a regular higher-dimensional grid is hiding behind it? Choose a <strong>New Secret Angle</strong>, then progressively degrade the 2D observation:</p>
-<ol>
-<li><strong>Exact 2D Projection</strong></li>
-<li><strong>Tight Windowed Cut</strong></li>
-<li><strong>Quantized Grid</strong> (tunable step <code>Δ</code>)</li>
-<li><strong>Noisy + Partial Dropout</strong> (tunable jitter <code>σ</code>)</li>
-</ol>
-<p>Watch the live <strong>2D diffraction spectrum <code>S(k)</code></strong> and <strong>pair-vector angular histogram</strong> to see when sharp Bragg peaks still betray hidden integer regularity, and when degradation erases recoverability. Click <strong>Reveal Hidden Lattice</strong> to lift the veil.</p>
-<h3>Extra Controls &amp; Demo Series</h3>
-<ul>
-<li><strong>Visual Layers</strong> let you toggle the glowing cutting slab, 2D rhombi, basis &amp; ghost axes, persistent landmarks, and exact P3 Penrose dual tiles.</li>
-<li><strong>Unlock all controls (Free Explore)</strong> at the bottom of the dock opens every slider and layer simultaneously at any stage.</li>
-<li>A five-episode narrated walkthrough is also available in <a href="/experiments/penrose-demo/demo/series"><code>demo/series/</code></a>.</li>
-</ul>
-<hr>
-<h2>Why It Is Interesting</h2>
-<ol>
-<li><strong>Fivefold symmetry stops feeling mysterious.</strong> Seeing <code>e₁…e₅</code> unfold from a 3D cube plus two ghost axes into a 5-pointed star makes fivefold symmetry feel as natural as looking at a cube from a corner.</li>
-<li><strong>Perceptual continuity beats static diagrams.</strong> Persistent colored landmarks and a continuous <code>SO(5)</code> path let your eyes track the <em>same</em> points from an ordinary cubic grid all the way into a Penrose tiling.</li>
-<li><strong>Geometry and algebra become two views of one object.</strong> The <code>ℚ(√5)</code> mirror turns an abstract number-theoretic operation — swapping <code>√5</code> for <code>−√5</code> — into a visible jump between physical space and the hidden acceptance window.</li>
-<li><strong>It connects to experimental physics.</strong> The Stage 5 diffraction sandbox shows why quasicrystals produce sharp, discrete Bragg spots despite having no repeating unit cell — and how noise or quantization gradually washes that signature out.</li>
-</ol>
-<hr>
-<h2>Who Might Find It Useful</h2>
-<ul>
-<li><strong>Mathematically curious readers</strong> who have seen Penrose tilings and want a tactile, visual explanation of <em>why</em> they work.</li>
-<li><strong>Students and educators</strong> in linear algebra, geometry, algebraic number theory (<code>ℚ(√5)</code>), or crystallography looking for an interactive bridge between lattices, projections, and diffraction.</li>
-<li><strong>Visualization and generative-design enthusiasts</strong> interested in how higher-dimensional projections create intricate, non-repeating structure from simple rules.</li>
-</ul>
-
+      
     </article>
       
       <article class="modal-body modal-body-demo project-panel" id="panel-demo" data-panel="demo" role="tabpanel" aria-labelledby="tab-demo" hidden>
