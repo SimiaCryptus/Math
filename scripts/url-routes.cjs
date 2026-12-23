@@ -61,14 +61,17 @@ function mapLocalPathToPublicKey(relPosix) {
 
   const expDemoFile = p.match(/^experiments\/([^/]+)\/demo\/([^/]+)$/);
   if (expDemoFile) {
+    if (expDemoFile[2].toLowerCase() === 'index.html') return null;
     const slug = canonicalSlug(expDemoFile[1]);
     return `${slug}/${expDemoFile[2]}`;
   }
 
-  const expResearch = p.match(/^experiments\/([^/]+)\/results\/research-agenda\/report\.html$/);
+  const expResearch = p.match(/^experiments\/([^/]+)\/results\/research-agenda\/(.+)$/);
   if (expResearch) {
     const slug = canonicalSlug(expResearch[1]);
-    return `${slug}/research/index.html`;
+    const rest = expResearch[2];
+    if (rest === 'report.html') return `${slug}/research/index.html`;
+    return `${slug}/research/${rest}`;
   }
 
   const expMatch = p.match(/^experiments\/([^/]+)\/(.+)$/);

@@ -95,6 +95,9 @@
            if (eTail === '/results/research-agenda/report.html') {
              return redirect('/' + eSlug + '/research/');
            }
+           if (eTail.indexOf('/results/research-agenda/') === 0) {
+             return redirect('/' + eSlug + '/research/' + eTail.slice('/results/research-agenda/'.length) + qs);
+           }
            if (eTail.endsWith('/index.html')) eTail = eTail.slice(0, -'index.html'.length);
            return redirect('/' + eSlug + '/explore' + eTail + qs);
          }
@@ -113,7 +116,10 @@
            return redirect('/' + esSlug + '/explore' + esTail + qs);
          }
 
-         // 4. Canonicalize explicit /index.html and extensionless paths
+         // 4. Canonicalize primegen legacy theory_browser path & explicit /index.html
+         if (uri === '/primegen/explore/analysis/theory_browser.html') {
+           return redirect('/primegen/theory/');
+         }
          if (uri === '/index.html') return redirect('/' + qs);
          if (uri.endsWith('/index.html')) return redirect(uri.slice(0, -'index.html'.length) + qs);
 
