@@ -53,6 +53,7 @@
   opacity: 1;
   transform: scale(1.015);
 }
+
 /* ── Touch-friendly play button overlay ─────────────────────── */
 .featured-card-play {
   position: absolute;
@@ -69,6 +70,7 @@
     background 0.3s ease;
   -webkit-tap-highlight-color: transparent;
 }
+
 .featured-card-play::before {
   content: '';
   width: 54px;
@@ -80,6 +82,7 @@
     transform 0.25s ease,
     background 0.25s ease;
 }
+
 /* Triangular "play" glyph layered over the disc */
 .featured-card-play::after {
   content: '';
@@ -92,21 +95,25 @@
   transform: translateX(2px);
   transition: transform 0.25s ease;
 }
+
 .featured-card-play:hover::before,
 .featured-card-play:focus-visible::before {
   transform: scale(1.08);
   background: rgba(120, 184, 255, 0.95);
 }
+
 /* Hide the play button once the video is actively playing */
 .featured-card-media.is-playing .featured-card-play {
   opacity: 0;
   pointer-events: none;
 }
+
 /* Same for the modal media container */
 .modal-media.is-playing .featured-card-play {
   opacity: 0;
   pointer-events: none;
 }
+
 /* On non-touch devices that support hover, the card hover already
     starts playback — keep the button as a subtle affordance but let
     it fade so it doesn't obscure the video. */
@@ -121,18 +128,20 @@
   .featured-card-video {
     transition: none;
   }
+
   .featured-card:hover .featured-card-video,
   .featured-card:focus-within .featured-card-video {
     transform: none;
   }
+
   .featured-card-play::before {
     transition: none;
   }
 }
+
 /* ── Video inside the expanded modal ────────────────────────── */
 .modal-media {
   position: relative;
-  width: 100%;
   margin: 1.5rem 1.75rem 0.5rem;
   width: calc(100% - 3.5rem);
   border-radius: 12px;
@@ -142,17 +151,21 @@
   aspect-ratio: 16 / 9;
   line-height: 0;
 }
+
 .modal-media:empty {
   display: none;
 }
+
 .modal-media .featured-card-video {
   opacity: 1;
 }
+
 /* Larger, always-available play control in the modal */
 .modal-media .featured-card-play::before {
   width: 68px;
   height: 68px;
 }
+
 .modal-media .featured-card-play::after {
   border-width: 14px 0 14px 23px;
 }

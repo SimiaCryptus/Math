@@ -7,6 +7,7 @@
   border-radius: var(--radius);
   overflow: auto;
 }
+
 .cell {
   width: 100%;
   aspect-ratio: 1;
@@ -25,21 +26,25 @@
     transform 0.15s;
   cursor: default;
 }
+
 .cell.eliminated {
   background: rgba(255, 255, 255, 0.03);
   color: rgba(255, 255, 255, 0.12);
   text-decoration: line-through;
 }
+
 .cell.prime {
   background: rgba(88, 166, 255, 0.2);
   color: var(--accent);
   transform: scale(1.08);
 }
+
 .cell.current-factor {
   background: rgba(188, 140, 255, 0.35);
   color: var(--accent2);
   transform: scale(1.15);
 }
+
 #statsBar {
   display: flex;
   gap: 1.5rem;
@@ -48,9 +53,11 @@
   color: var(--text-muted);
   padding: 0.5rem 0;
 }
+
 #statsBar strong {
   color: var(--text);
 }
+
 #primeList {
   font-family: 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;

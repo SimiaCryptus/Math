@@ -1,9 +1,11 @@
 .canvas-wrapper {
   cursor: crosshair;
 }
+
 canvas {
   display: block;
 }
+
 #coords {
   font-size: 0.75rem;
   color: var(--text-muted);
@@ -12,6 +14,7 @@ canvas {
   padding: 0.3rem 0 0;
   text-align: center;
 }
+
 #progress {
   height: 3px;
   background: var(--accent);

@@ -140,21 +140,27 @@ Design 3–8 focused episodes (30–90 seconds each). For each episode:
 ### 5. Run & Verify
 
 1. **Fast validation (no video/TTS, seconds per episode):**
+
    ```bash
    cd <subproject>/e2e && npm run demo:series:fast
    ```
+
    Verify all specs pass and `demo/series/index.html` plus every episode's
    `index.html` and `screenshots/*.png` are generated cleanly.
 2. **Single-episode recorded test:**
+
    ```bash
    cd <subproject>/e2e && npm run demo:ep -- demos/01-<slug>.spec.ts && npm run demo:index
    ```
+
    Verify `demo/series/01-<slug>/video.mp4`, `video.srt`, and `video.vtt` exist
    and probe cleanly with `ffprobe`.
 3. **Full narrated series:**
+
    ```bash
    cd <subproject>/e2e && npm run demo:series
    ```
+
    Serve `<subproject>/demo/` over a local HTTP server (not `file://`, so `<track>`
    WebVTT subtitles load in browsers) and visually inspect `series/index.html` and
    one episode's playback.

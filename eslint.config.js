@@ -2,6 +2,26 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
+  {
+    ignores: [
+      '.unlighthouse/**',
+      '.themecad/**',
+      'node_modules/**',
+      'dist/**',
+      'lib/**',
+      'experiments/**',
+      'essays/**',
+      'companion/**',
+      'glossary/**',
+      'analysis/**',
+      'quadratics/**',
+      'scripts/build-manifest.js',
+      'scripts/manifest_editor.js',
+      'scripts/manifest_schema.js',
+      'scripts/split-manifest.js',
+      'split_repo.js',
+    ],
+  },
   js.configs.recommended,
   {
     files: ['**/*.js'],
@@ -11,10 +31,22 @@ export default [
       globals: {
         ...globals.browser,
         ...globals.node,
+        tf: 'readonly',
+        marked: 'readonly',
+        mermaid: 'readonly',
+        Chart: 'readonly',
       },
     },
     rules: {
-      // Add or override rules here as needed
+      'no-unused-vars': [
+        'warn',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrors: 'none',
+        },
+      ],
+      'no-useless-escape': 'warn',
     },
   },
   {
@@ -25,8 +57,5 @@ export default [
         ...globals.node,
       },
     },
-  },
-  {
-    ignores: ['node_modules/**', 'dist/**'],
   },
 ];

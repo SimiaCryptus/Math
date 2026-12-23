@@ -6,11 +6,13 @@ body {
   background: #080a16;
   color: #fff;
 }
+
 main {
   max-width: 620px;
   margin: 0 auto;
   padding: 32px;
 }
+
 button {
   cursor: pointer;
   padding: 10px 16px;
@@ -21,10 +23,12 @@ button {
   font-weight: 700;
   margin: 4px 4px 4px 0;
 }
+
 button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
 #indicator {
   display: inline-flex;
   align-items: center;
@@ -33,21 +37,26 @@ button:disabled {
   font-weight: 800;
   margin: 16px 0;
 }
+
 #dot {
   font-size: 28px;
 }
+
 #label {
   opacity: 0.85;
 }
+
 #log {
   margin-top: 16px;
   font-size: 12px;
   opacity: 0.7;
   white-space: pre-wrap;
 }
+
 voice-calibration {
   margin: 16px 0;
 }
+
 .panel {
   background: #0d1024;
   border: 1px solid #2a2f4a;
@@ -56,34 +65,41 @@ voice-calibration {
   margin: 16px 0;
   font-size: 13px;
 }
+
 .panel h2 {
   margin: 0 0 8px;
   font-size: 14px;
   opacity: 0.9;
 }
+
 .kv {
   display: grid;
   grid-template-columns: 160px 1fr;
   gap: 4px 12px;
 }
+
 .kv .k {
   opacity: 0.6;
 }
+
 .kv .v {
   font-weight: 700;
 }
+
 #word-scores {
   font-family: ui-monospace, monospace;
   font-size: 12px;
   opacity: 0.85;
   min-height: 18px;
 }
+
 .thresh {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: 8px;
 }
+
 .thresh input {
   flex: 1;
 }

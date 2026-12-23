@@ -705,6 +705,7 @@ leave the file to be assembled by hand in the browser:
    lines, `"` and `\` escaped). Prose fields are markdown; `preview.html` /
    `preview.css` are raw markup and CSS. Escape any `</` inside the block as `<\/` (the
    harness itself writes `\u003c`) so the browser does not close the script early.
+
    ```html
    <script type="application/json" id="theme-doc">
      {
@@ -738,6 +739,7 @@ leave the file to be assembled by hand in the browser:
      }
    </script>
    ```
+
 4. Verify in a browser: open the file, check the log for `loaded embedded sketch` with
    no parse errors, press _Solve themes_ and read `0 unmet` per theme (or explain the
    unmet constraints in `findings`). If the session changed anything worth keeping,

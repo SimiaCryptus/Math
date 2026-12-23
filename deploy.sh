@@ -58,7 +58,9 @@ run_self() {
   fi
 
   npm run manifest:build
+  npm run seo:apply
   npm run build:seo:prod
+  npm run sitemap
   node scripts/s3-sync.cjs --prune
   aws cloudfront create-invalidation \
     --distribution-id E2V4URD2KDRZ6N \

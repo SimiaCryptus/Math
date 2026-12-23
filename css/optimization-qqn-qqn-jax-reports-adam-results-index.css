@@ -12,7 +12,7 @@ html[data-theme='dark'] {
 
 html[data-theme='light'] {
   --bg: #f4f6f8;
-  --panel: #ffffff;
+  --panel: #fff;
   --border: #d4dae0;
   --text: #1b2028;
   --muted: #6a747f;
@@ -33,14 +33,14 @@ html[data-theme='solarized'] {
 }
 
 html[data-theme='highcontrast'] {
-  --bg: #000000;
+  --bg: #000;
   --panel: #0a0a0a;
-  --border: #444444;
-  --text: #ffffff;
-  --muted: #bbbbbb;
-  --accent: #ffcc00;
-  --input-bg: #111111;
-  --sel-bg: #222222;
+  --border: #444;
+  --text: #fff;
+  --muted: #bbb;
+  --accent: #fc0;
+  --input-bg: #111;
+  --sel-bg: #222;
 }
 
 * {
@@ -52,7 +52,7 @@ body {
   font-family:
     system-ui,
     -apple-system,
-    Segoe UI,
+    'Segoe UI',
     Roboto,
     sans-serif;
   background: var(--bg);

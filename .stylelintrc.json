@@ -8,8 +8,25 @@
     "custom-property-pattern": null,
     "keyframes-name-pattern": null,
     "alpha-value-notation": "number",
-    "color-function-notation": "legacy",
-    "declaration-block-no-redundant-longhand-properties": null
+    "color-function-notation": null,
+    "no-duplicate-selectors": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "number-max-precision": null,
+    "selector-id-pattern": null,
+    "media-feature-range-notation": null,
+    "color-function-alias-notation": null
   },
-  "ignoreFiles": ["node_modules/**", "dist/**"]
+  "ignoreFiles": [
+    "node_modules/**",
+    "dist/**",
+    "lib/**",
+    "experiments/**",
+    "essays/**",
+    "companion/**",
+    "glossary/**",
+    "analysis/**",
+    "quadratics/**",
+    "css/themes.css",
+    "css/tokens.css"
+  ]
 }

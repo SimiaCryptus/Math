@@ -74,9 +74,11 @@ nav {
 .aurora-blob-1 {
   background: radial-gradient(circle, var(--color-brand) 0%, transparent 70%);
 }
+
 .aurora-blob-2 {
   background: radial-gradient(circle, var(--color-accent-2) 0%, transparent 70%);
 }
+
 .aurora-blob-3 {
   background: radial-gradient(circle, var(--color-success) 0%, transparent 70%);
 }
@@ -112,7 +114,6 @@ nav {
     var(--color-warning) 100%
   );
   background-size: 200% 200%;
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -120,6 +121,7 @@ nav {
 .featured-card-play::before {
   background: color-mix(in oklab, var(--color-brand) 88%, transparent);
 }
+
 .featured-card-play::after {
   border-color: transparent transparent transparent var(--color-on-accent);
 }

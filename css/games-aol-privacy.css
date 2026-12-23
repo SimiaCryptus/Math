@@ -43,10 +43,10 @@ body::before {
 
 .privacy-header .game-title {
   font-size: clamp(1.4rem, 4vw, 2.2rem);
-  color: #00ffff;
+  color: #0ff;
   text-shadow:
-    0 0 8px #00ffff,
-    0 0 24px #0088ff;
+    0 0 8px #0ff,
+    0 0 24px #08f;
   letter-spacing: 0.12em;
   margin: 0 0 4px;
 }
@@ -61,8 +61,8 @@ body::before {
 
 .privacy-header .scanline-divider {
   border: none;
-  border-top: 1px solid #00ffff44;
-  box-shadow: 0 0 6px #00ffff33;
+  border-top: 1px solid #0ff4;
+  box-shadow: 0 0 6px #0ff3;
   margin: 0 auto;
   width: 60%;
 }
@@ -90,16 +90,16 @@ body::before {
 
 .status-badge.good {
   background: rgba(0, 255, 136, 0.08);
-  border-color: #00ff8866;
-  color: #00ff88;
-  text-shadow: 0 0 6px #00ff8866;
+  border-color: #0f86;
+  color: #0f8;
+  text-shadow: 0 0 6px #0f86;
 }
 
 .status-badge.warn {
   background: rgba(255, 170, 0, 0.08);
-  border-color: #ffaa0066;
-  color: #ffaa00;
-  text-shadow: 0 0 6px #ffaa0066;
+  border-color: #fa06;
+  color: #fa0;
+  text-shadow: 0 0 6px #fa06;
 }
 
 /* ── Sections ─────────────────────────────────────────────── */
@@ -108,23 +108,23 @@ body::before {
   padding: 24px 28px;
   background: rgba(10, 10, 40, 0.7);
   border: 1px solid #1a1a4a;
-  border-left: 3px solid #00ffff44;
+  border-left: 3px solid #0ff4;
   border-radius: 4px;
 }
 
 .privacy-section.danger-zone {
-  border-left-color: #ff4444aa;
+  border-left-color: #f44a;
   background: rgba(40, 5, 5, 0.5);
 }
 
 .privacy-section.neutral-zone {
-  border-left-color: #ffaa0088;
+  border-left-color: #fa08;
   background: rgba(30, 20, 0, 0.4);
 }
 
 .privacy-section h2 {
   font-size: 1rem;
-  color: #00ffff;
+  color: #0ff;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   margin: 0 0 14px;
@@ -134,13 +134,13 @@ body::before {
 }
 
 .privacy-section.danger-zone h2 {
-  color: #ff6666;
-  text-shadow: 0 0 6px #ff444466;
+  color: #f66;
+  text-shadow: 0 0 6px #f446;
 }
 
 .privacy-section.neutral-zone h2 {
-  color: #ffcc44;
-  text-shadow: 0 0 6px #ffaa0044;
+  color: #fc4;
+  text-shadow: 0 0 6px #fa04;
 }
 
 .privacy-section p {
@@ -155,7 +155,7 @@ body::before {
 }
 
 .privacy-section ul {
-  margin: 8px 0 12px 0;
+  margin: 8px 0 12px;
   padding-left: 20px;
   color: #b0b0d0;
   font-size: 0.9rem;
@@ -163,13 +163,13 @@ body::before {
 }
 
 .privacy-section ul li::marker {
-  color: #00ffff88;
+  color: #0ff8;
 }
 
 /* ── Highlighted callout ──────────────────────────────────── */
 .callout {
   background: rgba(0, 255, 255, 0.05);
-  border: 1px solid #00ffff33;
+  border: 1px solid #0ff3;
   border-radius: 3px;
   padding: 12px 16px;
   margin: 14px 0 0;
@@ -180,41 +180,41 @@ body::before {
 
 .callout.warn {
   background: rgba(255, 170, 0, 0.06);
-  border-color: #ffaa0044;
+  border-color: #fa04;
   color: #ffd080;
 }
 
 .callout.danger {
   background: rgba(255, 50, 50, 0.07);
-  border-color: #ff444455;
-  color: #ff9999;
+  border-color: #f445;
+  color: #f99;
 }
 
 /* ── Inline code ──────────────────────────────────────────── */
 code {
   background: rgba(0, 255, 255, 0.08);
-  border: 1px solid #00ffff22;
+  border: 1px solid #0ff2;
   border-radius: 3px;
   padding: 1px 6px;
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.85em;
-  color: #66ddff;
+  color: #6df;
 }
 
 /* ── Links ───────────overflow: scroll;─────────────────────────────────────── */
 a {
-  color: #00ccff;
+  color: #0cf;
   text-decoration: none;
-  border-bottom: 1px solid #00ccff44;
+  border-bottom: 1px solid #0cf4;
   transition:
     color 0.15s,
     border-color 0.15s;
 }
 
 a:hover {
-  color: #00ffff;
-  border-color: #00ffff;
-  text-shadow: 0 0 6px #00ffff66;
+  color: #0ff;
+  border-color: #0ff;
+  text-shadow: 0 0 6px #0ff6;
 }
 
 /* ── Footer ───────────────────────────────────────────────── */
@@ -232,9 +232,9 @@ a:hover {
   display: inline-block;
   margin-top: 16px;
   padding: 8px 24px;
-  border: 1px solid #00ffff44;
+  border: 1px solid #0ff4;
   border-radius: 3px;
-  color: #00ccff;
+  color: #0cf;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
   transition: all 0.15s;
@@ -242,17 +242,17 @@ a:hover {
 
 .privacy-footer .back-link:hover {
   background: rgba(0, 255, 255, 0.08);
-  border-color: #00ffff;
-  color: #00ffff;
-  text-shadow: 0 0 8px #00ffff88;
-  box-shadow: 0 0 12px #00ffff22;
+  border-color: #0ff;
+  color: #0ff;
+  text-shadow: 0 0 8px #0ff8;
+  box-shadow: 0 0 12px #0ff2;
 }
 
 /* ── Glider decoration ────────────────────────────────────── */
 .glider-art {
   font-size: 0.6rem;
   line-height: 1.2;
-  color: #00ffff22;
+  color: #0ff2;
   text-align: right;
   margin-top: -8px;
   margin-bottom: 8px;
@@ -266,9 +266,11 @@ a:hover {
   .privacy-wrap {
     padding: 24px 14px 60px;
   }
+
   .privacy-section {
     padding: 18px 16px;
   }
+
   .status-grid {
     flex-direction: column;
     align-items: center;

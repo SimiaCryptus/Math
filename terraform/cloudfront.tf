@@ -89,6 +89,9 @@
              else if (dRest.charAt(dRest.length - 1) !== '/' && dRest.slice(dRest.lastIndexOf('/') + 1).indexOf('.') === -1) dRest += '/';
              return redirect('/' + eSlug + '/demos' + dRest + qs);
            }
+           if (eTail.indexOf('/demo/') === 0 && eTail.indexOf('/', '/demo/'.length) === -1) {
+             return redirect('/' + eSlug + '/' + eTail.slice('/demo/'.length) + qs);
+           }
            if (eTail === '/results/research-agenda/report.html') {
              return redirect('/' + eSlug + '/research/');
            }
