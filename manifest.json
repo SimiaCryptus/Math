@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-23T20:43:20.591Z",
+    "generatedAt": "2026-12-23T21:03:54.798Z",
     "counts": {
         "lab": 14,
         "essay": 5,
@@ -21,7 +21,7 @@
             "order": 0,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/Pentagon_Lattice_Geometry.git",
-                "commit": "f7370744ebd22f1d8e7cc5e2e6ebf91e17f24331",
+                "commit": "f5bc28b375955cab9d735d5a10f17cf8f4065c94",
                 "path": "experiments/pentagon",
                 "submodule": true
             },
@@ -46,7 +46,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/pid-ca.git",
                 "branch": "main",
-                "commit": "3fe44f0590fad4f42246447abf9f83109df4bf3f",
+                "commit": "6e9a2825e7d7b3e5d56bbf3fd7cd48bb4815ca3f",
                 "path": "experiments/pid-ca",
                 "submodule": true
             },
@@ -84,13 +84,14 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 2,
             "repo": {
                 "url": "https://github.com/Simiacryptus/geometric-entropy.git",
                 "branch": "main",
-                "commit": "5f84b58966c9e2b6cfa36c664872e3101668abcb",
+                "commit": "45b4c041a2356b589bf770635a0e074d5f39e0c7",
                 "path": "experiments/geometric-entropy",
                 "submodule": true
             },
@@ -127,6 +128,7 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
@@ -134,7 +136,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/irrational-lattice.git",
                 "branch": "main",
-                "commit": "1b849aab25bb70965a5168c89d3ef2a36e5b8fed",
+                "commit": "34f02454c2bf28beb8b04f7ae035debcf9a6bf39",
                 "path": "experiments/irrational_lattice",
                 "submodule": true
             },
@@ -200,7 +202,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/magnet-lattice.git",
                 "branch": "main",
-                "commit": "b94568f970f615f450edb78be39be1f33539e7c9",
+                "commit": "f63ac1a0af5a055b1818f638451e925cc52d3f6f",
                 "path": "experiments/magnet-lattice",
                 "submodule": true
             },
@@ -236,13 +238,14 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 8,
             "repo": {
                 "url": "https://github.com/Simiacryptus/layered-ca.git",
                 "branch": "main",
-                "commit": "c4428884c7de37cf92d887e59277f21eb793e21c",
+                "commit": "acf92d6a61d76d1c03ba00cb062b2bd3d8734997",
                 "path": "experiments/layered_ca",
                 "submodule": true
             },
@@ -258,13 +261,14 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 12,
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravity.git",
                 "branch": "main",
-                "commit": "1b48acfde1aefcc2e7f6aceeee9c5742412215ab",
+                "commit": "302c371bcd74d08e4f076b4e3b54a88404307cf1",
                 "path": "experiments/gravity",
                 "submodule": true
             },
@@ -281,13 +285,14 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 13,
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-circuits.git",
                 "branch": "main",
-                "commit": "005e879991f180f902ee1a7d87e171fd33c8656b",
+                "commit": "b11fd201db3f77eb21e1aa006248d98b6e5bb47b",
                 "path": "experiments/number-circuits",
                 "submodule": true
             },
@@ -303,13 +308,14 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 14,
             "repo": {
                 "url": "https://github.com/Simiacryptus/mesh.git",
                 "branch": "main",
-                "commit": "430da3635ece38be5b95b815ee0cb48066a93a52",
+                "commit": "e3c044938c6d9fcaf8f83e10c3ce843f489519b7",
                 "path": "experiments/mesh",
                 "submodule": true
             },
@@ -404,13 +410,14 @@
             "category": "labs",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/dihedral.git",
                 "branch": "main",
-                "commit": "1f548bf152e0887c72561968de8067593f96509d",
+                "commit": "3cbe0b26be98bcf40f896be70be55c9eaf09758c",
                 "path": "experiments/dihedral",
                 "submodule": true
             },
@@ -438,13 +445,14 @@
             "category": "labs",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/gravitic-portals.git",
                 "branch": "main",
-                "commit": "3ba6a146fb2009a2820ea69e429b8738a1866bc3",
+                "commit": "04a16edf284207b19c1dca08a85e17263c96fab6",
                 "path": "experiments/gravitic-portals",
                 "submodule": true
             },
@@ -467,12 +475,13 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/acharneski/penrose-demo.git",
-                "commit": "bcefffb7b3fabe1f8157b4451dc7fb759427c4d9",
+                "commit": "4dba7b40353cdc122a3286bf6890e441b953ede0",
                 "path": "experiments/penrose-demo",
                 "submodule": true
             },
@@ -489,6 +498,7 @@
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
             "paper": "docs/paper.md",
             "demo": "demo/series/index.html",
             "video": "demo/demo.mp4",
@@ -496,7 +506,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/slingshot-field.git",
                 "branch": "main",
-                "commit": "858494b9627d904e17d83998a3ed085e708beeb7",
+                "commit": "8486d1fb35fe6c1aa4b7c539c8b1c793111b116b",
                 "path": "experiments/slingshot-field",
                 "submodule": true
             },
