@@ -155,7 +155,7 @@ function rewriteMarkdownLinks(html, baseDir, rootPrefix, pv) {
         return `${attr}=${q}${rootPrefix}${url.replace(/^\/+/, '')}${q}`;
       }
       const resolved = pv.resolveRef(baseDir, url);
-      return `${attr}=${q}${rootPrefix}${resolved}${q}`;
+      return `${attr}=${q}${rootPrefix}${resolved.replace(/^\/+/, '')}${q}`;
     })
     .replace(/<a\s+([^>]*href=("|')(?:https?:)?\/\/[^"']+\2[^>]*)>/gi, (m, attrs) => {
       if (/\btarget=/i.test(attrs)) return m;
@@ -202,9 +202,11 @@ function headBlock({
       src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
     ></script>`
     : '';
-  const mermaidTag = includeMermaid
-    ? `    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>`
-    : '';
+  // Mermaid is loaded on demand by js/project-view.js (ensureMermaid) with
+  // startOnLoad: false only when a tab containing .mermaid blocks is visible.
+  // Eagerly loading mermaid.min.js in <head> triggers startOnLoad against
+  // hidden (display: none) tab panels, causing SVG transform NaN errors.
+  const mermaidTag = includeMermaid ? '' : '';
 
   return `    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

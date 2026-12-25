@@ -291,7 +291,7 @@ $$</p>
 <p>$$
 x_{\text{raw}}(n) = a + b\sqrt{5} ;\xleftrightarrow{;\sqrt{5},\mapsto,-\sqrt{5};}; x_{\text{raw}}^\star(n) = a - b\sqrt{5}.
 $$</p>
-<p>For an intuitive walkthrough, visual/control decoders, and 5 hands-on browser labs, read the <a href="//penrose-demo/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a>. For exact $SO(5)$ derivations, de Bruijn pentagrid equations, parameter defaults, and a code-vs.-notes discrepancy audit, see <a href="//penrose-demo/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a>.</p>
+<p>For an intuitive walkthrough, visual/control decoders, and 5 hands-on browser labs, read the <a href="/penrose-demo/explore/docs/education/01-background.md">Background &amp; Learning Guide</a>. For exact $SO(5)$ derivations, de Bruijn pentagrid equations, parameter defaults, and a code-vs.-notes discrepancy audit, see <a href="/penrose-demo/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a>.</p>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
 <table>
@@ -302,28 +302,28 @@ $$</p>
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><a href="//penrose-demo/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a></td>
+<td align="left"><a href="/penrose-demo/explore/docs/education/01-background.md">Background &amp; Learning Guide</a></td>
 <td align="left">Intuition, Visual Vocabulary, Control Panel Decoder, and 5 Predict → Observe → Explain browser labs</td>
 </tr>
 <tr>
-<td align="left"><a href="//penrose-demo/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Formulation</a></td>
+<td align="left"><a href="/penrose-demo/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Formulation</a></td>
 <td align="left">Code-grounded $SO(5)$ engine, cut-and-project &amp; pentagrid math, full parameter table, and Discrepancy Audit</td>
 </tr>
 <tr>
-<td align="left"><a href="//penrose-demo/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td align="left"><a href="/penrose-demo/demos/">Narrated Demo Video Series</a></td>
 <td align="left">5-episode narrated walkthroughs covering Stage 0 through Stage 5</td>
 </tr>
 <tr>
-<td align="left"><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td align="left"><a href="/glossary/">Mathematical Glossary</a></td>
 <td align="left">Site-wide reference for quasicrystals, cut-and-project, $SO(5)$, Galois conjugation, and diffraction</td>
 </tr>
 </tbody></table>
 <h3>Historical Design Scratchpads (Preserved for Provenance)</h3>
-<p>These original brainstorming and planning notes are preserved as historical artifacts (see the Discrepancy Audit in <a href="//penrose-demo/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a> for where the shipped code evolved beyond them):</p>
+<p>These original brainstorming and planning notes are preserved as historical artifacts (see the Discrepancy Audit in <a href="/penrose-demo/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a> for where the shipped code evolved beyond them):</p>
 <ul>
-<li><a href="//penrose-demo/explore/idea.md" target="_blank" rel="noopener">idea.md</a> — Original pedagogical concept notes (&quot;impossible rotations&quot; and $\mathbb{Q}(\sqrt{5})$ reveal).</li>
-<li><a href="//penrose-demo/explore/plan.md" target="_blank" rel="noopener">plan.md</a> — Early implementation plan and milestone checklist.</li>
-<li><a href="//penrose-demo/explore/arch.md" target="_blank" rel="noopener">arch.md</a> — Architecture note (<code>static, interactive site: html+es6</code>).</li>
+<li><a href="/penrose-demo/explore/idea.md">idea.md</a> — Original pedagogical concept notes (&quot;impossible rotations&quot; and $\mathbb{Q}(\sqrt{5})$ reveal).</li>
+<li><a href="/penrose-demo/explore/plan.md">plan.md</a> — Early implementation plan and milestone checklist.</li>
+<li><a href="/penrose-demo/explore/arch.md">arch.md</a> — Architecture note (<code>static, interactive site: html+es6</code>).</li>
 </ul>
 <hr>
 <h2>Running Locally</h2>
@@ -343,12 +343,12 @@ python3 -m http.server 8000
 <p><strong>Core Idea:</strong> <em>Penrose isn&#39;t disorder. It&#39;s a cube viewed from somewhere you can&#39;t look.</em></p>
 </blockquote>
 <p>This guide builds the intuition behind <strong>Penrose via Dimensional Projection</strong>, decodes every visual element and settings control in the live app, and walks you through five hands-on browser labs across all six chapters.</p>
-<p><strong>Prerequisites:</strong> Basic familiarity with 2D/3D coordinates and angles. Every specialized term (cut-and-project, quasicrystal, $SO(5)$, Galois conjugation, diffraction) is introduced inline and linked to the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>Prerequisites:</strong> Basic familiarity with 2D/3D coordinates and angles. Every specialized term (cut-and-project, quasicrystal, $SO(5)$, Galois conjugation, diffraction) is introduced inline and linked to the <a href="/glossary/">Mathematical Glossary</a>.</p>
 <hr>
 <h2>1. Intuition Before Formalism</h2>
 <h3>The Shadow of a Higher-Dimensional Crystal</h3>
 <p>Imagine holding a transparent wire cube in sunlight and watching its flat shadow on a tabletop. Even though the cube is completely regular and repeating, the shadow looks different depending on how you tilt the cube. Now imagine slicing the cube with a thin glowing glass sheet and keeping only the wire corners caught inside the sheet, then flattening those caught corners onto the table.</p>
-<p>That two-step recipe — <strong>select nearby points, then project them flat</strong> — is called <strong>cut-and-project</strong> (see <a href="/glossary/index.html">Mathematical Glossary</a>).</p>
+<p>That two-step recipe — <strong>select nearby points, then project them flat</strong> — is called <strong>cut-and-project</strong> (see <a href="/glossary/">Mathematical Glossary</a>).</p>
 <ul>
 <li>If you slice a 2D square grid with a 1D strip at a <strong>rational slope</strong> (like $1/2$), the flattened dots repeat periodically.</li>
 <li>If you tilt that same strip to an <strong>irrational slope</strong> (like the golden ratio inverse $1/\phi \approx 0.6180$), the flattened dots form a deterministic sequence of <strong>Long</strong> and <strong>Short</strong> gaps that <strong>never repeats</strong>.</li>
@@ -357,7 +357,7 @@ python3 -m http.server 8000
 <p>Most explanations of Penrose tilings start by handing you two mysterious diamond tiles and asking you to &quot;imagine five dimensions.&quot; This lab flips the script:</p>
 <ol>
 <li>You start with an <strong>ordinary 3D cubic lattice</strong> ($\mathbb{Z}^3$) sliced by a glowing slab.</li>
-<li>You unlock <strong>two extra rotation sliders</strong>, $\theta_4$ and $\theta_5$, that rotate a 5D hypercubic lattice ($\mathbb{Z}^5$) through the rotation group $SO(5)$ (see <a href="/glossary/index.html">Mathematical Glossary</a>).</li>
+<li>You unlock <strong>two extra rotation sliders</strong>, $\theta_4$ and $\theta_5$, that rotate a 5D hypercubic lattice ($\mathbb{Z}^5$) through the rotation group $SO(5)$ (see <a href="/glossary/">Mathematical Glossary</a>).</li>
 <li>Because the ordinary cube was always the $(\theta_4, \theta_5) = (0, 0)$ shadow of $\mathbb{Z}^5$ — where the 4th and 5th axes ($e_4, e_5$) happened to point straight into the hidden directions — turning $\theta_4$ and $\theta_5$ makes $e_4$ and $e_5$ grow out of the origin like <strong>ghost axes</strong> coming into focus.</li>
 <li>At $(\theta_4, \theta_5) = (1, 1)$, all five integer axes fan out into a symmetric five-pointed star, and the flat 2D slice becomes an exact <strong>P3 Penrose tiling</strong> of thick ($72^\circ$) and thin ($36^\circ$) rhombi.</li>
 </ol>
@@ -376,7 +376,7 @@ $$</p>
 <p>$$
 x_{\text{raw}}(n) = a + b\sqrt{5}, \qquad x_{\text{raw}}^\star(n) = a - b\sqrt{5}.
 $$</p>
-<p>Swapping $+\sqrt{5}$ for $-\sqrt{5}$ — an algebraic symmetry called <strong>Galois conjugation</strong> (see <a href="/glossary/index.html">Mathematical Glossary</a>) — teleports the vertex from its physical position in $E_\parallel$ to its exact hidden coordinate in $E_\perp$. For full derivations and exact code mappings, see <a href="//penrose-demo/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a>.</p>
+<p>Swapping $+\sqrt{5}$ for $-\sqrt{5}$ — an algebraic symmetry called <strong>Galois conjugation</strong> (see <a href="/glossary/">Mathematical Glossary</a>) — teleports the vertex from its physical position in $E_\parallel$ to its exact hidden coordinate in $E_\perp$. For full derivations and exact code mappings, see <a href="/penrose-demo/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a>.</p>
 <hr>
 <h2>2. Visual Vocabulary (&quot;What Am I Looking At?&quot;)</h2>
 <table>
@@ -507,7 +507,7 @@ $$</p>
 </ul>
 <h3>Tab 4: <code>About</code></h3>
 <ul>
-<li>Summarizes the experiment, lists all pointer and keyboard shortcuts (<code>Drag</code>, <code>Scroll</code>, <code>Hover/Click</code>, <code>←</code>/<code>→</code>, <code>Space</code>, <code>S</code>/<code>,</code>, <code>H</code>, double-click slider to reset), and links to the companion page, demo series, and <a href="/glossary/index.html">Mathematical Glossary</a>.</li>
+<li>Summarizes the experiment, lists all pointer and keyboard shortcuts (<code>Drag</code>, <code>Scroll</code>, <code>Hover/Click</code>, <code>←</code>/<code>→</code>, <code>Space</code>, <code>S</code>/<code>,</code>, <code>H</code>, double-click slider to reset), and links to the companion page, demo series, and <a href="/glossary/">Mathematical Glossary</a>.</li>
 </ul>
 <hr>
 <h2>4. Hands-On Browser Labs (Predict → Observe → Explain)</h2>
@@ -549,9 +549,9 @@ $$</p>
 <hr>
 <h2>5. Where to Go Next</h2>
 <ul>
-<li><strong>Full Formal Spec &amp; Discrepancy Audit:</strong> <a href="//penrose-demo/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm and Mathematical Formulation</a></li>
-<li><strong>Narrated Video Walkthroughs (5 Episodes):</strong> <a href="//penrose-demo/demos/index.html" target="_blank" rel="noopener">Demo Series</a></li>
-<li><strong>Site-Wide Terminology:</strong> <a href="/glossary/index.html">Mathematical Glossary</a></li>
+<li><strong>Full Formal Spec &amp; Discrepancy Audit:</strong> <a href="/penrose-demo/explore/docs/algorithm-and-math.md">Algorithm and Mathematical Formulation</a></li>
+<li><strong>Narrated Video Walkthroughs (5 Episodes):</strong> <a href="/penrose-demo/demos/">Demo Series</a></li>
+<li><strong>Site-Wide Terminology:</strong> <a href="/glossary/">Mathematical Glossary</a></li>
 </ul>
 
     </article>
@@ -600,6 +600,16 @@ $$</p>
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -619,16 +629,6 @@ $$</p>
               </div>
             </div>
             <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
-          </a>
-<a class="entry-card" href="../layered-ca/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">CA</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Layered Cellular Automata</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
           </a>
         </div>
       </section>

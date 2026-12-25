@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-25T17:07:38.535Z",
+    "generatedAt": "2026-12-25T18:05:04.455Z",
     "counts": {
-        "lab": 14,
+        "lab": 15,
         "essay": 5,
         "labs": 2
     },
@@ -120,6 +120,23 @@
             "section": "essays",
             "icon": "RCC",
             "subtitle": "Trilogy I · the foundational vocabulary"
+        },
+        {
+            "id": "rotational-closure",
+            "title": "Almost-Group Lab",
+            "pitch": "Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell) and frustrated almost-groups at forbidden population counts.",
+            "category": "lab",
+            "href": "index.html",
+            "readme": "README.md",
+            "order": 3,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Math.git",
+                "subpath": "experiments/rotational-closure"
+            },
+            "dir": "experiments/rotational-closure",
+            "source": "experiments/rotational-closure/entry.json",
+            "section": "featured",
+            "icon": "AG"
         },
         {
             "id": "irrational-lattice",

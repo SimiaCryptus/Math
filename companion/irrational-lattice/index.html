@@ -286,10 +286,10 @@
 <p>$$\left\langle \frac{n\sqrt{D}}{M} \right\rangle = \frac{-(2m + 1)M + 2n\sqrt{D}}{2M} \in \left[-\frac{1}{2}, \frac{1}{2}\right), \qquad m = \left\lfloor \frac{n\sqrt{D}}{M} \right\rfloor.$$</p>
 <p>Points are then deformed and snapped back to the nearest integer site via an exact algebraic sign test (<code>roundQuadBig</code>, <code>signQuadBig</code>):</p>
 <p>$$S(x) = \operatorname{round}!\big(x + \varepsilon,\sigma_+(\eta(x))\big) \in \mathbb{Z}^2.$$</p>
-<p>Because the irrational component $b(x)\sqrt{D}$ is incommensurate with $\mathbb{Z}^2$, no nonzero translation can cancel the displacement everywhere, killing exact periodicity while keeping every snap predicate integer-exact. For an accessible walkthrough with 5 hands-on browser labs, see the <a href="//irrational-lattice/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a>; for full code-to-theory equations and complexity analysis, see <a href="//irrational-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a>.</p>
+<p>Because the irrational component $b(x)\sqrt{D}$ is incommensurate with $\mathbb{Z}^2$, no nonzero translation can cancel the displacement everywhere, killing exact periodicity while keeping every snap predicate integer-exact. For an accessible walkthrough with 5 hands-on browser labs, see the <a href="/irrational-lattice/explore/docs/education/01-background.md">Background &amp; Learning Guide</a>; for full code-to-theory equations and complexity analysis, see <a href="/irrational-lattice/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a>.</p>
 <hr>
 <h2>Working Results &amp; Key Findings</h2>
-<p>Across <strong>2,874 reproducible headless CLI runs</strong> and a 42-figure visual atlas spanning $D \in {2, 3, 5, 7, 11, 13, 19, 29, 41}$ (synthesized in <a href="//irrational-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a> and <a href="//irrational-lattice/research/" target="_blank" rel="noopener">results/research-agenda/report.html</a>), we tested five pre-registered hypotheses (H1–H5):</p>
+<p>Across <strong>2,874 reproducible headless CLI runs</strong> and a 42-figure visual atlas spanning $D \in {2, 3, 5, 7, 11, 13, 19, 29, 41}$ (synthesized in <a href="/irrational-lattice/explore/docs/paper.md">docs/paper.md</a> and <a href="/irrational-lattice/research/">results/research-agenda/report.html</a>), we tested five pre-registered hypotheses (H1–H5):</p>
 <table>
 <thead>
 <tr>
@@ -299,9 +299,9 @@
 </tr>
 </thead>
 <tbody><tr>
-<td align="center"><img src="//irrational-lattice/research/figures/A_exact_magnitude.webp" alt="Crisp quasicrystalline Beatty moiré ridges produced by the exact Z[sqrt(5)] engine at D=5, K=3, alpha=0.08"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/A_trig_magnitude.webp" alt="Smooth long-wavelength sinusoidal waves produced by the floating-point trig preview at D=5, K=3, alpha=0.08"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/E_fractal_horizon_catastrophe.webp" alt="Glowing Voronoi snap-flip filaments showing where IEEE-754 float64 diverges from exact Q(sqrt(5)) rounding past pan horizon 2^44"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/A_exact_magnitude.webp" alt="Crisp quasicrystalline Beatty moiré ridges produced by the exact Z[sqrt(5)] engine at D=5, K=3, alpha=0.08"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/A_trig_magnitude.webp" alt="Smooth long-wavelength sinusoidal waves produced by the floating-point trig preview at D=5, K=3, alpha=0.08"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/E_fractal_horizon_catastrophe.webp" alt="Glowing Voronoi snap-flip filaments showing where IEEE-754 float64 diverges from exact Q(sqrt(5)) rounding past pan horizon 2^44"></td>
 </tr>
 </tbody></table>
 <ul>
@@ -322,52 +322,52 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="//irrational-lattice/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a></td>
+<td><a href="/irrational-lattice/explore/docs/education/01-background.md">Background &amp; Learning Guide</a></td>
 <td>Layer 1 (Beginner)</td>
 <td>Intuition, Visual Vocabulary, <code>.exp-settings-popup</code> Control Decoder, gentle math, and 5 Predict → Observe → Explain browser labs.</td>
 </tr>
 <tr>
-<td><a href="//irrational-lattice/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td><a href="/irrational-lattice/demos/">Narrated Demo Video Series</a></td>
 <td>Layer 1 (Visual)</td>
 <td>Five narrated walkthrough episodes covering field anatomy, spectral tuning, rational zoom, autocorrelation walks, and algebraic fractals.</td>
 </tr>
 <tr>
-<td><a href="//irrational-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Spec</a></td>
+<td><a href="/irrational-lattice/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Spec</a></td>
 <td>Layer 2 (Technical)</td>
 <td>Exact equations, <code>BigInt</code> primitives, full parameter table, complexity bounds, and code-to-prose discrepancy audit.</td>
 </tr>
 <tr>
-<td><a href="//irrational-lattice/explore/docs/prior-work.md" target="_blank" rel="noopener">Prior &amp; Related Work</a></td>
+<td><a href="/irrational-lattice/explore/docs/prior-work.md">Prior &amp; Related Work</a></td>
 <td>Layer 2 (Literature)</td>
 <td>Verified bibliography and comparative matrix across quasicrystals, Beatty sequences, hyperuniformity, Gabor noise, and exact geometric computation.</td>
 </tr>
 <tr>
-<td><a href="//irrational-lattice/explore/docs/cli-plan.md" target="_blank" rel="noopener">Headless CLI Plan</a></td>
+<td><a href="/irrational-lattice/explore/docs/cli-plan.md">Headless CLI Plan</a></td>
 <td>Layer 2 (Tooling)</td>
 <td>Hybrid Node.js + Playwright CLI design, subcommand schemas, and determinism verification.</td>
 </tr>
 <tr>
-<td><a href="//irrational-lattice/explore/docs/research-agenda.md" target="_blank" rel="noopener">Research Agenda</a></td>
+<td><a href="/irrational-lattice/explore/docs/research-agenda.md">Research Agenda</a></td>
 <td>Layer 3 (Design)</td>
 <td>Pre-registered hypotheses (H1–H5), experimental suites, and statistical methodology.</td>
 </tr>
 <tr>
-<td><a href="//irrational-lattice/explore/docs/paper.md" target="_blank" rel="noopener">Research Paper Draft</a></td>
+<td><a href="/irrational-lattice/explore/docs/paper.md">Research Paper Draft</a></td>
 <td>Layer 3 (Findings)</td>
 <td>Complete empirical manuscript with honest verdicts, bootstrap CIs, and visual atlas.</td>
 </tr>
 <tr>
-<td><a href="//irrational-lattice/research/" target="_blank" rel="noopener">Automated Experimental Report</a></td>
+<td><a href="/irrational-lattice/research/">Automated Experimental Report</a></td>
 <td>Layer 3 (Data)</td>
-<td>Interactive HTML report with 42 headless figures and <a href="//irrational-lattice/research/analysis-summary.json" target="_blank" rel="noopener">analysis-summary.json</a>.</td>
+<td>Interactive HTML report with 42 headless figures and <a href="/irrational-lattice/research/analysis-summary.json">analysis-summary.json</a>.</td>
 </tr>
 <tr>
-<td><a href="//irrational-lattice/explore/algorithm.md" target="_blank" rel="noopener">Original Design Notes</a></td>
+<td><a href="/irrational-lattice/explore/algorithm.md">Original Design Notes</a></td>
 <td>Archive</td>
 <td>Historical algorithm notes and fractal design provenance (reconciled in <code>docs/algorithm-and-math.md</code>).</td>
 </tr>
 <tr>
-<td><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td><a href="/glossary/">Mathematical Glossary</a></td>
 <td>Reference</td>
 <td>Site-wide definitions for quadratic fields, Galois conjugation, quasicrystals, hyperuniformity, and Fourier analysis.</td>
 </tr>
@@ -390,7 +390,7 @@ node tools/run-research-agenda.mjs
       <h1>Background &amp; Learning Guide: Algebraic Colored Lattice Fields</h1>
 <blockquote>
 <p><strong>Who this guide is for:</strong> Curious readers, students, and researchers opening the <strong>Irrational Lattice</strong> lab for the first time.
-<strong>Prerequisites:</strong> Basic 2D coordinates, vectors, and the idea of rounding a number to the nearest integer. Everything else — quadratic number fields, Galois conjugates, Beatty sequences, and hyperuniformity — is introduced gently below, with links to the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<strong>Prerequisites:</strong> Basic 2D coordinates, vectors, and the idea of rounding a number to the nearest integer. Everything else — quadratic number fields, Galois conjugates, Beatty sequences, and hyperuniformity — is introduced gently below, with links to the <a href="/glossary/">Mathematical Glossary</a>.</p>
 </blockquote>
 <hr>
 <h2>1. Intuition &amp; Mental Model</h2>
@@ -527,9 +527,9 @@ node tools/run-research-agenda.mjs
 <hr>
 <h2>4. Gentle Math Behind the Canvas</h2>
 <h3>Quadratic Number Fields &amp; Galois Conjugation</h3>
-<p>Pick a square-free integer $D &gt; 1$ (meaning no perfect square divides $D$, such as $D = 5$). The <a href="/glossary/index.html">quadratic number field</a> $\mathbb{Q}(\sqrt{D})$ consists of all numbers</p>
+<p>Pick a square-free integer $D &gt; 1$ (meaning no perfect square divides $D$, such as $D = 5$). The <a href="/glossary/">quadratic number field</a> $\mathbb{Q}(\sqrt{D})$ consists of all numbers</p>
 <p>$$\xi = a + b\sqrt{D}, \qquad a, b \in \mathbb{Q}.$$</p>
-<p>Every such number has two natural real values — its <strong>real embedding</strong> $\sigma_+(\xi) = a + b\sqrt{D}$ and its <strong>Galois conjugate</strong> $\sigma_-(\xi) = \bar{\xi} = a - b\sqrt{D}$ — whose product is the rational <strong>algebraic norm</strong> $N(\xi) = a^2 - D b^2$. In cut-and-project <a href="/glossary/index.html">quasicrystal</a> theory, $\sigma_+$ gives the physical position and $\sigma_-$ tracks the hidden &quot;internal space&quot; coordinate.</p>
+<p>Every such number has two natural real values — its <strong>real embedding</strong> $\sigma_+(\xi) = a + b\sqrt{D}$ and its <strong>Galois conjugate</strong> $\sigma_-(\xi) = \bar{\xi} = a - b\sqrt{D}$ — whose product is the rational <strong>algebraic norm</strong> $N(\xi) = a^2 - D b^2$. In cut-and-project <a href="/glossary/">quasicrystal</a> theory, $\sigma_+$ gives the physical position and $\sigma_-$ tracks the hidden &quot;internal space&quot; coordinate.</p>
 <h3>Exact Beatty Gratings &amp; Zero-Error Snapping</h3>
 <p>To build a bounded, aperiodic wave without sines or cosines, the <code>exact</code> engine uses centered fractional parts of multiples of $\sqrt{D}$ — a 2D generalization of a <strong>Beatty (Sturmian) sequence</strong>:</p>
 <p>$$\left\langle \frac{n\sqrt{D}}{M} \right\rangle = \frac{n\sqrt{D}}{M} - \left\lfloor \frac{n\sqrt{D}}{M} \right\rfloor - \frac{1}{2} \in \left[-\frac{1}{2}, \frac{1}{2}\right).$$</p>
@@ -543,7 +543,7 @@ node tools/run-research-agenda.mjs
 <li><strong>Class I hyperuniform (crystals &amp; bounded perturbed lattices):</strong> $\sigma^2(R) \propto R^1$ (fluctuations only live on the disk&#39;s perimeter, $\gamma = 1$).</li>
 <li><strong>Anti-hyperuniform (clustered / long-wavelength swells):</strong> $\sigma^2(R) \propto R^\gamma$ with $\gamma &gt; 2$.</li>
 </ul>
-<p>Our empirical study (<a href="//irrational-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a>) uncovered a striking split between the two engines:</p>
+<p>Our empirical study (<a href="/irrational-lattice/explore/docs/paper.md">docs/paper.md</a>) uncovered a striking split between the two engines:</p>
 <ul>
 <li>The <strong><code>exact</code> Beatty engine</strong> preserves Class I hyperuniformity ($\gamma \approx 1.03$ when $\varepsilon H_K &lt; 0.5$) because its sharp sawtooth jumps decorrelate long-wavelength displacements.</li>
 <li>The <strong><code>trig</code> engine</strong> is strongly <strong>anti-hyperuniform</strong> ($\gamma \approx 1.85$–$2.37$) because smooth sinusoids create coherent long-wavelength swells that push whole patches of points across disk boundaries together.</li>
@@ -554,7 +554,7 @@ node tools/run-research-agenda.mjs
 <p>Try these five short experiments directly in the live canvas. Before changing each control, make a prediction, observe what happens, and check the explanation.</p>
 <h3>Lab 1: Sharp Quasicrystal Ridges vs. Smooth Sinusoid Swells</h3>
 <ul>
-<li><strong>Goal:</strong> See the structural divide between the exact Beatty engine and the smooth trig engine (Hypothesis H1 &amp; H3 in <a href="//irrational-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a>).</li>
+<li><strong>Goal:</strong> See the structural divide between the exact Beatty engine and the smooth trig engine (Hypothesis H1 &amp; H3 in <a href="/irrational-lattice/explore/docs/paper.md">docs/paper.md</a>).</li>
 <li><strong>Setup:</strong> Click <strong>↺ Defaults</strong> in the settings footer (<code>D = 5</code>, <code>K = 3</code>, <code>Scale α = 0.080</code>, <code>Amp ε = 0.30</code>, <code>Field mode = |η(x)|</code>, <code>Field engine = Exact Z[√D]</code>). Open the <strong>Analysis</strong> tab so you can watch the <strong>3D FFT Spectrum</strong>.</li>
 <li><strong>Predict:</strong> When you switch <code>Field engine</code> from <code>Exact Z[√D]</code> to <code>Smooth trig preview</code>, will the 3D Fourier spectrum become <em>sharper</em> (fewer peaks, flatter floor) or <em>noisier</em>?</li>
 <li><strong>Observe:</strong> Toggle <code>Lattice → Algebraic Field → Field engine</code> back and forth between <code>Exact Z[√D]</code> and <code>Smooth trig preview</code>.<ul>
@@ -584,12 +584,12 @@ node tools/run-research-agenda.mjs
 <li>Switch <code>Field mode</code> to <code>Galois conjugate |η̄(x)|</code> and drag the canvas far off-center (or click <code>Tools → Rational Zoom &amp; Offset → Integer offset</code> buttons). Notice the smooth radial gradient dominating the field and <code>Analysis → Live Field Statistics → irr RMS</code> growing steadily.</li>
 </ol>
 </li>
-<li><strong>Explain:</strong> In <code>exact</code> mode, $a(x)$ and $b(x)\sqrt{D}$ individually grow linearly as $O(|x|)$ while cancelling to $O(1)$ in $\sigma_+(\eta) = a + b\sqrt{D}$. In the Galois conjugate $\sigma_-(\eta) = a - b\sqrt{D}$, they <em>add</em> instead of cancelling, revealing why naive floating-point subtraction loses precision at large pan (H4 in <a href="//irrational-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a>).</li>
+<li><strong>Explain:</strong> In <code>exact</code> mode, $a(x)$ and $b(x)\sqrt{D}$ individually grow linearly as $O(|x|)$ while cancelling to $O(1)$ in $\sigma_+(\eta) = a + b\sqrt{D}$. In the Galois conjugate $\sigma_-(\eta) = a - b\sqrt{D}$, they <em>add</em> instead of cancelling, revealing why naive floating-point subtraction loses precision at large pan (H4 in <a href="/irrational-lattice/explore/docs/paper.md">docs/paper.md</a>).</li>
 <li><strong>Go Further:</strong> Try <code>Visuals → 2D color map → Galois conjugate ⊗ field</code> in <code>Smooth trig preview</code> mode (where both $a$ and $b$ stay bounded) to see a true bounded conjugate color overlay.</li>
 </ul>
 <h3>Lab 4: Spatial Aliasing &amp; the Nyquist Horizon</h3>
 <ul>
-<li><strong>Goal:</strong> Trigger pixel-lattice aliasing intentionally and eliminate it with sub-pixel supersampling (Suite 5 of <a href="//irrational-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a>).</li>
+<li><strong>Goal:</strong> Trigger pixel-lattice aliasing intentionally and eliminate it with sub-pixel supersampling (Suite 5 of <a href="/irrational-lattice/explore/docs/paper.md">docs/paper.md</a>).</li>
 <li><strong>Setup:</strong> Reset to defaults (<code>Exact Z[√D]</code>, <code>D = 5</code>, <code>K = 3</code>, <code>Amp ε = 0.30</code>, <code>Supersample = 1</code>). Open <code>Analysis → Live Field Statistics</code> to monitor <code>Nyquist αz/u</code>.</li>
 <li><strong>Predict:</strong> If you push <code>Scale α</code> to <code>1.500</code>, the grating waves oscillate faster than the pixel spacing ($\mathcal{N} = \alpha z_{\text{eff}} / u \ge 1$). What false pattern will appear, and how will <code>Supersample</code> change it?</li>
 <li><strong>Observe:</strong><ol>
@@ -602,7 +602,7 @@ node tools/run-research-agenda.mjs
 </ul>
 <h3>Lab 5: Precision-Horizon Catastrophes &amp; Algebraic Fractals</h3>
 <ul>
-<li><strong>Goal:</strong> Visualize where IEEE-754 floating-point arithmetic breaks down at astronomical coordinates, and explore the lab&#39;s exact-arithmetic fractals (Hypothesis H2 in <a href="//irrational-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a>).</li>
+<li><strong>Goal:</strong> Visualize where IEEE-754 floating-point arithmetic breaks down at astronomical coordinates, and explore the lab&#39;s exact-arithmetic fractals (Hypothesis H2 in <a href="/irrational-lattice/explore/docs/paper.md">docs/paper.md</a>).</li>
 <li><strong>Setup:</strong> Open <code>Lattice → Algebraic Field → Field mode</code> and scroll to the <strong>Algebraic &amp; Quasicrystal Fractals</strong> group.</li>
 <li><strong>Predict:</strong> As a simulated viewport pans to $P = 2^{44}, 2^{48}, 2^{52}$ lattice units, where will IEEE-754 <code>Math.round</code> disagree with exact $\mathbb{Q}(\sqrt{D})$ rounding — uniformly everywhere, or along delicate geometric seams?</li>
 <li><strong>Observe:</strong><ol>
@@ -617,12 +617,12 @@ node tools/run-research-agenda.mjs
 <hr>
 <h2>6. Where to Go Next</h2>
 <ul>
-<li><strong>Overview &amp; Quick Recipes:</strong> <a href="//irrational-lattice/explore/README.md" target="_blank" rel="noopener">README.md</a></li>
-<li><strong>Full Mathematical Specification &amp; Code Mapping:</strong> <a href="//irrational-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a></li>
-<li><strong>Literature Review &amp; Comparative Positioning:</strong> <a href="//irrational-lattice/explore/docs/prior-work.md" target="_blank" rel="noopener">docs/prior-work.md</a></li>
-<li><strong>Empirical Research Paper (2,874 Runs, H1–H5):</strong> <a href="//irrational-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a> and the interactive <a href="//irrational-lattice/research/" target="_blank" rel="noopener">Experimental Report</a></li>
-<li><strong>Narrated Video Walkthroughs:</strong> <a href="//irrational-lattice/demos/index.html" target="_blank" rel="noopener">Demo Series Hub</a></li>
-<li><strong>Terminology Reference:</strong> <a href="/glossary/index.html">Mathematical Glossary</a></li>
+<li><strong>Overview &amp; Quick Recipes:</strong> <a href="/irrational-lattice/explore/README.md">README.md</a></li>
+<li><strong>Full Mathematical Specification &amp; Code Mapping:</strong> <a href="/irrational-lattice/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a></li>
+<li><strong>Literature Review &amp; Comparative Positioning:</strong> <a href="/irrational-lattice/explore/docs/prior-work.md">docs/prior-work.md</a></li>
+<li><strong>Empirical Research Paper (2,874 Runs, H1–H5):</strong> <a href="/irrational-lattice/explore/docs/paper.md">docs/paper.md</a> and the interactive <a href="/irrational-lattice/research/">Experimental Report</a></li>
+<li><strong>Narrated Video Walkthroughs:</strong> <a href="/irrational-lattice/demos/">Demo Series Hub</a></li>
+<li><strong>Terminology Reference:</strong> <a href="/glossary/">Mathematical Glossary</a></li>
 </ul>
 
     </article>
@@ -630,7 +630,7 @@ node tools/run-research-agenda.mjs
       <h1>Algebraic Colored Lattice Fields: Exact $\mathbb{Z}[\sqrt{D}]$ Beatty Perturbations, Hyperuniformity, and Precision-Horizon Catastrophes</h1>
 <p><strong>A computational study of deterministic quadratic-field displacement lattices, exact nearest-lattice snapping, and IEEE-754 precision breakdown.</strong></p>
 <blockquote>
-<p><strong>Document &amp; Data Map.</strong> This manuscript synthesizes the automated experimental report in <a href="//irrational-lattice/research/" target="_blank" rel="noopener">results/research-agenda/report.html</a> and <a href="//irrational-lattice/research/analysis-summary.json" target="_blank" rel="noopener">analysis-summary.json</a> (2,874 CLI runs, 42 rendered headless figures, Git SHA <code>47ffcd8d</code>, Node <code>v22.23.4</code>). Full mathematical specifications, literature positioning, and experimental design live in <a href="//irrational-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a>, <a href="//irrational-lattice/explore/docs/prior-work.md" target="_blank" rel="noopener">prior-work.md</a>, <a href="//irrational-lattice/explore/docs/research-agenda.md" target="_blank" rel="noopener">research-agenda.md</a>, and <a href="//irrational-lattice/explore/docs/cli-plan.md" target="_blank" rel="noopener">cli-plan.md</a>.</p>
+<p><strong>Document &amp; Data Map.</strong> This manuscript synthesizes the automated experimental report in <a href="/irrational-lattice/research/">results/research-agenda/report.html</a> and <a href="/irrational-lattice/research/analysis-summary.json">analysis-summary.json</a> (2,874 CLI runs, 42 rendered headless figures, Git SHA <code>47ffcd8d</code>, Node <code>v22.23.4</code>). Full mathematical specifications, literature positioning, and experimental design live in <a href="/irrational-lattice/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a>, <a href="/irrational-lattice/explore/docs/prior-work.md">prior-work.md</a>, <a href="/irrational-lattice/explore/docs/research-agenda.md">research-agenda.md</a>, and <a href="/irrational-lattice/explore/docs/cli-plan.md">cli-plan.md</a>.</p>
 </blockquote>
 <hr>
 <h2>Abstract</h2>
@@ -652,7 +652,7 @@ node tools/run-research-agenda.mjs
 <p><em>Can a deterministic, exact-arithmetic $\mathbb{Z}[\sqrt{D}]$ Beatty displacement field combined with an exact nearest-lattice quantizer serve as a provably aperiodic, hyperuniform, and spectrally tunable procedural field—and how do its hyperuniformity class, spectral tunability, and floating-point precision horizon depend on $D$, $K$, and $\varepsilon$?</em></p>
 </blockquote>
 <h3>Summary of Contributions and Hypothesis Verdicts</h3>
-<p>We execute a reproducible, five-suite headless experimental program (2,874 runs, 240.6 s wall time) and report honest empirical verdicts for all five pre-registered hypotheses from <a href="//irrational-lattice/explore/docs/research-agenda.md" target="_blank" rel="noopener">research-agenda.md</a>:</p>
+<p>We execute a reproducible, five-suite headless experimental program (2,874 runs, 240.6 s wall time) and report honest empirical verdicts for all five pre-registered hypotheses from <a href="/irrational-lattice/explore/docs/research-agenda.md">research-agenda.md</a>:</p>
 <table>
 <thead>
 <tr>
@@ -695,7 +695,7 @@ node tools/run-research-agenda.mjs
 </tbody></table>
 <hr>
 <h2>2. Background and Related Work</h2>
-<p>Our construction bridges five established research areas (see <a href="//irrational-lattice/explore/docs/prior-work.md" target="_blank" rel="noopener">prior-work.md</a> for a full comparative matrix and annotated bibliography):</p>
+<p>Our construction bridges five established research areas (see <a href="/irrational-lattice/explore/docs/prior-work.md">prior-work.md</a> for a full comparative matrix and annotated bibliography):</p>
 <ul>
 <li><strong>Aperiodic Order and Cut-and-Project Model Sets.</strong> Meyer (1972) established the harmonic analysis of algebraic point sets; Moody (2000) and Baake &amp; Grimm (2013) formalized cut-and-project schemes $(G, H, \tilde{L})$, where points in $\mathbb{Z}[\sqrt{D}]$ are embedded into physical and internal space via the Minkowski map $\xi \mapsto (\sigma_+(\xi), \sigma_-(\xi))$. Our <code>exact</code> engine operates directly in $\mathbb{Q}(\sqrt{D})$ and exposes the Galois conjugate $\sigma_-(\eta)$ as an explicit observable (<code>conjugate</code> mode and <code>galois_carpet</code> fractal).</li>
 <li><strong>Uniform Distribution and Sturmian/Beatty Sequences.</strong> By Weyl equidistribution and the Erdős–Turán inequality (Kuipers &amp; Niederreiter 1974), Kronecker sequences with badly approximable quadratic irrationals ($\sqrt{D}$, $\varphi$) achieve optimal $O((\log N)/N)$ discrepancy. Each grating $\langle \ell_k(x)\sqrt{D}/M \rangle$ in our <code>exact</code> engine is a 2D extension of a Beatty/Sturmian mechanical sequence (Lothaire 2002).</li>
@@ -790,7 +790,7 @@ are summed with integer weights $w_k = \max(1, \operatorname{round}(W_{\text{sca
 <hr>
 <h2>5. Experimental Results</h2>
 <h3>5.1 Visual Atlas Overview</h3>
-<p>To ground the quantitative metrics, Figures A–E in the companion report (<a href="//irrational-lattice/research/" target="_blank" rel="noopener">report.html</a>) render 42 headless $256^2$ fields. Figure 1 below contrasts the two engines on <code>magnitude</code> and <code>snapped</code> modes at $D = 5$: the <code>exact</code> engine produces crisp, quasi-crystalline Beatty moiré ridges with sharp discontinuity lines, whereas <code>trig</code> produces smooth, band-limited waves whose long-wavelength crests span dozens of lattice units.</p>
+<p>To ground the quantitative metrics, Figures A–E in the companion report (<a href="/irrational-lattice/research/">report.html</a>) render 42 headless $256^2$ fields. Figure 1 below contrasts the two engines on <code>magnitude</code> and <code>snapped</code> modes at $D = 5$: the <code>exact</code> engine produces crisp, quasi-crystalline Beatty moiré ridges with sharp discontinuity lines, whereas <code>trig</code> produces smooth, band-limited waves whose long-wavelength crests span dozens of lattice units.</p>
 <table>
 <thead>
 <tr>
@@ -801,10 +801,10 @@ are summed with integer weights $w_k = \max(1, \operatorname{round}(W_{\text{sca
 </tr>
 </thead>
 <tbody><tr>
-<td align="center"><img src="//irrational-lattice/research/figures/A_exact_magnitude.webp" alt="exact magnitude"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/A_trig_magnitude.webp" alt="trig magnitude"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/A_exact_snapped.webp" alt="exact snapped"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/A_trig_snapped.webp" alt="trig snapped"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/A_exact_magnitude.webp" alt="exact magnitude"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/A_trig_magnitude.webp" alt="trig magnitude"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/A_exact_snapped.webp" alt="exact snapped"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/A_trig_snapped.webp" alt="trig snapped"></td>
 </tr>
 </tbody></table>
 <p><em>Figure 1: Direct side-by-side comparison of the exact $\mathbb{Z}[\sqrt{5}]$ Beatty engine vs. smooth float64 <code>trig</code> preview ($D=5, K=3, \alpha</em>{\text{scale}}=0.08, \varepsilon=0.30, 256^2$)._</p>
@@ -819,10 +819,10 @@ are summed with integer weights $w_k = \max(1, \operatorname{round}(W_{\text{sca
 </tr>
 </thead>
 <tbody><tr>
-<td align="center"><img src="//irrational-lattice/research/figures/B_D2_magnitude.webp" alt="D=2"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/B_D13_magnitude.webp" alt="D=13"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/C_eps_1_5.webp" alt="eps=1.5"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/C_K_32.webp" alt="K=32"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/B_D2_magnitude.webp" alt="D=2"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/B_D13_magnitude.webp" alt="D=13"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/C_eps_1_5.webp" alt="eps=1.5"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/C_K_32.webp" alt="K=32"></td>
 </tr>
 </tbody></table>
 <p><em>Figure 2: Effect of discriminant $D$, large deformation amplitude $\varepsilon = 1.5$, and high mode count $K = 32$ in the exact $\mathbb{Z}[\sqrt{D}]$ engine.</em></p>
@@ -1176,10 +1176,10 @@ whose $m$-th harmonic folds energy onto wavevector $m\ell_k\sqrt{D}/M$ with powe
 </tr>
 </thead>
 <tbody><tr>
-<td align="center"><img src="//irrational-lattice/research/figures/D_exact_u1.webp" alt="u=1"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/D_exact_u4.webp" alt="u=4"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/E_fractal_horizon_catastrophe.webp" alt="horizon"></td>
-<td align="center"><img src="//irrational-lattice/research/figures/E_fractal_beatty_weierstrass.webp" alt="beatty"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/D_exact_u1.webp" alt="u=1"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/D_exact_u4.webp" alt="u=4"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/E_fractal_horizon_catastrophe.webp" alt="horizon"></td>
+<td align="center"><img src="/irrational-lattice/research/figures/E_fractal_beatty_weierstrass.webp" alt="beatty"></td>
 </tr>
 </tbody></table>
 <p><em>Figure 3: Left pair: spatial aliasing at $\alpha</em>{\text{scale}} = 1.5, u = 1$ vs. $u = 4\times$ supersampling. Right pair: headless $256^2$ renders of <code>horizon_catastrophe</code> (IEEE-754 vs. exact $\mathbb{Q}(\sqrt{5})$ snap divergence seams) and <code>beatty_weierstrass</code> (multi-scale exact $\mathbb{Z}[\sqrt{5}]$ Sturmian cascade, $H = 0.55$)._</p>
@@ -1205,8 +1205,8 @@ whose $m$-th harmonic folds energy onto wavevector $m\ell_k\sqrt{D}/M$ with powe
 <pre><code class="language-bash">node quadratics/irrational_lattice/tools/run-research-agenda.mjs
 </code></pre>
 <ul>
-<li><strong>Interactive HTML Report:</strong> <a href="//irrational-lattice/research/" target="_blank" rel="noopener">results/research-agenda/report.html</a></li>
-<li><strong>Machine-Readable Summary:</strong> <a href="//irrational-lattice/research/analysis-summary.json" target="_blank" rel="noopener">results/research-agenda/analysis-summary.json</a></li>
+<li><strong>Interactive HTML Report:</strong> <a href="/irrational-lattice/research/">results/research-agenda/report.html</a></li>
+<li><strong>Machine-Readable Summary:</strong> <a href="/irrational-lattice/research/analysis-summary.json">results/research-agenda/analysis-summary.json</a></li>
 <li><strong>Raw Sweep Datasets:</strong> <code>results/research-agenda/suite{1,2,3,4,5}/</code> and <code>results/research-agenda/configs/</code></li>
 <li><strong>Rendered Visual Atlas (42 PNGs):</strong> <code>results/research-agenda/figures/</code></li>
 </ul>
@@ -1272,6 +1272,16 @@ whose $m$-th harmonic folds energy onto wavevector $m\ell_k\sqrt{D}/M$ with powe
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../magnet-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">ML</span>
@@ -1291,16 +1301,6 @@ whose $m$-th harmonic folds energy onto wavevector $m\ell_k\sqrt{D}/M$ with powe
               </div>
             </div>
             <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
-          </a>
-<a class="entry-card" href="../gravity/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">GR</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Relativistic 2-Body Gravity</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">A 2-body gravitational system with relativistic adjustments and time-delayed (retarded) interactions. Gravity propagates at finite speed c, breaking…</div>
           </a>
         </div>
       </section>

@@ -287,7 +287,7 @@
 <p>Each point&#39;s local crowdedness $\rho_i$ is measured by a Gaussian kernel of temperature $\tau &gt; 0$ (optionally masked to its $k$ nearest neighbors), normalized into a probability vector $p$, and scored by its Shannon entropy $H$:</p>
 <p>$$\rho_i = \sum_{j=1}^{N} \exp!\left(-\frac{D_{ij}}{\tau}\right), \qquad p_i = \frac{\rho_i}{\sum_{m=1}^{N} \rho_m}, \qquad H(X) = -\sum_{i=1}^{N} p_i \ln p_i$$</p>
 <p>Because $0 \le H(X) \le \ln N$, maximizing $H$ drives every point toward equal local density ($\rho_1 = \dots = \rho_N$). Crucially, this condition is underdetermined on a 2D surface: a vast continuum of distinct arrangements achieves the identical ceiling $\ln N$, so the optimizer&#39;s trajectory (<code>Adam</code>, <code>L-BFGS</code>, or <code>QQN</code>) determines <em>which</em> summit it lands on — a phenomenon shared with the sibling <strong>Constrained Mesh Enclosure</strong> and <strong>Dihedral Attractors</strong> labs. Optional pairwise forces ($1/r^2$ repulsion or $r^2$ attraction) and live custom TensorFlow.js potentials can be layered onto the loss at any time.</p>
-<p>For step-by-step intuition, UI decoding, and five guided labs, read <a href="//geometric-entropy/explore/docs/education/01-background.md" target="_blank" rel="noopener">docs/education/01-background.md</a>. For exact equations, all 12 manifold projections, optimizer internals, and a prose-vs.-code discrepancy audit, see <a href="//geometric-entropy/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a>.</p>
+<p>For step-by-step intuition, UI decoding, and five guided labs, read <a href="/geometric-entropy/explore/docs/education/01-background.md">docs/education/01-background.md</a>. For exact equations, all 12 manifold projections, optimizer internals, and a prose-vs.-code discrepancy audit, see <a href="/geometric-entropy/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a>.</p>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
 <table>
@@ -301,22 +301,22 @@
 <tbody><tr>
 <td><strong>Background &amp; Hands-On Labs</strong></td>
 <td>Plain-language intuition, visual &amp; control-panel decoder, gentle math, and 5 Predict → Observe → Explain labs</td>
-<td><a href="//geometric-entropy/explore/docs/education/01-background.md" target="_blank" rel="noopener">docs/education/01-background.md</a></td>
+<td><a href="/geometric-entropy/explore/docs/education/01-background.md">docs/education/01-background.md</a></td>
 </tr>
 <tr>
 <td><strong>Algorithm &amp; Math Specification</strong></td>
 <td>Code-grounded equations, 12 manifold projections, TFJS autodiff/optimizers, parameter table, pseudocode, and discrepancy audit</td>
-<td><a href="//geometric-entropy/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a></td>
+<td><a href="/geometric-entropy/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a></td>
 </tr>
 <tr>
 <td><strong>Narrated Demo Video Series</strong></td>
 <td>5-episode walkthrough covering spherical entropy, curved manifolds, forces/custom potentials, optimizer fingerprinting, and matrix export</td>
-<td><a href="//geometric-entropy/demos/index.html" target="_blank" rel="noopener">demo/series/index.html</a></td>
+<td><a href="/geometric-entropy/demos/">demo/series/index.html</a></td>
 </tr>
 <tr>
 <td><strong>Mathematical Glossary</strong></td>
 <td>Site-wide interactive definitions for manifolds, Shannon entropy, Gram matrices, Delaunay triangulation, and spectral ordering</td>
-<td><a href="/glossary/index.html">../../glossary/index.html</a></td>
+<td><a href="/glossary/">../../glossary/index.html</a></td>
 </tr>
 </tbody></table>
 <hr>
@@ -336,21 +336,21 @@ npx playwright test
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Geometric Entropy Lab — Background &amp; Hands-On Guide</h1>
 <p>Welcome to the <strong>Geometric Entropy Lab</strong>. This guide builds intuition from the ground up, decodes every visual cue and control in the interface, introduces the gentle math behind the scenes, and walks you through five hands-on browser experiments.</p>
-<p><strong>Prerequisites:</strong> Basic comfort with 3D coordinates and averages — every specialized term (manifold, Gram matrix, Shannon entropy, Delaunay triangulation, graph Laplacian) is explained inline and linked to the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>Prerequisites:</strong> Basic comfort with 3D coordinates and averages — every specialized term (manifold, Gram matrix, Shannon entropy, Delaunay triangulation, graph Laplacian) is explained inline and linked to the <a href="/glossary/">Mathematical Glossary</a>.</p>
 <hr>
 <h2>1. The Core Intuition</h2>
 <p>Imagine scattering 50 fireflies across the surface of a glass globe — or a donut, a cube, or a potato-chip saddle — and giving them a single social rule:</p>
 <blockquote>
 <p><strong>Arrange yourselves on the surface so that every firefly feels equally crowded (or as unevenly crowded as possible).</strong></p>
 </blockquote>
-<p>That simple rule is the engine behind <strong>Geometric Entropy Lab</strong>. Instead of pushing points around with hard-coded springs or electric charges, the lab measures how crowded each point&#39;s neighborhood is, turns those crowdedness scores into a probability distribution, and computes its <strong><a href="/glossary/index.html">Shannon entropy</a></strong> — the information-theory measure of how spread-out and uniform a distribution is.</p>
+<p>That simple rule is the engine behind <strong>Geometric Entropy Lab</strong>. Instead of pushing points around with hard-coded springs or electric charges, the lab measures how crowded each point&#39;s neighborhood is, turns those crowdedness scores into a probability distribution, and computes its <strong><a href="/glossary/">Shannon entropy</a></strong> — the information-theory measure of how spread-out and uniform a distribution is.</p>
 <ul>
 <li><strong>Maximizing entropy</strong> nudges points out of clumps and into empty gaps until every point has the exact same local neighborhood density, producing crisp, symmetric, self-organized lattices.</li>
 <li><strong>Minimizing entropy</strong> does the opposite: it rewards contrast between crowded knots and lonely outliers, pulling points into tight clusters.</li>
 <li><strong>Matching a target entropy</strong> lets you dial in any intermediate level of order or disorder between total collapse and uniform spread.</li>
 </ul>
 <h3>The Unconventional Twist: Erdős Meets &quot;Optimizer Fingerprinting&quot;</h3>
-<p>In 1946, Paul Erdős asked a famous discrete question: <em>if you place $N$ points in the plane, what is the fewest distinct pairwise distances they must create?</em> This lab plays a <strong>continuous, differentiable analogue</strong> of that game on curved 3D <a href="/glossary/index.html">manifolds</a>: instead of counting discrete distances, it extremizes the smooth kernel-density entropy of pairwise distances using TensorFlow.js automatic differentiation.</p>
+<p>In 1946, Paul Erdős asked a famous discrete question: <em>if you place $N$ points in the plane, what is the fewest distinct pairwise distances they must create?</em> This lab plays a <strong>continuous, differentiable analogue</strong> of that game on curved 3D <a href="/glossary/">manifolds</a>: instead of counting discrete distances, it extremizes the smooth kernel-density entropy of pairwise distances using TensorFlow.js automatic differentiation.</p>
 <p>Here is the twist that makes this system unexpectedly rich: for $N$ points, the maximum possible Shannon entropy is always $\ln N$, reached whenever every point has identical local density. On a curved surface, there isn&#39;t just <em>one</em> arrangement that hits $\ln N$ — there is a vast, continuous family of tied summits. Because so many shapes tie for the exact same optimal score, <strong>the optimization algorithm&#39;s dynamics act as the tiebreaker</strong>, leaving a visible geometric &quot;fingerprint&quot; on the final point cloud.</p>
 <hr>
 <h2>2. Visual Vocabulary (&quot;What Am I Looking At?&quot;)</h2>
@@ -369,7 +369,7 @@ npx playwright test
 </tr>
 <tr>
 <td><strong>Triangulation Wireframe &amp; Solid Fill</strong></td>
-<td>Spherical <a href="/glossary/index.html">Delaunay triangulation</a> (<code>d3-geo-voronoi</code>) connecting neighboring points into a geodesic mesh; <em>Solid Fill</em> shades each triangle by the average density of its three corners.</td>
+<td>Spherical <a href="/glossary/">Delaunay triangulation</a> (<code>d3-geo-voronoi</code>) connecting neighboring points into a geodesic mesh; <em>Solid Fill</em> shades each triangle by the average density of its three corners.</td>
 <td>On a sphere with <em>Maximize Entropy</em>, jagged, elongated triangles relax into a nearly equilateral geodesic dome (soccer-ball / icosahedral-like mesh).</td>
 </tr>
 <tr>
@@ -411,7 +411,7 @@ npx playwright test
 <h3>Tab 2 — <code>Objective</code></h3>
 <ul>
 <li><strong>Entropy Objective → <code>Target Mode</code>:</strong> <code>Maximize Entropy (Spread)</code>, <code>Minimize Entropy (Cluster)</code>, <code>Match Target Entropy</code> (unlocks <code>Target H*</code>), or <code>Neutral (No Entropy Force)</code> (lets you test pure interaction forces or custom formulas alone).</li>
-<li><strong>Interaction Force → <code>Force</code>:</strong> Logarithmic slider from <code>-4</code> to <code>+4</code> (effective weight $-99.99$ to $+99.99$). Negative values add a $1/r^2$ electrostatic-style repulsion (like the <a href="/glossary/index.html">Thomson problem</a>); positive values add a quadratic $r^2$ spring attraction.</li>
+<li><strong>Interaction Force → <code>Force</code>:</strong> Logarithmic slider from <code>-4</code> to <code>+4</code> (effective weight $-99.99$ to $+99.99$). Negative values add a $1/r^2$ electrostatic-style repulsion (like the <a href="/glossary/">Thomson problem</a>); positive values add a quadratic $r^2$ spring attraction.</li>
 <li><strong>Custom Potential (JS / TFJS) → <code>Add to Loss (JS/TFJS)</code>:</strong> Live sandbox to inject any differentiable TensorFlow.js expression using <code>rho</code>, <code>p</code>, <code>q</code>, <code>D</code> (squared distances), and <code>tf</code> (for example, <code>tf.mean(tf.square(D))</code>).</li>
 </ul>
 <h3>Tab 3 — <code>Visuals</code></h3>
@@ -429,9 +429,9 @@ npx playwright test
 <p>Quick math summary, keyboard/pointer shortcuts (<code>Drag</code> orbit, <code>Scroll/Pinch</code> zoom, <code>Space</code> start/stop, <code>S</code>/<code>,</code> settings, <code>H</code> hide HUD, double-click any slider to reset), and links to the companion guide, demo videos, and glossary.</p>
 <hr>
 <h2>4. Gentle Math Behind the Curtain</h2>
-<p>You only need four short equations to understand the entire engine (see <a href="//geometric-entropy/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a> for the full code-grounded specification):</p>
+<p>You only need four short equations to understand the entire engine (see <a href="/geometric-entropy/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a> for the full code-grounded specification):</p>
 <ol>
-<li><p><strong>Measure squared distances</strong> between every pair of points $x_i, x_j \in \mathbb{R}^3$ using the <a href="/glossary/index.html">Gram matrix</a> $G_{ij} = x_i^\top x_j$:</p>
+<li><p><strong>Measure squared distances</strong> between every pair of points $x_i, x_j \in \mathbb{R}^3$ using the <a href="/glossary/">Gram matrix</a> $G_{ij} = x_i^\top x_j$:</p>
 <p>$$D_{ij} = |x_i - x_j|_2^2 = |x_i|_2^2 + |x_j|_2^2 - 2, x_i^\top x_j$$</p>
 </li>
 <li><p><strong>Compute local crowdedness</strong> $\rho_i$ by summing a Gaussian bell curve of width $\tau$ over all neighbors:</p>
@@ -492,9 +492,9 @@ npx playwright test
 <hr>
 <h2>6. Where to Go Next</h2>
 <ul>
-<li><strong>Full Mathematical &amp; Code Specification:</strong> <a href="//geometric-entropy/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a> — exact TensorFlow.js equations, all 12 manifold projection formulas, optimizer internals, and discrepancy audit.</li>
-<li><strong>Narrated Video Walkthroughs:</strong> <a href="//geometric-entropy/demos/index.html" target="_blank" rel="noopener">5-Episode Demo Series</a> — guided video tours of spherical entropy, curved manifolds, forces/custom potentials, optimizer fingerprinting, and distance-matrix ordering.</li>
-<li><strong>Terminology Reference:</strong> <a href="/glossary/index.html">Mathematical Glossary</a> — interactive definitions for manifolds, Shannon entropy, Gram matrices, Delaunay triangulation, and spectral graph theory.</li>
+<li><strong>Full Mathematical &amp; Code Specification:</strong> <a href="/geometric-entropy/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a> — exact TensorFlow.js equations, all 12 manifold projection formulas, optimizer internals, and discrepancy audit.</li>
+<li><strong>Narrated Video Walkthroughs:</strong> <a href="/geometric-entropy/demos/">5-Episode Demo Series</a> — guided video tours of spherical entropy, curved manifolds, forces/custom potentials, optimizer fingerprinting, and distance-matrix ordering.</li>
+<li><strong>Terminology Reference:</strong> <a href="/glossary/">Mathematical Glossary</a> — interactive definitions for manifolds, Shannon entropy, Gram matrices, Delaunay triangulation, and spectral graph theory.</li>
 </ul>
 
     </article>
@@ -533,6 +533,16 @@ npx playwright test
             </div>
             <div class="entry-pitch">A cellular automaton whose update rule is a per-cell PID controller: each cell measures its active-neighbor count against a target and computes…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -562,16 +572,6 @@ npx playwright test
               </div>
             </div>
             <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
-          </a>
-<a class="entry-card" href="../gravity/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">GR</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Relativistic 2-Body Gravity</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">A 2-body gravitational system with relativistic adjustments and time-delayed (retarded) interactions. Gravity propagates at finite speed c, breaking…</div>
           </a>
         </div>
       </section>

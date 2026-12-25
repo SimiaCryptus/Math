@@ -38,7 +38,7 @@
  */
 
 import {createRequire} from 'node:module';
-import {promises as fs} from 'node:fs';
+import fsSync, {promises as fs} from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import {fileURLToPath} from 'node:url';
@@ -364,6 +364,35 @@ function patchHtml(html: string, region: string, title: string): string {
     return out;
 }
 
+function isRealDemoOverview(filePath: string): boolean {
+    try {
+        const html = fsSync.readFileSync(filePath, 'utf8');
+        return !/<meta\s+http-equiv=["']refresh["']/i.test(html);
+    } catch {
+        return false;
+    }
+}
+
+function normalizeDemoLinks(html: string, relHtml: string): string {
+    let out = html.replace(/href="([^"#?]+)\/index\.html"/g, 'href="$1/"');
+    out = out.replace(/<video\b([^>]*)>/gi, (full, attrs: string) => {
+        if (/\bpreload\s*=/i.test(attrs)) {
+            return `<video${attrs.replace(/\bpreload\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i, 'preload="none"')}>`;
+        }
+        return `<video${attrs} preload="none">`;
+    });
+    const isEpisode = /(^|\/)demo\/series\/[^/]+\/index\.html$/.test(relHtml);
+    if (isEpisode) {
+        const demoRootIndex = path.resolve(ROOT, path.posix.dirname(relHtml), '..', '..', 'index.html');
+        const keepOverview = isRealDemoOverview(demoRootIndex);
+        return out.replace(
+            /<a\s+href="\.\.\/\.\.\/(?:index\.html)?">Suite Overview<\/a>\s*\/\s*/g,
+            (match) => (keepOverview ? match : ''),
+        );
+    }
+    return out;
+}
+
 /* ---------------------------------------------------------------- main */
 
 async function main(): Promise<void> {
@@ -412,7 +441,7 @@ async function main(): Promise<void> {
             continue;
         }
 
-        async function applyToFile(targetRel: string, facets: Facets): Promise<void> {
+        async function applyToFile(targetRel: string, facets: Facets, isDemo = false): Promise<void> {
             const absolute = path.resolve(ROOT, targetRel);
             if (!absolute.startsWith(ROOT + path.sep)) {
                 warnings.push(`${source}: refusing to write outside root: ${targetRel}`);
@@ -427,7 +456,10 @@ async function main(): Promise<void> {
             }
 
             const indent = /\n([ \t]+)<\/head\s*>/i.exec(html)?.[1] ?? '  ';
-            const patched = patchHtml(html, STRIP ? '' : renderRegion(facets, indent), facets.title);
+            let patched = patchHtml(html, STRIP ? '' : renderRegion(facets, indent), facets.title);
+            if (isDemo && !STRIP) {
+                patched = normalizeDemoLinks(patched, targetRel);
+            }
 
             if (patched === html) {
                 unchanged++;
@@ -472,7 +504,11 @@ async function main(): Promise<void> {
                 description: extraDesc,
                 canonical: absoluteUrl(extra.rel, extra.preserveIndexHtml),
             };
-            await applyToFile(extra.rel, extraFacets);
+            await applyToFile(
+                extra.rel,
+                extraFacets,
+                extra.kind === 'demo-index' || extra.kind === 'demo-episode',
+            );
         }
     }
 

@@ -116,7 +116,29 @@
            return redirect('/' + esSlug + '/explore' + esTail + qs);
          }
 
-         // 4. Canonicalize primegen legacy theory_browser path & explicit /index.html
+         // 4. Canonicalize legacy /<slug>/explore/demo/series/* and /<slug>/explore/results/research-agenda/*
+         var expDemoIdx = uri.indexOf('/explore/demo/series');
+         if (expDemoIdx > 1) {
+           var edSlug = uri.slice(1, expDemoIdx);
+           if (edSlug.indexOf('/') === -1) {
+             var edRest = uri.slice(expDemoIdx + '/explore/demo/series'.length);
+             if (!edRest || edRest === '/index.html') edRest = '/';
+             else if (edRest.endsWith('/index.html')) edRest = edRest.slice(0, -'index.html'.length);
+             else if (edRest.charAt(edRest.length - 1) !== '/' && edRest.slice(edRest.lastIndexOf('/') + 1).indexOf('.') === -1) edRest += '/';
+             return redirect('/' + edSlug + '/demos' + edRest + qs);
+           }
+         }
+         var expResIdx = uri.indexOf('/explore/results/research-agenda/');
+         if (expResIdx > 1) {
+           var erSlug = uri.slice(1, expResIdx);
+           if (erSlug.indexOf('/') === -1) {
+             var erRest = uri.slice(expResIdx + '/explore/results/research-agenda/'.length);
+             if (!erRest || erRest === 'report.html' || erRest === 'index.html') return redirect('/' + erSlug + '/research/' + qs);
+             return redirect('/' + erSlug + '/research/' + erRest + qs);
+           }
+         }
+
+         // 5. Canonicalize primegen legacy theory_browser path & explicit /index.html
          if (uri === '/primegen/explore/analysis/theory_browser.html') {
            return redirect('/primegen/theory/');
          }

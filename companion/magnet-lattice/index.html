@@ -53,7 +53,7 @@
       async
       src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
     ></script>
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Magnet Lattice","description":"Explore the dynamics of re-rotating magnets and their emergent behaviors.","url":"https://math.cognotik.com/magnet-lattice/","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Mathematical Explorations","url":"https://math.cognotik.com/"},"mainEntityOfPage":"https://math.cognotik.com/magnet-lattice/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathematical Explorations","item":"https://math.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Directory","item":"https://math.cognotik.com/companion/"},{"@type":"ListItem","position":3,"name":"Magnet Lattice","item":"https://math.cognotik.com/magnet-lattice/"}]},{"@type":"VideoObject","name":"Magnet Lattice — demonstration","description":"Explore the dynamics of re-rotating magnets and their emergent behaviors.","thumbnailUrl":"https://math.cognotik.com/og-image.png","contentUrl":"https://math.cognotik.com/magnet-lattice/demo.mp4","uploadDate":"2026-12-25"}]}</script>
     
   </head>
@@ -278,14 +278,14 @@
 </tbody></table>
 <hr>
 <h2>3. How It Works (Intuition &amp; Core Math)</h2>
-<p>Picture a pegboard where every peg holds a flat magnetic disk free to spin in place ($\theta_i \in S^1$) but unable to translate. Two disks side-by-side prefer opposite orientations ($\uparrow;\downarrow$), while two disks end-to-end prefer head-to-tail alignment ($\rightarrow;\rightarrow$, twice as deep). On a 2D lattice, these anisotropic preferences compete—creating <a href="/glossary/index.html">geometric frustration</a>, closed flux-loop microvortices, and multiple <a href="/glossary/index.html">basins of attraction</a> separated by saddle ridges on the $N$-torus $\mathbb{T}^N$.</p>
+<p>Picture a pegboard where every peg holds a flat magnetic disk free to spin in place ($\theta_i \in S^1$) but unable to translate. Two disks side-by-side prefer opposite orientations ($\uparrow;\downarrow$), while two disks end-to-end prefer head-to-tail alignment ($\rightarrow;\rightarrow$, twice as deep). On a 2D lattice, these anisotropic preferences compete—creating <a href="/glossary/">geometric frustration</a>, closed flux-loop microvortices, and multiple <a href="/glossary/">basins of attraction</a> separated by saddle ridges on the $N$-torus $\mathbb{T}^N$.</p>
 <p>For each pair $(i, j)$ separated by distance $r_{ij}$ along bond angle $\phi_{ij}$ with coupling $c_{ij} = km^2 / r_{ij}^3$, the pairwise dipole–dipole potential energy (<code>src/model/physics.js</code>) is:</p>
 <p>$$U_{ij}(\theta_i, \theta_j) = \frac{km^2}{r_{ij}^3}\Big[\cos(\theta_i - \theta_j) - 3\cos(\theta_i - \phi_{ij})\cos(\theta_j - \phi_{ij})\Big].$$</p>
-<p>With uniform moment of inertia $I$ and viscous damping $\gamma \ge 0$, each rotor obeys the Lagrange–d&#39;Alembert equation of motion, integrated by second-order <a href="/glossary/index.html">symplectic integrators</a> (<code>verletStep</code> and implicit-midpoint <code>variationalStep</code> in <code>src/model/integrator.js</code>):</p>
+<p>With uniform moment of inertia $I$ and viscous damping $\gamma \ge 0$, each rotor obeys the Lagrange–d&#39;Alembert equation of motion, integrated by second-order <a href="/glossary/">symplectic integrators</a> (<code>verletStep</code> and implicit-midpoint <code>variationalStep</code> in <code>src/model/integrator.js</code>):</p>
 <p>$$I\ddot{\theta}_i = -\frac{\partial U}{\partial \theta_i} - \gamma\dot{\theta}_i.$$</p>
-<p>Near any equilibrium $\boldsymbol{\theta}^*$, the eigenvalues $\lambda_k$ of the analytic <a href="/glossary/index.html">Hessian matrix</a> $H_{ab} = \partial^2 U / \partial\theta_a\partial\theta_b$ give the <a href="/glossary/index.html">normal-mode</a> frequencies $\omega_k = \sqrt{\lambda_k / I}$. Every planar dipole lattice obeys an exact trace identity proving that no linearly stable local minimum ($H \succ 0$) can exist with $U \ge 0$:</p>
+<p>Near any equilibrium $\boldsymbol{\theta}^*$, the eigenvalues $\lambda_k$ of the analytic <a href="/glossary/">Hessian matrix</a> $H_{ab} = \partial^2 U / \partial\theta_a\partial\theta_b$ give the <a href="/glossary/">normal-mode</a> frequencies $\omega_k = \sqrt{\lambda_k / I}$. Every planar dipole lattice obeys an exact trace identity proving that no linearly stable local minimum ($H \succ 0$) can exist with $U \ge 0$:</p>
 <p>$$\operatorname{Tr}(H(\boldsymbol{\theta})) = \sum_{i=0}^{N-1} H_{ii}(\boldsymbol{\theta}) = -2,U(\boldsymbol{\theta}).$$</p>
-<p>For gentle intuition, visual decoders, and a full control guide, read <a href="//magnet-lattice/explore/docs/education/01-background.md" target="_blank" rel="noopener">docs/education/01-background.md</a>. For complete derivations, code-to-theory mappings, and numerical complexity analysis, see <a href="//magnet-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a>.</p>
+<p>For gentle intuition, visual decoders, and a full control guide, read <a href="/magnet-lattice/explore/docs/education/01-background.md">docs/education/01-background.md</a>. For complete derivations, code-to-theory mappings, and numerical complexity analysis, see <a href="/magnet-lattice/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a>.</p>
 <hr>
 <h2>4. Working Results &amp; Key Findings</h2>
 <p>Five automated headless experimental suites (<code>node tools/run-agenda.mjs</code>, 242.9 s total wall time, <code>results/agenda/report.html</code> + <code>results/agenda/agenda-data.json</code>) tested four pre-registered hypotheses across 12 lattice geometries ($N = 2$ to $16$), validating bounded symplectic conservation (<code>0</code> Newton failures) and revealing how local stiffness and 1D ray probes diverge from global landscape topology:</p>
@@ -295,11 +295,11 @@
 <li><strong>H3 — Straight-Ray Bounds vs. Exact CI-NEB Saddle Barriers (Confirmed):</strong> Across 14 inter-basin transition edges, <strong>14/14</strong> climbing-image nudged elastic band (<code>src/model/neb.js</code>) paths converge to exact Morse index-1 saddles. Cooperative curved pathways undercut straight-ray maxima by a median factor of <strong><code>3.58×</code></strong> (Wilcoxon $p = 1.47 \times 10^{-3}$), reaching <code>7.92×</code> median on <code>square:3</code> and <code>5.61×</code> median (up to <code>9.77×</code>) on <code>square:4</code>.</li>
 <li><strong>H4 — Inertial vs. Overdamped Basin Reshaping (Refuted):</strong> On <code>square:3</code> ($160$ matched starts), lightly damped Verlet ($\gamma = 0.05$, $\hat{p}_{\text{gs}} = 64.4%$) is statistically indistinguishable from pure gradient flow <code>relax()</code> (<code>66.3%</code>, $p = 0.725$). Both integrators match identically for $\gamma \ge 0.1$ (peaking modestly at $\gamma = 0.2$ with <code>74.4%</code>) and diverge only in chaotic transients at $\gamma = 0.05$.</li>
 </ul>
-<p><img src="//magnet-lattice/explore/results/agenda/figures/fig2-ground-states.svg" alt="Five canonical discovered ground states across square, ring, and vacancy geometries with energy, stiffness, basin share, and circulation annotations"></p>
+<p><img src="/magnet-lattice/explore/results/agenda/figures/fig2-ground-states.svg" alt="Five canonical discovered ground states across square, ring, and vacancy geometries with energy, stiffness, basin share, and circulation annotations"></p>
 <p><em>Discovered ground states across five topologies: closed microvortices on <code>square:2</code>, <code>ring:5</code>, and center-vacated <code>square:3:vac=4</code>, antiparallel columns on <code>square:3</code>, and a four-plaquette vortex texture on <code>square:4</code>.</em></p>
-<p><img src="//magnet-lattice/explore/results/agenda/figures/fig5-suite4-h3-barriers.svg" alt="Scatter plot comparing straight-ray barrier upper bounds against exact 15-image CI-NEB index-1 saddle barriers across 14 transition edges, showing cooperative multi-rotor pathways undercutting straight rays by a median factor of 3.58x"></p>
+<p><img src="/magnet-lattice/explore/results/agenda/figures/fig5-suite4-h3-barriers.svg" alt="Scatter plot comparing straight-ray barrier upper bounds against exact 15-image CI-NEB index-1 saddle barriers across 14 transition edges, showing cooperative multi-rotor pathways undercutting straight rays by a median factor of 3.58x"></p>
 <p><em>Straight-ray barrier upper bounds $\Delta U</em>{\text{ray}}$ versus exact CI-NEB index-1 saddle barriers $\Delta U_{\text{NEB}}$ across 14 transition-graph edges (median ratio $3.58\times$, Wilcoxon $p = 1.47 \times 10^{-3}$)._</p>
-<p>Read the complete manuscript in <a href="//magnet-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a> or browse the self-contained automated report in <a href="//magnet-lattice/explore/results/agenda/report.html" target="_blank" rel="noopener">results/agenda/report.html</a>.</p>
+<p>Read the complete manuscript in <a href="/magnet-lattice/explore/docs/paper.md">docs/paper.md</a> or browse the self-contained automated report in <a href="/magnet-lattice/explore/results/agenda/report.html">results/agenda/report.html</a>.</p>
 <hr>
 <h2>5. Documentation &amp; Exploration Map</h2>
 <table>
@@ -312,77 +312,77 @@
 </thead>
 <tbody><tr>
 <td align="center"><strong>Learn</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/education/README.md" target="_blank" rel="noopener">docs/education/README.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/education/README.md">docs/education/README.md</a></td>
 <td align="left">Educational hub linking all 5 learning guides, CLI quickstart, and narrated episodes.</td>
 </tr>
 <tr>
 <td align="center"><strong>Learn</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/education/01-background.md" target="_blank" rel="noopener">docs/education/01-background.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/education/01-background.md">docs/education/01-background.md</a></td>
 <td align="left">Mental models, visual vocabulary, gentle math, and a complete control-panel decoder.</td>
 </tr>
 <tr>
 <td align="center"><strong>Learn</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/education/02-cli-and-discovery.md" target="_blank" rel="noopener">docs/education/02-cli-and-discovery.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/education/02-cli-and-discovery.md">docs/education/02-cli-and-discovery.md</a></td>
 <td align="left">Headless CLI (<code>tools/cli.mjs</code>) guide, parameter map, and 7 confirmed recipes.</td>
 </tr>
 <tr>
 <td align="center"><strong>Learn</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/education/03-phenomena-catalog.md" target="_blank" rel="noopener">docs/education/03-phenomena-catalog.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/education/03-phenomena-catalog.md">docs/education/03-phenomena-catalog.md</a></td>
 <td align="left">Field guide to 7 confirmed phenomena (<code>P1</code>–<code>P7</code>) with quantitative signatures.</td>
 </tr>
 <tr>
 <td align="center"><strong>Learn</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/education/04-ui-experiments.md" target="_blank" rel="noopener">docs/education/04-ui-experiments.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/education/04-ui-experiments.md">docs/education/04-ui-experiments.md</a></td>
 <td align="left">Six hands-on <strong>Predict → Observe → Explain</strong> browser labs and sandbox quests.</td>
 </tr>
 <tr>
 <td align="center"><strong>Learn</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/education/05-series-plan.md" target="_blank" rel="noopener">docs/education/05-series-plan.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/education/05-series-plan.md">docs/education/05-series-plan.md</a></td>
 <td align="left">Five-episode narrated video curriculum and beat-by-beat storyboards.</td>
 </tr>
 <tr>
 <td align="center"><strong>Watch</strong></td>
-<td align="left"><a href="//magnet-lattice/demos/index.html" target="_blank" rel="noopener">demo/series/index.html</a></td>
+<td align="left"><a href="/magnet-lattice/demos/">demo/series/index.html</a></td>
 <td align="left">Interactive 5-episode narrated Playwright video &amp; screenshot walkthrough series.</td>
 </tr>
 <tr>
 <td align="center"><strong>Spec</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a></td>
 <td align="left">Exact equations, symbol table, code-to-theory mapping, and discrepancy audit.</td>
 </tr>
 <tr>
 <td align="center"><strong>Spec</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/prior-work.md" target="_blank" rel="noopener">docs/prior-work.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/prior-work.md">docs/prior-work.md</a></td>
 <td align="left">Verified literature review, comparative matrix, and novelty positioning.</td>
 </tr>
 <tr>
 <td align="center"><strong>Spec</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/cli-plan.md" target="_blank" rel="noopener">docs/cli-plan.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/cli-plan.md">docs/cli-plan.md</a></td>
 <td align="left">Headless CLI architecture, seeded determinism design, and output schemas.</td>
 </tr>
 <tr>
 <td align="center"><strong>Spec</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/research-agenda.md" target="_blank" rel="noopener">docs/research-agenda.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/research-agenda.md">docs/research-agenda.md</a></td>
 <td align="left">Pre-registered hypotheses (<code>H1</code>–<code>H4</code>), suite designs, and statistical protocols.</td>
 </tr>
 <tr>
 <td align="center"><strong>Results</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a></td>
+<td align="left"><a href="/magnet-lattice/explore/docs/paper.md">docs/paper.md</a></td>
 <td align="left">Full research manuscript synthesizing Suites 1–5 with all 6 vector figures.</td>
 </tr>
 <tr>
 <td align="center"><strong>Results</strong></td>
-<td align="left"><a href="//magnet-lattice/explore/results/agenda/report.html" target="_blank" rel="noopener">results/agenda/report.html</a></td>
-<td align="left">Self-contained HTML experimental report backed by <a href="//magnet-lattice/explore/results/agenda/agenda-data.json" target="_blank" rel="noopener">agenda-data.json</a>.</td>
+<td align="left"><a href="/magnet-lattice/explore/results/agenda/report.html">results/agenda/report.html</a></td>
+<td align="left">Self-contained HTML experimental report backed by <a href="/magnet-lattice/explore/results/agenda/agenda-data.json">agenda-data.json</a>.</td>
 </tr>
 <tr>
 <td align="center"><strong>Reference</strong></td>
-<td align="left"><a href="/glossary/index.html">Math Glossary</a></td>
+<td align="left"><a href="/glossary/">Math Glossary</a></td>
 <td align="left">Site-wide mathematical terminology dictionary across 15 domains.</td>
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong>Historical Author Notes:</strong> Early design scratchpads are preserved for provenance in <a href="//magnet-lattice/explore/idea.md" target="_blank" rel="noopener">idea.md</a> and <a href="//magnet-lattice/explore/notes.md" target="_blank" rel="noopener">notes.md</a>. They are not user-facing specifications—where the live engine diverged (for example, symplectic $\mathcal{O}(h^2)$ shadow-Hamiltonian bounds rather than machine-exact energy conservation, and exact CI-NEB saddle refinement implemented in <code>src/model/neb.js</code>), the authoritative record is <a href="//magnet-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a>.</p>
+<p><strong>Historical Author Notes:</strong> Early design scratchpads are preserved for provenance in <a href="/magnet-lattice/explore/idea.md">idea.md</a> and <a href="/magnet-lattice/explore/notes.md">notes.md</a>. They are not user-facing specifications—where the live engine diverged (for example, symplectic $\mathcal{O}(h^2)$ shadow-Hamiltonian bounds rather than machine-exact energy conservation, and exact CI-NEB saddle refinement implemented in <code>src/model/neb.js</code>), the authoritative record is <a href="/magnet-lattice/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a>.</p>
 </blockquote>
 <hr>
 <h2>6. Running Locally &amp; Headless CLI</h2>
@@ -407,7 +407,7 @@ node tools/run-agenda.mjs
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Magnet Lattice: Background Knowledge &amp; Intuition</h1>
 <blockquote>
-<p><strong>What this guide covers:</strong> Everything you need to understand what the <strong>Magnet Lattice</strong> lab simulates, how to read its canvas and analysis charts, what the math underneath actually does, and what every slider and button controls—without needing to read the source code first. Unfamiliar mathematical terms link to the site-wide <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>What this guide covers:</strong> Everything you need to understand what the <strong>Magnet Lattice</strong> lab simulates, how to read its canvas and analysis charts, what the math underneath actually does, and what every slider and button controls—without needing to read the source code first. Unfamiliar mathematical terms link to the site-wide <a href="/glossary/">Mathematical Glossary</a>.</p>
 </blockquote>
 <hr>
 <h2>1. Big Picture &amp; Why It Matters</h2>
@@ -420,9 +420,9 @@ node tools/run-agenda.mjs
 </ul>
 <p>This simple mechanical toy sits at the crossroads of several rich areas of physics and applied math:</p>
 <ul>
-<li><strong>Condensed-matter physics &amp; artificial spin ice:</strong> Nanoscale magnetic islands arranged on lattices exhibit <a href="/glossary/index.html">geometric frustration</a>, emergent flux loops, and multiple stable memory states.</li>
-<li><strong>Classical mechanics &amp; geometric integration:</strong> Because the magnets have rotational inertia and spin without friction when damping $\gamma = 0$, simulating them faithfully requires <strong><a href="/glossary/index.html">symplectic integrators</a></strong> that keep energy bounded over thousands of oscillations.</li>
-<li><strong>Energy landscapes &amp; dynamical systems:</strong> A lattice of $N$ magnets lives in an $N$-dimensional space of angles. Finding all stable patterns, measuring how hard each pattern is to tip over (<strong><a href="/glossary/index.html">basin stability</a></strong>), and computing its natural vibration shapes (<strong><a href="/glossary/index.html">normal modes</a></strong>) mirror the exact tools used in protein folding, power-grid resilience, and metamaterial design.</li>
+<li><strong>Condensed-matter physics &amp; artificial spin ice:</strong> Nanoscale magnetic islands arranged on lattices exhibit <a href="/glossary/">geometric frustration</a>, emergent flux loops, and multiple stable memory states.</li>
+<li><strong>Classical mechanics &amp; geometric integration:</strong> Because the magnets have rotational inertia and spin without friction when damping $\gamma = 0$, simulating them faithfully requires <strong><a href="/glossary/">symplectic integrators</a></strong> that keep energy bounded over thousands of oscillations.</li>
+<li><strong>Energy landscapes &amp; dynamical systems:</strong> A lattice of $N$ magnets lives in an $N$-dimensional space of angles. Finding all stable patterns, measuring how hard each pattern is to tip over (<strong><a href="/glossary/">basin stability</a></strong>), and computing its natural vibration shapes (<strong><a href="/glossary/">normal modes</a></strong>) mirror the exact tools used in protein folding, power-grid resilience, and metamaterial design.</li>
 </ul>
 <div class="mermaid">flowchart LR
     A[&quot;1. Draw Mode&lt;br/&gt;Place magnets on grid&lt;br/&gt;&amp; set initial angles&quot;] --&gt; B[&quot;2. Simulate Mode&lt;br/&gt;Symplectic integration&lt;br/&gt;(Verlet / Variational)&quot;]
@@ -525,7 +525,7 @@ node tools/run-agenda.mjs
 </ul>
 <hr>
 <h2>4. How It Works Under the Hood (Gentle Math)</h2>
-<p>For the full formal derivation, see <a href="//magnet-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a>. Here is the essential physics behind what you see on screen.</p>
+<p>For the full formal derivation, see <a href="/magnet-lattice/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a>. Here is the essential physics behind what you see on screen.</p>
 <h3>Dipole–Dipole Potential Energy</h3>
 <p>Each magnet $i$ sits at grid position $\mathbf{r}<em>i = (x_i, y_i)$ (measured in dimensionless grid-cell units) and points at angle $\theta_i$. For every pair $(i, j)$ separated by distance $r</em>{ij}$ along bond angle $\phi_{ij}$, the interaction energy is:</p>
 <p>$$U_{ij}(\theta_i, \theta_j) = \frac{k m^2}{r_{ij}^3} \Big[\cos(\theta_i - \theta_j) - 3\cos(\theta_i - \phi_{ij})\cos(\theta_j - \phi_{ij})\Big].$$</p>
@@ -753,7 +753,7 @@ node tools/run-agenda.mjs
 <td align="left"><strong>Normal Modes → Compute modes</strong></td>
 <td align="left"><code>#analyze</code></td>
 <td align="left">—</td>
-<td align="left">Computes the <a href="/glossary/index.html">Hessian</a>, <strong>Coupling matrix</strong>, <strong>Eigen-spectrum</strong>, and normal-mode eigenvectors for the current configuration.</td>
+<td align="left">Computes the <a href="/glossary/">Hessian</a>, <strong>Coupling matrix</strong>, <strong>Eigen-spectrum</strong>, and normal-mode eigenvectors for the current configuration.</td>
 </tr>
 <tr>
 <td align="left"><strong>Normal Modes → Show coupling lines</strong></td>
@@ -796,7 +796,7 @@ node tools/run-agenda.mjs
       <h1>Linear Stiffness, Folded Basins, Exact Saddle Pathways, and Inertial Reshaping in Finite Two-Dimensional Dipolar Rotor Lattices</h1>
 <p><strong>A computational and dynamical-systems study of potential energy landscapes, star-shaped basin-volume bias, climbing-image nudged elastic band (CI-NEB) barriers, and underdamped inertial basin selection in planar arrays of freely rotating magnetic dipoles.</strong></p>
 <blockquote>
-<p><strong>Document &amp; Data Map.</strong> This manuscript synthesizes the automated experimental report in <a href="//magnet-lattice/explore/results/agenda/report.html" target="_blank" rel="noopener">results/agenda/report.html</a> and raw dataset <a href="//magnet-lattice/explore/results/agenda/agenda-data.json" target="_blank" rel="noopener">results/agenda/agenda-data.json</a> (Suites 1–5 executed via <code>tools/run-agenda.mjs</code> and <code>tools/cli.mjs</code>, 6 exported vector figures in <code>results/agenda/figures/</code>, generated <code>2026-12-01T23:59:01.504Z</code>, Node <code>v22.23.4</code>, Git SHA <code>5fe1294e</code>, total wall time <code>242.9 s</code>). Full mathematical specifications, literature positioning, CLI architecture, and experimental design live in <a href="//magnet-lattice/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a>, <a href="//magnet-lattice/explore/docs/prior-work.md" target="_blank" rel="noopener">prior-work.md</a>, <a href="//magnet-lattice/explore/docs/cli-plan.md" target="_blank" rel="noopener">cli-plan.md</a>, and <a href="//magnet-lattice/explore/docs/research-agenda.md" target="_blank" rel="noopener">research-agenda.md</a>.</p>
+<p><strong>Document &amp; Data Map.</strong> This manuscript synthesizes the automated experimental report in <a href="/magnet-lattice/explore/results/agenda/report.html">results/agenda/report.html</a> and raw dataset <a href="/magnet-lattice/explore/results/agenda/agenda-data.json">results/agenda/agenda-data.json</a> (Suites 1–5 executed via <code>tools/run-agenda.mjs</code> and <code>tools/cli.mjs</code>, 6 exported vector figures in <code>results/agenda/figures/</code>, generated <code>2026-12-01T23:59:01.504Z</code>, Node <code>v22.23.4</code>, Git SHA <code>5fe1294e</code>, total wall time <code>242.9 s</code>). Full mathematical specifications, literature positioning, CLI architecture, and experimental design live in <a href="/magnet-lattice/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a>, <a href="/magnet-lattice/explore/docs/prior-work.md">prior-work.md</a>, <a href="/magnet-lattice/explore/docs/cli-plan.md">cli-plan.md</a>, and <a href="/magnet-lattice/explore/docs/research-agenda.md">research-agenda.md</a>.</p>
 </blockquote>
 <hr>
 <h2>Abstract</h2>
@@ -817,7 +817,7 @@ node tools/run-agenda.mjs
 </blockquote>
 <p>We investigate this question using <strong>Magnet Lattice</strong> (<code>experiments/magnet-lattice</code>), a zero-dependency ES6 JavaScript physics engine and headless Node.js CLI (<code>tools/cli.mjs</code>, <code>tools/run-agenda.mjs</code>) that pairs exact analytic gradients and Hessians with symplectic integration, symmetry-reduced minima cataloguing, directional basin bisection, and CI-NEB saddle refinement on $\mathbb{T}^N$.</p>
 <h3>Summary of Contributions and Hypothesis Verdicts</h3>
-<p>We execute a five-suite headless experimental program (<code>242.9 s</code> total wall time) and report empirical verdicts for all four pre-registered hypotheses from <a href="//magnet-lattice/explore/docs/research-agenda.md" target="_blank" rel="noopener">research-agenda.md</a>:</p>
+<p>We execute a five-suite headless experimental program (<code>242.9 s</code> total wall time) and report empirical verdicts for all four pre-registered hypotheses from <a href="/magnet-lattice/explore/docs/research-agenda.md">research-agenda.md</a>:</p>
 <table>
 <thead>
 <tr>
@@ -854,7 +854,7 @@ node tools/run-agenda.mjs
 </tbody></table>
 <hr>
 <h2>2. Background and Related Work</h2>
-<p>Our study connects four bodies of literature (see <a href="//magnet-lattice/explore/docs/prior-work.md" target="_blank" rel="noopener">prior-work.md</a> for a full comparative matrix and annotated bibliography):</p>
+<p>Our study connects four bodies of literature (see <a href="/magnet-lattice/explore/docs/prior-work.md">prior-work.md</a> for a full comparative matrix and annotated bibliography):</p>
 <ul>
 <li><strong>Classical 2D Dipolar Lattices and Frustration.</strong> Luttinger &amp; Tisza (1946) formulated the classical dipole–dipole Hamiltonian on Bravais lattices. Belobrov, Gekht &amp; Ignatchenko (1983) and Prakash &amp; Henley (1990) proved that infinite 2D square dipolar lattices possess a continuously degenerate four-sublattice microvortex ground-state manifold lifted by fluctuations or dilution (&quot;order by disorder&quot;), while De&#39;Bell, MacIsaac &amp; Whitehead (2000) reviewed domain and vortex ordering in quasi-2D dipolar systems. Here we focus on <em>finite, open-boundary</em> clusters where boundary dipole sums break continuous degeneracy into discrete multistable basins.</li>
 <li><strong>Artificial Spin Ice and Macroscopic Magnetic Lattices.</strong> Artificial spin ice (Nisoli et al., 2013; <code>flatspin</code>, Jensen et al., 2022) and micromagnetic/atomistic spin simulators (<code>MuMax3</code>, Vansteenkiste et al., 2014; <code>Spirit</code>, Müller et al., 2019) model either discrete Ising switching or first-order Landau–Lifshitz–Gilbert precession. Macroscopic rotor experiments (Schönke, Schneider &amp; Rehberg, 2015; Molerón et al., 2019) instead obey second-order inertial mechanics with continuous $\theta_i \in S^1$, which our solver models directly.</li>
@@ -937,7 +937,7 @@ Each ray undergoes $m_{\text{chk}}$ interior/exterior monotonicity spot-checks; 
 </tbody></table>
 <h3>Suite 1 Validation Benchmarks</h3>
 <p>Suite 1 verifies long-horizon conservative energy bounds over $8{,}000$ steps on the 2-magnet dimer (<code>rect:2x1</code>, $\gamma = 0$) for both <code>verlet</code> and <code>variational</code> integrators (Figure 1):</p>
-<p><img src="//magnet-lattice/explore/results/agenda/figures/fig1-suite1-convergence.svg" alt="Figure 1: Suite 1 Symplectic Energy Convergence"></p>
+<p><img src="/magnet-lattice/explore/results/agenda/figures/fig1-suite1-convergence.svg" alt="Figure 1: Suite 1 Symplectic Energy Convergence"></p>
 <p><em>Figure 1: Maximum energy error over $8{,}000$ conservative steps ($\gamma = 0$) on <code>rect:2x1</code> across timesteps $h \in {0.005, 0.01, 0.02, 0.04}$ for Störmer–Verlet (blue) and implicit-midpoint variational (green) integrators against a reference $\mathcal{O}(h^2)$ slope (dashed amber).</em></p>
 <table>
 <thead>
@@ -983,7 +983,7 @@ Each ray undergoes $m_{\text{chk}}$ interior/exterior monotonicity spot-checks; 
 <h2>5. Experimental Results</h2>
 <h3>5.1 Discovered Ground States and Landscape Taxonomy (Suite 2)</h3>
 <p>Figure 2 renders five representative ground states discovered by <code>cli.mjs landscape</code>: closed flux-loop microvortices on <code>square:2</code> ($U = -6.7071$, $|\Gamma| = 1.00$), <code>ring:5</code> ($U = -5.8876$, $|\Gamma| = 1.00$), and center-vacated <code>square:3:vac=4</code> ($U = -15.3330$, $|\Gamma| = 1.00$); an antiparallel column-ordered ground state with near-zero net circulation on <code>square:3</code> ($U = -16.5086$, $|\Gamma| = 0.00$, $\lambda_0 = 0.0215$); and a partially circulating four-plaquette microvortex texture on <code>square:4</code> ($U = -34.6720$, $|\Gamma| = 0.62$, $\lambda_0 = 0.1989$).</p>
-<p><img src="//magnet-lattice/explore/results/agenda/figures/fig2-ground-states.svg" alt="Figure 2: Discovered Ground States Gallery"></p>
+<p><img src="/magnet-lattice/explore/results/agenda/figures/fig2-ground-states.svg" alt="Figure 2: Discovered Ground States Gallery"></p>
 <p><em>Figure 2: Lowest-energy equilibria discovered by <code>cli.mjs landscape</code> across five canonical topologies (red = North pole, blue = South pole), annotated with potential energy $U$, softest Hessian eigenvalue $\lambda_0$, Monte Carlo basin share $\hat{p}$, and normalized circulation $|\Gamma|$.</em></p>
 <p>Table 1 summarizes the mean landscape statistics across all 12 geometries in Suite 2 (3 seeds per geometry, 250 starts per run):</p>
 <table>
@@ -1126,7 +1126,7 @@ Each ray undergoes $m_{\text{chk}}$ interior/exterior monotonicity spot-checks; 
 <p>Pooling all 59 stable-state records across the 12 geometries and 3 seeds (Figure 3) yields a moderate positive rank correlation between local linear stiffness $\lambda_{\min}$ and Monte Carlo basin share $\hat{p}$:
 $$\rho_{\text{Spearman}}(\lambda_{\min}, \hat{p}) = \mathbf{0.471}, \qquad \text{95% Bootstrap CI } [0.242,; 0.651].$$
 Under the pre-registered criteria ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refute), <strong>H1 receives a MIXED verdict</strong>.</p>
-<p><img src="//magnet-lattice/explore/results/agenda/figures/fig3-suite2-h1-stability.svg" alt="Figure 3: Linear Stiffness vs. Global Basin Share (Suite 2, H1)"></p>
+<p><img src="/magnet-lattice/explore/results/agenda/figures/fig3-suite2-h1-stability.svg" alt="Figure 3: Linear Stiffness vs. Global Basin Share (Suite 2, H1)"></p>
 <p><em>Figure 3: Local linear stiffness $\lambda</em>{\min}$ versus Monte Carlo basin share $\hat{p}$ across all 12 geometries and 3 seeds (59 stable states). White-ringed markers denote ground states (<code>#1</code>); translucent markers denote metastable equilibria._</p>
 <p>Disaggregating the 33 state records belonging to the four genuinely multistable geometries reveals why the pooled correlation is misleading:</p>
 <table>
@@ -1233,7 +1233,7 @@ Under the pre-registered criteria ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refu
 <hr>
 <h3>5.3 Basin Convexity and Star-Shaped Volume Bias (Suite 3, H2)</h3>
 <p>Suite 3 probes basin convexity across $N \in {4, 6, 9, 12, 16}$ (<code>starts = 400</code>, <code>randomDirs = 32</code>, <code>spotChecks = 8</code>, 3 seeds per geometry; Figure 4):</p>
-<p><img src="//magnet-lattice/explore/results/agenda/figures/fig4-suite3-h2-convexity.svg" alt="Figure 4: Star-Shaped Volume Bias and Non-Monotone Rays (Suite 3, H2)"></p>
+<p><img src="/magnet-lattice/explore/results/agenda/figures/fig4-suite3-h2-convexity.svg" alt="Figure 4: Star-Shaped Volume Bias and Non-Monotone Rays (Suite 3, H2)"></p>
 <p><em>Figure 4: Mean logarithmic discrepancy $|\log</em>{10}(f_{\text{ball}} / \hat{p})|$ between <code>ballVolumeFraction</code> and Monte Carlo basin share (blue, left axis) alongside the fraction of bisected rays failing monotonicity spot-checks (dashed orange, right axis) as a function of lattice size $N$._</p>
 <table>
 <thead>
@@ -1291,7 +1291,7 @@ Under the pre-registered criteria ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refu
 <hr>
 <h3>5.4 Straight-Ray Bounds vs. Exact CI-NEB Saddle Barriers (Suite 4, H3)</h3>
 <p>Suite 4 compares the straight-ray energy-maximum barrier $\Delta U_{\text{ray}}$ against exact 15-image CI-NEB saddle barriers $\Delta U_{\text{NEB}}$ across all 14 valid directed edges in six transition graphs (Figure 5):</p>
-<p><img src="//magnet-lattice/explore/results/agenda/figures/fig5-suite4-h3-barriers.svg" alt="Figure 5: Straight-Ray Bounds vs. Exact CI-NEB Saddle Barriers (Suite 4, H3)"></p>
+<p><img src="/magnet-lattice/explore/results/agenda/figures/fig5-suite4-h3-barriers.svg" alt="Figure 5: Straight-Ray Bounds vs. Exact CI-NEB Saddle Barriers (Suite 4, H3)"></p>
 <p><em>Figure 5: Straight-ray energy-maximum upper bound $\Delta U</em>{\text{ray}}$ versus exact 15-image CI-NEB index-1 saddle barrier $\Delta U_{\text{NEB}}$ across 14 transition-graph edges. Points above the dashed $y = x$ diagonal reflect cooperative multi-rotor pathways undercutting straight rays (overall median ratio $3.58\times$, Wilcoxon $p = 1.47 \times 10^{-3}$)._</p>
 <table>
 <thead>
@@ -1387,7 +1387,7 @@ Under the pre-registered criteria ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refu
 <hr>
 <h3>5.5 Inertial vs. Overdamped Basin Reshaping (Suite 5, H4)</h3>
 <p>Suite 5 evolves $160$ identical uniformly random initial conditions ($\dot{\boldsymbol{\theta}}_0 = \mathbf{0}$, <code>seed = 505</code>) on <code>square:3</code> under damped Verlet and implicit-midpoint variational dynamics ($h = 0.025$) across $\gamma \in {0.05, 0.1, 0.2, 0.5, 1.0, 2.0}$, comparing against the pure gradient-flow <code>relax()</code> baseline (Figure 6):</p>
-<p><img src="//magnet-lattice/explore/results/agenda/figures/fig6-suite5-h4-inertia.svg" alt="Figure 6: Inertial vs. Overdamped Basin Reshaping on square:3 (Suite 5, H4)"></p>
+<p><img src="/magnet-lattice/explore/results/agenda/figures/fig6-suite5-h4-inertia.svg" alt="Figure 6: Inertial vs. Overdamped Basin Reshaping on square:3 (Suite 5, H4)"></p>
 <p><em>Figure 6: Ground-state basin share $\hat{p}</em>{\text{gs}}(\gamma)$ (left axis, 95% Wilson CIs) for Störmer–Verlet (blue) and implicit-midpoint variational (green) dynamics versus pure gradient flow <code>relax()</code> (dashed amber, $66.3%$), overlaid with basin Shannon entropy $H_{\text{basin}}(\gamma)$ (dashed pink, right axis) across $160$ matched random starts on <code>square:3</code>._</p>
 <table>
 <thead>
@@ -1493,8 +1493,8 @@ Under the pre-registered criteria ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refu
 <pre><code class="language-bash">node experiments/magnet-lattice/tools/run-agenda.mjs
 </code></pre>
 <ul>
-<li><strong>Interactive HTML Report (with inline SVG plots):</strong> <a href="//magnet-lattice/explore/results/agenda/report.html" target="_blank" rel="noopener">results/agenda/report.html</a></li>
-<li><strong>Aggregated Machine-Readable Dataset:</strong> <a href="//magnet-lattice/explore/results/agenda/agenda-data.json" target="_blank" rel="noopener">results/agenda/agenda-data.json</a></li>
+<li><strong>Interactive HTML Report (with inline SVG plots):</strong> <a href="/magnet-lattice/explore/results/agenda/report.html">results/agenda/report.html</a></li>
+<li><strong>Aggregated Machine-Readable Dataset:</strong> <a href="/magnet-lattice/explore/results/agenda/agenda-data.json">results/agenda/agenda-data.json</a></li>
 <li><strong>Exported Vector Figures (6 SVGs):</strong> <code>results/agenda/figures/fig1-suite1-convergence.svg</code> through <code>fig6-suite5-h4-inertia.svg</code></li>
 <li><strong>Suite Configs &amp; Raw Artifacts:</strong> <code>results/agenda/suite1/</code> through <code>results/agenda/suite4/</code> (<code>summary.jsonl</code>, <code>states.jsonl</code>, <code>catalog.json</code>, <code>edges.csv</code>, <code>graph.dot</code>, <code>run-meta.json</code>)</li>
 </ul>
@@ -1565,6 +1565,16 @@ Under the pre-registered criteria ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refu
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -1584,16 +1594,6 @@ Under the pre-registered criteria ($\rho &lt; 0.3$ confirm; $\rho &gt; 0.7$ refu
               </div>
             </div>
             <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
-          </a>
-<a class="entry-card" href="../gravity/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">GR</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Relativistic 2-Body Gravity</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">A 2-body gravitational system with relativistic adjustments and time-delayed (retarded) interactions. Gravity propagates at finite speed c, breaking…</div>
           </a>
         </div>
       </section>

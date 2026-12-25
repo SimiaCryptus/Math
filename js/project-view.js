@@ -148,27 +148,31 @@ function isLocalHost() {
 function toCanonicalMathUrl(relPosix) {
   if (isLocalHost()) return relPosix;
   const p = String(relPosix || '').replace(/^\/+/, '');
+  const stripIndex = (s) => s.replace(/(^|\/)index\.html$/i, '$1');
   let m = p.match(/^experiments\/([^/]+)\/demo\/series\/(.+)$/);
-  if (m) return `/${mathCanonicalSlug(m[1])}/demos/${m[2]}`;
+  if (m) return `/${mathCanonicalSlug(m[1])}/demos/${stripIndex(m[2])}`;
   m = p.match(/^experiments\/([^/]+)\/demo\/([^/]+)$/);
   if (m && m[2].toLowerCase() !== 'index.html') return `/${mathCanonicalSlug(m[1])}/${m[2]}`;
   m = p.match(/^experiments\/([^/]+)\/results\/research-agenda\/(.+)$/);
   if (m) {
     const slug = mathCanonicalSlug(m[1]);
-    return m[2] === 'report.html' ? `/${slug}/research/` : `/${slug}/research/${m[2]}`;
+    return m[2] === 'report.html' ? `/${slug}/research/` : `/${slug}/research/${stripIndex(m[2])}`;
   }
   m = p.match(/^experiments\/([^/]+)\/(.+)$/);
-  if (m) return `/${mathCanonicalSlug(m[1])}/explore/${m[2]}`;
+  if (m) return `/${mathCanonicalSlug(m[1])}/explore/${stripIndex(m[2])}`;
   m = p.match(/^essays\/([^/]+)\/(.+)$/);
   if (m) {
     const slug = mathCanonicalSlug(m[1]);
     if (slug === 'primegen' && m[2].startsWith('analysis/')) {
       const rest = m[2].slice('analysis/'.length);
-      return rest === 'theory_browser.html' ? '/primegen/theory/' : `/primegen/theory/${rest}`;
+      return rest === 'theory_browser.html'
+        ? '/primegen/theory/'
+        : `/primegen/theory/${stripIndex(rest)}`;
     }
-    return `/${slug}/explore/${m[2]}`;
+    return `/${slug}/explore/${stripIndex(m[2])}`;
   }
-  return relPosix;
+  if (/^glossary\/index\.html$/i.test(p)) return '/glossary/';
+  return stripIndex(relPosix);
 }
 
 export function resolveRef(dir, value) {
@@ -654,14 +658,25 @@ function ensureMathJax() {
   if (win.MathJax && win.MathJax.typesetPromise) return Promise.resolve(win.MathJax);
   if (!_mathJaxPromise) {
     _mathJaxPromise = new Promise((resolve, reject) => {
-      const existing = document.getElementById('mathjax-script');
+      const existing =
+        document.getElementById('MathJax-script') ||
+        document.getElementById('mathjax-script') ||
+        document.querySelector('script[src*="mathjax"]');
       if (existing) {
+        if (win.MathJax && win.MathJax.typesetPromise) {
+          resolve(win.MathJax);
+          return;
+        }
+        if (win.MathJax && win.MathJax.startup && win.MathJax.startup.promise) {
+          win.MathJax.startup.promise.then(() => resolve(win.MathJax), reject);
+          return;
+        }
         existing.addEventListener('load', () => resolve(win.MathJax), { once: true });
         existing.addEventListener('error', reject, { once: true });
         return;
       }
       const s = document.createElement('script');
-      s.id = 'mathjax-script';
+      s.id = 'MathJax-script';
       s.async = true;
       s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
       s.onload = () => resolve(win.MathJax);
@@ -680,7 +695,12 @@ function ensureMermaid() {
       const s = document.createElement('script');
       s.async = true;
       s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
-      s.onload = () => resolve(win.mermaid);
+      s.onload = () => {
+        if (win.mermaid && win.mermaid.initialize) {
+          win.mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+        }
+        resolve(win.mermaid);
+      };
       s.onerror = reject;
       document.head.appendChild(s);
     }).catch(() => null);

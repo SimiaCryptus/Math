@@ -283,19 +283,19 @@
 <p>Because $C = -2(E - h)$, every ballistic encounter satisfies the exact identity $\Delta E = \Delta h$—inertial energy gained equals angular momentum gained—giving a built-in per-trajectory accuracy check ($|\Delta E - \Delta h| \lesssim 10^{-10}$).</p>
 <p>For every pixel on the 2-D entry manifold $\Sigma_{\text{in}}$ (or powered burn manifold), a Sundman-regularized Dormand–Prince 5(4) integrator evolves the 4-D state alongside its $4\times 4$ state-transition matrix $\Phi$ (21 ODEs total). From the crossing-corrected map differential $D\Phi$, the engine extracts the analytic energy gradient $\nabla_\xi \Delta E$, crossing-corrected FTLE $\sigma$, normalized energy sensitivity $\kappa_E$, and the <strong>local linearized velocity-exchange operator</strong>:</p>
 <p>$$A = \frac{\partial \mathbf{v}<em>{I,\text{out}}}{\partial \mathbf{v}</em>{I,\text{in}}} = Q(\delta_{\text{eff}}),S$$</p>
-<p>Because classical two-body patched conics are strictly orientation-preserving ($\det A_{\text{pc}} \equiv +1$), any region with $\det A \le 0$ (red glyphs) is an intrinsic three-body signature. For gentle intuition and 5 guided browser labs, see <a href="//slingshot-field/explore/docs/education/01-background.md" target="_blank" rel="noopener">docs/education/01-background.md</a>; for exact equations and code mapping, see <a href="//slingshot-field/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a>.</p>
+<p>Because classical two-body patched conics are strictly orientation-preserving ($\det A_{\text{pc}} \equiv +1$), any region with $\det A \le 0$ (red glyphs) is an intrinsic three-body signature. For gentle intuition and 5 guided browser labs, see <a href="/slingshot-field/explore/docs/education/01-background.md">docs/education/01-background.md</a>; for exact equations and code mapping, see <a href="/slingshot-field/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a>.</p>
 <hr>
 <h2>Working Results &amp; Key Findings</h2>
-<p>A deterministic 102-run headless study across Earth–Moon, Sun–Jupiter, and Sun–Earth (Suites S1–S6, <code>float64</code>, max Jacobi drift $\le 4.03 \times 10^{-10}$) evaluated four pre-registered hypotheses in <a href="//slingshot-field/explore/docs/paper.md" target="_blank" rel="noopener">docs/paper.md</a> and <a href="//slingshot-field/research/" target="_blank" rel="noopener">results/research-agenda/report.html</a>:</p>
+<p>A deterministic 102-run headless study across Earth–Moon, Sun–Jupiter, and Sun–Earth (Suites S1–S6, <code>float64</code>, max Jacobi drift $\le 4.03 \times 10^{-10}$) evaluated four pre-registered hypotheses in <a href="/slingshot-field/explore/docs/paper.md">docs/paper.md</a> and <a href="/slingshot-field/research/">results/research-agenda/report.html</a>:</p>
 <ul>
 <li><strong>H1 — Energy vs. FTLE Co-Location (Partial / Nuanced):</strong> Across all three systems at $C_{\text{l2open}}$ ($N = 192^2$), $|\Delta E|$ is significantly <em>anti-correlated</em> with $\sigma_{\text{FTLE}}$ (Spearman $\rho_s = -0.295$ Earth–Moon, $-0.188$ Sun–Jupiter, $-0.219$ Sun–Earth; all 95% block-bootstrap CIs strictly negative). Top-decile $|\Delta E|$ exits sit inside low-FTLE ($&lt; \text{p60}$) corridors $16.8%$, $12.7%$, and $23.0%$ of the time.</li>
 <li><strong>H2 — Three-Body Orientation Reversals $\det A \le 0$ (Confirmed):</strong> Proven absent in patched conics ($\det A_{\text{pc}} \equiv +1$), the orientation-reversing fraction climbs from $16.2%$ at $C = C_{L_3} - 0.08$ to $57.4%$ near $C_{L_2}$. Ablating the exit-time sensitivity term $\partial\tau / \partial\mathbf{v}<em>{R,\text{in}}$ reduces mean <code>fracFlip</code> by <strong>$42.9%$</strong> ($34.3% \to 19.6%$, up to $91.8%$ below $C</em>{L_2} - 0.07$).</li>
 <li><strong>H3 — Mass-Ratio Patched-Conic Scaling (Confirmed):</strong> At high energy, $\operatorname{RMSE}(\Delta E_{\text{CR3BP}} - \Delta E_{\text{pc}}) \propto \mu^{0.642}$ ($R^2 = 0.9996$, close to Hill-limit $\mu^{2/3}$) with <code>fracFlip</code> $= 0.00%$ for $\mu \le 9.54\times 10^{-4}$. Across the open $L_1/L_2$ neck, three-body gravity amplifies patched-conic error by up to <strong>$16.6\times$</strong> at Sun–Earth scale while <code>fracFlip</code> jumps to $\approx 47%\text{–}49%$.</li>
 <li><strong>H4 — Powered Burn-Manifold Leverage (Confirmed):</strong> In Spaceship mode, peak gravitational leverage $L_g = \Delta E_{\text{coast}} / |\Delta v|$ scales as $L_g \propto |\Delta v|^{-0.984}$ ($R^2 = 0.985$), reaching <strong>$147.1\times$</strong> (<code>p1cross</code>) and <strong>$216.7\times$</strong> (<code>p2orbit</code>) at $|\Delta v| = 0.005$, with 18 Pareto-optimal $(\sigma_{\text{FTLE}}, L_g)$ burns on <code>p1cross</code> ($|\Delta v| = 0.05$).</li>
 </ul>
-<p><img src="//slingshot-field/research/figures/fig1-atlas-encounter.webp" alt="Four-panel encounter field atlas for Earth-Moon at L2 open showing outcome basins, inertial energy exchange, Hessian curvature signature, and crossing-corrected FTLE ridges"></p>
+<p><img src="/slingshot-field/research/figures/fig1-atlas-encounter.webp" alt="Four-panel encounter field atlas for Earth-Moon at L2 open showing outcome basins, inertial energy exchange, Hessian curvature signature, and crossing-corrected FTLE ridges"></p>
 <p><em>Figure 1 (Suite S1): High-resolution ($256^2$) Earth–Moon encounter atlas at $C_{\text{l2open}}$, showing broad smooth $|\Delta E|$ lobes sitting away from the brightest chaotic FTLE separatrices.</em></p>
-<p><img src="//slingshot-field/research/figures/fig3-neck-phase.webp" alt="Neck-transition phase diagram and operator-flip ablation across 21 Jacobi levels in the Earth-Moon system"></p>
+<p><img src="/slingshot-field/research/figures/fig3-neck-phase.webp" alt="Neck-transition phase diagram and operator-flip ablation across 21 Jacobi levels in the Earth-Moon system"></p>
 <p><em>Figure 2 (Suites S2 &amp; S4): Outcome fractions and orientation-reversing fraction ($\det A \le 0$) across $C_{L_3} - 0.08$ to $C_{L_1} + 0.02$, demonstrating the $42.9%$ drop in orientation flips when exit-time sensitivity $\partial\tau/\partial\mathbf{v}$ is ablated.</em></p>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
@@ -308,59 +308,59 @@
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><a href="//slingshot-field/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a></td>
+<td align="left"><a href="/slingshot-field/explore/docs/education/01-background.md">Background &amp; Learning Guide</a></td>
 <td align="left">Layer 1 (5–15 min)</td>
 <td align="left">Intuition, Visual Vocabulary, Control Panel Decoder, gentle math, and 5 Predict → Observe → Explain browser labs</td>
 </tr>
 <tr>
-<td align="left"><a href="//slingshot-field/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td align="left"><a href="/slingshot-field/demos/">Narrated Demo Video Series</a></td>
 <td align="left">Layer 1 (Visual)</td>
 <td align="left">Multi-episode narrated Playwright walkthroughs and screenshot gallery</td>
 </tr>
 <tr>
-<td align="left"><a href="//slingshot-field/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math Spec</a></td>
+<td align="left"><a href="/slingshot-field/explore/docs/algorithm-and-math.md">Algorithm &amp; Math Spec</a></td>
 <td align="left">Layer 2 (Technical)</td>
 <td align="left">Complete CR3BP equations, 21-D Sundman-regularized variational ODEs, symbol table, and code-to-theory mapping</td>
 </tr>
 <tr>
-<td align="left"><a href="//slingshot-field/explore/docs/prior-work.md" target="_blank" rel="noopener">Prior &amp; Related Work</a></td>
+<td align="left"><a href="/slingshot-field/explore/docs/prior-work.md">Prior &amp; Related Work</a></td>
 <td align="left">Layer 2 (Literature)</td>
 <td align="left">Verified celestial-mechanics and LCS/FTLE bibliography, comparative matrix, and novelty positioning</td>
 </tr>
 <tr>
-<td align="left"><a href="//slingshot-field/explore/docs/cli-plan.md" target="_blank" rel="noopener">Headless CLI Plan</a></td>
+<td align="left"><a href="/slingshot-field/explore/docs/cli-plan.md">Headless CLI Plan</a></td>
 <td align="left">Layer 2 (Tooling)</td>
 <td align="left">Deterministic Node.js CLI architecture, parameter schema, and verification design</td>
 </tr>
 <tr>
-<td align="left"><a href="//slingshot-field/explore/docs/research-agenda.md" target="_blank" rel="noopener">Research Agenda</a></td>
+<td align="left"><a href="/slingshot-field/explore/docs/research-agenda.md">Research Agenda</a></td>
 <td align="left">Layer 3 (Design)</td>
 <td align="left">Pre-registered hypotheses (H1–H4), sweep suites S1–S6, and statistical methodology</td>
 </tr>
 <tr>
-<td align="left"><a href="//slingshot-field/explore/docs/paper.md" target="_blank" rel="noopener">Research Paper</a></td>
+<td align="left"><a href="/slingshot-field/explore/docs/paper.md">Research Paper</a></td>
 <td align="left">Layer 3 (Results)</td>
 <td align="left">Full manuscript synthesizing all 102 headless runs, proofs, tables, and 8 figures</td>
 </tr>
 <tr>
-<td align="left"><a href="//slingshot-field/research/" target="_blank" rel="noopener">Automated Experimental Report</a></td>
+<td align="left"><a href="/slingshot-field/research/">Automated Experimental Report</a></td>
 <td align="left">Layer 3 (Data)</td>
-<td align="left">Self-contained HTML report backed by <a href="//slingshot-field/research/results.json" target="_blank" rel="noopener">results.json</a></td>
+<td align="left">Self-contained HTML report backed by <a href="/slingshot-field/research/results.json">results.json</a></td>
 </tr>
 <tr>
-<td align="left"><a href="//slingshot-field/explore/docs/relativistic-time-delayed-extension.md" target="_blank" rel="noopener">Relativistic Extension Notes</a></td>
+<td align="left"><a href="/slingshot-field/explore/docs/relativistic-time-delayed-extension.md">Relativistic Extension Notes</a></td>
 <td align="left">Layer 3 (Extension)</td>
 <td align="left">Theoretical design notes for retarded / relativistic momentum-exchange extensions</td>
 </tr>
 <tr>
-<td align="left"><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td align="left"><a href="/glossary/">Mathematical Glossary</a></td>
 <td align="left">Reference</td>
 <td align="left">Site-wide 15-domain mathematical terminology dictionary</td>
 </tr>
 <tr>
-<td align="left">Design Scratchpads (<a href="//slingshot-field/explore/idea.md" target="_blank" rel="noopener">idea.md</a>, <a href="//slingshot-field/explore/plan.md" target="_blank" rel="noopener">plan.md</a>)</td>
+<td align="left">Design Scratchpads (<a href="/slingshot-field/explore/idea.md">idea.md</a>, <a href="/slingshot-field/explore/plan.md">plan.md</a>)</td>
 <td align="left">Historical</td>
-<td align="left">Original brainstorm and architectural notes (see <a href="//slingshot-field/explore/docs/algorithm-and-math.md#6-implementation-notes--discrepancies" target="_blank" rel="noopener">algorithm-and-math.md §6</a> for code divergences)</td>
+<td align="left">Original brainstorm and architectural notes (see <a href="/slingshot-field/explore/docs/algorithm-and-math.md#6-implementation-notes--discrepancies">algorithm-and-math.md §6</a> for code divergences)</td>
 </tr>
 </tbody></table>
 <hr>
@@ -383,8 +383,8 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Background &amp; Learning Guide: Slingshot Field</h1>
 <blockquote>
-<p><strong>Who this guide is for:</strong> Curious readers, students, and engineers who want to build deep visual and mathematical intuition for gravitational slingshots in the three-body problem—before diving into the full variational equations in <a href="//slingshot-field/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a> or the empirical results in <a href="//slingshot-field/explore/docs/paper.md" target="_blank" rel="noopener">paper.md</a>.</p>
-<p><strong>Prerequisites:</strong> Basic 2-D vectors (dot product, rotation) and derivatives. Every celestial-mechanics and dynamical-systems term is introduced inline and linked to the site-wide <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>Who this guide is for:</strong> Curious readers, students, and engineers who want to build deep visual and mathematical intuition for gravitational slingshots in the three-body problem—before diving into the full variational equations in <a href="/slingshot-field/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a> or the empirical results in <a href="/slingshot-field/explore/docs/paper.md">paper.md</a>.</p>
+<p><strong>Prerequisites:</strong> Basic 2-D vectors (dot product, rotation) and derivatives. Every celestial-mechanics and dynamical-systems term is introduced inline and linked to the site-wide <a href="/glossary/">Mathematical Glossary</a>.</p>
 </blockquote>
 <hr>
 <h2>1. Intuition &amp; Mental Model</h2>
@@ -399,7 +399,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 <p>Textbook treatments analyze one flyby at a time using two-body &quot;patched conics,&quot; pretending the planet&#39;s gravity turns on instantaneously inside a bubble and the Sun disappears. <strong>Slingshot Field</strong> takes a different approach:</p>
 <ol>
 <li>It simulates the full <strong>planar Circular Restricted Three-Body Problem (CR3BP)</strong>—both massive bodies ($P_1$ and $P_2$, such as Earth and Moon or Sun and Jupiter) pull simultaneously while circling their shared center of mass.</li>
-<li>Instead of tracing one trajectory, it slices phase space with an <strong>encounter circle $\Sigma$</strong> around $P_2$ and integrates <em>every possible entry geometry</em> at once, painting a 2-D <a href="/glossary/index.html">manifold</a> of energy exchange, sensitivity, and chaos.</li>
+<li>Instead of tracing one trajectory, it slices phase space with an <strong>encounter circle $\Sigma$</strong> around $P_2$ and integrates <em>every possible entry geometry</em> at once, painting a 2-D <a href="/glossary/">manifold</a> of energy exchange, sensitivity, and chaos.</li>
 <li>In <strong>Spaceship mode</strong>, it turns the same engine into a mission planner: every pixel represents a small rocket burn $|\Delta v|$ fired at a different time and angle along your current orbit, revealing where tiny nudges unlock huge gravitational leverage.</li>
 </ol>
 <h3>Living in the Rotating Frame &amp; The Jacobi Energy Budget</h3>
@@ -700,7 +700,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 <h3>3. The Local Velocity-Exchange Operator $A$</h3>
 <p>Each flyby maps an incoming inertial velocity $\mathbf{v}<em>{I,\text{in}}$ to an outgoing velocity $\mathbf{v}</em>{I,\text{out}}$. Differentiating this map gives a $2\times 2$ matrix $A = \partial \mathbf{v}<em>{I,\text{out}} / \partial \mathbf{v}</em>{I,\text{in}}$, which polar-decomposes into a rotation by effective deflection angle $\delta_{\text{eff}}$ times a symmetric stretch $S$:</p>
 <p>$$A = Q(\delta_{\text{eff}}),S$$</p>
-<p>A key theorem proved in <a href="//slingshot-field/explore/docs/paper.md" target="_blank" rel="noopener">paper.md</a> is that <strong>two-body patched-conic flybys are strictly orientation-preserving ($\det A_{\text{pc}} \equiv +1$)</strong>. Therefore, whenever an <code>A glyph</code> ellipse turns <strong>red</strong> ($\det A \le 0$), you are seeing a pure three-body signature caused by finite exit-time coupling ($\partial\tau / \partial\mathbf{v}$) and multi-pass folding that patched conics can never reproduce.</p>
+<p>A key theorem proved in <a href="/slingshot-field/explore/docs/paper.md">paper.md</a> is that <strong>two-body patched-conic flybys are strictly orientation-preserving ($\det A_{\text{pc}} \equiv +1$)</strong>. Therefore, whenever an <code>A glyph</code> ellipse turns <strong>red</strong> ($\det A \le 0$), you are seeing a pure three-body signature caused by finite exit-time coupling ($\partial\tau / \partial\mathbf{v}$) and multi-pass folding that patched conics can never reproduce.</p>
 <h3>4. Chaos vs. Useful Energy Sensitivity</h3>
 <p>Integrating the $4\times 4$ state-transition matrix $\Phi$ alongside every orbit gives the crossing-corrected Cauchy–Green metric $g_\Phi$ and two complementary diagnostics:</p>
 <p>$$\sigma_{\text{FTLE}} = \frac{1}{\tau}\ln\sqrt{\lambda_{\max}(g_\Phi)}, \qquad \kappa_E = \frac{|\nabla_\xi \Delta E|<em>2^2}{\operatorname{tr}(g</em>\Phi)}$$</p>
@@ -736,7 +736,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 <li>Hold <code>Ctrl + Hover</code> across a smooth red lobe vs. across a bright FTLE ridge to watch how stable vs. wildly sensitive the physical orbit is.</li>
 </ol>
 </li>
-<li><strong>Explain:</strong> As verified across 102 runs in <a href="//slingshot-field/explore/docs/paper.md" target="_blank" rel="noopener">paper.md</a> (H1), $|\Delta E|$ is significantly <em>negatively</em> correlated with $\sigma_{\text{FTLE}}$ ($\rho_s = -0.295$ in Earth–Moon). Mission designers do not have to fly on razor-thin chaotic separatrices to get top-decile gravity assists; robust, low-sensitivity corridors sit cleanly inside direct-exit basins.</li>
+<li><strong>Explain:</strong> As verified across 102 runs in <a href="/slingshot-field/explore/docs/paper.md">paper.md</a> (H1), $|\Delta E|$ is significantly <em>negatively</em> correlated with $\sigma_{\text{FTLE}}$ ($\rho_s = -0.295$ in Earth–Moon). Mission designers do not have to fly on razor-thin chaotic separatrices to get top-decile gravity assists; robust, low-sensitivity corridors sit cleanly inside direct-exit basins.</li>
 <li><strong>Go Further:</strong> Switch <code>Layer</code> to <code>κ_E (log)</code> to see where sensitivity aligns with energy gain vs. where it is wasted on chaotic direction scrambling.</li>
 </ul>
 <h3>Lab 3: Catching Three-Body Orientation Flips ($\det A \le 0$, Testing H2 &amp; H3)</h3>
@@ -749,7 +749,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 <li>Almost every ellipse turns <strong>blue</strong>—orientation flips vanish (<code>0%</code>)!</li>
 </ol>
 </li>
-<li><strong>Explain:</strong> In the high-energy, small-$\mu$ limit, encounters happen so fast that the three-body flow matches two-body patched conics ($\det A \to +1$). Across the open $L_1/L_2$ necks, finite exit-time sensitivity ($\partial\tau/\partial\mathbf{v}$) and three-body winding drive <code>fracFlip</code> up to $47%\text{–}57%$ (H2 &amp; H3 in <a href="//slingshot-field/explore/docs/paper.md" target="_blank" rel="noopener">paper.md</a>).</li>
+<li><strong>Explain:</strong> In the high-energy, small-$\mu$ limit, encounters happen so fast that the three-body flow matches two-body patched conics ($\det A \to +1$). Across the open $L_1/L_2$ necks, finite exit-time sensitivity ($\partial\tau/\partial\mathbf{v}$) and three-body winding drive <code>fracFlip</code> up to $47%\text{–}57%$ (H2 &amp; H3 in <a href="/slingshot-field/explore/docs/paper.md">paper.md</a>).</li>
 <li><strong>Go Further:</strong> Zoom into a colorful filamentary boundary on the manifold and click <strong><code>Refine view</code></strong> to resolve nested multi-pass layers at $256^2$.</li>
 </ul>
 <h3>Lab 4: Same Flyby, Two Reference Frames</h3>
@@ -773,7 +773,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 <li>In <code>L3 outcome ℓ</code>, orange bands mark burns that steer the ship into a lunar Hill-sphere pass; red bands mark collisions.</li>
 <li>Switch to <code>L4 ΔE (= Δh)</code> and click a bright red peak inside an orange band (avoiding the narrowest white FTLE streaks).</li>
 <li>Click <strong><code>Navigate</code></strong> under <code>Field → Spaceship Navigation</code>, then open <strong><code>Journey Log</code></strong>. Compare <code>from burns</code> (direct rocket energy) against <code>from gravity</code> (energy gifted by the Moon during the coast).</li>
-<li>Click <code>Reset</code>, lower <code>|Δv|</code> to <code>0.01</code>, and recompute: the high-gain bands narrow, but the energy gained per unit propellant surges dramatically (up to $74\times$ at <code>0.01</code> and $147\times$ at <code>0.005</code>, matching H4 in <a href="//slingshot-field/explore/docs/paper.md" target="_blank" rel="noopener">paper.md</a>).</li>
+<li>Click <code>Reset</code>, lower <code>|Δv|</code> to <code>0.01</code>, and recompute: the high-gain bands narrow, but the energy gained per unit propellant surges dramatically (up to $74\times$ at <code>0.01</code> and $147\times$ at <code>0.005</code>, matching H4 in <a href="/slingshot-field/explore/docs/paper.md">paper.md</a>).</li>
 </ol>
 </li>
 <li><strong>Explain:</strong> Small burns timed ahead of a close encounter act as a rudder rather than a brute-force engine, nudging the spacecraft across an invariant-manifold gateway into a full three-body gravity assist.</li>
@@ -782,11 +782,11 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 <hr>
 <h2>6. Where to Go Next</h2>
 <ul>
-<li><strong>Watch the narrated walkthroughs:</strong> <a href="//slingshot-field/demos/index.html" target="_blank" rel="noopener">Demo Video Series</a></li>
-<li><strong>Verify every equation and code symbol:</strong> <a href="//slingshot-field/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Formulation</a></li>
-<li><strong>Read the full 102-run research study:</strong> <a href="//slingshot-field/explore/docs/paper.md" target="_blank" rel="noopener">Research Paper &amp; Findings</a> and <a href="//slingshot-field/research/" target="_blank" rel="noopener">Automated Report</a></li>
-<li><strong>Explore literature context:</strong> <a href="//slingshot-field/explore/docs/prior-work.md" target="_blank" rel="noopener">Prior &amp; Related Work</a></li>
-<li><strong>Look up terminology:</strong> <a href="/glossary/index.html">Mathematical Glossary</a></li>
+<li><strong>Watch the narrated walkthroughs:</strong> <a href="/slingshot-field/demos/">Demo Video Series</a></li>
+<li><strong>Verify every equation and code symbol:</strong> <a href="/slingshot-field/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Formulation</a></li>
+<li><strong>Read the full 102-run research study:</strong> <a href="/slingshot-field/explore/docs/paper.md">Research Paper &amp; Findings</a> and <a href="/slingshot-field/research/">Automated Report</a></li>
+<li><strong>Explore literature context:</strong> <a href="/slingshot-field/explore/docs/prior-work.md">Prior &amp; Related Work</a></li>
+<li><strong>Look up terminology:</strong> <a href="/glossary/">Mathematical Glossary</a></li>
 </ul>
 
     </article>
@@ -794,7 +794,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
       <h1>Momentum-Exchange Operator Fields and Sensitivity Geometry of Gravity Assists in the Planar Circular Restricted Three-Body Problem</h1>
 <p><strong>A unified dynamical-systems and computational study of local velocity-exchange operators, energy curvature, crossing-corrected FTLE separatrices, patched-conic breakdown, and powered burn-manifold leverage across Hill-neck transitions.</strong></p>
 <blockquote>
-<p><strong>Document &amp; Data Map.</strong> This manuscript synthesizes the automated experimental report in <a href="//slingshot-field/research/" target="_blank" rel="noopener">results/research-agenda/report.html</a> and raw dataset <a href="//slingshot-field/research/results.json" target="_blank" rel="noopener">results/research-agenda/results.json</a> (102 headless runs across Suites S1–S6, 8 rendered composite figures, Core v3, CLI v1.0.0, Git SHA <code>69d54fde</code>, Node <code>v22.23.4</code>, wall time <code>169.5 s</code>). Full mathematical specifications, literature positioning, CLI architecture, and experimental design live in <a href="//slingshot-field/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a>, <a href="//slingshot-field/explore/docs/prior-work.md" target="_blank" rel="noopener">prior-work.md</a>, <a href="//slingshot-field/explore/docs/cli-plan.md" target="_blank" rel="noopener">cli-plan.md</a>, and <a href="//slingshot-field/explore/docs/research-agenda.md" target="_blank" rel="noopener">research-agenda.md</a>.</p>
+<p><strong>Document &amp; Data Map.</strong> This manuscript synthesizes the automated experimental report in <a href="/slingshot-field/research/">results/research-agenda/report.html</a> and raw dataset <a href="/slingshot-field/research/results.json">results/research-agenda/results.json</a> (102 headless runs across Suites S1–S6, 8 rendered composite figures, Core v3, CLI v1.0.0, Git SHA <code>69d54fde</code>, Node <code>v22.23.4</code>, wall time <code>169.5 s</code>). Full mathematical specifications, literature positioning, CLI architecture, and experimental design live in <a href="/slingshot-field/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a>, <a href="/slingshot-field/explore/docs/prior-work.md">prior-work.md</a>, <a href="/slingshot-field/explore/docs/cli-plan.md">cli-plan.md</a>, and <a href="/slingshot-field/explore/docs/research-agenda.md">research-agenda.md</a>.</p>
 </blockquote>
 <hr>
 <h2>Abstract</h2>
@@ -815,7 +815,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 </blockquote>
 <p>We address this question using <strong>Slingshot Field</strong> (<code>experiments/slingshot-field</code>), a deterministic, zero-build pure-JavaScript CR3BP laboratory and headless Node.js CLI (<code>tools/cli.mjs</code>) that evaluates all momentum, curvature, and sensitivity fields simultaneously on a two-dimensional entry section $\Sigma_{\text{in}}$ (Encounter mode) or impulsive burn manifold $(t_b, \theta)$ (Spaceship mode).</p>
 <h3>Summary of Contributions and Hypothesis Verdicts</h3>
-<p>We execute a reproducible six-suite headless experimental program (102 runs, <code>float64</code> storage, <code>169.5 s</code> wall time) and report empirical verdicts for all four pre-registered hypotheses from <a href="//slingshot-field/explore/docs/research-agenda.md" target="_blank" rel="noopener">research-agenda.md</a>:</p>
+<p>We execute a reproducible six-suite headless experimental program (102 runs, <code>float64</code> storage, <code>169.5 s</code> wall time) and report empirical verdicts for all four pre-registered hypotheses from <a href="/slingshot-field/explore/docs/research-agenda.md">research-agenda.md</a>:</p>
 <table>
 <thead>
 <tr>
@@ -852,7 +852,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 </tbody></table>
 <hr>
 <h2>2. Background and Related Work</h2>
-<p>Our framework bridges four established lines of celestial mechanics and dynamical-systems research (see <a href="//slingshot-field/explore/docs/prior-work.md" target="_blank" rel="noopener">prior-work.md</a> for a full comparative matrix and annotated bibliography):</p>
+<p>Our framework bridges four established lines of celestial mechanics and dynamical-systems research (see <a href="/slingshot-field/explore/docs/prior-work.md">prior-work.md</a> for a full comparative matrix and annotated bibliography):</p>
 <ul>
 <li><strong>CR3BP Dynamics and Hill-Neck Transport.</strong> Szebehely (1967) established the synodic CR3BP equations, Jacobi integral $C = 2\Omega - v^2$, zero-velocity curves, and Lagrange points $L_1\text{–}L_5$. Petit &amp; Hénon (1986) mapped planar Hill-problem encounters and discovered fractal capture, collision, and passing basins. Koon, Lo, Marsden &amp; Ross (2011) formalized how stable and unstable manifolds of $L_1$/$L_2$ Lyapunov orbits form phase-space tubes controlling transit across the Hill necks as $C$ crosses $C_{L_1}, C_{L_2}, C_{L_3}$.</li>
 <li><strong>Three-Body Gravity Assists and Tisserand–Poincaré Maps.</strong> Broucke (1988) extended gravity-assist classification from two-body patched conics into the regularized planar CR3BP. Strange &amp; Longuski (2002) popularized graphical patched-conic Tisserand design, while Ross &amp; Scheeres (2007) derived symplectic Keplerian kick maps for exterior resonant encounters and Campagnola &amp; Russell (2010) bridged Tisserand graphs with CR3BP Poincaré maps for low-energy moon tours. Our Encounter mode instead studies <em>interior Hill-sphere</em> encounters ($\rho \sim r_H$) through a continuous local operator field $A(\alpha, \beta)$ and energy-curvature Hessian $H(\alpha, \beta)$.</li>
@@ -1021,15 +1021,15 @@ Post-processing computes the $2\times 2$ Hessian $H = \nabla_\xi^2\Delta E$ via 
 <h2>5. Experimental Results</h2>
 <h3>5.1 High-Resolution Encounter Field Atlas (Suite S1)</h3>
 <p>Figure 1 displays the four primary diagnostic fields for Earth–Moon at $C_{\text{l2open}} = 3.09215$ ($N = 256^2$, rendered directly via <code>cli.mjs render</code>), and Figure 2 pairs the local velocity-operator deflection $\delta_{\text{eff}}$ with normalized energy sensitivity $\kappa_E$.</p>
-<p><img src="//slingshot-field/research/figures/fig1-atlas-encounter.webp" alt="Figure 1: Encounter Field Atlas"></p>
+<p><img src="/slingshot-field/research/figures/fig1-atlas-encounter.webp" alt="Figure 1: Encounter Field Atlas"></p>
 <p><em>Figure 1: Four-panel encounter field atlas for Earth–Moon at $C</em>{\text{l2open}}$ ($N = 256^2$): outcome classification $\ell$ (gray = direct exit, orange = multi-pass, red = collision), inertial energy exchange $\Delta E = \Delta h$, Hessian signature of $\Delta E$ (blue = min, red = max, green = saddle), and crossing-corrected FTLE $\sigma$._</p>
-<p><img src="//slingshot-field/research/figures/fig2-atlas-extra.webp" alt="Figure 2: Velocity-Operator Deflection and Normalized Energy Sensitivity"></p>
+<p><img src="/slingshot-field/research/figures/fig2-atlas-extra.webp" alt="Figure 2: Velocity-Operator Deflection and Normalized Energy Sensitivity"></p>
 <p><em>Figure 2: Local velocity-exchange operator effective deflection $\delta</em>{\text{eff}}$ from polar decomposition $A = Q(\delta_{\text{eff}})S$ (left) alongside normalized energy sensitivity $\kappa_E = |\nabla_\xi\Delta E|^2 / \operatorname{tr}(g_\Phi)$ (right) for Earth–Moon at $C_{\text{l2open}}$ ($N = 256^2$)._</p>
 <p>The atlas immediately reveals the geometric organization of three-body slingshots: broad, smooth energy-gain and energy-loss lobes (<code>dE</code>) sit inside direct-exit basins separated by sharp collision bands (<code>outcome</code>) and intricate, filamentary multi-pass braids lined by bright FTLE separatrices (<code>ftle</code>). Crucially, the largest coherent $|\Delta E|$ lobes sit <em>away</em> from the brightest FTLE ridges, while $\kappa_E$ highlights where energy gradient aligns with phase-space stretching versus where trajectory sensitivity is wasted on transverse divergence.</p>
 <hr>
 <h3>5.2 Neck-Transition Phase Diagram and Operator-Flip Ablation (Suites S2 &amp; S4, H2)</h3>
 <p>Sweeping 21 Jacobi levels across $C \in [C_{L_3} - 0.08,, C_{L_1} + 0.02]$ ($[2.9321, 3.2083]$) in the Earth–Moon system maps the full phase transition across the $L_3$, $L_2$, and $L_1$ Hill necks (Figure 3).</p>
-<p><img src="//slingshot-field/research/figures/fig3-neck-phase.webp" alt="Figure 3: Neck-Transition Phase Diagram and Operator-Flip Ablation"></p>
+<p><img src="/slingshot-field/research/figures/fig3-neck-phase.webp" alt="Figure 3: Neck-Transition Phase Diagram and Operator-Flip Ablation"></p>
 <p><em>Figure 3: Top: Manifold outcome fractions across 21 Jacobi levels spanning $C</em>{L_3} - 0.08$ to $C_{L_1} + 0.02$ (Earth–Moon, $N = 96^2$). Bottom: Orientation-reversing fraction ($\det A \le 0$) for the full operator $A$ versus the $\partial\tau/\partial\mathbf{v} = 0$ ablation (Suite S4, H2), overlaid with patched-conic $\operatorname{RMSE}(\Delta E)$._</p>
 <p>As $C$ increases toward $C_{L_2} = 3.1722$ and $C_{L_1} = 3.1883$:</p>
 <ul>
@@ -1122,7 +1122,7 @@ Post-processing computes the $2\times 2$ Hessian $H = \nabla_\xi^2\Delta E$ via 
 | <strong>Earth–Moon</strong> | 24,806 (21,382) | <strong><code>-0.295</code></strong> <code>[-0.398, -0.175]</code> | <strong>16.8%</strong> | <code>0.6934</code> | <code>1.474</code> |
 | <strong>Sun–Jupiter</strong> | 32,644 (26,419) | <strong><code>-0.188</code></strong> <code>[-0.286, -0.081]</code> | <strong>12.7%</strong> | <code>0.2719</code> | <code>1.604</code> |
 | <strong>Sun–Earth</strong> | 30,818 (25,494) | <strong><code>-0.219</code></strong> <code>[-0.314, -0.129]</code> | <strong>23.0%</strong> | <code>0.0400</code> | <code>1.813</code> |</p>
-<p><img src="//slingshot-field/research/figures/fig4-h1-colocation.webp" alt="Figure 4: Joint Energy Exchange vs. FTLE Sensitivity"></p>
+<p><img src="/slingshot-field/research/figures/fig4-h1-colocation.webp" alt="Figure 4: Joint Energy Exchange vs. FTLE Sensitivity"></p>
 <p><em>Figure 4: Joint distribution of inertial energy exchange $|\Delta E|$ versus crossing-corrected FTLE $\sigma$ across Earth–Moon, Sun–Jupiter, and Sun–Earth at $C</em>{\text{l2open}}$ ($N = 192^2$; blue = direct exits, orange = multi-pass exits). The green shaded region highlights high-gain, low-sensitivity slingshot corridors ($|\Delta E| \ge \text{p90}$, $\sigma \le \text{p60}$)._</p>
 <p><strong>H1 receives a nuanced / partial verdict.</strong> On the one hand, the qualitative physical hypothesis is strongly supported: across all three systems, $|\Delta E|$ is <em>negatively</em> correlated with $\sigma_{\text{FTLE}}$ ($\rho_s \in [-0.295, -0.188]$, with all 95% block-bootstrap CIs strictly below zero), refuting the strawman view that maximum energy gain requires riding chaotic invariant-manifold ridges. High-gain, low-sensitivity basins exist in every system. On the other hand, the fraction of top-decile $|\Delta E|$ exits below $\text{p60}$ FTLE clears the pre-registered $20%$ bar in Sun–Earth ($23.0%$) but sits slightly below it in Earth–Moon ($16.8%$) and Sun–Jupiter ($12.7%$), because a substantial share of extreme-gain slingshots occupy moderate-FTLE ($\text{p60}\text{–}\text{p85}$) boundary layers just outside the main chaotic ridges.</p>
 <hr>
@@ -1196,7 +1196,7 @@ Post-processing computes the $2\times 2$ Hessian $H = \nabla_\xi^2\Delta E$ via 
 <td align="center"><strong>$1.3\times$</strong></td>
 </tr>
 </tbody></table>
-<p><img src="//slingshot-field/research/figures/fig5-scaling-convergence.webp" alt="Figure 5: Patched-Conic Scaling in Mass Ratio and Horizon/Grid Convergence"></p>
+<p><img src="/slingshot-field/research/figures/fig5-scaling-convergence.webp" alt="Figure 5: Patched-Conic Scaling in Mass Ratio and Horizon/Grid Convergence"></p>
 <p><em>Figure 5: Left: Log–log scaling of patched-conic $\operatorname{RMSE}(\Delta E</em>{\text{CR3BP}} - \Delta E_{\text{pc}})$ across $\mu \in [3\times 10^{-6}, 5\times 10^{-2}]$, comparing the high-energy power-law regime ($\gamma = 0.642, R^2 = 0.9996$) against the neck-open regime. Right: Finite-horizon $T \in {10, 20, 40, 80}$ convergence of exit, multi-pass, and captured fractions (Earth–Moon, $C_{\text{l2open}}$, $N = 96^2$)._</p>
 <p><strong>H3 is confirmed.</strong> In the high-energy regime, log–log OLS regression yields an exceptionally clean power law:
 $$\operatorname{RMSE}(\Delta E_{\text{CR3BP}} - \Delta E_{\text{pc}}) \propto \mu^{0.642}, \qquad R^2 = 0.9996,$$
@@ -1205,7 +1205,7 @@ closely tracking the theoretical Hill-limit scaling $\Delta E \sim \mu^{2/3} \ap
 <hr>
 <h3>5.5 Powered Spaceship Burn-Manifold Leverage and Pareto Frontier (Suite S5, H4)</h3>
 <p>Suite S5 maps the powered burn manifold $(t_b, \theta)$ in Earth–Moon across three initial orbit presets—<code>p2orbit</code> (circular orbit about $P_2$ at $0.4,r_H$), <code>p1cross</code> ($P_1$ orbit grazing the Hill sphere at $r = 1 - 1.5,r_H$), and <code>p1outer</code> ($P_1$ orbit just outside $P_2$ at $r = 1 + 1.5,r_H$)—for $|\Delta v| \in {0.005, 0.01, 0.02, 0.05, 0.1}$ ($T = 15$).</p>
-<p><img src="//slingshot-field/research/figures/fig6-ship-burn-atlas.webp" alt="Figure 6: Powered Spaceship Burn-Manifold Atlas"></p>
+<p><img src="/slingshot-field/research/figures/fig6-ship-burn-atlas.webp" alt="Figure 6: Powered Spaceship Burn-Manifold Atlas"></p>
 <p><em>Figure 6: Powered burn manifold $(t_b/\text{span}, \theta)$ for Earth–Moon <code>p1cross</code> ($|\Delta v| = 0.05$, $T = 15$, $N = 96^2$), showing coast outcome (orange = Hill-sphere pass, red = collision), gravitational coast energy exchange $\Delta E</em>{\text{coast}}$, and burn sensitivity FTLE $\sigma$._</p>
 <table>
 <thead>
@@ -1247,7 +1247,7 @@ closely tracking the theoretical Hill-limit scaling $\Delta E \sim \mu^{2/3} \ap
 <td align="center"><code>6.08×</code> (<code>0.3347</code>)</td>
 </tr>
 </tbody></table>
-<p><img src="//slingshot-field/research/figures/fig7-ship-pareto.webp" alt="Figure 7: Powered Burn Leverage Scaling and Pareto Frontier"></p>
+<p><img src="/slingshot-field/research/figures/fig7-ship-pareto.webp" alt="Figure 7: Powered Burn Leverage Scaling and Pareto Frontier"></p>
 <p><em>Figure 7: Left: Peak gravitational leverage $L_g = \Delta E</em>{\text{coast}}/|\Delta v|$ versus impulse magnitude $|\Delta v|$ across <code>p2orbit</code>, <code>p1cross</code>, and <code>p1outer</code>. Right: Non-dominated $(\sigma_{\text{FTLE}}, L_g)$ Pareto frontier on <code>p1cross</code> ($|\Delta v| = 0.05$, 18 Pareto-optimal burns)._</p>
 <p><strong>H4 is confirmed.</strong> Peak gravitational leverage scales nearly inversely with impulse size on <code>p1cross</code>:
 $$\max L_g \propto |\Delta v|^{-0.984}, \qquad R^2 = 0.985,$$
@@ -1255,7 +1255,7 @@ reaching <strong>$147.1\times$</strong> on <code>p1cross</code> and <strong>$216
 <hr>
 <h3>5.6 Numerical Robustness Probes (Suite S6)</h3>
 <p>Suite S6 verifies that our phase-diagram and operator diagnostics are insensitive to the outer escape cutoff $k_{\text{far}}$ and Sundman regularization softening $\varepsilon_2$ (Earth–Moon, $C_{\text{l2open}}$, $N = 96^2$, $T = 25$):</p>
-<p><img src="//slingshot-field/research/figures/fig8-robustness.webp" alt="Figure 8: Numerical Robustness Probes"></p>
+<p><img src="/slingshot-field/research/figures/fig8-robustness.webp" alt="Figure 8: Numerical Robustness Probes"></p>
 <p><em>Figure 8: Left: Direct-exit and multi-pass fractions across outer radius multiplier $k</em>{\text{far}} \in {1.5, 2, 3, 5}$. Right: Maximum Jacobi drift across Sundman softening fractions $\varepsilon_2 / \min(\rho, r_H) \in {0, 0.05, 0.1, 0.2}$._</p>
 <ul>
 <li><strong>Outer-radius invariance ($k_{\text{far}}$):</strong> Across $k_{\text{far}} \in {1.5, 2.0, 3.0, 5.0}$, every single grid cell retains its exact classification (<code>nExit = 5346</code>, <code>nMultipass = 845</code>, <code>nCollision = 3025</code>, <code>nCaptured = 0</code>, <code>fracFlip = 0.4696</code>), confirming that $k_{\text{far}} = 2$ cleanly separates true exits from temporary Hill-sphere loops at $C_{\text{l2open}}$.</li>
@@ -1284,8 +1284,8 @@ reaching <strong>$147.1\times$</strong> on <code>p1cross</code> and <strong>$216
 <pre><code class="language-bash">node experiments/slingshot-field/tools/run-research-agenda.mjs
 </code></pre>
 <ul>
-<li><strong>Interactive HTML Report:</strong> <a href="//slingshot-field/research/" target="_blank" rel="noopener">results/research-agenda/report.html</a></li>
-<li><strong>Machine-Readable Results:</strong> <a href="//slingshot-field/research/results.json" target="_blank" rel="noopener">results/research-agenda/results.json</a></li>
+<li><strong>Interactive HTML Report:</strong> <a href="/slingshot-field/research/">results/research-agenda/report.html</a></li>
+<li><strong>Machine-Readable Results:</strong> <a href="/slingshot-field/research/results.json">results/research-agenda/results.json</a></li>
 <li><strong>Rendered Figures (8 PNGs):</strong> <code>results/research-agenda/figures/fig1-atlas-encounter.webp</code> through <code>fig8-robustness.webp</code></li>
 <li><strong>Sweep &amp; Atlas Artifacts:</strong> <code>results/research-agenda/data/</code></li>
 </ul>
@@ -1352,6 +1352,16 @@ reaching <strong>$147.1\times$</strong> on <code>p1cross</code> and <strong>$216
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -1371,16 +1381,6 @@ reaching <strong>$147.1\times$</strong> on <code>p1cross</code> and <strong>$216
               </div>
             </div>
             <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
-          </a>
-<a class="entry-card" href="../layered-ca/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">CA</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Layered Cellular Automata</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
           </a>
         </div>
       </section>

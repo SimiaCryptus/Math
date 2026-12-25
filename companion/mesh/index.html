@@ -299,7 +299,7 @@ $$
 confirmed by barycentric triangle containment. Impacted vertices snap to the offset plane, and a nearest-feature clearance projection (<code>enforceClearance()</code>) guarantees $\text{clearance}(p_i, K) \ge \delta_{\text{safe}}$ for every vertex. Truncated vertices halve their trust radius, and stateful optimizers optionally reset curvature memory across the projection discontinuity.</p>
 </li>
 </ol>
-<p>For an intuition-first walkthrough with hands-on labs, see <a href="//mesh/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Guided Exploration</a>. For full equations, symbol tables, <code>step()</code> pseudocode, and a code-vs.-design audit, see <a href="//mesh/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a>.</p>
+<p>For an intuition-first walkthrough with hands-on labs, see <a href="/mesh/explore/docs/education/01-background.md">Background &amp; Guided Exploration</a>. For full equations, symbol tables, <code>step()</code> pseudocode, and a code-vs.-design audit, see <a href="/mesh/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a>.</p>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
 <h3>Curated Documentation &amp; Interactive Guides</h3>
@@ -312,28 +312,28 @@ confirmed by barycentric triangle containment. Impacted vertices snap to the off
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="//mesh/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Guided Exploration</a></td>
+<td><a href="/mesh/explore/docs/education/01-background.md">Background &amp; Guided Exploration</a></td>
 <td>Newcomers &amp; learners</td>
 <td>Differentiable shrink-wrap mental model, visual &amp; control-panel decoder, gentle math, and 5 Predict → Observe → Explain browser labs</td>
 </tr>
 <tr>
-<td><a href="//mesh/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a></td>
+<td><a href="/mesh/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a></td>
 <td>Engineers &amp; researchers</td>
 <td>Code-grounded derivations, complete parameter/default table, <code>step()</code> pseudocode, complexity notes, and Discrepancy Audit</td>
 </tr>
 <tr>
-<td><a href="//mesh/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td><a href="/mesh/demos/">Narrated Demo Video Series</a></td>
 <td>Visual learners</td>
 <td>5-episode Playwright-recorded walkthrough covering shrink-wrap CCD, optimizer fingerprinting, energy weights, clearance/retriangulation, and STL I/O</td>
 </tr>
 <tr>
-<td><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td><a href="/glossary/">Mathematical Glossary</a></td>
 <td>All readers</td>
 <td>Site-wide reference for gradients, Shannon entropy, Laplacian operators, quasi-Newton methods, and collision geometry</td>
 </tr>
 </tbody></table>
 <h3>Preserved Design Scratchpads (Historical Provenance)</h3>
-<p>These original design notes are preserved for historical context and design rationale; see the <a href="//mesh/explore/docs/algorithm-and-math.md#9-discrepancy-audit-code-vs-design-scratchpads" target="_blank" rel="noopener">Discrepancy Audit</a> for where the live implementation simplified or diverged from them:</p>
+<p>These original design notes are preserved for historical context and design rationale; see the <a href="/mesh/explore/docs/algorithm-and-math.md#9-discrepancy-audit-code-vs-design-scratchpads">Discrepancy Audit</a> for where the live implementation simplified or diverged from them:</p>
 <table>
 <thead>
 <tr>
@@ -342,23 +342,23 @@ confirmed by barycentric triangle containment. Impacted vertices snap to the off
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="//mesh/explore/idea.md" target="_blank" rel="noopener"><code>idea.md</code></a></td>
+<td><a href="/mesh/explore/idea.md"><code>idea.md</code></a></td>
 <td>Original problem framing, relationship to sibling geometric-attractor labs, and planned architecture</td>
 </tr>
 <tr>
-<td><a href="//mesh/explore/math_outline.md" target="_blank" rel="noopener"><code>math_outline.md</code></a></td>
+<td><a href="/mesh/explore/math_outline.md"><code>math_outline.md</code></a></td>
 <td>Early mathematical problem specification, root-isolation notes, and tolerance coupling checklist</td>
 </tr>
 <tr>
-<td><a href="//mesh/explore/novelty_utility.md" target="_blank" rel="noopener"><code>novelty_utility.md</code></a></td>
+<td><a href="/mesh/explore/novelty_utility.md"><code>novelty_utility.md</code></a></td>
 <td>Candid assessment of system-level novelty, prior art landscape, and research/teaching utility</td>
 </tr>
 <tr>
-<td><a href="//mesh/explore/use_cases.md" target="_blank" rel="noopener"><code>use_cases.md</code></a></td>
+<td><a href="/mesh/explore/use_cases.md"><code>use_cases.md</code></a></td>
 <td>Motivating energy configurations (decal pinning, faceting, volume specs, shrink-wrap, fingerprinting)</td>
 </tr>
 <tr>
-<td><a href="//mesh/explore/notes.md" target="_blank" rel="noopener"><code>notes.md</code></a></td>
+<td><a href="/mesh/explore/notes.md"><code>notes.md</code></a></td>
 <td>Brief early development checklist</td>
 </tr>
 </tbody></table>
@@ -382,7 +382,7 @@ npx playwright test
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Background &amp; Guided Exploration — Constrained Mesh Enclosure Lab</h1>
 <blockquote>
-<p><strong>Prerequisites:</strong> Basic comfort with 3D vectors and the idea of &quot;rolling downhill&quot; to minimize a number. Everything else — surface energy, continuous collision detection, trust radii, and quasi-Newton optimizers — is introduced below with plain-language analogies. For unfamiliar terms, see the site-wide <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>Prerequisites:</strong> Basic comfort with 3D vectors and the idea of &quot;rolling downhill&quot; to minimize a number. Everything else — surface energy, continuous collision detection, trust radii, and quasi-Newton optimizers — is introduced below with plain-language analogies. For unfamiliar terms, see the site-wide <a href="/glossary/">Mathematical Glossary</a>.</p>
 </blockquote>
 <hr>
 <h2>1. The Mental Model: A Differentiable Shrink-Wrap</h2>
@@ -394,7 +394,7 @@ npx playwright test
 <li><em>&quot;Stay smooth and wrinkle-free&quot;</em> (<strong>Laplacian smoothness</strong>), or</li>
 <li><em>&quot;Spread your edge lengths across many scales&quot;</em> (<strong>edge-length entropy</strong>).</li>
 </ul>
-<p>At every iteration, the lab computes the exact <a href="/glossary/index.html">gradient</a> of this combined energy with respect to every vertex of $M$ and nudges the vertices downhill.</p>
+<p>At every iteration, the lab computes the exact <a href="/glossary/">gradient</a> of this combined energy with respect to every vertex of $M$ and nudges the vertices downhill.</p>
 <h3>The Core Twist: A Hard Wall, Not a Soft Spring</h3>
 <p>Most optimization demos enforce obstacles by adding a <em>penalty spring</em> — a steep energy hill that pushes the mesh back only <em>after</em> it starts poking into $K$. Penalty springs are finicky: make the spring too weak and the mesh intrudes; make it too stiff and the optimizer bounces wildly.</p>
 <p>This lab separates <strong>soft preferences</strong> from <strong>hard geometry</strong>:</p>
@@ -457,9 +457,9 @@ npx playwright test
 <li><strong>λ area (<code>0.60</code>):</strong> Pulls the mesh inward like a soap film. Low = loose; high = tight shrink-wrap.</li>
 <li><strong>λ vol (<code>0.00</code>) &amp; Target Vol:</strong> Pulls enclosed volume toward <code>Target Vol</code>. Set <code>Target Vol</code> larger than the current volume to inflate the shell, or smaller to deflate it.</li>
 <li><strong>λ fit (<code>0.00</code>):</strong> Elastic tethers pulling every vertex back toward its initial position (or its post-retriangulation position). High values freeze the mesh near its starting shape.</li>
-<li><strong>λ len (−H) (<code>0.00</code>):</strong> Maximizes the <a href="/glossary/index.html">Shannon entropy</a> of the edge-length distribution across 24 fixed bins (bounded by $\ln 24 \approx 3.178$). Raising it creates a degenerate landscape where many distinct edge-length arrangements tie.</li>
+<li><strong>λ len (−H) (<code>0.00</code>):</strong> Maximizes the <a href="/glossary/">Shannon entropy</a> of the edge-length distribution across 24 fixed bins (bounded by $\ln 24 \approx 3.178$). Raising it creates a degenerate landscape where many distinct edge-length arrangements tie.</li>
 <li><strong>λ ang (<code>0.05</code>):</strong> Penalizes triangle corners that drift away from $60^\circ$. High values keep facets equilateral and resist sliver triangles.</li>
-<li><strong>λ smooth (<code>0.15</code>):</strong> Pulls each vertex toward the average of its neighbors (<a href="/glossary/index.html">Laplacian</a> fairing). Low = crisp conformity to sharp inner corners; high = rounded, balloon-like shell.</li>
+<li><strong>λ smooth (<code>0.15</code>):</strong> Pulls each vertex toward the average of its neighbors (<a href="/glossary/">Laplacian</a> fairing). Low = crisp conformity to sharp inner corners; high = rounded, balloon-like shell.</li>
 </ul>
 </li>
 <li><strong>Constraints &amp; Topology</strong><ul>
@@ -501,7 +501,7 @@ $$
 The vertex stops at $t^*$, snaps onto the offset surface, and shrinks its trust radius $r_i \leftarrow \max(0.5,r_i,, 10^{-3})$ so it creeps cautiously along the boundary.</p>
 </li>
 </ol>
-<p>For the full derivations, numerical guards, and code-level audit, see <a href="//mesh/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a>.</p>
+<p>For the full derivations, numerical guards, and code-level audit, see <a href="/mesh/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a>.</p>
 <hr>
 <h2>5. Hands-On Browser Labs (Predict → Observe → Explain)</h2>
 <h3>Lab 1 — Watching the Hard Wall Hold (Shrink-Wrap Baseline)</h3>
@@ -587,6 +587,16 @@ The vertex stops at $t^*$, snaps onto the offset surface, and shrinks its trust 
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -606,16 +616,6 @@ The vertex stops at $t^*$, snaps onto the offset surface, and shrinks its trust 
               </div>
             </div>
             <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
-          </a>
-<a class="entry-card" href="../layered-ca/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">CA</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Layered Cellular Automata</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
           </a>
         </div>
       </section>

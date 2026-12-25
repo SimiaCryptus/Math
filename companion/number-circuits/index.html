@@ -292,7 +292,7 @@ C(n) = \min!\left(\min_{a+b=n}(C(a)+C(b)),; \min_{d \mid n}(C(d)+C(n/d)),; \dots
 $$</li>
 <li><strong>Cost-Level Aggregator</strong> (<code>src/engine/aggregator.js</code>, run in <code>src/workers/aggregator.worker.js</code>) sweeps cost levels $k = 1, 2, \dots, K$, combining values from levels $a$ and $k - a$ with commutativity, identity, and dominance pruning, then closing each level under zero-cost <code>!</code> when enabled.</li>
 </ol>
-<p>For accessible intuition, a full control-panel decoder, and 5 hands-on browser labs, read the <a href="//number-circuits/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a>. For complete equations, pseudocode, parameter tables, and implementation notes, see the <a href="//number-circuits/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a>.</p>
+<p>For accessible intuition, a full control-panel decoder, and 5 hands-on browser labs, read the <a href="/number-circuits/explore/docs/education/01-background.md">Background &amp; Learning Guide</a>. For complete equations, pseudocode, parameter tables, and implementation notes, see the <a href="/number-circuits/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a>.</p>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
 <table>
@@ -304,27 +304,27 @@ $$</li>
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="//number-circuits/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a></td>
+<td><a href="/number-circuits/explore/docs/education/01-background.md">Background &amp; Learning Guide</a></td>
 <td>Newcomers &amp; students</td>
 <td>Intuition, visual vocabulary, <code>.exp-settings-popup</code> control decoder, and 5 Predict → Observe → Explain browser labs.</td>
 </tr>
 <tr>
-<td><a href="//number-circuits/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a></td>
+<td><a href="/number-circuits/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a></td>
 <td>Engineers &amp; mathematicians</td>
 <td>Grammar, formal cost/complexity definitions, DP pseudocode, complete parameter table, and discrepancy audit.</td>
 </tr>
 <tr>
-<td><a href="//number-circuits/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td><a href="/number-circuits/demos/">Narrated Demo Video Series</a></td>
 <td>Visual learners</td>
 <td>4 narrated video episodes and screenshot walkthroughs covering expressions, reverse lookup, landscape browsing, and theming.</td>
 </tr>
 <tr>
-<td><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td><a href="/glossary/">Mathematical Glossary</a></td>
 <td>All readers</td>
 <td>Site-wide reference for complexity, dynamic programming, and discrete math terminology.</td>
 </tr>
 <tr>
-<td><a href="//number-circuits/explore/idea.md" target="_blank" rel="noopener">Original Design Scratchpad (<code>idea.md</code>)</a></td>
+<td><a href="/number-circuits/explore/idea.md">Original Design Scratchpad (<code>idea.md</code>)</a></td>
 <td>Historical provenance</td>
 <td>Preserved initial brainstorm and architecture notes (superseded by the curated docs above; divergences are audited in <code>docs/algorithm-and-math.md</code>).</td>
 </tr>
@@ -345,7 +345,7 @@ python3 -m http.server 8000
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Background &amp; Learning Guide — Number Circuits</h1>
 <blockquote>
-<p><strong>Prerequisites:</strong> Basic arithmetic ($+$, $\times$, exponents, factorials) and a rough sense of what a logarithm measures. Every specialized term is introduced inline and linked to the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>Prerequisites:</strong> Basic arithmetic ($+$, $\times$, exponents, factorials) and a rough sense of what a logarithm measures. Every specialized term is introduced inline and linked to the <a href="/glossary/">Mathematical Glossary</a>.</p>
 </blockquote>
 <hr>
 <h2>1. Intuition &amp; Mental Model</h2>
@@ -375,7 +375,7 @@ $$</p>
 <li><strong>Lower bound ($3 \log_3 n$):</strong> Achieved exactly at powers of three ($n = 3^m \implies C(n) = 3m$).</li>
 <li><strong>Upper bound ($3 \log_2 n$):</strong> Guaranteed by writing $n$ in binary using Horner&#39;s rule (each bit doubles the running total for $2$ ones and optionally adds $1$).</li>
 </ul>
-<p>Both curves are plotted directly on the <strong>Cost vs. n</strong> scatter chart in Browser view. (For full proofs, dynamic programming recurrences, and how <code>^</code> and <code>!</code> change the bounds, see <a href="//number-circuits/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a>.)</p>
+<p>Both curves are plotted directly on the <strong>Cost vs. n</strong> scatter chart in Browser view. (For full proofs, dynamic programming recurrences, and how <code>^</code> and <code>!</code> change the bounds, see <a href="/number-circuits/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a>.)</p>
 <hr>
 <h2>3. Visual Vocabulary (&quot;What Am I Looking At?&quot;)</h2>
 <table>
@@ -458,7 +458,7 @@ $$</p>
 </ul>
 <h3>Tab 4: <code>About</code></h3>
 <ul>
-<li><strong>Overview, Shortcuts, and Further Reading:</strong> Quick reference for keyboard shortcuts (<code>S</code>/<code>,</code> settings, <code>Esc</code> close, <code>H</code> clean HUD, <code>Ctrl/⌘+V</code> paste config JSON/link) and links to the companion page, narrated demo series, and <a href="/glossary/index.html">Mathematical Glossary</a>.</li>
+<li><strong>Overview, Shortcuts, and Further Reading:</strong> Quick reference for keyboard shortcuts (<code>S</code>/<code>,</code> settings, <code>Esc</code> close, <code>H</code> clean HUD, <code>Ctrl/⌘+V</code> paste config JSON/link) and links to the companion page, narrated demo series, and <a href="/glossary/">Mathematical Glossary</a>.</li>
 </ul>
 <hr>
 <h2>5. Hands-On Browser Labs (Predict → Observe → Explain)</h2>
@@ -495,9 +495,9 @@ $$</p>
 <hr>
 <h2>6. Further Reading &amp; Related Resources</h2>
 <ul>
-<li><a href="//number-circuits/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a> — Exact grammar, dynamic programming pseudocode, symbol table, and discrepancy audit.</li>
-<li><a href="//number-circuits/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a> — Four guided video walkthroughs covering expressions, reverse lookup, the landscape browser, and advanced search modes.</li>
-<li><a href="/glossary/index.html">Mathematical Glossary</a> — Cross-experiment definitions for complexity, dynamic programming, and discrete structures.</li>
+<li><a href="/number-circuits/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a> — Exact grammar, dynamic programming pseudocode, symbol table, and discrepancy audit.</li>
+<li><a href="/number-circuits/demos/">Narrated Demo Video Series</a> — Four guided video walkthroughs covering expressions, reverse lookup, the landscape browser, and advanced search modes.</li>
+<li><a href="/glossary/">Mathematical Glossary</a> — Cross-experiment definitions for complexity, dynamic programming, and discrete structures.</li>
 </ul>
 
     </article>
@@ -546,6 +546,16 @@ $$</p>
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -565,16 +575,6 @@ $$</p>
               </div>
             </div>
             <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
-          </a>
-<a class="entry-card" href="../layered-ca/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">CA</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Layered Cellular Automata</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
           </a>
         </div>
       </section>

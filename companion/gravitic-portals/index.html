@@ -286,7 +286,7 @@
 <p>Here $\Phi_0(\mathbf{x}) = g y$ is uniform ambient gravity ($g = 9.81\text{ m/s}^2$) and $\Phi_c$ is the harmonic <strong>Correcting Field</strong> potential ($\nabla^2 \Phi_c = 0$ away from the disks), mathematically identical to the electrostatic potential of two charged circular metal plates (a disk capacitor). Total effective gravity is its exact gradient:</p>
 <p>$$\mathbf{g}<em>{\text{eff}}(\mathbf{x}) = -\nabla \Phi(\mathbf{x}) = \mathbf{g}<em>0 + \mathbf{E}</em>{\text{CF}}(\mathbf{x}), \qquad \oint \mathbf{g}</em>{\text{eff}} \cdot d\mathbf{l} = 0$$</p>
 <p>Because $\mathbf{g}_{\text{eff}}$ is strictly conservative, no closed loop through any number of portals can gain net energy. At runtime, the app normalizes arbitrary portal pairs into a 5-parameter canonical space $(d, \psi, \theta, \phi, \lambda)$ and interpolates a precomputed 6,720-configuration softened boundary-element table (<code>assets/field-table.bin</code>), with a direct LU solve fallback and an optional conservative coaxial zero-g gap ramp.</p>
-<p>For step-by-step intuition, UI decoding, and 5 browser labs, read the <a href="//gravitic-portals/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Guided Exploration</a>. For full derivations, parameter defaults, and a prose-vs.-code audit, read <a href="//gravitic-portals/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a>.</p>
+<p>For step-by-step intuition, UI decoding, and 5 browser labs, read the <a href="/gravitic-portals/explore/docs/education/01-background.md">Background &amp; Guided Exploration</a>. For full derivations, parameter defaults, and a prose-vs.-code audit, read <a href="/gravitic-portals/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a>.</p>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
 <table>
@@ -298,33 +298,33 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="//gravitic-portals/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Guided Exploration</a></td>
+<td><a href="/gravitic-portals/explore/docs/education/01-background.md">Background &amp; Guided Exploration</a></td>
 <td>Students &amp; curious readers</td>
 <td>Intuition, disk-capacitor analogy, Visual Vocabulary, Control Panel Decoder, and 5 Predict → Observe → Explain browser labs</td>
 </tr>
 <tr>
-<td><a href="//gravitic-portals/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Specification</a></td>
+<td><a href="/gravitic-portals/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Specification</a></td>
 <td>Engineers &amp; researchers</td>
 <td>Formal equations, 5D canonicalization &amp; 7 modes, softened-BEM solver, velocity-Verlet + crossing math, full parameter table, and discrepancy audit</td>
 </tr>
 <tr>
-<td><a href="//gravitic-portals/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td><a href="/gravitic-portals/demos/">Narrated Demo Video Series</a></td>
 <td>Visual learners</td>
 <td>Multi-episode narrated Playwright walkthrough covering the calm chamber, field slices, presets, live sculpting, and emitters</td>
 </tr>
 <tr>
-<td><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td><a href="/glossary/">Mathematical Glossary</a></td>
 <td>All readers</td>
 <td>Site-wide terminology reference for potential theory, Laplace&#39;s equation, conservative fields, and numerical integration</td>
 </tr>
 </tbody></table>
 <h3>Historical Scratchpads &amp; Design Notes</h3>
-<p>The original author notes are preserved for provenance (not user-facing documentation; see the <a href="//gravitic-portals/explore/docs/algorithm-and-math.md#8-discrepancy-audit-vs-ideamd--equipotential_ideamd" target="_blank" rel="noopener">Discrepancy Audit</a> for where the live code diverged):</p>
+<p>The original author notes are preserved for provenance (not user-facing documentation; see the <a href="/gravitic-portals/explore/docs/algorithm-and-math.md#8-discrepancy-audit-vs-ideamd--equipotential_ideamd">Discrepancy Audit</a> for where the live code diverged):</p>
 <ul>
-<li><a href="//gravitic-portals/explore/idea.md" target="_blank" rel="noopener"><code>idea.md</code></a> — Original field-theoretic game-design pitch (three-piece heuristic model, 0-g chambers, variable-radius scaling).</li>
-<li><a href="//gravitic-portals/explore/plan.md" target="_blank" rel="noopener"><code>plan.md</code></a> — Phased implementation plan and Risks R1–R9 documenting the evolution to the 5D tabulated BEM solver.</li>
-<li><a href="//gravitic-portals/explore/fork.md" target="_blank" rel="noopener"><code>fork.md</code></a> — Scope note establishing this copy as the non-gamified math/physics explorer.</li>
-<li><a href="//gravitic-portals/explore/Equipotential_idea.md" target="_blank" rel="noopener"><code>Equipotential_idea.md</code></a> — Separate gamified puzzle-game spin-off concept (voxel grid with energized wall plates and no portals).</li>
+<li><a href="/gravitic-portals/explore/idea.md"><code>idea.md</code></a> — Original field-theoretic game-design pitch (three-piece heuristic model, 0-g chambers, variable-radius scaling).</li>
+<li><a href="/gravitic-portals/explore/plan.md"><code>plan.md</code></a> — Phased implementation plan and Risks R1–R9 documenting the evolution to the 5D tabulated BEM solver.</li>
+<li><a href="/gravitic-portals/explore/fork.md"><code>fork.md</code></a> — Scope note establishing this copy as the non-gamified math/physics explorer.</li>
+<li><a href="/gravitic-portals/explore/Equipotential_idea.md"><code>Equipotential_idea.md</code></a> — Separate gamified puzzle-game spin-off concept (voxel grid with energized wall plates and no portals).</li>
 </ul>
 <hr>
 <h2>Running Locally &amp; Tests</h2>
@@ -346,7 +346,7 @@ npm run tabulate
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Gravitic Portals — Background &amp; Guided Exploration</h1>
 <blockquote>
-<p><strong>Prerequisites:</strong> Everyday intuition for gravity, height, and vectors — everything else (scalar potentials, Laplace&#39;s equation, and boundary-value problems) is introduced inline below. For formal definitions of terms linked throughout this guide, see the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>Prerequisites:</strong> Everyday intuition for gravity, height, and vectors — everything else (scalar potentials, Laplace&#39;s equation, and boundary-value problems) is introduced inline below. For formal definitions of terms linked throughout this guide, see the <a href="/glossary/">Mathematical Glossary</a>.</p>
 </blockquote>
 <hr>
 <h2>1. Intuition: Why Naive Portals Break Gravity</h2>
@@ -355,7 +355,7 @@ npm run tabulate
 <p>Think of gravitational potential $\Phi$ as a smooth &quot;elevation landscape&quot; that gravity rolls downhill on. Ordinary gravity is a flat tilted ramp: higher up means higher potential, and gravity always points straight downhill. When you link a floor disk and a ceiling disk as a portal pair, you declare that <strong>both circular patches must sit at the exact same potential</strong>.</p>
 <p>Because the floor and ceiling started at different heights, forcing them to agree forces the surrounding space to bend its gravity smoothly to bridge the mismatch. That smooth bending is the <strong>Correcting Field</strong> ($\mathbf{E}_{\text{CF}}$).</p>
 <h3>The Disk-Capacitor Analogy</h3>
-<p>Away from solid masses, gravitational potential and electrostatic voltage obey the exact same equation (<strong>Laplace&#39;s equation</strong>, $\nabla^2 \Phi = 0$; see the <a href="/glossary/index.html">Mathematical Glossary</a>). Holding two circular portals at compensating potentials is mathematically identical to a classic 19th-century physics problem: <strong>two charged circular metal plates (a disk capacitor)</strong> held at opposite voltages.</p>
+<p>Away from solid masses, gravitational potential and electrostatic voltage obey the exact same equation (<strong>Laplace&#39;s equation</strong>, $\nabla^2 \Phi = 0$; see the <a href="/glossary/">Mathematical Glossary</a>). Holding two circular portals at compensating potentials is mathematically identical to a classic 19th-century physics problem: <strong>two charged circular metal plates (a disk capacitor)</strong> held at opposite voltages.</p>
 <p>Three striking behaviors fall straight out of that analogy:</p>
 <ol>
 <li><strong>The Calm Chamber:</strong> Between two facing floor-and-ceiling portals, the Correcting Field points upward, actively opposing ordinary downward gravity. Inside the gap, effective gravity drops close to zero — not because gravity was &quot;turned off&quot;, but because two fields cancel each other out.</li>
@@ -375,7 +375,7 @@ $$\oint \mathbf{g}</em>{\text{eff}} \cdot d\mathbf{l} = 0$$</li>
 <li><strong>Geometric Scale Factor:</strong> If portal $B$ has a different radius from portal $A$, any point entering $A$ maps proportionally to $B$ with scale factor:
 $$\lambda = \frac{R_B}{R_A}$$</li>
 </ol>
-<p>For exact equations, the 5D tabulated BEM solver, and code-to-theory mapping, see <a href="//gravitic-portals/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a>.</p>
+<p>For exact equations, the 5D tabulated BEM solver, and code-to-theory mapping, see <a href="/gravitic-portals/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a>.</p>
 <hr>
 <h2>3. Visual Vocabulary (&quot;What Am I Looking At?&quot;)</h2>
 <table>
@@ -572,6 +572,16 @@ $$\lambda = \frac{R_B}{R_A}$$</li>
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -591,16 +601,6 @@ $$\lambda = \frac{R_B}{R_A}$$</li>
               </div>
             </div>
             <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
-          </a>
-<a class="entry-card" href="../layered-ca/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">CA</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Layered Cellular Automata</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
           </a>
         </div>
       </section>

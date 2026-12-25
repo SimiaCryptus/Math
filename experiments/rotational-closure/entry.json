@@ -1,0 +1,11 @@
+{
+  "id": "rotational-closure",
+  "title": "Almost-Group Lab",
+  "pitch": "Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell) and frustrated almost-groups at forbidden population counts.",
+  "category": "lab",
+  "href": "index.html",
+  "readme": "README.md",
+  "order": 3,
+  "section": "featured",
+  "icon": "AG"
+}

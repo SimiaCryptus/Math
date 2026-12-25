@@ -247,7 +247,7 @@
 <hr>
 <h2>What You&#39;re Seeing (Quick Visual Guide)</h2>
 <ul>
-<li><strong>Wireframe triangles:</strong> A live 2D <a href="/glossary/index.html">Delaunay triangulation</a> lifted onto the selected manifold and periodically re-knitted as vertices move.</li>
+<li><strong>Wireframe triangles:</strong> A live 2D <a href="/glossary/">Delaunay triangulation</a> lifted onto the selected manifold and periodically re-knitted as vertices move.</li>
 <li><strong>Vertices (colored dots):</strong> Movable points constrained to the active surface (<code>Plane</code>, <code>Sphere</code>, <code>Torus</code>, or <code>Saddle</code>), updated in real time by TensorFlow.js automatic differentiation and Adam.</li>
 <li><strong>Colored interior edges:</strong> Each edge shared by two triangles is colored by its <strong>dihedral angle</strong> $\phi \in [0, \pi]$ — from <strong>red</strong> ($\phi \to 0^\circ$) through <strong>green</strong> ($\phi \approx 90^\circ$) to <strong>blue</strong> ($\phi \to 180^\circ$).</li>
 <li><strong>Top HUD &amp; Live Diagnostics:</strong> Displays the current optimization <code>step</code>, total energy <code>E</code>, and mean dihedral angle <code>φ</code> (plus <code>[min°, max°]</code> range, edge/triangle counts, and active tensor count inside <strong>⚙ Settings → Simulation → Live Diagnostics</strong>).</li>
@@ -287,8 +287,8 @@
 <p>$$E_{\text{total}}(\Theta) = s,\lambda_{\text{dih}},g({\phi_e}) + \frac{\lambda_{\text{rep}}}{k^2}\sum_{i \neq j}\frac{1}{|\mathbf{x}_i - \mathbf{x}_j|_2^2 + 10^{-3}}$$</p>
 <p>where $s = +1$ for <strong>Minimize</strong> and $s = -1$ for <strong>Maximize</strong>. Every animation frame executes 3 Adam steps with global $L_2$ gradient norm clipping, re-running Bowyer–Watson Delaunay triangulation every <code>Re-triangulate</code> steps to keep mesh connectivity aligned with moving vertices.</p>
 <ul>
-<li>For plain-language intuition, visual/control decoders, and 5 hands-on browser labs, read the <a href="//dihedral-attractors/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a>.</li>
-<li>For complete equations, manifold embeddings, parameter defaults, complexity bounds, and code-to-theory notes, read <a href="//dihedral-attractors/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a>.</li>
+<li>For plain-language intuition, visual/control decoders, and 5 hands-on browser labs, read the <a href="/dihedral-attractors/explore/docs/education/01-background.md">Background &amp; Learning Guide</a>.</li>
+<li>For complete equations, manifold embeddings, parameter defaults, complexity bounds, and code-to-theory notes, read <a href="/dihedral-attractors/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a>.</li>
 </ul>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
@@ -301,22 +301,22 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="//dihedral-attractors/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a></td>
+<td><a href="/dihedral-attractors/explore/docs/education/01-background.md">Background &amp; Learning Guide</a></td>
 <td>Layer 1 (5–15 min)</td>
 <td>Folding-polyhedron intuition, Visual Vocabulary, Control Panel Decoder, and 5 Predict → Observe → Explain browser labs.</td>
 </tr>
 <tr>
-<td><a href="//dihedral-attractors/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td><a href="/dihedral-attractors/demos/">Narrated Demo Video Series</a></td>
 <td>Layer 1 (Video)</td>
 <td>Five narrated walkthrough episodes covering flatness, uniform polyhedra, torus/saddle manifolds, creasing/entropy, and solver dynamics.</td>
 </tr>
 <tr>
-<td><a href="//dihedral-attractors/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a></td>
+<td><a href="/dihedral-attractors/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a></td>
 <td>Layer 2 (15–45 min)</td>
 <td>Code-grounded formal math, manifold embeddings, complete parameter/default table, pseudocode, and discrepancy audit.</td>
 </tr>
 <tr>
-<td><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td><a href="/glossary/">Mathematical Glossary</a></td>
 <td>Reference</td>
 <td>Site-wide definitions of dihedral angles, Delaunay triangulation, discrete curvature, and gradient descent.</td>
 </tr>
@@ -338,7 +338,7 @@ npx playwright test
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Background &amp; Learning Guide — Dihedral Attractors</h1>
 <blockquote>
-<p><strong>Prerequisites:</strong> Everyday spatial intuition (folding paper, triangles, angles) and basic familiarity with &quot;going downhill&quot; (gradient descent). Every mathematical term is introduced inline and linked to the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>Prerequisites:</strong> Everyday spatial intuition (folding paper, triangles, angles) and basic familiarity with &quot;going downhill&quot; (gradient descent). Every mathematical term is introduced inline and linked to the <a href="/glossary/">Mathematical Glossary</a>.</p>
 </blockquote>
 <hr>
 <h2>1. The Mental Model: Folding and Unfolding a Polyhedron</h2>
@@ -348,7 +348,7 @@ npx playwright test
 <li>Maybe it wants to <strong>crease sharply</strong>, concentrating folds into dramatic ridges.</li>
 <li>Maybe it wants maximum <strong>variety</strong> of fold angles — a deliberately irregular, crinkled landscape.</li>
 </ul>
-<p>In <strong>Dihedral Attractors</strong>, you do not bend the hinges by hand. Instead, you scatter a cloud of vertices onto a surface — a flat <strong>Plane</strong>, a <strong>Sphere</strong>, a <strong>Torus</strong>, or a hyperbolic <strong>Saddle</strong> — connect them into triangles with a <a href="/glossary/index.html">Delaunay triangulation</a>, and let an optimizer slide the vertices along the surface to lower the total fold energy. As the vertices migrate, the mesh periodically re-knits its triangles so the connectivity stays clean, and the shape flows toward an <strong>attractor</strong>: a resting geometry shaped by curvature.</p>
+<p>In <strong>Dihedral Attractors</strong>, you do not bend the hinges by hand. Instead, you scatter a cloud of vertices onto a surface — a flat <strong>Plane</strong>, a <strong>Sphere</strong>, a <strong>Torus</strong>, or a hyperbolic <strong>Saddle</strong> — connect them into triangles with a <a href="/glossary/">Delaunay triangulation</a>, and let an optimizer slide the vertices along the surface to lower the total fold energy. As the vertices migrate, the mesh periodically re-knits its triangles so the connectivity stays clean, and the shape flows toward an <strong>attractor</strong>: a resting geometry shaped by curvature.</p>
 <h3>What Makes This Unconventional</h3>
 <p>Most particle-packing demos (such as the classic Thomson problem on a sphere) only care about <strong>pairwise distances</strong> between points. This lab climbs to <strong>Rung 4</strong> of the geometric-energy ladder:</p>
 <ol>
@@ -357,7 +357,7 @@ npx playwright test
 <li><strong>Rung 3 — Triangle angles:</strong> Score triplets of points by triangle shape.</li>
 <li><strong>Rung 4 — Dihedral angles (this lab):</strong> Score <em>quadruplets</em> of points — two adjacent triangles sharing an edge — by the angle $\phi$ between their face normals.</li>
 </ol>
-<p>Because dihedral angles are how <a href="/glossary/index.html">discrete differential geometry</a> measures <strong>bending and curvature</strong>, optimizing directly over $\phi$ lets you steer a point cloud straight toward curvature-defined shapes.</p>
+<p>Because dihedral angles are how <a href="/glossary/">discrete differential geometry</a> measures <strong>bending and curvature</strong>, optimizing directly over $\phi$ lets you steer a point cloud straight toward curvature-defined shapes.</p>
 <hr>
 <h2>2. Gentle Math: What Is a Dihedral Angle?</h2>
 <p>Take any interior edge shared by two triangles, $T_1$ and $T_2$. Each triangle defines a perpendicular <strong>face normal</strong> vector, $\mathbf{n}_1$ and $\mathbf{n}_2$, computed from the cross product of two of its edges. The <strong>dihedral angle</strong> $\phi \in [0, \pi]$ at that hinge is the angle between those two normals:</p>
@@ -369,7 +369,7 @@ npx playwright test
 </ul>
 <p>The solver sums a chosen functional $g(\phi)$ over all $E$ interior edges and adds a gentle <strong>pairwise repulsion</strong> term so vertices never collapse onto the same point:</p>
 <p>$$E_{\text{total}} = \pm,\lambda_{\text{dih}} , g({\phi_e}) + \lambda_{\text{rep}} \cdot \frac{1}{k^2}\sum_{i \neq j}\frac{1}{|\mathbf{x}_i - \mathbf{x}_j|^2 + 10^{-3}}$$</p>
-<p>At every step, TensorFlow.js computes the exact gradient of $E_{\text{total}}$ with respect to every vertex&#39;s surface coordinates and nudges the vertices downhill (with <strong>Adam</strong>). For the exact equations, numerical clamps, and edge-case notes, see <a href="//dihedral-attractors/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a>.</p>
+<p>At every step, TensorFlow.js computes the exact gradient of $E_{\text{total}}$ with respect to every vertex&#39;s surface coordinates and nudges the vertices downhill (with <strong>Adam</strong>). For the exact equations, numerical clamps, and edge-case notes, see <a href="/dihedral-attractors/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a>.</p>
 <hr>
 <h2>3. Visual Vocabulary (&quot;What Am I Looking At?&quot;)</h2>
 <table>
@@ -547,9 +547,9 @@ npx playwright test
 <hr>
 <h2>6. Where to Go Next</h2>
 <ul>
-<li><strong>Full Formal Spec:</strong> Read <a href="//dihedral-attractors/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a> for every equation, numerical clamp, complexity bound, and code-to-theory mapping.</li>
-<li><strong>Narrated Walkthroughs:</strong> Watch the 5-episode <a href="//dihedral-attractors/demos/index.html" target="_blank" rel="noopener">Demo Video Series</a> covering flatness, uniform polyhedra, torus/saddle manifolds, creasing/entropy, and solver dynamics.</li>
-<li><strong>Terminology Reference:</strong> Browse the <a href="/glossary/index.html">Mathematical Glossary</a> for definitions of <em>dihedral angle</em>, <em>Delaunay triangulation</em>, <em>Gaussian curvature</em>, and <em>gradient descent</em>.</li>
+<li><strong>Full Formal Spec:</strong> Read <a href="/dihedral-attractors/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a> for every equation, numerical clamp, complexity bound, and code-to-theory mapping.</li>
+<li><strong>Narrated Walkthroughs:</strong> Watch the 5-episode <a href="/dihedral-attractors/demos/">Demo Video Series</a> covering flatness, uniform polyhedra, torus/saddle manifolds, creasing/entropy, and solver dynamics.</li>
+<li><strong>Terminology Reference:</strong> Browse the <a href="/glossary/">Mathematical Glossary</a> for definitions of <em>dihedral angle</em>, <em>Delaunay triangulation</em>, <em>Gaussian curvature</em>, and <em>gradient descent</em>.</li>
 </ul>
 
     </article>
@@ -598,6 +598,16 @@ npx playwright test
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -617,16 +627,6 @@ npx playwright test
               </div>
             </div>
             <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
-          </a>
-<a class="entry-card" href="../layered-ca/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">CA</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Layered Cellular Automata</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
           </a>
         </div>
       </section>

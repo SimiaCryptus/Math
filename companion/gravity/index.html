@@ -291,7 +291,7 @@ $$</p>
 \mathbf{a}<em>{\mathrm{N}} = \frac{G m_B}{\bigl(|\mathbf{d}|^2 + \varepsilon^2\bigr)^{3/2}},\mathbf{d}, \qquad
 \mathbf{a}</em>{\mathrm{rel}} = \alpha \frac{G m_B}{r_\varepsilon^2 c^2}\left[\left(\frac{4 G m_B}{r_\varepsilon} - v_{\mathrm{rel}}^2 + 4 v_r^2\right)\hat{\mathbf{n}} + 4 v_r \mathbf{v}_{\mathrm{rel}}\right]
 $$</p>
-<p>This is an <strong>illustrative, tunable physics sandbox</strong> rather than an exact solver of Einstein&#39;s field equations—letting you isolate finite-speed retardation ($\alpha = 0$, low $c$) and post-Newtonian precession ($\alpha &gt; 0$) side by side. For intuition and guided browser labs, read the <a href="//gravity/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a>; for exact equations, integrator details, and discrepancy notes, see <a href="//gravity/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a>.</p>
+<p>This is an <strong>illustrative, tunable physics sandbox</strong> rather than an exact solver of Einstein&#39;s field equations—letting you isolate finite-speed retardation ($\alpha = 0$, low $c$) and post-Newtonian precession ($\alpha &gt; 0$) side by side. For intuition and guided browser labs, read the <a href="/gravity/explore/docs/education/01-background.md">Background &amp; Learning Guide</a>; for exact equations, integrator details, and discrepancy notes, see <a href="/gravity/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a>.</p>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
 <table>
@@ -303,22 +303,22 @@ $$</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="//gravity/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a></td>
+<td><a href="/gravity/explore/docs/education/01-background.md">Background &amp; Learning Guide</a></td>
 <td>Intuition, visual &amp; control-panel decoder, and 5 Predict → Observe → Explain browser labs</td>
 <td>Curious readers &amp; students</td>
 </tr>
 <tr>
-<td><a href="//gravity/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Math</a></td>
+<td><a href="/gravity/explore/docs/algorithm-and-math.md">Algorithm &amp; Math</a></td>
 <td>Code-grounded equations, light-cone solver, Hermite history buffer, parameter table &amp; discrepancy audit</td>
 <td>Engineers &amp; physicists</td>
 </tr>
 <tr>
-<td><a href="//gravity/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td><a href="/gravity/demos/">Narrated Demo Video Series</a></td>
 <td>5-episode narrated Playwright walkthrough covering Newtonian baseline, retardation, precession, chaos, and camera/launch tools</td>
 <td>Visual learners</td>
 </tr>
 <tr>
-<td><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td><a href="/glossary/">Mathematical Glossary</a></td>
 <td>Site-wide reference for orbital mechanics, relativity, numerical integration, and chaos terminology</td>
 <td>All readers</td>
 </tr>
@@ -340,7 +340,7 @@ npm run serve
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Background &amp; Learning Guide — Relativistic 2-Body Gravity</h1>
 <blockquote>
-<p><strong>Prerequisites:</strong> Basic familiarity with vectors (arrows with direction and speed) and the idea of an orbit. Every relativistic and numerical concept is introduced inline, and specialized terms link to the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p><strong>Prerequisites:</strong> Basic familiarity with vectors (arrows with direction and speed) and the idea of an orbit. Every relativistic and numerical concept is introduced inline, and specialized terms link to the <a href="/glossary/">Mathematical Glossary</a>.</p>
 </blockquote>
 <hr>
 <h2>1. Intuition: What Happens When Gravity Takes Time to Travel?</h2>
@@ -354,7 +354,7 @@ npm run serve
 <p><em>(Honest note: in full General Relativity, velocity-dependent gravitomagnetic terms cancel the first-order aberration of retarded gravity, leaving only tiny gravitational-wave energy loss at fifth order in $v/c$. This lab intentionally lets you dial finite speed $c$ and relativistic precession $\alpha$ independently so you can see both mechanisms clearly.)</em></p>
 <hr>
 <h2>2. Gentle Math Behind the Motion</h2>
-<p>You do not need the full equations to enjoy the simulator, but three short formulas explain every knob in the Settings panel (see <a href="//gravity/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">docs/algorithm-and-math.md</a> for the complete derivation and code mapping):</p>
+<p>You do not need the full equations to enjoy the simulator, but three short formulas explain every knob in the Settings panel (see <a href="/gravity/explore/docs/algorithm-and-math.md">docs/algorithm-and-math.md</a> for the complete derivation and code mapping):</p>
 <ol>
 <li><p><strong>The light-cone delay equation:</strong> Body A observes Body B at the past time $t_{\mathrm{ret}}$ when a signal traveling at speed $c$ had to leave Body B to reach Body A at time $t$:</p>
 <p>$$
@@ -371,7 +371,7 @@ $$</p>
 <li><p><strong>Tunable relativistic precession ($\alpha$):</strong> When $\alpha &gt; 0$, the simulator blends in a post-Newtonian $O(v^2/c^2)$ correction proportional to $\alpha$ plus a gentle Lorentz-factor ($\gamma = 1/\sqrt{1 - v^2/c^2}$) boost. Turning $\alpha$ from <code>0</code> to <code>1</code> smoothly transitions from pure delayed Newtonian gravity to strong rosette precession.</p>
 </li>
 </ol>
-<p>For background on terms like <em>perihelion</em>, <em>eccentricity</em>, <em>angular momentum</em>, <em>Runge–Kutta</em>, and <em>chaos</em>, browse the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p>For background on terms like <em>perihelion</em>, <em>eccentricity</em>, <em>angular momentum</em>, <em>Runge–Kutta</em>, and <em>chaos</em>, browse the <a href="/glossary/">Mathematical Glossary</a>.</p>
 <hr>
 <h2>3. Visual Vocabulary (&quot;What Am I Looking At?&quot;)</h2>
 <p>Every glowing line and arrow on the canvas corresponds to a specific physical quantity (<code>src/renderer.js</code>):</p>
@@ -560,6 +560,16 @@ $$</p>
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -579,16 +589,6 @@ $$</p>
               </div>
             </div>
             <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
-          </a>
-<a class="entry-card" href="../layered-ca/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">CA</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Layered Cellular Automata</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">Langton&#39;s ants write a colored substrate that gates where Conway&#39;s Life is allowed to live. Three feedback layers — ants → substrate → life →…</div>
           </a>
         </div>
       </section>

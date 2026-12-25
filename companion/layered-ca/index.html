@@ -289,7 +289,7 @@ $$p(d) = \max!\left(0,; 1 - \frac{d}{r_a + 1}\right) \cdot p_{\text{act}},$$
 seeding Life and clearing inhibition in Positive (<code>+</code>) mode ($\sigma_c = 1$), or killing Life and setting a decaying inhibition zone ($p_{\text{decay}} = 0.1$/gen) in Negative (<code>-</code>) mode ($\sigma_c = 0$).</li>
 <li><strong>Selective, mode-isolated Game of Life:</strong> Every uninhibited eligible cell counts live neighbors within Euclidean disk radius $r_L$ that share its <strong>same</strong> activation mode ($\sigma_{c&#39;} = \sigma_c$), then applies generalized birth/survival thresholds $(b, s_{\min}, s_{\max})$ (shifted down by 1 on <code>-</code> mode tiles).</li>
 </ol>
-<p>For step-by-step intuition, a full control-panel decoder, and five guided browser labs, read the <a href="//layered-ca/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a>. For exact equations, parameter tables, pseudocode, and a code-vs.-prose audit, see <a href="//layered-ca/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Formulation</a>.</p>
+<p>For step-by-step intuition, a full control-panel decoder, and five guided browser labs, read the <a href="/layered-ca/explore/docs/education/01-background.md">Background &amp; Learning Guide</a>. For exact equations, parameter tables, pseudocode, and a code-vs.-prose audit, see <a href="/layered-ca/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Formulation</a>.</p>
 <hr>
 <h2>Documentation &amp; Exploration Map</h2>
 <table>
@@ -300,19 +300,19 @@ seeding Life and clearing inhibition in Positive (<code>+</code>) mode ($\sigma_
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><a href="//layered-ca/explore/docs/education/01-background.md" target="_blank" rel="noopener">Background &amp; Learning Guide</a></td>
+<td align="left"><a href="/layered-ca/explore/docs/education/01-background.md">Background &amp; Learning Guide</a></td>
 <td align="left">Accessible intuition, visual &amp; control-panel decoder, gentle math, and 5 Predict → Observe → Explain browser labs</td>
 </tr>
 <tr>
-<td align="left"><a href="//layered-ca/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">Algorithm &amp; Mathematical Formulation</a></td>
+<td align="left"><a href="/layered-ca/explore/docs/algorithm-and-math.md">Algorithm &amp; Mathematical Formulation</a></td>
 <td align="left">Code-grounded formal state space, transition equations, complete parameter/default table, pseudocode, and determinism notes</td>
 </tr>
 <tr>
-<td align="left"><a href="//layered-ca/demos/index.html" target="_blank" rel="noopener">Narrated Demo Video Series</a></td>
+<td align="left"><a href="/layered-ca/demos/">Narrated Demo Video Series</a></td>
 <td align="left">5-episode narrated walkthrough covering layered architecture, binary rules, inhibition masks, multi-ant choreography, and Life tuning</td>
 </tr>
 <tr>
-<td align="left"><a href="/glossary/index.html">Mathematical Glossary</a></td>
+<td align="left"><a href="/glossary/">Mathematical Glossary</a></td>
 <td align="left">Definitions of cellular automata, toroidal topology, neighborhoods, and emergence across the collection</td>
 </tr>
 </tbody></table>
@@ -328,7 +328,7 @@ npx http-server -p 8080
       <article class="modal-body project-panel" id="panel-learn" data-panel="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <h1>Background &amp; Learning Guide: Binary Coded Layered Automata</h1>
 <blockquote>
-<p><strong>What this guide gives you:</strong> Plain-language intuition, a complete visual and control-panel decoder, gentle mathematics, and five hands-on browser labs for exploring <strong>Binary Coded Layered Automata (<code>layered-ca</code>)</strong>. For the full code-grounded specification and exact transition equations, see <a href="//layered-ca/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a>.</p>
+<p><strong>What this guide gives you:</strong> Plain-language intuition, a complete visual and control-panel decoder, gentle mathematics, and five hands-on browser labs for exploring <strong>Binary Coded Layered Automata (<code>layered-ca</code>)</strong>. For the full code-grounded specification and exact transition equations, see <a href="/layered-ca/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a>.</p>
 </blockquote>
 <hr>
 <h2>1. Big Picture &amp; Mental Model</h2>
@@ -345,7 +345,7 @@ npx http-server -p 8080
 <li><strong>Ants actively seed or suppress Life in two competing modes.</strong> Each color also carries an <strong>Activation Mode</strong> (<code>+</code> Positive or <code>-</code> Negative). When an ant steps on an activated <code>+</code> color, it scatters living cells around itself; when it steps on an activated <code>-</code> color, it kills nearby Life and leaves a temporary red <strong>inhibition zone</strong> that heals slowly (10% chance per generation). Even better, <code>+</code> and <code>-</code> Life domains are <strong>mutually isolated</strong>—they cannot count each other as neighbors, creating sharp ecological borders.</li>
 </ol>
 <h3>Prerequisites</h3>
-<p>No programming or advanced math is required—just comfort with binary strings (<code>0</code>s and <code>1</code>s) and counting neighbors on a grid. Any specialized terminology (such as <em>cellular automaton</em>, <em>toroidal topology</em>, <em>emergence</em>, or <em>von Neumann neighborhood</em>) is defined inline and collected in the <a href="/glossary/index.html">Mathematical Glossary</a>.</p>
+<p>No programming or advanced math is required—just comfort with binary strings (<code>0</code>s and <code>1</code>s) and counting neighbors on a grid. Any specialized terminology (such as <em>cellular automaton</em>, <em>toroidal topology</em>, <em>emergence</em>, or <em>von Neumann neighborhood</em>) is defined inline and collected in the <a href="/glossary/">Mathematical Glossary</a>.</p>
 <hr>
 <h2>2. Visual Vocabulary (&quot;What Am I Looking At?&quot;)</h2>
 <table>
@@ -484,9 +484,9 @@ Positive mode ($\sigma_c = 1$) births Life and clears inhibition; Negative mode 
 <hr>
 <h2>Next Steps</h2>
 <ul>
-<li><strong>Watch the narrated walkthroughs:</strong> Open the <a href="//layered-ca/demos/index.html" target="_blank" rel="noopener">5-Episode Demo Video Series</a> for guided visual tours of rules, inhibition masks, multi-ant choreography, and Life tuning.</li>
-<li><strong>Verify the exact equations:</strong> Read <a href="//layered-ca/explore/docs/algorithm-and-math.md" target="_blank" rel="noopener">algorithm-and-math.md</a> for the complete parameter schema, update-loop pseudocode, and code-vs.-prose audit.</li>
-<li><strong>Look up terms:</strong> Browse the <a href="/glossary/index.html">Mathematical Glossary</a> for definitions of cellular automata, toroidal lattices, and emergence.</li>
+<li><strong>Watch the narrated walkthroughs:</strong> Open the <a href="/layered-ca/demos/">5-Episode Demo Video Series</a> for guided visual tours of rules, inhibition masks, multi-ant choreography, and Life tuning.</li>
+<li><strong>Verify the exact equations:</strong> Read <a href="/layered-ca/explore/docs/algorithm-and-math.md">algorithm-and-math.md</a> for the complete parameter schema, update-loop pseudocode, and code-vs.-prose audit.</li>
+<li><strong>Look up terms:</strong> Browse the <a href="/glossary/">Mathematical Glossary</a> for definitions of cellular automata, toroidal lattices, and emergence.</li>
 </ul>
 
     </article>
@@ -535,6 +535,16 @@ Positive mode ($\sigma_c = 1$) births Life and clears inhibition; Negative mode 
             </div>
             <div class="entry-pitch">A continuous analogue of the Erdős distinct-distance problem. Points on a manifold are arranged to extremize the Shannon entropy of their…</div>
           </a>
+<a class="entry-card" href="../rotational-closure/">
+            <div class="entry-card-top">
+              <span class="entry-icon" aria-hidden="true">AG</span>
+              <div class="entry-heads">
+                <h3 class="entry-title">Almost-Group Lab</h3>
+                
+              </div>
+            </div>
+            <div class="entry-pitch">Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell)…</div>
+          </a>
 <a class="entry-card" href="../irrational-lattice/">
             <div class="entry-card-top">
               <span class="entry-icon" aria-hidden="true">IL</span>
@@ -554,16 +564,6 @@ Positive mode ($\sigma_c = 1$) births Life and clears inhibition; Negative mode 
               </div>
             </div>
             <div class="entry-pitch">Explore the dynamics of re-rotating magnets and their emergent behaviors.</div>
-          </a>
-<a class="entry-card" href="../gravity/">
-            <div class="entry-card-top">
-              <span class="entry-icon" aria-hidden="true">GR</span>
-              <div class="entry-heads">
-                <h3 class="entry-title">Relativistic 2-Body Gravity</h3>
-                
-              </div>
-            </div>
-            <div class="entry-pitch">A 2-body gravitational system with relativistic adjustments and time-delayed (retarded) interactions. Gravity propagates at finite speed c, breaking…</div>
           </a>
         </div>
       </section>
