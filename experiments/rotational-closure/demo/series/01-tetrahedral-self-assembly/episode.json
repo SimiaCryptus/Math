@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-tetrahedral-self-assembly",
+  "title": "Episode 1 — Self-Assembling a 3D Rotation Group (T)",
+  "projectName": "Almost-Group Lab",
+  "generatedAt": "2026-12-26T19:36:30.975Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Disordered Random Start (Step 0)",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Twelve Haar-random 3D rotations start with high closure error (RMS ≈ 0.46) and glowing magenta defect."
+        },
+        {
+          "kind": "narration",
+          "text": "Welcome to Almost-Group Lab, where every point in a 3D cloud is simultaneously a rotation acting on the whole set. We begin with twelve Haar-random rotations in SO(3)."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Disordered initial cloud of 12 Haar-random SO(3) rotations (step 0).",
+          "imageRelPath": "screenshots/01-01-random-start.webp",
+          "alt": "Disordered initial cloud of 12 Haar-random SO(3) rotations (step 0).",
+          "config": {
+            "recipeId": "R1-tetrahedral-12",
+            "label": "Disordered initial cloud of 12 Haar-random SO(3) rotations (step 0).",
+            "experimentSlug": "rotational-closure",
+            "url": "../../../index.html#seed=1&wi=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#seed=1&wi=1",
+            "paramsDiff": {
+              "seed": 1,
+              "wIso": 1
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "rotational-closure",
+              "v": 1,
+              "params": {
+                "seed": 1,
+                "wIso": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Exact Tetrahedral Lock (T, N=12)",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "After 250 steps of Adam optimization, the cloud locks onto T with RMS = 0.0000, δ = 0.866, Latin Δ = 0%, and Assoc Δ = 0%."
+        },
+        {
+          "kind": "narration",
+          "text": "Minimizing smooth multiplication closure alongside the 2-design isotropy guard drives all twelve points into the exact chiral tetrahedral group T, dropping closure RMS to zero."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Exact chiral tetrahedral group T (N=12, RMS=0.0000, minSep=0.866, rank 4/4).",
+          "imageRelPath": "screenshots/02-02-tetrahedral-lock.webp",
+          "alt": "Exact chiral tetrahedral group T (N=12, RMS=0.0000, minSep=0.866, rank 4/4).",
+          "config": {
+            "recipeId": "R1-tetrahedral-12",
+            "label": "Exact chiral tetrahedral group T (N=12, RMS=0.0000, minSep=0.866, rank 4/4).",
+            "experimentSlug": "rotational-closure",
+            "url": "../../../index.html#seed=1&wi=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#seed=1&wi=1",
+            "paramsDiff": {
+              "seed": 1,
+              "wIso": 1
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "rotational-closure",
+              "v": 1,
+              "params": {
+                "seed": 1,
+                "wIso": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Interactive Test-Rotation Ghost Overlay",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Pinning element g₁ applies its 3D rotation to the entire cloud — all 12 ghost rings land dead-center."
+        },
+        {
+          "kind": "narration",
+          "text": "Pinning any element as a test rotation overlays the rotated ghost cloud. Every ghost ring lands dead-center on an existing vertex, confirming zero Latin-square and associativity defects."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Test-rotation ghost overlay g₁·G landing dead-center on every vertex of T.",
+          "imageRelPath": "screenshots/03-03-ghost-overlay.webp",
+          "alt": "Test-rotation ghost overlay g₁·G landing dead-center on every vertex of T.",
+          "config": {
+            "recipeId": "R1-tetrahedral-12",
+            "label": "Test-rotation ghost overlay g₁·G landing dead-center on every vertex of T.",
+            "experimentSlug": "rotational-closure",
+            "url": "../../../index.html#seed=1&wi=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#seed=1&wi=1",
+            "paramsDiff": {
+              "seed": 1,
+              "wIso": 1
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "rotational-closure",
+              "v": 1,
+              "params": {
+                "seed": 1,
+                "wIso": 1
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Open the linked configuration below to watch T assemble live from step zero or explore Lab 1 in the hands-on guide."
+        }
+      ]
+    }
+  ]
+}

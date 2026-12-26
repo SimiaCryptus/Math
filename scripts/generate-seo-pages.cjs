@@ -1073,9 +1073,32 @@ async function main() {
     entry.readmeHtml = entry._localReadme
       ? loadMarkdownHtml(args.root, entry._localReadme, rootPrefix, pv)
       : '';
-    entry.backgroundHtml = entry._localBackground
-      ? loadMarkdownHtml(args.root, entry._localBackground, rootPrefix, pv)
-      : '';
+    const bgCandidate =
+      entry._localBackground ||
+      (fs.existsSync(path.join(args.root, 'experiments', entry.id, 'docs', 'education', '01-background.md'))
+        ? `experiments/${entry.id}/docs/education/01-background.md`
+        : '');
+    let bgHtml = bgCandidate ? loadMarkdownHtml(args.root, bgCandidate, rootPrefix, pv) : '';
+    const recipesPath = path.join(args.root, 'experiments', entry.id, 'docs', 'education', 'recipes.json');
+    const recipesDoc = readJSONIfExists(recipesPath);
+    if (recipesDoc && Array.isArray(recipesDoc.recipes) && recipesDoc.recipes.length > 0) {
+      const esc = pv.escapeHtml;
+      const expHref = entry.href || `/${encodeURIComponent(entry.id)}/explore/`;
+      const rows = recipesDoc.recipes
+        .map((r) => {
+          const rawUrl = String(r.url || '');
+          const qIdx = rawUrl.indexOf('?');
+          const hIdx = rawUrl.indexOf('#');
+          const cut = qIdx !== -1 ? qIdx : hIdx;
+          const suffix = cut !== -1 ? rawUrl.slice(cut) : '';
+          const launchUrl = `${expHref}${suffix}`;
+          return `<tr><td><strong>${esc(r.title || r.id)}</strong>${r.regime ? `<br/><small>${esc(r.regime)}</small>` : ''}</td><td>${esc(r.summary || '')}</td><td><a href="${esc(launchUrl)}" target="_blank" rel="noopener">Launch</a></td></tr>`;
+        })
+        .join('\n');
+      const recipesBlock = `<section class="verified-recipes"><h2>Verified Configurations</h2><table><thead><tr><th>Configuration</th><th>Behavior &amp; Dynamics</th><th>Interactive</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+      bgHtml = recipesBlock + bgHtml;
+    }
+    entry.backgroundHtml = bgHtml;
     entry.paperHtml = entry._localPaper
       ? loadMarkdownHtml(args.root, entry._localPaper, rootPrefix, pv)
       : '';

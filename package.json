@@ -6,6 +6,8 @@
   "scripts": {
     "il:cli": "node quadratics/irrational_lattice/tools/cli.mjs",
     "il:research": "node quadratics/irrational_lattice/tools/run-research-agenda.mjs",
+    "demo-kit:build": "npm --prefix packages/e2e-demo-kit run build",
+    "verify:recipes": "node scripts/verify-recipes.mjs",
     "manifest:strip-pitch": "node scripts/strip-pitch.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.web.json",
     "typecheck:watch": "tsc -p tsconfig.json --watch",

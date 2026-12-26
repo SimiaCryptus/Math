@@ -1,0 +1,71 @@
+{
+  "name": "@cognotik/e2e-demo-kit",
+  "version": "1.0.0",
+  "description": "Shared Playwright e2e narrated demo library for Cognotik Math (TTS narration, video muxing, config-linked HTML/JSON reports, series index, splash cards, UI motion, and static server).",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./narrator": {
+      "types": "./dist/narrator.d.ts",
+      "import": "./dist/narrator.js"
+    },
+    "./report": {
+      "types": "./dist/report.d.ts",
+      "import": "./dist/report.js"
+    },
+    "./series": {
+      "types": "./dist/seriesIndex.d.ts",
+      "import": "./dist/seriesIndex.js"
+    },
+    "./splash": {
+      "types": "./dist/splash.d.ts",
+      "import": "./dist/splash.js"
+    },
+    "./motion": {
+      "types": "./dist/uiMotion.d.ts",
+      "import": "./dist/uiMotion.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./harness": {
+      "types": "./dist/harness.d.ts",
+      "import": "./dist/harness.js"
+    },
+    "./playwright": {
+      "types": "./dist/playwrightConfig.d.ts",
+      "import": "./dist/playwrightConfig.js"
+    },
+    "./timeline": {
+      "types": "./dist/timeline.d.ts",
+      "import": "./dist/timeline.js"
+    },
+    "./mathConfig": {
+      "types": "./dist/mathConfig.d.ts",
+      "import": "./dist/mathConfig.js"
+    },
+    "./assets/demo.css": "./assets/demo.css"
+  },
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}

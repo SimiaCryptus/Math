@@ -8,6 +8,7 @@ export default [
       '.themecad/**',
       'node_modules/**',
       'dist/**',
+      'packages/**/dist/**',
       'lib/**',
       'experiments/**',
       'essays/**',

@@ -1137,17 +1137,49 @@ export function createExperimentConfig(options) {
   wireUI();
   const ready = hydrateFromLocation({ runLaunch: true });
 
+  function getDiff({ includeCamera = false } = {}) {
+    const state = validateParams(schema, getState()).params;
+    return diffFromDefaults(schema, state, { includeCamera });
+  }
+
+  async function buildShareSuffix(opts = {}) {
+    const full = await buildShareUrl(opts);
+    const qIdx = full.indexOf('?');
+    const hIdx = full.indexOf('#');
+    const cut = qIdx !== -1 ? qIdx : hIdx;
+    return cut === -1 ? '' : full.slice(cut);
+  }
+
+  async function applyEnvelope(envelope, { push = false } = {}) {
+    if (!envelope || typeof envelope !== 'object') {
+      return { ok: false, error: 'Expected envelope object' };
+    }
+    return importFromText(JSON.stringify(envelope), { push });
+  }
+
   const api = {
+    slug,
+    version,
+    schema,
+    presets,
     ready,
+    getState: () => validateParams(schema, getState()).params,
+    getDiff,
     notifyChange,
     syncUrlNow,
     buildShareUrl,
+    buildShareSuffix,
     toEnvelope,
+    getEnvelope: toEnvelope,
+    applyEnvelope,
     importFromText,
     applyPreset,
     resetDefaults,
     favorites,
   };
-  if (typeof window !== 'undefined') window.ExperimentConfig = api;
+  if (typeof window !== 'undefined') {
+    window.ExperimentConfig = api;
+    window.__experimentConfig = api;
+  }
   return api;
 }

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-forbidden-13-and-collapse",
+  "title": "Episode 2 — Forbidden N=13 & Dimensional Collapse",
+  "projectName": "Almost-Group Lab",
+  "generatedAt": "2026-12-26T19:44:57.891Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Frustrated 3D Almost-Group (wIso = 1.0)",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "In the axis-angle ball B³_π, 13 rotations stay full rank (4/4) with persistent closure error (RMS ≈ 0.094) and bright defect hotspots."
+        },
+        {
+          "kind": "narration",
+          "text": "What happens if we add just one extra point and ask for thirteen 3D rotations? By Klein's classification, no genuinely 3D rotation group of order thirteen exists."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Forbidden N=13 frustrated 3D almost-group with Defect heatmap (rank 4/4, RMS ≈ 0.094).",
+          "imageRelPath": "screenshots/01-01-forbidden-13-frustrated.webp",
+          "alt": "Forbidden N=13 frustrated 3D almost-group with Defect heatmap (rank 4/4, RMS ≈ 0.094).",
+          "config": {
+            "recipeId": "R3-forbidden-13-frustrated",
+            "label": "Forbidden N=13 frustrated 3D almost-group with Defect heatmap (rank 4/4, RMS ≈ 0.094).",
+            "experimentSlug": "rotational-closure",
+            "url": "../../../index.html#n=13&seed=13&wr=0.05&wi=1&view=axis-angle&stab=defect-matrix",
+            "autoplayUrl": "../../../index.html?autoplay=1#n=13&seed=13&wr=0.05&wi=1&view=axis-angle&stab=defect-matrix",
+            "paramsDiff": {
+              "n": 13,
+              "seed": 13,
+              "wRep": 0.05,
+              "wIso": 1,
+              "viewMode": "axis-angle",
+              "statsTab": "defect-matrix"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "rotational-closure",
+              "v": 1,
+              "params": {
+                "n": 13,
+                "seed": 13,
+                "wRep": 0.05,
+                "wIso": 1,
+                "viewMode": "axis-angle",
+                "statsTab": "defect-matrix"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Frustrated Ghost Overlay",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Pinning a frustrated element reveals ghost rings missing their targets with visible residual defect vectors."
+        },
+        {
+          "kind": "narration",
+          "text": "With the isotropy guard active at one point zero, the optimizer is trapped in a strained full-rank almost-group. Glowing magenta spots in the defect matrix and offset ghost rings show permanent geometric tension."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Ghost overlay on frustrated N=13 showing residual closure defect vectors.",
+          "imageRelPath": "screenshots/02-02-forbidden-13-ghost.webp",
+          "alt": "Ghost overlay on frustrated N=13 showing residual closure defect vectors.",
+          "config": {
+            "recipeId": "R3-forbidden-13-frustrated",
+            "label": "Ghost overlay on frustrated N=13 showing residual closure defect vectors.",
+            "experimentSlug": "rotational-closure",
+            "url": "../../../index.html#n=13&seed=13&wr=0.05&wi=1&view=axis-angle&stab=defect-matrix",
+            "autoplayUrl": "../../../index.html?autoplay=1#n=13&seed=13&wr=0.05&wi=1&view=axis-angle&stab=defect-matrix",
+            "paramsDiff": {
+              "n": 13,
+              "seed": 13,
+              "wRep": 0.05,
+              "wIso": 1,
+              "viewMode": "axis-angle",
+              "statsTab": "defect-matrix"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "rotational-closure",
+              "v": 1,
+              "params": {
+                "n": 13,
+                "seed": 13,
+                "wRep": 0.05,
+                "wIso": 1,
+                "viewMode": "axis-angle",
+                "statsTab": "defect-matrix"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "1D Cyclic Escape Hatch (wIso = 0.0 → C₁₃)",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Setting wIso = 0 lets N=13 collapse onto a single 1D great circle and lock into exact C₁₃ (RMS < 1e-3, Latin Δ = 0%, Assoc Δ = 0%)."
+        },
+        {
+          "kind": "narration",
+          "text": "Now drop the isotropy guard to zero. Removing the barrier opens a dimensional escape hatch: covariance rank collapses from four down to two as all thirteen rotations flatten onto a one-dimensional great circle."
+        },
+        {
+          "kind": "screenshot",
+          "text": "With wIso = 0, N=13 escapes onto a 1D great circle C₁₃ with exact closure (Latin Δ = 0%, Assoc Δ = 0%).",
+          "imageRelPath": "screenshots/03-03-cyclic-collapse.webp",
+          "alt": "With wIso = 0, N=13 escapes onto a 1D great circle C₁₃ with exact closure (Latin Δ = 0%, Assoc Δ = 0%).",
+          "config": {
+            "recipeId": "R4-forbidden-13-collapse",
+            "label": "With wIso = 0, N=13 escapes onto a 1D great circle C₁₃ with exact closure (Latin Δ = 0%, Assoc Δ = 0%).",
+            "experimentSlug": "rotational-closure",
+            "url": "../../../index.html#n=13&seed=13&init=great-circle&wr=0.02&wi=0&view=axis-angle&stab=pareto",
+            "autoplayUrl": "../../../index.html?autoplay=1#n=13&seed=13&init=great-circle&wr=0.02&wi=0&view=axis-angle&stab=pareto",
+            "paramsDiff": {
+              "n": 13,
+              "seed": 13,
+              "initMode": "great-circle",
+              "wRep": 0.02,
+              "wIso": 0,
+              "viewMode": "axis-angle",
+              "statsTab": "pareto"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "rotational-closure",
+              "v": 1,
+              "params": {
+                "n": 13,
+                "seed": 13,
+                "initMode": "great-circle",
+                "wRep": 0.02,
+                "wIso": 0,
+                "viewMode": "axis-angle",
+                "statsTab": "pareto"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Compare both configurations below or switch Space to SO(2) in Lab 2 to see why N equals thirteen closes effortlessly in two dimensions."
+        }
+      ]
+    }
+  ]
+}

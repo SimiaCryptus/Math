@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-25T21:50:25.668Z",
+    "generatedAt": "2026-12-26T19:56:19.578Z",
     "counts": {
         "lab": 15,
         "essay": 5,
@@ -124,10 +124,12 @@
         {
             "id": "rotational-closure",
             "title": "Almost-Group Lab",
-            "pitch": "Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell) and frustrated almost-groups at forbidden population counts.",
+            "description": "Self-symmetric point clouds where every point acts as a rotation on the whole set — discovering 3D/4D rotational groups (T, O, I, 24-cell, 600-cell) and frustrated almost-groups at forbidden population counts.",
             "category": "lab",
             "href": "index.html",
             "readme": "README.md",
+            "background": "docs/education/01-background.md",
+            "demo": "demo/series/index.html",
             "order": 3,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Math.git",
