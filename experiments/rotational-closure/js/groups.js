@@ -162,6 +162,283 @@ export function groupDistSqJS(a, b, space) {
   return Math.max(0, 2 - 2 * dot);
 }
 
+/** Intrinsic geodesic angle in radians between two elements */
+export function geodesicAngleJS(a, b, space) {
+  if (space === 'so3') {
+    const d = Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]));
+    return 2 * Math.acos(d);
+  }
+  if (space === 's3') {
+    const d = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]));
+    return 2 * Math.acos(d);
+  }
+  if (space === 'so4') {
+    const dL = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    const dR = a[4] * b[4] + a[5] * b[5] + a[6] * b[6] + a[7] * b[7];
+    // Optimal sign choice over +-(qL, qR)
+    const angPos = Math.hypot(
+      2 * Math.acos(Math.max(-1, Math.min(1, dL))),
+      2 * Math.acos(Math.max(-1, Math.min(1, dR)))
+    );
+    const angNeg = Math.hypot(
+      2 * Math.acos(Math.max(-1, Math.min(1, -dL))),
+      2 * Math.acos(Math.max(-1, Math.min(1, -dR)))
+    );
+    return Math.min(angPos, angNeg);
+  }
+  let dot = 0;
+  for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
+  return Math.acos(Math.max(-1, Math.min(1, dot)));
+}
+
+/** Lie-algebra tangent dimension per element */
+export function tangentDim(space) {
+  switch (space) {
+    case 'so3':
+    case 's3':
+      return 3;
+    case 'so4':
+      return 6;
+    case 's2-axis':
+      return 2;
+    case 'so2':
+      return 1;
+    default:
+      return 3;
+  }
+}
+
+/**
+ * Exact Lie exponential map exp: so(3) -> SU(2).
+ * omega = [wx, wy, wz] is the rotation vector with angle theta = ||omega|| (radians).
+ */
+export function expMapSO3(omega) {
+  const theta = Math.hypot(omega[0], omega[1], omega[2]);
+  const half = 0.5 * theta;
+  const c = Math.cos(half);
+  const k = theta < 1e-6 ? 0.5 - (theta * theta) / 48.0 : Math.sin(half) / theta;
+  return [c, omega[0] * k, omega[1] * k, omega[2] * k];
+}
+
+/**
+ * Intrinsic Lie-algebra perturbation: g' = exp(tangentVec) * g.
+ * tangentVec has length tangentDim(space).
+ */
+export function perturbElementJS(g, tangentVec, space) {
+  if (space === 'so3' || space === 's3') {
+    const dq = expMapSO3(tangentVec);
+    return normalizeVec(quatMulJS(dq, g));
+  }
+  if (space === 'so4') {
+    const dqL = expMapSO3(tangentVec.slice(0, 3));
+    const dqR = expMapSO3(tangentVec.slice(3, 6));
+    return [
+      ...normalizeVec(quatMulJS(dqL, g.slice(0, 4))),
+      ...normalizeVec(quatMulJS(dqR, g.slice(4, 8))),
+    ];
+  }
+  if (space === 'so2') {
+    const ang = tangentVec[0] || 0;
+    const c = Math.cos(ang);
+    const s = Math.sin(ang);
+    return normalizeVec([g[0] * c - g[1] * s, g[0] * s + g[1] * c]);
+  }
+  if (space === 's2-axis') {
+    // Construct orthonormal tangent frame (u, v) at g on S^2
+    const ref = Math.abs(g[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    const ux = ref[1] * g[2] - ref[2] * g[1];
+    const uy = ref[2] * g[0] - ref[0] * g[2];
+    const uz = ref[0] * g[1] - ref[1] * g[0];
+    const u = normalizeVec([ux, uy, uz]);
+    const v = [
+      g[1] * u[2] - g[2] * u[1],
+      g[2] * u[0] - g[0] * u[2],
+      g[0] * u[1] - g[1] * u[0],
+    ];
+    const t0 = tangentVec[0] || 0;
+    const t1 = tangentVec[1] || 0;
+    const tx = u[0] * t0 + v[0] * t1;
+    const ty = u[1] * t0 + v[1] * t1;
+    const tz = u[2] * t0 + v[2] * t1;
+    const ang = Math.hypot(tx, ty, tz);
+    if (ang < 1e-12) return g.slice();
+    const inv = 1 / ang;
+    const c = Math.cos(ang);
+    const s = Math.sin(ang);
+    return normalizeVec([
+      g[0] * c + tx * inv * s,
+      g[1] * c + ty * inv * s,
+      g[2] * c + tz * inv * s,
+    ]);
+  }
+  return g.slice();
+}
+
+/**
+ * Project a flat configuration-space tangent vector (length N * tangentDim)
+ * orthogonal to the global conjugation gauge subspace:
+ *   omega_i^(xi) = xi - Ad_{g_i}(xi) = xi - R(g_i) xi
+ * Removes the 3D (for SO(3)/S^3) or 6D (for SO(4)) orientation gauge freedom,
+ * leaving the (3N - 3)-dimensional intrinsic deformation space.
+ */
+export function projectOutConjugation(G, flatTangent, space) {
+  const N = G.length;
+  const td = tangentDim(space);
+  const out = Float64Array.from(flatTangent);
+  if (space !== 'so3' && space !== 's3' && space !== 'so4') {
+    return out;
+  }
+
+  // Build conjugation gauge generator vectors
+  const basisRaw = [];
+  if (space === 'so3' || space === 's3') {
+    const axes = [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ];
+    for (const xi of axes) {
+      const col = new Float64Array(N * 3);
+      for (let i = 0; i < N; i++) {
+        const rxi = quatRotateVec3JS(G[i], xi);
+        col[3 * i + 0] = xi[0] - rxi[0];
+        col[3 * i + 1] = xi[1] - rxi[1];
+        col[3 * i + 2] = xi[2] - rxi[2];
+      }
+      basisRaw.push(col);
+    }
+  } else if (space === 'so4') {
+    const axes = [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ];
+    for (let side = 0; side < 2; side++) {
+      for (const xi of axes) {
+        const col = new Float64Array(N * 6);
+        for (let i = 0; i < N; i++) {
+          const q = side === 0 ? G[i].slice(0, 4) : G[i].slice(4, 8);
+          const rxi = quatRotateVec3JS(q, xi);
+          const off = 6 * i + side * 3;
+          col[off + 0] = xi[0] - rxi[0];
+          col[off + 1] = xi[1] - rxi[1];
+          col[off + 2] = xi[2] - rxi[2];
+        }
+        basisRaw.push(col);
+      }
+    }
+  }
+
+  // Modified Gram-Schmidt to handle rank-deficient groups (e.g., C_n has rank 2)
+  const ortho = [];
+  for (const raw of basisRaw) {
+    const v = Float64Array.from(raw);
+    for (const q of ortho) {
+      let dot = 0;
+      for (let k = 0; k < v.length; k++) dot += v[k] * q[k];
+      for (let k = 0; k < v.length; k++) v[k] -= dot * q[k];
+    }
+    let normSq = 0;
+    for (let k = 0; k < v.length; k++) normSq += v[k] * v[k];
+    const norm = Math.sqrt(normSq);
+    if (norm > 1e-8) {
+      const inv = 1 / norm;
+      for (let k = 0; k < v.length; k++) v[k] *= inv;
+      ortho.push(v);
+    }
+  }
+
+  for (const q of ortho) {
+    let dot = 0;
+    for (let k = 0; k < out.length; k++) dot += out[k] * q[k];
+    for (let k = 0; k < out.length; k++) out[k] -= dot * q[k];
+  }
+  return out;
+}
+
+/**
+ * Sample a perturbation tangent array [N][td] around G.
+ *  - mode 'isotropic': each element gets an independent random unit direction X_i (||X_i|| = 1),
+ *                      so g_i' = exp(eps * X_i) g_i moves every element by exact angle eps.
+ *  - mode 'conj-ortho': single random unit vector in the (3N-3) conjugation-orthogonal tangent space,
+ *                       scaled by sqrt(N) so RMS per-element displacement equals eps.
+ *  - mode 'single': only one element (targetIndex, default 1) is perturbed by angle eps.
+ */
+export function samplePerturbationTangents(
+  G,
+  space,
+  rng,
+  { mode = 'conj-ortho', pinIdentity = false, targetIndex = 1 } = {}
+) {
+  const N = G.length;
+  const td = tangentDim(space);
+
+  if (mode === 'single') {
+    const idx = Math.max(0, Math.min(N - 1, targetIndex));
+    const tangents = Array.from({ length: N }, () => new Array(td).fill(0));
+    const v = new Array(td);
+    let s = 0;
+    for (let k = 0; k < td; k++) {
+      v[k] = randn(rng);
+      s += v[k] * v[k];
+    }
+    const inv = 1 / (Math.sqrt(s) + 1e-12);
+    for (let k = 0; k < td; k++) tangents[idx][k] = v[k] * inv;
+    return tangents;
+  }
+
+  if (mode === 'isotropic') {
+    const tangents = new Array(N);
+    for (let i = 0; i < N; i++) {
+      if (pinIdentity && i === 0 && space !== 's2-axis') {
+        tangents[i] = new Array(td).fill(0);
+        continue;
+      }
+      const v = new Array(td);
+      let s = 0;
+      for (let k = 0; k < td; k++) {
+        v[k] = randn(rng);
+        s += v[k] * v[k];
+      }
+      const inv = 1 / (Math.sqrt(s) + 1e-12);
+      tangents[i] = v.map((x) => x * inv);
+    }
+    return tangents;
+  }
+
+  // 'conj-ortho': random direction in (td*N - gaugeDim) subspace
+  const flat = new Float64Array(N * td);
+  for (let i = 0; i < N; i++) {
+    if (pinIdentity && i === 0 && space !== 's2-axis') continue;
+    for (let k = 0; k < td; k++) flat[i * td + k] = randn(rng);
+  }
+  const proj = projectOutConjugation(G, flat, space);
+  if (pinIdentity && space !== 's2-axis') {
+    for (let k = 0; k < td; k++) proj[k] = 0;
+  }
+  let normSq = 0;
+  for (let k = 0; k < proj.length; k++) normSq += proj[k] * proj[k];
+  const activeN = pinIdentity && space !== 's2-axis' ? Math.max(1, N - 1) : N;
+  const scale = Math.sqrt(activeN) / (Math.sqrt(normSq) + 1e-12);
+
+  const tangents = new Array(N);
+  for (let i = 0; i < N; i++) {
+    const row = new Array(td);
+    for (let k = 0; k < td; k++) row[k] = proj[i * td + k] * scale;
+    tangents[i] = row;
+  }
+  return tangents;
+}
+
+/** Apply scaled tangent perturbations eps * tangents[i] to all elements of G */
+export function applyTangentsJS(G, tangents, eps, space) {
+  return G.map((g, i) => {
+    const t = tangents[i];
+    if (!t || eps === 0) return g.slice();
+    return perturbElementJS(g, t.map((x) => x * eps), space);
+  });
+}
+
 // ── Analytical Known Subgroups (for testing & perturbed-subgroup init) ──
 
 function canonicalHalf(q) {
@@ -188,10 +465,152 @@ function dedupeQuats(list, antipodal = false) {
     }
     if (!dup) out.push(q);
   }
+  // Ensure identity [1, 0, 0, 0] is at index 0 if present
+  const idIdx = out.findIndex((q) => {
+    const d = q[0];
+    return (antipodal ? Math.abs(d) : d) > 1 - 1e-6;
+  });
+  if (idIdx > 0) {
+    const [idEl] = out.splice(idIdx, 1);
+    out.unshift([1, 0, 0, 0]);
+    void idEl;
+  } else if (idIdx === 0) {
+    out[0] = [1, 0, 0, 0];
+  }
   return out;
 }
 
+function dedupeSO4(list) {
+  const out = [];
+  for (const raw of list) {
+    const g = [
+      ...normalizeVec(raw.slice(0, 4)),
+      ...normalizeVec(raw.slice(4, 8)),
+    ];
+    let dup = false;
+    for (const u of out) {
+      const dL = g[0] * u[0] + g[1] * u[1] + g[2] * u[2] + g[3] * u[3];
+      const dR = g[4] * u[4] + g[5] * u[5] + g[6] * u[6] + g[7] * u[7];
+      // Same in SO(4) = (S^3 x S^3)/{+-(1,1)} iff dL*dR > 1 - eps and both ~+1 or both ~-1
+      if (dL * dR > 1 - 1e-6) {
+        dup = true;
+        break;
+      }
+    }
+    if (!dup) out.push(g);
+  }
+  const id = [1, 0, 0, 0, 1, 0, 0, 0];
+  const idIdx = out.findIndex((g) => groupDistSqJS(g, id, 'so4') < 1e-8);
+  if (idIdx > 0) {
+    out.splice(idIdx, 1);
+    out.unshift(id);
+  } else if (idIdx === 0) {
+    out[0] = id;
+  }
+  return out;
+}
+
+/** Infer the canonical manifold space for a named analytical subgroup */
+export function subgroupSpace(name) {
+  if (!name) return 'so3';
+  if (name === 'cuboctahedron') return 's2-axis';
+  if (name.startsWith('SO4_')) return 'so4';
+  if (name === '2T' || name === '2O' || name === '2I' || /^2[CD]_\d+$/.test(name)) {
+    return 's3';
+  }
+  return 'so3';
+}
+
+export function listSubgroupsForSpace(space) {
+  switch (space) {
+    case 'so3':
+      return ['T', 'D_6', 'C_12', 'O', 'D_12', 'C_24', 'I'];
+    case 's3':
+      return ['2T', '2D_6', '2C_12', '2O', '2I'];
+    case 'so4':
+      return ['SO4_diag2T', 'SO4_2TxC4', 'SO4_2Tx2T'];
+    case 's2-axis':
+      return ['cuboctahedron'];
+    default:
+      return ['T'];
+  }
+}
+
 export function analyticalSubgroup(name) {
+  if (!name) return [];
+
+  // Cyclic C_n in SO(3) (order n)
+  const mC = /^C_(\d+)$/.exec(name);
+  if (mC) {
+    const n = Math.max(2, parseInt(mC[1], 10));
+    const list = [];
+    for (let k = 0; k < n; k++) {
+      const ha = (Math.PI * k) / n;
+      list.push([Math.cos(ha), 0, 0, Math.sin(ha)]);
+    }
+    return dedupeQuats(list, true);
+  }
+
+  // Dihedral D_n in SO(3) (order 2n)
+  const mD = /^D_(\d+)$/.exec(name);
+  if (mD) {
+    const n = Math.max(2, parseInt(mD[1], 10));
+    const list = [];
+    for (let k = 0; k < n; k++) {
+      const ha = (Math.PI * k) / n;
+      list.push([Math.cos(ha), 0, 0, Math.sin(ha)]);
+      list.push([0, Math.cos(ha), Math.sin(ha), 0]);
+    }
+    return dedupeQuats(list, true);
+  }
+
+  // Binary Cyclic 2C_n in S^3 (order 2n)
+  const m2C = /^2C_(\d+)$/.exec(name);
+  if (m2C) {
+    const n = Math.max(2, parseInt(m2C[1], 10));
+    const list = [];
+    for (let k = 0; k < 2 * n; k++) {
+      const ang = (Math.PI * k) / n;
+      list.push([Math.cos(ang), 0, 0, Math.sin(ang)]);
+    }
+    return dedupeQuats(list, false);
+  }
+
+  // Binary Dihedral 2D_n in S^3 (order 4n)
+  const m2D = /^2D_(\d+)$/.exec(name);
+  if (m2D) {
+    const n = Math.max(2, parseInt(m2D[1], 10));
+    const list = [];
+    for (let k = 0; k < 2 * n; k++) {
+      const ang = (Math.PI * k) / n;
+      list.push([Math.cos(ang), 0, 0, Math.sin(ang)]);
+      list.push([0, Math.cos(ang), Math.sin(ang), 0]);
+    }
+    return dedupeQuats(list, false);
+  }
+
+  // SO(4) finite subgroups via (SU(2) x SU(2)) / Z_2
+  if (name === 'SO4_diag2T') {
+    const t24 = analyticalSubgroup('2T');
+    return dedupeSO4(t24.map((q) => [...q, ...q]));
+  }
+  const mSO4 = /^SO4_([A-Za-z0-9_]+)x([A-Za-z0-9_]+)$/.exec(name);
+  if (mSO4) {
+    const leftName = mSO4[1] === 'C4' ? '2C_2' : mSO4[1];
+    const rightName = mSO4[2] === 'C4' ? '2C_2' : mSO4[2];
+    const L = analyticalSubgroup(leftName);
+    const R = analyticalSubgroup(rightName);
+    if (L.length > 0 && R.length > 0) {
+      const pairs = [];
+      for (const a of L) {
+        for (const b of R) {
+          pairs.push([...a, ...b]);
+        }
+      }
+      return dedupeSO4(pairs);
+    }
+  }
+
   const t24 = [];
   // +-1, +-i, +-j, +-k (8)
   for (let i = 0; i < 4; i++) {
@@ -272,6 +691,19 @@ export function analyticalSubgroup(name) {
   }
 
   return [];
+}
+
+/** Return elements in superName \ subName (exact subgroup complement, e.g., O \ T or I \ T) */
+export function subgroupComplement(superName, subName) {
+  const space = subgroupSpace(superName);
+  const superEls = analyticalSubgroup(superName);
+  const subEls = analyticalSubgroup(subName);
+  return superEls.filter((g) => {
+    for (const h of subEls) {
+      if (groupDistSqJS(g, h, space) < 1e-5) return false;
+    }
+    return true;
+  });
 }
 
 /** Generate initial N x d element array */

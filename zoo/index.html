@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark Zoo — Mathematical Explorations</title>
+    <meta
+      name="description"
+      content="Browse, search, and launch verified parameter configurations, rendered snapshots, and quantitative metrics across all Mathematical Explorations experiments."
+    />
+    <link rel="icon" type="image/png" href="../icon.png" />
+    <link rel="stylesheet" href="../css/themes.css" />
+    <link rel="stylesheet" href="../css/zoo-viewer.css" />
+    <script src="../js/theme.js"></script>
+  </head>
+  <body>
+    <header class="zoo-header">
+      <div class="zoo-header-inner">
+        <div class="zoo-nav-row">
+          <a class="zoo-brand" href="../">
+            <span class="zoo-brand-glyph" aria-hidden="true">∑</span>
+            <span>Mathematical Explorations</span>
+          </a>
+          <nav class="zoo-nav-links" aria-label="Site navigation">
+            <a href="../">Pinboard</a>
+            <a href="../directory/">Directory</a>
+            <a href="../glossary/">Glossary</a>
+            <a href="./" aria-current="page">Bookmark Zoo</a>
+          </nav>
+        </div>
+
+        <div class="zoo-hero">
+          <div>
+            <h1>Configuration Bookmark Zoo</h1>
+            <p class="zoo-subtitle" id="zoo-summary">
+              Loading curated configurations, renders, and quantitative metrics…
+            </p>
+          </div>
+          <div class="zoo-search-wrap">
+            <label class="sr-only" for="zoo-search">Search configurations</label>
+            <input
+              id="zoo-search"
+              type="search"
+              class="zoo-search-input"
+              placeholder="Search configs, regimes, parameters, metrics…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+
+        <div class="zoo-filters">
+          <div
+            class="zoo-exp-pills"
+            id="zoo-exp-pills"
+            role="tablist"
+            aria-label="Filter by experiment"
+          ></div>
+          <div class="zoo-tag-row" id="zoo-tag-row" aria-label="Filter by regime or tag"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="zoo-main">
+      <div class="zoo-status-bar">
+        <span id="zoo-count-label"></span>
+        <button type="button" class="zoo-clear-btn" id="zoo-clear-filters" hidden>
+          Clear filters
+        </button>
+      </div>
+      <div class="zoo-grid" id="zoo-grid" aria-live="polite"></div>
+      <div class="zoo-empty" id="zoo-empty" hidden>
+        <p>No configurations match the current filter.</p>
+      </div>
+    </main>
+
+    <!-- Detail Lightbox Modal -->
+    <dialog class="zoo-modal" id="zoo-modal" aria-labelledby="zoo-modal-title">
+      <div class="zoo-modal-shell">
+        <header class="zoo-modal-header">
+          <div>
+            <span class="zoo-modal-exp" id="zoo-modal-exp"></span>
+            <h2 id="zoo-modal-title"></h2>
+          </div>
+          <button type="button" class="zoo-modal-close" id="zoo-modal-close" aria-label="Close">
+            ✕
+          </button>
+        </header>
+        <div class="zoo-modal-body" id="zoo-modal-body"></div>
+      </div>
+    </dialog>
+
+    <div class="zoo-toast" id="zoo-toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="../js/zoo-viewer.js"></script>
+  </body>
+</html>

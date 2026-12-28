@@ -452,6 +452,14 @@ export function renderProjectHeaderHtml(
           entry.title
         )}">Page <span class="arrow">↗</span></a>`
       : '';
+  const zooLink =
+    entry.category === 'lab'
+      ? `<a class="modal-page-link" href="${escapeHtml(
+          `${rootPrefix}zoo/?experiment=${encodeURIComponent(entry.id)}`
+        )}" title="Browse rendered configuration bookmarks for ${escapeHtml(
+          entry.title
+        )}">Zoo <span class="arrow">◈</span></a>`
+      : '';
   const closeBtn = embedded
     ? '<button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>'
     : '';
@@ -461,6 +469,7 @@ export function renderProjectHeaderHtml(
         <${headingTag} class="modal-title">${escapeHtml(entry.title)}</${headingTag}>
         ${entry.subtitle ? `<p class="modal-subtitle">${escapeHtml(entry.subtitle)}</p>` : ''}
       </div>
+      ${zooLink}
       ${pageLink}
       <a class="modal-launch" href="${escapeHtml(launchHref)}"${extAttrs} aria-label="${escapeHtml(
         entry.launchLabel

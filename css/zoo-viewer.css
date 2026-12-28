@@ -1,0 +1,535 @@
+/* ==========================================================================
+   Math/css/zoo-viewer.css — Standardized Configuration Bookmark Zoo Viewer
+   ========================================================================== */
+
+:root {
+  --zoo-bg: var(--bg-base, #0b0e14);
+  --zoo-surface: var(--bg-surface, #131823);
+  --zoo-surface-2: var(--bg-elevated, #1b2232);
+  --zoo-border: var(--border-subtle, #273145);
+  --zoo-text: var(--text-primary, #e2e8f0);
+  --zoo-text-strong: var(--text-strong, #f8fafc);
+  --zoo-text-muted: var(--text-muted, #94a3b8);
+  --zoo-accent: var(--accent-primary, #38bdf8);
+  --zoo-accent-soft: rgba(56, 189, 248, 0.14);
+  --zoo-radius: 12px;
+  --zoo-max: 1320px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--zoo-bg);
+  color: var(--zoo-text);
+  font:
+    15px/1.55 Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.zoo-header {
+  background: var(--zoo-surface);
+  border-bottom: 1px solid var(--zoo-border);
+  padding: 1.1rem 1.5rem 1.25rem;
+}
+
+.zoo-header-inner,
+.zoo-main {
+  max-width: var(--zoo-max);
+  margin: 0 auto;
+}
+
+.zoo-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.zoo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--zoo-text-strong);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.zoo-brand-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--zoo-accent-soft);
+  color: var(--zoo-accent);
+  font-weight: 800;
+}
+
+.zoo-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.zoo-nav-links a {
+  color: var(--zoo-text-muted);
+  text-decoration: none;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+}
+
+.zoo-nav-links a:hover,
+.zoo-nav-links a[aria-current='page'] {
+  color: var(--zoo-text-strong);
+  background: var(--zoo-surface-2);
+}
+
+.zoo-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.zoo-hero h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--zoo-text-strong);
+}
+
+.zoo-subtitle {
+  margin: 0;
+  color: var(--zoo-text-muted);
+  font-size: 0.95rem;
+}
+
+.zoo-search-wrap {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.zoo-search-input {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 9px;
+  border: 1px solid var(--zoo-border);
+  background: var(--zoo-bg);
+  color: var(--zoo-text-strong);
+  font: inherit;
+}
+
+.zoo-search-input:focus {
+  outline: 2px solid var(--zoo-accent);
+  outline-offset: 1px;
+}
+
+/* ── Filter Pills ────────────────────────────────────────────────────────── */
+
+.zoo-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.zoo-exp-pills,
+.zoo-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.zoo-pill {
+  border: 1px solid var(--zoo-border);
+  background: var(--zoo-bg);
+  color: var(--zoo-text);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font: inherit;
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.zoo-pill:hover {
+  border-color: var(--zoo-accent);
+}
+
+.zoo-pill.active {
+  background: var(--zoo-accent-soft);
+  border-color: var(--zoo-accent);
+  color: var(--zoo-accent);
+  font-weight: 600;
+}
+
+.zoo-pill-count {
+  opacity: 0.7;
+  margin-left: 0.25rem;
+  font-size: 0.78rem;
+}
+
+.zoo-tag-pill {
+  font-size: 0.78rem;
+  padding: 0.18rem 0.58rem;
+}
+
+/* ── Grid & Cards ────────────────────────────────────────────────────────── */
+
+.zoo-main {
+  padding: 1.25rem 1.5rem 3rem;
+}
+
+.zoo-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: var(--zoo-text-muted);
+  font-size: 0.9rem;
+}
+
+.zoo-clear-btn {
+  border: 1px solid var(--zoo-border);
+  background: var(--zoo-surface);
+  color: var(--zoo-text);
+  border-radius: 7px;
+  padding: 0.25rem 0.65rem;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.zoo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.15rem;
+}
+
+.zoo-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--zoo-surface);
+  border: 1px solid var(--zoo-border);
+  border-radius: var(--zoo-radius);
+  overflow: hidden;
+  transition:
+    transform 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.zoo-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--zoo-accent);
+}
+
+.zoo-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  background: #06080d;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.zoo-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.zoo-exp-badge {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  background: rgba(11, 14, 20, 0.84);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 6px;
+}
+
+.zoo-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem 1rem;
+  flex: 1;
+}
+
+.zoo-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.zoo-card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--zoo-text-strong);
+  line-height: 1.3;
+}
+
+.zoo-card-id {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--zoo-text-muted);
+  white-space: nowrap;
+}
+
+.zoo-card-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--zoo-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.zoo-metrics-row,
+.zoo-params-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.zoo-metric-chip {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.74rem;
+  padding: 0.14rem 0.44rem;
+  border-radius: 5px;
+  background: var(--zoo-accent-soft);
+  color: var(--zoo-accent);
+}
+
+.zoo-param-chip {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.73rem;
+  padding: 0.14rem 0.44rem;
+  border-radius: 5px;
+  background: var(--zoo-surface-2);
+  color: var(--zoo-text-muted);
+}
+
+.zoo-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--zoo-border);
+}
+
+.zoo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.62rem;
+  border-radius: 7px;
+  border: 1px solid var(--zoo-border);
+  background: var(--zoo-bg);
+  color: var(--zoo-text-strong);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.zoo-btn:hover {
+  border-color: var(--zoo-accent);
+  color: var(--zoo-accent);
+}
+
+.zoo-btn-primary {
+  background: var(--zoo-accent-soft);
+  border-color: var(--zoo-accent);
+  color: var(--zoo-accent);
+}
+
+/* ── Modal ───────────────────────────────────────────────────────────────── */
+
+.zoo-modal {
+  padding: 0;
+  border: 1px solid var(--zoo-border);
+  border-radius: 14px;
+  background: var(--zoo-surface);
+  color: var(--zoo-text);
+  max-width: 920px;
+  width: calc(100% - 2rem);
+  max-height: 90vh;
+}
+
+.zoo-modal::backdrop {
+  background: rgba(5, 8, 14, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.zoo-modal-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.zoo-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--zoo-border);
+}
+
+.zoo-modal-exp {
+  font-size: 0.78rem;
+  color: var(--zoo-accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.zoo-modal-header h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+  color: var(--zoo-text-strong);
+}
+
+.zoo-modal-close {
+  border: 1px solid var(--zoo-border);
+  background: var(--zoo-bg);
+  color: var(--zoo-text);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.zoo-modal-body {
+  padding: 1.15rem 1.25rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.zoo-modal-img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--zoo-border);
+  display: block;
+}
+
+.zoo-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.zoo-detail-box {
+  background: var(--zoo-bg);
+  border: 1px solid var(--zoo-border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.zoo-detail-box h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.88rem;
+  color: var(--zoo-text-strong);
+}
+
+.zoo-kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.zoo-kv-table td {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--zoo-border);
+  vertical-align: top;
+}
+
+.zoo-kv-table tr:last-child td {
+  border-bottom: none;
+}
+
+.zoo-kv-table td:first-child {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--zoo-text-muted);
+  padding-right: 0.75rem;
+  white-space: nowrap;
+}
+
+.zoo-kv-table td:last-child {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--zoo-text-strong);
+  word-break: break-word;
+}
+
+.zoo-json-pre {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: var(--zoo-bg);
+  border: 1px solid var(--zoo-border);
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.zoo-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--zoo-text-muted);
+}
+
+.zoo-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background: var(--zoo-surface-2);
+  border: 1px solid var(--zoo-accent);
+  color: var(--zoo-text-strong);
+  padding: 0.55rem 0.95rem;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 9999;
+}

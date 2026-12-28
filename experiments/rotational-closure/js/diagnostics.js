@@ -36,10 +36,11 @@ function symmetricEigenvalues(mat) {
     }
     if (maxVal < 1e-10) break;
     const diff = A[q][q] - A[p][p];
+    const tau = diff / (2 * A[p][q]);
     const t =
-      Math.abs(diff) < 1e-12
-        ? 1.0
-        : Math.sign(diff) / (Math.abs(diff) / (2 * A[p][q]) + Math.hypot(1, diff / (2 * A[p][q])));
+      tau >= 0
+        ? 1.0 / (tau + Math.hypot(1, tau))
+        : -1.0 / (-tau + Math.hypot(1, tau));
     const c = 1 / Math.sqrt(1 + t * t);
     const s = t * c;
     const app = A[p][p];
@@ -235,15 +236,16 @@ export function computeDiagnostics(elements, space, opts = {}) {
   }
   const assocDefect = assocTotal > 0 ? assocBad / assocTotal : 0;
 
-  // 6. Approximate element orders (m in 1..12)
-  const orders = new Uint8Array(N);
+  // 6. Approximate element orders (m in 1..maxOrder)
+  const orders = new Uint16Array(N);
   const orderCounts = {};
   const orderTolSq = 0.008;
+  const maxOrder = Math.max(12, Math.min(N * 2, 120));
   if (space !== 's2-axis') {
     for (let i = 0; i < N; i++) {
       let cur = elements[i];
       let found = 0;
-      for (let m = 1; m <= 12; m++) {
+      for (let m = 1; m <= maxOrder; m++) {
         if (groupDistSqJS(cur, id, space) < orderTolSq) {
           found = m;
           break;
@@ -258,7 +260,7 @@ export function computeDiagnostics(elements, space, opts = {}) {
     for (let i = 0; i < N; i++) {
       const th = axisAngles ? axisAngles[i] : Math.PI;
       const m = Math.round((2 * Math.PI) / Math.max(0.1, th));
-      const clean = Math.abs((2 * Math.PI) / m - th) < 0.08 && m <= 12 ? m : 0;
+      const clean = Math.abs((2 * Math.PI) / m - th) < 0.08 && m <= 24 ? m : 0;
       orders[i] = clean;
       orderCounts[clean] = (orderCounts[clean] || 0) + 1;
     }
@@ -266,7 +268,7 @@ export function computeDiagnostics(elements, space, opts = {}) {
 
   // 7. Covariance rank & automatic group fingerprinter
   const { rank: covRank, eigenvalues } = computeCovarianceRank(elements, space);
-  const groupLabel = classifyGroup({
+  const { groupLabel, groupCode } = classifyGroup({
     space,
     N,
     closureRms,
@@ -287,6 +289,7 @@ export function computeDiagnostics(elements, space, opts = {}) {
     covRank,
     eigenvalues,
     groupLabel,
+    groupCode,
     perElementDefect,
     densities,
     orders,
@@ -297,55 +300,82 @@ export function computeDiagnostics(elements, space, opts = {}) {
   };
 }
 
-function classifyGroup({ space, N, closureRms, minSep, covRank, orderCounts, latinDefect }) {
-  if (minSep < 0.04) return `Collapsed (δ=${minSep.toFixed(2)})`;
+export function classifyGroup({ space, N, closureRms, minSep, covRank, orderCounts, latinDefect }) {
+  if (minSep < 0.04) {
+    return { groupLabel: `Collapsed (δ=${minSep.toFixed(2)})`, groupCode: 'collapsed' };
+  }
   const isExact = closureRms < 0.015 && latinDefect < 0.02;
 
   if (space === 'so2') {
-    return isExact ? `C_${N} (Exact)` : `Almost-C_${N}`;
+    return isExact
+      ? { groupLabel: `C_${N} (Exact)`, groupCode: `C_${N}` }
+      : { groupLabel: `Almost-C_${N}`, groupCode: 'almost' };
   }
 
   if (space === 's2-axis') {
     if (isExact) {
-      if (N === 4 && covRank === 3) return 'Tetrahedron (4)';
-      if (N === 6 && covRank === 3) return 'Octahedron (6)';
-      if (N === 8 && covRank === 3) return 'Cube (8)';
-      if (N === 12 && covRank === 3) return 'Icosa / Cubocta (12)';
-      if (N === 30 && covRank === 3) return 'Icosidodecahedron (30)';
-      if (covRank <= 2) return `Planar Ring (${N})`;
-      return `Symmetric Polyhedron (${N})`;
+      if (N === 4 && covRank === 3) return { groupLabel: 'Tetrahedron (4)', groupCode: 'tetrahedron' };
+      if (N === 6 && covRank === 3) return { groupLabel: 'Octahedron (6)', groupCode: 'octahedron' };
+      if (N === 8 && covRank === 3) return { groupLabel: 'Cube (8)', groupCode: 'cube' };
+      if (N === 12 && covRank === 3) return { groupLabel: 'Icosa / Cubocta (12)', groupCode: 'cuboctahedron' };
+      if (N === 30 && covRank === 3) return { groupLabel: 'Icosidodecahedron (30)', groupCode: 'icosidodecahedron' };
+      if (covRank <= 2) return { groupLabel: `Planar Ring (${N})`, groupCode: `ring_${N}` };
+      return { groupLabel: `Symmetric Polyhedron (${N})`, groupCode: `poly_${N}` };
     }
-    return `Almost-Symmetric (${N})`;
+    return { groupLabel: `Almost-Symmetric (${N})`, groupCode: 'almost' };
   }
 
   if (space === 'so3') {
     if (isExact) {
-      if (covRank <= 2) return `C_${N} (Cyclic 1D)`;
-      if (N === 12 && (orderCounts[3] || 0) >= 6) return 'T — Tetrahedral (12)';
-      if (N === 24 && (orderCounts[4] || 0) >= 4) return 'O — Octahedral (24)';
-      if (N === 60 && (orderCounts[5] || 0) >= 16) return 'I — Icosahedral (60)';
-      if (N % 2 === 0 && (orderCounts[2] || 0) >= N / 2) return `D_${N / 2} (Dihedral)`;
-      return `Subgroup (${N})`;
+      if (covRank <= 2) return { groupLabel: `C_${N} (Cyclic 1D)`, groupCode: `C_${N}` };
+      if (N === 12 && (orderCounts[3] || 0) >= 6 && (orderCounts[2] || 0) === 3) {
+        return { groupLabel: 'T — Tetrahedral (12)', groupCode: 'T' };
+      }
+      if (N === 24 && (orderCounts[4] || 0) >= 4 && (orderCounts[3] || 0) >= 6) {
+        return { groupLabel: 'O — Octahedral (24)', groupCode: 'O' };
+      }
+      if (N === 60 && (orderCounts[5] || 0) >= 16) {
+        return { groupLabel: 'I — Icosahedral (60)', groupCode: 'I' };
+      }
+      if (N >= 4 && N % 2 === 0 && (orderCounts[2] || 0) >= N / 2) {
+        return { groupLabel: `D_${N / 2} (Dihedral)`, groupCode: `D_${N / 2}` };
+      }
+      return { groupLabel: `Subgroup (${N})`, groupCode: `sub_${N}` };
     }
-    if (covRank <= 2) return `Near-C_${N} (1D)`;
-    return `Almost-Group (${N})`;
+    if (covRank <= 2) return { groupLabel: `Near-C_${N} (1D)`, groupCode: 'almost-1d' };
+    return { groupLabel: `Almost-Group (${N})`, groupCode: 'almost' };
   }
 
   if (space === 's3') {
     if (isExact) {
-      if (covRank <= 2) return `C_${N} (Cyclic 1D)`;
-      if (N === 24 && (orderCounts[6] || 0) >= 6) return '2T — 24-Cell (24)';
-      if (N === 48 && (orderCounts[8] || 0) >= 8) return '2O — Binary Oct (48)';
-      if (N === 120 && (orderCounts[10] || 0) >= 20) return '2I — 600-Cell (120)';
-      if (N % 4 === 0 && (orderCounts[4] || 0) >= N / 2) return `2D_${N / 4} (Binary Dihedral)`;
-      return `Binary Subgroup (${N})`;
+      if (covRank <= 2) {
+        return {
+          groupLabel: N % 2 === 0 ? `2C_${N / 2} (Cyclic 1D)` : `C_${N} (Cyclic 1D)`,
+          groupCode: N % 2 === 0 ? `2C_${N / 2}` : `C_${N}`,
+        };
+      }
+      if (N === 24 && (orderCounts[6] || 0) >= 6) {
+        return { groupLabel: '2T — 24-Cell (24)', groupCode: '2T' };
+      }
+      if (N === 48 && (orderCounts[8] || 0) >= 8) {
+        return { groupLabel: '2O — Binary Oct (48)', groupCode: '2O' };
+      }
+      if (N === 120 && (orderCounts[10] || 0) >= 20) {
+        return { groupLabel: '2I — 600-Cell (120)', groupCode: '2I' };
+      }
+      if (N >= 8 && N % 4 === 0 && (orderCounts[4] || 0) >= N / 2) {
+        return { groupLabel: `2D_${N / 4} (Binary Dihedral)`, groupCode: `2D_${N / 4}` };
+      }
+      return { groupLabel: `Binary Subgroup (${N})`, groupCode: `2sub_${N}` };
     }
-    if (covRank <= 2) return `Near-C_${N} (1D)`;
-    return `4D Almost-Group (${N})`;
+    if (covRank <= 2) return { groupLabel: `Near-C_${N} (1D)`, groupCode: 'almost-1d' };
+    return { groupLabel: `4D Almost-Group (${N})`, groupCode: 'almost' };
   }
 
   // so4
-  return isExact ? `SO(4) Subgroup (${N})` : `SO(4) Almost-Group (${N})`;
+  return isExact
+    ? { groupLabel: `SO(4) Subgroup (${N})`, groupCode: `SO4_${N}` }
+    : { groupLabel: `SO(4) Almost-Group (${N})`, groupCode: 'almost' };
 }
 
 /** Reorder matrix rows/columns for the Cayley / Defect matrix chart */

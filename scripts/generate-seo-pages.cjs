@@ -1073,30 +1073,28 @@ async function main() {
     entry.readmeHtml = entry._localReadme
       ? loadMarkdownHtml(args.root, entry._localReadme, rootPrefix, pv)
       : '';
+    const expLocalDir = entry._localReadme ? pv.dirOf(entry._localReadme) : `experiments/${entry.id}`;
     const bgCandidate =
       entry._localBackground ||
-      (fs.existsSync(path.join(args.root, 'experiments', entry.id, 'docs', 'education', '01-background.md'))
-        ? `experiments/${entry.id}/docs/education/01-background.md`
+      (fs.existsSync(path.join(args.root, expLocalDir, 'docs', 'education', '01-background.md'))
+        ? `${expLocalDir}/docs/education/01-background.md`
         : '');
     let bgHtml = bgCandidate ? loadMarkdownHtml(args.root, bgCandidate, rootPrefix, pv) : '';
-    const recipesPath = path.join(args.root, 'experiments', entry.id, 'docs', 'education', 'recipes.json');
-    const recipesDoc = readJSONIfExists(recipesPath);
-    if (recipesDoc && Array.isArray(recipesDoc.recipes) && recipesDoc.recipes.length > 0) {
+    const cfgManifestPath = path.join(args.root, expLocalDir, 'configs', 'manifest.json');
+    const cfgManifest = readJSONIfExists(cfgManifestPath);
+    if (cfgManifest && Array.isArray(cfgManifest.configs) && cfgManifest.configs.length > 0) {
       const esc = pv.escapeHtml;
       const expHref = entry.href || `/${encodeURIComponent(entry.id)}/explore/`;
-      const rows = recipesDoc.recipes
-        .map((r) => {
-          const rawUrl = String(r.url || '');
-          const qIdx = rawUrl.indexOf('?');
-          const hIdx = rawUrl.indexOf('#');
-          const cut = qIdx !== -1 ? qIdx : hIdx;
-          const suffix = cut !== -1 ? rawUrl.slice(cut) : '';
-          const launchUrl = `${expHref}${suffix}`;
-          return `<tr><td><strong>${esc(r.title || r.id)}</strong>${r.regime ? `<br/><small>${esc(r.regime)}</small>` : ''}</td><td>${esc(r.summary || '')}</td><td><a href="${esc(launchUrl)}" target="_blank" rel="noopener">Launch</a></td></tr>`;
+      const zooHref = `${rootPrefix}zoo/?experiment=${encodeURIComponent(entry.id)}`;
+      const cards = cfgManifest.configs
+        .map((c) => {
+          const launchUrl = `${expHref}${c.autoplaySuffix || c.urlSuffix || ''}`;
+          const renderUrl = `/${encodeURIComponent(entry.id)}/explore/${c.render}`;
+          return `<figure style="margin:0;border:1px solid var(--border-subtle,#273145);border-radius:10px;overflow:hidden;background:var(--bg-surface,#131823)"><a href="${esc(launchUrl)}" target="_blank" rel="noopener"><img src="${esc(renderUrl)}" alt="${esc(c.title)}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block"/></a><figcaption style="padding:0.65rem 0.75rem"><strong>${esc(c.title)}</strong> <small style="opacity:.7">(${esc(c.id)})</small><p style="margin:0.3rem 0 0.45rem;font-size:0.86rem">${esc(c.description || '')}</p><a href="${esc(launchUrl)}" target="_blank" rel="noopener">▶ Launch Live</a></figcaption></figure>`;
         })
         .join('\n');
-      const recipesBlock = `<section class="verified-recipes"><h2>Verified Configurations</h2><table><thead><tr><th>Configuration</th><th>Behavior &amp; Dynamics</th><th>Interactive</th></tr></thead><tbody>${rows}</tbody></table></section>`;
-      bgHtml = recipesBlock + bgHtml;
+      const zooBlock = `<section class="verified-recipes"><h2>Configuration Bookmark Zoo (<a href="${esc(zooHref)}">Open Full Viewer ◈</a>)</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0.85rem;margin-bottom:1.5rem">${cards}</div></section>`;
+      bgHtml = zooBlock + bgHtml;
     }
     entry.backgroundHtml = bgHtml;
     entry.paperHtml = entry._localPaper

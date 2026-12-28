@@ -7,6 +7,8 @@
     "il:cli": "node quadratics/irrational_lattice/tools/cli.mjs",
     "il:research": "node quadratics/irrational_lattice/tools/run-research-agenda.mjs",
     "demo-kit:build": "npm --prefix packages/e2e-demo-kit run build",
+    "configs:render": "node scripts/render-configs.mjs",
+    "configs:render:missing": "node scripts/render-configs.mjs --only-missing",
     "verify:recipes": "node scripts/verify-recipes.mjs",
     "manifest:strip-pitch": "node scripts/strip-pitch.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.web.json",

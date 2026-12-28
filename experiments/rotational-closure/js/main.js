@@ -8,14 +8,21 @@ import { OptimizerAdam } from './optimizer-adam.js';
 import { OptimizerLbfgs } from './optimizer-lbfgs.js';
 import { OptimizerQQN } from './optimizer-qqn.js';
 import {
+  analyticalSubgroup,
   initializeElements,
   projectElementsTF,
   identityElement,
+  subgroupSpace,
 } from './groups.js';
 import { computeCompositeLossTF, resolveAxisAnglesTF } from './loss.js';
 import { computeDiagnostics } from './diagnostics.js';
+import {
+  buildStabilityScenario,
+  computeStabilityMetrics,
+  computeStationarity,
+} from './stability.js';
 import { CONFIG_SCHEMA, PRESETS } from './config.js';
-import { GroupRenderer } from './renderer.js';
+import { GroupRenderer, elementTo3D, computeCoplanarFloorStats } from './renderer.js';
 import { DiagnosticsCharts } from './charts.js';
 
 const $ = (id) => document.getElementById(id);
@@ -73,7 +80,45 @@ const els = {
   arot: $('cfg-arot'),
   edges: $('cfg-edges'),
   triads: $('cfg-triads'),
+  trails: $('cfg-trails'),
+  coplanar: $('cfg-coplanar'),
+  coplanarMin: $('cfg-coplanar-min'),
+  coplanarTol: $('cfg-coplanar-tol'),
+  valCoplanarTol: $('val-coplanar-tol'),
+  rowCoplanarMin: $('row-coplanar-min'),
+  rowCoplanarTol: $('row-coplanar-tol'),
+  rowCoplanarStats: $('row-coplanar-stats'),
+  coplanarFloorText: $('coplanar-floor-text'),
+  coplanarLogHist: $('coplanar-log-hist'),
+  btnCoplanarFloor: $('btn-coplanar-floor'),
+  axes: $('cfg-axes'),
+  axisMin: $('cfg-axis-min'),
+  axisTol: $('cfg-axis-tol'),
+  valAxisTol: $('val-axis-tol'),
+  rowAxes: $('row-axes'),
+  rowAxisMin: $('row-axis-min'),
+  rowAxisTol: $('row-axis-tol'),
   showStats: $('cfg-show-stats'),
+  // Stability Mode controls
+  stabMode: $('cfg-stab-mode'),
+  baseGroup: $('cfg-base-group'),
+  perturbEps: $('cfg-perturb-eps'),
+  valPerturbEps: $('val-perturb-eps'),
+  perturbMode: $('cfg-perturb-mode'),
+  deltaK: $('cfg-delta-k'),
+  insertStrategy: $('cfg-insert-strategy'),
+  deleteTarget: $('cfg-delete-target'),
+  deleteIndex: $('cfg-delete-index'),
+  rowPerturbEps: $('row-perturb-eps'),
+  rowPerturbMode: $('row-perturb-mode'),
+  rowDeltaK: $('row-delta-k'),
+  rowInsertStrategy: $('row-insert-strategy'),
+  rowDeleteTarget: $('row-delete-target'),
+  rowDeleteIndex: $('row-delete-index'),
+  stationarityBox: $('stationarity-box'),
+  btnZeroPenalties: $('btn-zero-penalties'),
+  btnCompareOpts: $('btn-compare-opts'),
+  compareResults: $('compare-results'),
   xw: $('cfg-xw'),
   yw: $('cfg-yw'),
   zw: $('cfg-zw'),
@@ -102,6 +147,11 @@ const state = {
   isTraining: false,
   step: 0,
   diagnostics: null,
+  stabilityScenario: null,
+  stabilityMetrics: null,
+  stabilityTrails: [],
+  coplanarStats: null,
+  coplanarSliderDragging: false,
   history: [],
   rotation: { x: 0.35, y: 0.55 },
   zoom: 1.0,
@@ -133,6 +183,95 @@ function compileCustomFormula(expr) {
   }
 }
 
+function formatTol(v) {
+  if (!Number.isFinite(v) || v <= 0) return '0';
+  if (v < 0.001) return v.toExponential(1);
+  if (v < 0.01) return v.toFixed(4);
+  return v.toFixed(3);
+}
+
+function tolToLogSlider(tol, stats) {
+  const sMin = stats?.sliderMin ?? 1e-5;
+  const sMax = stats?.sliderMax ?? 0.2;
+  const logLo = Math.log10(Math.max(1e-6, sMin));
+  const logHi = Math.log10(Math.max(sMin * 10, sMax));
+  const clamped = Math.max(sMin, Math.min(sMax, tol));
+  const u = (Math.log10(clamped) - logLo) / Math.max(1e-6, logHi - logLo);
+  return Math.max(0, Math.min(1, u));
+}
+
+function logSliderToTol(u, stats) {
+  const sMin = stats?.sliderMin ?? 1e-5;
+  const sMax = stats?.sliderMax ?? 0.2;
+  const logLo = Math.log10(Math.max(1e-6, sMin));
+  const logHi = Math.log10(Math.max(sMin * 10, sMax));
+  const val = Math.pow(10, logLo + Math.max(0, Math.min(1, u)) * (logHi - logLo));
+  return Math.round(val * 1e6) / 1e6;
+}
+
+function refreshCoplanarFloorStats() {
+  if (!state.elementsJS || state.elementsJS.length === 0) return;
+  const cfg = state.config;
+  if (cfg.space === 'so2') return;
+  const rot4D = { xw: cfg.rot4D_xw || 0, yw: cfg.rot4D_yw || 0, zw: cfg.rot4D_zw || 0 };
+  const pts3D = state.elementsJS.map((el) => elementTo3D(el, cfg.space, cfg.viewMode, rot4D));
+  state.coplanarStats = computeCoplanarFloorStats(pts3D, cfg.coplanarMinPts || 4);
+  renderCoplanarFloorUI();
+}
+
+function renderCoplanarFloorUI() {
+  const st = state.coplanarStats;
+  if (!els.coplanarFloorText || !st) return;
+  const tol = state.config.coplanarTol ?? 0.03;
+  const u = tolToLogSlider(tol, st);
+  if (!state.coplanarSliderDragging && els.coplanarTol) {
+    els.coplanarTol.value = u.toFixed(3);
+  }
+  if (els.valCoplanarTol) els.valCoplanarTol.textContent = formatTol(tol);
+
+  const count = renderer.lastCoplanarCount ?? 0;
+  const axCount = renderer.lastAxisCount ?? 0;
+  els.coplanarFloorText.textContent =
+    `${count}p/${axCount}ax · floor ${formatTol(st.minErr)} · p10 ${formatTol(st.p10)} · p50 ${formatTol(st.p50)}`;
+
+  if (els.coplanarLogHist && st.logBins) {
+    const maxB = Math.max(1, ...st.logBins);
+    const activeCutoff = Math.floor(u * st.logBins.length);
+    els.coplanarLogHist.innerHTML = st.logBins
+      .map((cnt, idx) => {
+        const pct = Math.max(10, Math.round((cnt / maxB) * 100));
+        const active = idx <= activeCutoff ? ' active' : '';
+        return `<div class="ag-log-bin${active}" style="height:${pct}%"></div>`;
+      })
+      .join('');
+  }
+}
+
+function updateStationarityBadge() {
+  if (!els.stationarityBox || !window.tf) return;
+  const cfg = state.config;
+  const baseName = cfg.baseGroup || 'T';
+  const space = subgroupSpace(baseName);
+  const baseEls = analyticalSubgroup(baseName);
+  if (baseEls.length === 0) return;
+
+  const checkCfg = { ...cfg, space, n: baseEls.length, pinIdentity: false };
+  const st = computeStationarity(baseEls, checkCfg);
+  els.stationarityBox.classList.toggle('ok', st.isStationary);
+  els.stationarityBox.classList.toggle('warn', !st.isStationary);
+
+  if (st.isStationary) {
+    els.stationarityBox.innerHTML =
+      `<strong>✓ Stationary Base (${baseName})</strong><br>` +
+      `||∇L(G₀)||_max = ${st.gradNormMax.toExponential(2)} · safe for basin geometry.`;
+  } else {
+    els.stationarityBox.innerHTML =
+      `<strong>⚠ Non-Stationary (${baseName})</strong><br>` +
+      `||∇L(G₀)||_max = ${st.gradNormMax.toExponential(2)}<br>` +
+      `${st.incompatibilityReason}`;
+  }
+}
+
 function resetElements() {
   const tf = window.tf;
   if (state.elementsVar) {
@@ -145,16 +284,46 @@ function resetElements() {
   }
 
   const cfg = state.config;
-  const initArr = initializeElements(cfg.space, cfg.n, cfg.initMode, cfg.seed, cfg.pinIdentity);
+  let initArr;
+  if (cfg.stabilityMode && cfg.stabilityMode !== 'off') {
+    const sc = buildStabilityScenario({
+      baseGroup: cfg.baseGroup,
+      space: subgroupSpace(cfg.baseGroup),
+      mode: cfg.stabilityMode,
+      seed: cfg.seed,
+      epsilon: cfg.perturbEps,
+      perturbMode: cfg.perturbMode,
+      deltaK: cfg.deltaK,
+      insertStrategy: cfg.insertStrategy,
+      deleteTarget: cfg.deleteTarget,
+      deleteIndex: cfg.deleteIndex,
+      pinIdentity: cfg.pinIdentity,
+    });
+    state.stabilityScenario = sc;
+    cfg.space = sc.space;
+    cfg.n = sc.elements.length;
+    if (sc.forceUnpinIdentity) cfg.pinIdentity = false;
+    initArr = sc.elements;
+  } else {
+    state.stabilityScenario = null;
+    initArr = initializeElements(cfg.space, cfg.n, cfg.initMode, cfg.seed, cfg.pinIdentity);
+  }
+
   state.elementsVar = tf.variable(tf.tensor2d(initArr));
   state.rawAnglesVar = tf.variable(tf.zeros([cfg.n]));
   state.optimizer = createOptimizer();
   state.step = 0;
   state.history = [];
+  state.stabilityMetrics = null;
+  state.stabilityTrails = [];
+  state.lastTrailStep = -10;
   state.pinnedGhostIdx = -1;
   state.hoverGhostIdx = -1;
   state.ghostProgress = 0;
+  if (els.compareResults) els.compareResults.classList.add('ag-hidden');
 
+  syncDomFromState();
+  updateStationarityBadge();
   syncFromGPU(true);
 }
 
@@ -179,13 +348,49 @@ function syncFromGPU(runDiag = true) {
     state.diagnostics = computeDiagnostics(state.elementsJS, state.config.space, {
       axisAngles: state.axisAnglesJS,
     });
+    let nearDisp = 0;
+    let farDisp = 0;
+    let rmsDisp = 0;
+    if (state.stabilityScenario) {
+      state.stabilityMetrics = computeStabilityMetrics(
+        state.elementsJS,
+        state.stabilityScenario,
+        state.diagnostics
+      );
+      nearDisp = state.stabilityMetrics.nearRmsDisplacement;
+      farDisp = state.stabilityMetrics.farRmsDisplacement;
+      rmsDisp = state.stabilityMetrics.rmsDisplacement;
+
+      const lastTrailStep = state.lastTrailStep ?? -10;
+      if (state.step === 0 || state.step - lastTrailStep >= 2) {
+        const cfg = state.config;
+        const rot4D = { xw: cfg.rot4D_xw || 0, yw: cfg.rot4D_yw || 0, zw: cfg.rot4D_zw || 0 };
+        const snap3D = state.stabilityMetrics.aligned.map((el) =>
+          elementTo3D(el, cfg.space, cfg.viewMode, rot4D)
+        );
+        state.stabilityTrails.push(snap3D);
+        state.lastTrailStep = state.step;
+        if (state.stabilityTrails.length > 60) state.stabilityTrails.shift();
+      }
+    } else {
+      state.stabilityMetrics = null;
+    }
+
     state.history.push({
       step: state.step,
       closureRms: state.diagnostics.closureRms,
       entropy: state.diagnostics.entropy,
+      nearDisp,
+      farDisp,
+      rmsDisp,
     });
     if (state.history.length > 300) state.history.shift();
     updateReadouts();
+    if (!state.coplanarSliderDragging && (state.step === 0 || state.step % 6 === 0)) {
+      refreshCoplanarFloorStats();
+    } else {
+      renderCoplanarFloorUI();
+    }
     charts.draw(state);
   }
 }
@@ -221,7 +426,8 @@ function trainStep(skipDiag = false) {
     });
   };
 
-  const { grads } = state.optimizer.computeGradients(lossFn);
+  const { value, grads } = state.optimizer.computeGradients(lossFn);
+  if (value) value.dispose();
 
   // If pinIdentity is enabled, zero gradient on index 0
   if (cfg.pinIdentity && cfg.space !== 's2-axis') {
@@ -324,8 +530,49 @@ function syncDomFromState() {
   els.arot.checked = Boolean(c.autoRotate);
   els.edges.checked = Boolean(c.showEdges);
   els.triads.checked = Boolean(c.showTriads);
+  if (els.trails) els.trails.checked = Boolean(c.showTrails);
+  if (els.coplanar) {
+    els.coplanar.checked = Boolean(c.showCoplanar);
+    els.coplanarMin.value = String(c.coplanarMinPts ?? 4);
+    els.coplanarTol.value = tolToLogSlider(c.coplanarTol ?? 0.03, state.coplanarStats).toFixed(3);
+    els.valCoplanarTol.textContent = formatTol(c.coplanarTol ?? 0.03);
+    els.rowCoplanarMin.classList.toggle('ag-hidden', !c.showCoplanar);
+    els.rowCoplanarTol.classList.toggle('ag-hidden', !c.showCoplanar);
+    if (els.rowCoplanarStats) els.rowCoplanarStats.classList.toggle('ag-hidden', !c.showCoplanar);
+    if (els.axes) {
+      els.axes.checked = Boolean(c.showAxes);
+      els.axisMin.value = String(c.axisMinPlanes ?? 3);
+      els.axisTol.value = String(c.axisTol ?? 0.04);
+      els.valAxisTol.textContent = Number(c.axisTol ?? 0.04).toFixed(3);
+      const showAxOpts = Boolean(c.showCoplanar && c.showAxes);
+      els.rowAxes.classList.toggle('ag-hidden', !c.showCoplanar);
+      els.rowAxisMin.classList.toggle('ag-hidden', !showAxOpts);
+      els.rowAxisTol.classList.toggle('ag-hidden', !showAxOpts);
+    }
+  }
   els.showStats.checked = Boolean(c.showStats);
   els.statsCard.classList.toggle('hidden', !c.showStats);
+
+  if (els.stabMode) {
+    els.stabMode.value = c.stabilityMode || 'off';
+    els.baseGroup.value = c.baseGroup || 'T';
+    els.perturbEps.value = String(c.perturbEps ?? 0.25);
+    els.valPerturbEps.textContent = Number(c.perturbEps ?? 0.25).toFixed(2);
+    els.perturbMode.value = c.perturbMode || 'conj-ortho';
+    els.deltaK.value = String(c.deltaK ?? 1);
+    els.insertStrategy.value = c.insertStrategy || 'random-haar';
+    els.deleteTarget.value = c.deleteTarget || 'order-3';
+    els.deleteIndex.value = String(c.deleteIndex ?? 1);
+
+    const sm = c.stabilityMode || 'off';
+    const isSubgroupIns = (c.insertStrategy || '').startsWith('subgroup-');
+    els.rowPerturbEps.classList.toggle('ag-hidden', !(sm === 'perturb' || (sm === 'add' && (isSubgroupIns || c.insertStrategy === 'near-element'))));
+    els.rowPerturbMode.classList.toggle('ag-hidden', sm !== 'perturb');
+    els.rowDeltaK.classList.toggle('ag-hidden', !(sm === 'add' || sm === 'delete'));
+    els.rowInsertStrategy.classList.toggle('ag-hidden', sm !== 'add');
+    els.rowDeleteTarget.classList.toggle('ag-hidden', sm !== 'delete');
+    els.rowDeleteIndex.classList.toggle('ag-hidden', !(sm === 'delete' && c.deleteTarget === 'index'));
+  }
 
   els.xw.value = String(c.rot4D_xw);
   els.yw.value = String(c.rot4D_yw);
@@ -389,6 +636,91 @@ function downloadFile(filename, content, mime) {
   a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function runOptimizerComparison(steps = 100) {
+  const tf = window.tf;
+  if (!tf || !els.compareResults) return;
+  const cfg = state.config;
+  const initArr = state.stabilityScenario
+    ? state.stabilityScenario.initialElements.map((g) => g.slice())
+    : state.elementsJS.map((g) => g.slice());
+  const N = initArr.length;
+
+  const rows = [];
+  for (const optType of ['adam', 'lbfgs', 'qqn']) {
+    const v = tf.variable(tf.tensor2d(initArr));
+    const angVar = tf.variable(tf.zeros([N]));
+    const opt =
+      optType === 'lbfgs'
+        ? new OptimizerLbfgs(cfg.lr)
+        : optType === 'qqn'
+          ? new OptimizerQQN(cfg.lr)
+          : new OptimizerAdam(cfg.lr);
+
+    try {
+      for (let s = 0; s < steps; s++) {
+        const effectiveTau = cfg.annealTau
+          ? Math.max(0.004, cfg.tau * Math.pow(0.996, s))
+          : cfg.tau;
+        const lossFn = () => {
+          const G = projectElementsTF(v, cfg.space);
+          return computeCompositeLossTF(G, cfg, { rawAngles: angVar, effectiveTau });
+        };
+        const { value, grads } = opt.computeGradients(lossFn);
+        if (value) value.dispose();
+        if (cfg.pinIdentity && cfg.space !== 's2-axis' && grads[v.name]) {
+          const oldGrad = grads[v.name];
+          const maskRows = new Float32Array(N).fill(1);
+          maskRows[0] = 0;
+          const mask = tf.tensor2d(maskRows, [N, 1]);
+          grads[v.name] = oldGrad.mul(mask);
+          oldGrad.dispose();
+          mask.dispose();
+        }
+        if (optType === 'qqn') opt.applyGradients(grads, lossFn);
+        else opt.applyGradients(grads);
+        Object.values(grads).forEach((g) => g.dispose());
+        tf.tidy(() => {
+          let proj = projectElementsTF(v, cfg.space);
+          if (cfg.pinIdentity && cfg.space !== 's2-axis') {
+            const idRow = tf.tensor2d([identityElement(cfg.space)]);
+            proj = tf.concat([idRow, proj.slice([1, 0], [N - 1, -1])], 0);
+          }
+          v.assign(proj);
+        });
+      }
+      const proj = tf.tidy(() => projectElementsTF(v, cfg.space));
+      const finalEls = proj.arraySync();
+      proj.dispose();
+      const diag = computeDiagnostics(finalEls, cfg.space);
+      const st = computeStationarity(finalEls, cfg);
+      const sm = state.stabilityScenario
+        ? computeStabilityMetrics(finalEls, state.stabilityScenario, diag)
+        : null;
+      rows.push({
+        opt: optType.toUpperCase(),
+        rms: diag.closureRms.toFixed(4),
+        disp: sm ? sm.rmsDisplacement.toFixed(3) : '—',
+        grad: st.gradNormMax.toExponential(1),
+        label: diag.groupCode || diag.groupLabel,
+      });
+    } finally {
+      v.dispose();
+      angVar.dispose();
+    }
+  }
+
+  els.compareResults.classList.remove('ag-hidden');
+  els.compareResults.innerHTML =
+    `<table><thead><tr><th>Opt (${steps}st)</th><th>RMS</th><th>D</th><th>||∇L||</th><th>Dest</th></tr></thead><tbody>` +
+    rows
+      .map(
+        (r) =>
+          `<tr><td>${r.opt}</td><td>${r.rms}</td><td>${r.disp}</td><td>${r.grad}</td><td>${r.label}</td></tr>`
+      )
+      .join('') +
+    `</tbody></table>`;
 }
 
 function setupEventListeners() {
@@ -580,10 +912,88 @@ function setupEventListeners() {
   bind(els.arot, 'autoRotate', (e) => e.checked);
   bind(els.edges, 'showEdges', (e) => e.checked);
   bind(els.triads, 'showTriads', (e) => e.checked);
+  if (els.trails) bind(els.trails, 'showTrails', (e) => e.checked);
+  if (els.coplanar) {
+    bind(els.coplanar, 'showCoplanar', (e) => e.checked);
+    els.coplanarMin.addEventListener('input', () => {
+      state.config.coplanarMinPts = Math.max(4, Math.min(24, parseInt(els.coplanarMin.value, 10) || 4));
+      refreshCoplanarFloorStats();
+      syncDomFromState();
+      renderer.draw(state);
+      renderCoplanarFloorUI();
+      if (expConfig) expConfig.notifyChange();
+    });
+    els.coplanarTol.addEventListener('pointerdown', () => {
+      state.coplanarSliderDragging = true;
+    });
+    window.addEventListener('pointerup', () => {
+      state.coplanarSliderDragging = false;
+    });
+    els.coplanarTol.addEventListener('input', () => {
+      const u = parseFloat(els.coplanarTol.value);
+      state.config.coplanarTol = logSliderToTol(u, state.coplanarStats);
+      renderer.draw(state);
+      renderCoplanarFloorUI();
+      if (expConfig) expConfig.notifyChange();
+    });
+    if (els.btnCoplanarFloor) {
+      els.btnCoplanarFloor.addEventListener('click', () => {
+        refreshCoplanarFloorStats();
+        const st = state.coplanarStats;
+        if (!st) return;
+        // Snap just above the empirical floor (1.5x minErr, or 1e-4 if exact zero)
+        state.config.coplanarTol = st.rawMin < 1e-5 ? 1e-4 : Math.min(0.5, Math.round(st.minErr * 1.5 * 1e6) / 1e6);
+        syncDomFromState();
+        renderer.draw(state);
+        renderCoplanarFloorUI();
+        if (expConfig) expConfig.notifyChange();
+      });
+    }
+    els.view.addEventListener('change', () => {
+      refreshCoplanarFloorStats();
+      renderer.draw(state);
+      renderCoplanarFloorUI();
+    });
+    if (els.axes) {
+      bind(els.axes, 'showAxes', (e) => e.checked);
+      bind(els.axisMin, 'axisMinPlanes', (e) => Math.max(2, Math.min(16, parseInt(e.value, 10) || 3)));
+      bind(els.axisTol, 'axisTol', (e) => parseFloat(e.value));
+    }
+  }
   bind(els.showStats, 'showStats', (e) => e.checked);
   bind(els.xw, 'rot4D_xw', (e) => parseFloat(e.value));
   bind(els.yw, 'rot4D_yw', (e) => parseFloat(e.value));
   bind(els.zw, 'rot4D_zw', (e) => parseFloat(e.value));
+
+  // Stability Mode bindings
+  if (els.stabMode) {
+    bind(els.stabMode, 'stabilityMode', (e) => e.value, true);
+    bind(els.baseGroup, 'baseGroup', (e) => e.value, true);
+    bind(els.perturbEps, 'perturbEps', (e) => parseFloat(e.value), true);
+    bind(els.perturbMode, 'perturbMode', (e) => e.value, true);
+    bind(els.deltaK, 'deltaK', (e) => Math.max(1, Math.min(48, parseInt(e.value, 10) || 1)), true);
+    bind(els.insertStrategy, 'insertStrategy', (e) => e.value, true);
+    bind(els.deleteTarget, 'deleteTarget', (e) => e.value, true);
+    bind(els.deleteIndex, 'deleteIndex', (e) => Math.max(0, parseInt(e.value, 10) || 0), true);
+
+    // Refresh stationarity badge whenever loss weights change
+    for (const el of [els.wClose, els.wIso, els.wRep, els.wEnt, els.wInv, els.tau]) {
+      el.addEventListener('change', () => updateStationarityBadge());
+    }
+
+    els.btnZeroPenalties.addEventListener('click', () => {
+      state.config.wIso = 0;
+      state.config.wRep = 0;
+      state.config.wEnt = 0;
+      syncDomFromState();
+      updateStationarityBadge();
+      if (expConfig) expConfig.notifyChange();
+    });
+
+    els.btnCompareOpts.addEventListener('click', () => {
+      runOptimizerComparison();
+    });
+  }
 
   // Export buttons
   els.btnCopyUrl.addEventListener('click', () => {

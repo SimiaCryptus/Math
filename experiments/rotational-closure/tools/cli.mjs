@@ -33,12 +33,22 @@ import {
 import { CONFIG_SCHEMA, PRESETS } from '../js/config.js';
 import { computeDiagnostics } from '../js/diagnostics.js';
 import {
+  analyticalSubgroup,
+  applyTangentsJS,
   createRng,
   identityElement,
   initializeElements,
   projectElementsTF,
+  samplePerturbationTangents,
+  subgroupSpace,
 } from '../js/groups.js';
 import { computeCompositeLossTF, resolveAxisAnglesTF } from '../js/loss.js';
+import {
+  buildStabilityScenario,
+  classifyConvergence,
+  computeStabilityMetrics,
+  computeStationarity,
+} from '../js/stability.js';
 import { OptimizerAdam } from '../js/optimizer-adam.js';
 import { OptimizerLbfgs } from '../js/optimizer-lbfgs.js';
 import { OptimizerQQN } from '../js/optimizer-qqn.js';
@@ -205,12 +215,41 @@ function createOptimizer(cfg) {
   return new OptimizerAdam(cfg.lr);
 }
 
-export async function runSimulation(rawConfig, { steps = 160, recordEvery = 20 } = {}) {
+export async function runSimulation(
+  rawConfig,
+  { steps = 160, recordEvery = 20, initialElements = null, scenario = null, computeGrad = false } = {}
+) {
   const tf = await ensureTf();
   const cfg = resolveConfig({ rawParams: rawConfig });
-  const N = cfg.n;
 
-  const initArr = initializeElements(cfg.space, N, cfg.initMode, cfg.seed, cfg.pinIdentity);
+  let activeScenario = scenario;
+  if (!activeScenario && !initialElements && cfg.stabilityMode && cfg.stabilityMode !== 'off') {
+    activeScenario = buildStabilityScenario({
+      baseGroup: cfg.baseGroup,
+      space: subgroupSpace(cfg.baseGroup),
+      mode: cfg.stabilityMode,
+      seed: cfg.seed,
+      epsilon: cfg.perturbEps,
+      perturbMode: cfg.perturbMode,
+      deltaK: cfg.deltaK,
+      insertStrategy: cfg.insertStrategy,
+      deleteTarget: cfg.deleteTarget,
+      deleteIndex: cfg.deleteIndex,
+      pinIdentity: cfg.pinIdentity,
+    });
+    cfg.space = activeScenario.space;
+    cfg.n = activeScenario.elements.length;
+    if (activeScenario.forceUnpinIdentity) cfg.pinIdentity = false;
+  }
+
+  const initArr = initialElements
+    ? initialElements.map((g) => g.slice())
+    : activeScenario
+      ? activeScenario.elements.map((g) => g.slice())
+      : initializeElements(cfg.space, cfg.n, cfg.initMode, cfg.seed, cfg.pinIdentity);
+  const N = initArr.length;
+  cfg.n = N;
+
   const elementsVar = tf.variable(tf.tensor2d(initArr));
   const rawAnglesVar = tf.variable(tf.zeros([N]));
   const optimizer = createOptimizer(cfg);
@@ -332,6 +371,29 @@ export async function runSimulation(rawConfig, { steps = 160, recordEvery = 20 }
     });
     const elapsedMs = Math.round(performance.now() - t0);
 
+    let stability = null;
+    if (activeScenario) {
+      const sm = computeStabilityMetrics(finalState.elements, activeScenario, finalDiag);
+      stability = {
+        rmsDisplacement: round6(sm.rmsDisplacement),
+        nearRmsDisplacement: round6(sm.nearRmsDisplacement),
+        farRmsDisplacement: round6(sm.farRmsDisplacement),
+        localizationRatio: round6(sm.localizationRatio),
+        neighborhoodRetention: round6(sm.neighborhoodRetention),
+        responseClass: sm.responseClass,
+      };
+    }
+
+    let stationarity = null;
+    if (computeGrad || activeScenario) {
+      const st = computeStationarity(finalState.elements, cfg);
+      stationarity = {
+        gradNormRms: round6(st.gradNormRms),
+        gradNormMax: round6(st.gradNormMax),
+        isStationary: st.isStationary,
+      };
+    }
+
     timeseries.push({
       step: steps,
       closureRms: round6(finalDiag.closureRms),
@@ -357,12 +419,16 @@ export async function runSimulation(rawConfig, { steps = 160, recordEvery = 20 }
       entropy: round6(finalDiag.entropy),
       finalLoss: round6(finalLoss),
       groupLabel: finalDiag.groupLabel,
+      groupCode: finalDiag.groupCode,
       orderCounts: finalDiag.orderCounts,
       elapsedMs,
+      ...(stability ? { stability } : {}),
+      ...(stationarity ? { stationarity } : {}),
     };
 
     return {
       config: cfg,
+      elements: finalState.elements,
       envelope: buildConfigEnvelope({
         experiment: EXP_SLUG,
         version: 1,
@@ -834,14 +900,513 @@ async function cmdVerify(flags) {
   console.log(`ALL ${catalog.recipes.length} RECIPES VERIFIED (round-trip, determinism, invariants)!`);
 }
 
+function parseCsvStrings(str, fallback) {
+  if (!str) return fallback;
+  return String(str)
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function quantile(sorted, q) {
+  if (sorted.length === 0) return NaN;
+  const pos = (sorted.length - 1) * q;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  if (lo === hi) return sorted[lo];
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+
+/**
+ * Stationarity Control: verify exact groups are stationary points of the full objective,
+ * not merely zero-closure points (notes.md §6).
+ */
+async function cmdStationarity(flags) {
+  await ensureTf();
+  const groups = parseCsvStrings(flags.groups, ['C_12', 'D_6', 'T', 'O']);
+  const wisos = parseCsvNumbers(flags.wiso, [0.0, 0.5]);
+  const wreps = parseCsvNumbers(flags.wrep, [0.0, 0.04]);
+  const taus = parseCsvNumbers(flags.tau, [0.05]);
+  const driftSteps = flags['drift-steps'] ? Number(flags['drift-steps']) : 50;
+  const opt = flags.opt || 'adam';
+  const lr = flags.lr ? Number(flags.lr) : 0.02;
+
+  console.log(`=== Stationarity Control (${groups.join(', ')}) ===`);
+  console.log('group     | wIso |  wRep |   tau | closeRMS | ||∇L||_max | drift50  | status');
+  console.log('----------+------+-------+-------+----------+------------+----------+----------------------------');
+
+  const rows = [];
+  for (const group of groups) {
+    const space = subgroupSpace(group);
+    const els = analyticalSubgroup(group);
+    const diag = computeDiagnostics(els, space);
+    for (const wIso of wisos) {
+      for (const wRep of wreps) {
+        for (const tau of taus) {
+          const cfg = resolveConfig({
+            rawParams: {
+              space,
+              n: els.length,
+              wIso,
+              wRep,
+              tau,
+              annealTau: false,
+              pinIdentity: false,
+              optimizer: opt,
+              lr,
+            },
+          });
+          const st = computeStationarity(els, cfg);
+          const scenario = buildStabilityScenario({
+            baseGroup: group,
+            space,
+            mode: 'perturb',
+            epsilon: 0,
+            seed: 1,
+          });
+          const driftRun = await runSimulation(cfg, {
+            steps: driftSteps,
+            recordEvery: 0,
+            initialElements: els,
+            scenario,
+          });
+          const drift = driftRun.metrics.stability.rmsDisplacement;
+          const ok = st.isStationary && drift < 5e-3;
+          const status = ok ? 'STATIONARY' : `NON-STATIONARY (${st.incompatibilityReason || 'drifted'})`;
+          rows.push({
+            group,
+            space,
+            n: els.length,
+            wIso,
+            wRep,
+            tau,
+            closureRms: round6(diag.closureRms),
+            gradNormMax: round6(st.gradNormMax),
+            gradNormRms: round6(st.gradNormRms),
+            drift,
+            isStationary: ok,
+            reason: st.incompatibilityReason,
+          });
+          console.log(
+            `${group.padEnd(9)} | ${wIso.toFixed(2).padStart(4)} | ${wRep.toFixed(3).padStart(5)} | ${tau.toFixed(3).padStart(5)} | ${diag.closureRms.toFixed(6)} | ${st.gradNormMax.toExponential(2).padStart(10)} | ${drift.toFixed(6)} | ${status}`
+          );
+        }
+      }
+    }
+  }
+
+  if (flags.out) {
+    const outDir = path.resolve(flags.out);
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(
+      path.join(outDir, 'stationarity.jsonl'),
+      rows.map((r) => JSON.stringify(r)).join('\n') + '\n',
+      'utf8'
+    );
+    console.log(`\nWrote ${rows.length} stationarity rows to ${outDir}`);
+  }
+}
+
+/**
+ * Basin Recovery Curve: P_recover(eps), eps_50, and basin-jump destination breakdown (notes.md §3).
+ */
+async function cmdBasinCurve(flags) {
+  await ensureTf();
+  const groups = parseCsvStrings(flags.groups || flags.group, ['C_12', 'D_6', 'T']);
+  const epsList = parseCsvNumbers(flags.eps, [0.1, 0.2, 0.35, 0.5, 0.75, 1.0]);
+  const trials = flags.trials ? Number(flags.trials) : 20;
+  const steps = flags.steps ? Number(flags.steps) : 160;
+  const wIso = flags.wiso !== undefined ? Number(flags.wiso) : 0.0;
+  const wRep = flags.wrep !== undefined ? Number(flags.wrep) : 0.0;
+  const opt = flags.opt || 'adam';
+  const lr = flags.lr ? Number(flags.lr) : 0.03;
+  const perturbMode = flags['perturb-mode'] || 'isotropic';
+
+  console.log(`=== Basin Recovery Curve (trials=${trials}, steps=${steps}, opt=${opt}, wIso=${wIso}, wRep=${wRep}) ===`);
+  const summaryRows = [];
+  const trialRows = [];
+
+  for (const group of groups) {
+    const space = subgroupSpace(group);
+    const baseEls = analyticalSubgroup(group);
+    const stCheck = computeStationarity(
+      baseEls,
+      resolveConfig({ rawParams: { space, n: baseEls.length, wIso, wRep, pinIdentity: false } })
+    );
+    if (!stCheck.isStationary) {
+      console.log(`  [WARN] ${group} is non-stationary under wIso=${wIso}, wRep=${wRep}: ${stCheck.incompatibilityReason}`);
+    }
+
+    console.log(`\nGroup: ${group} (${space}, N=${baseEls.length})`);
+    console.log('   eps | P_rec  | P_jump | P_frust | P_coll | Destinations');
+    console.log('-------+--------+--------+---------+--------+------------------------------------');
+
+    const curve = [];
+    for (const eps of epsList) {
+      let rec = 0, jump = 0, frust = 0, coll = 0;
+      const dests = {};
+      for (let t = 0; t < trials; t++) {
+        const seed = 1000 + t * 17 + Math.round(eps * 1000);
+        const scenario = buildStabilityScenario({
+          baseGroup: group,
+          space,
+          mode: 'perturb',
+          epsilon: eps,
+          perturbMode,
+          seed,
+          pinIdentity: false,
+        });
+        const res = await runSimulation(
+          {
+            space,
+            n: baseEls.length,
+            wIso,
+            wRep,
+            optimizer: opt,
+            lr,
+            pinIdentity: false,
+            seed,
+          },
+          { steps, recordEvery: 0, scenario }
+        );
+        const rc = res.metrics.stability.responseClass;
+        const code = res.metrics.groupCode;
+        dests[code] = (dests[code] || 0) + 1;
+        if (rc === 'recovered-original') rec++;
+        else if (rc === 'basin-jump') jump++;
+        else if (rc === 'collapsed') coll++;
+        else frust++;
+        trialRows.push({
+          group,
+          eps,
+          trial: t,
+          seed,
+          responseClass: rc,
+          finalGroupCode: code,
+          closureRms: res.metrics.closureRms,
+          rmsDisplacement: res.metrics.stability.rmsDisplacement,
+        });
+      }
+      const pRec = rec / trials;
+      curve.push({ eps, pRec });
+      const destStr = Object.entries(dests)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `${k}:${v}`)
+        .join(', ');
+      console.log(
+        `${eps.toFixed(2).padStart(6)} | ${(pRec * 100).toFixed(1).padStart(5)}% | ${((jump / trials) * 100).toFixed(1).padStart(5)}% | ${((frust / trials) * 100).toFixed(1).padStart(6)}% | ${((coll / trials) * 100).toFixed(1).padStart(5)}% | ${destStr}`
+      );
+      summaryRows.push({
+        group,
+        eps,
+        trials,
+        pRecover: round6(pRec),
+        pBasinJump: round6(jump / trials),
+        pFrustrated: round6(frust / trials),
+        pCollapsed: round6(coll / trials),
+        destinations: dests,
+      });
+    }
+
+    // Linearly interpolate eps_50
+    let eps50 = null;
+    for (let i = 1; i < curve.length; i++) {
+      if (curve[i - 1].pRec >= 0.5 && curve[i].pRec <= 0.5) {
+        const denom = curve[i - 1].pRec - curve[i].pRec;
+        const frac = denom > 1e-9 ? (curve[i - 1].pRec - 0.5) / denom : 0;
+        eps50 = curve[i - 1].eps + frac * (curve[i].eps - curve[i - 1].eps);
+        break;
+      }
+    }
+    console.log(`  Estimated eps_50(${group}): ${eps50 !== null ? eps50.toFixed(3) + ' rad' : 'outside sampled range'}`);
+  }
+
+  if (flags.out) {
+    const outDir = path.resolve(flags.out);
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(path.join(outDir, 'basin-curve-summary.json'), JSON.stringify(summaryRows, null, 2) + '\n', 'utf8');
+    writeFileSync(
+      path.join(outDir, 'basin-curve-trials.jsonl'),
+      trialRows.map((r) => JSON.stringify(r)).join('\n') + '\n',
+      'utf8'
+    );
+    console.log(`\nWrote basin curve results to ${outDir}`);
+  }
+}
+
+/**
+ * Directional Anisotropy Boundary Search: binary-search eps_c(v) along M random
+ * conjugation-orthogonal directions in the (3N-3) intrinsic tangent space (notes.md §4 & §6).
+ */
+async function cmdBasinBoundary(flags) {
+  await ensureTf();
+  const groups = parseCsvStrings(flags.groups || flags.group, ['C_12', 'D_6', 'T']);
+  const directions = flags.directions ? Number(flags.directions) : 20;
+  const epsMax = flags['eps-max'] ? Number(flags['eps-max']) : 2.0;
+  const tol = flags.tol ? Number(flags.tol) : 0.02;
+  const steps = flags.steps ? Number(flags.steps) : 150;
+  const wIso = flags.wiso !== undefined ? Number(flags.wiso) : 0.0;
+  const wRep = flags.wrep !== undefined ? Number(flags.wrep) : 0.0;
+  const opt = flags.opt || 'adam';
+  const lr = flags.lr ? Number(flags.lr) : 0.03;
+
+  console.log(`=== Directional Basin Boundary Search (dirs=${directions}, tol=${tol}, opt=${opt}, wIso=${wIso}, wRep=${wRep}) ===`);
+  console.log('group     |   min |   p10 |  p50  |   p90 |   max | p90/p10 | Escape Destinations');
+  console.log('----------+-------+-------+-------+-------+-------+---------+------------------------------');
+
+  const allDirs = [];
+  const summary = [];
+
+  for (const group of groups) {
+    const space = subgroupSpace(group);
+    const baseEls = analyticalSubgroup(group);
+    const baseDiag = computeDiagnostics(baseEls, space);
+    const baseCode = baseDiag.groupCode;
+    const rng = createRng(777 + group.length * 31);
+    const baseScenarioTemplate = buildStabilityScenario({
+      baseGroup: group,
+      space,
+      mode: 'perturb',
+      epsilon: 0,
+      seed: 1,
+    });
+
+    const evalAlongRay = async (tangents, eps) => {
+      const initEls = applyTangentsJS(baseEls, tangents, eps, space);
+      const res = await runSimulation(
+        {
+          space,
+          n: baseEls.length,
+          wIso,
+          wRep,
+          optimizer: opt,
+          lr,
+          pinIdentity: false,
+          seed: 42,
+        },
+        { steps, recordEvery: 0, initialElements: initEls, scenario: baseScenarioTemplate }
+      );
+      return {
+        recovered: res.metrics.stability.responseClass === 'recovered-original',
+        groupCode: res.metrics.groupCode,
+        closureRms: res.metrics.closureRms,
+        responseClass: res.metrics.stability.responseClass,
+      };
+    };
+
+    const thresholds = [];
+    const escapeDests = {};
+
+    for (let d = 0; d < directions; d++) {
+      const tangents = samplePerturbationTangents(baseEls, space, rng, {
+        mode: 'conj-ortho',
+        pinIdentity: false,
+      });
+
+      // Bracket first observed failure
+      let lo = 0.0;
+      let hi = 0.05;
+      let failInfo = null;
+      while (hi <= epsMax) {
+        const probe = await evalAlongRay(tangents, hi);
+        if (!probe.recovered) {
+          failInfo = probe;
+          break;
+        }
+        lo = hi;
+        hi = Math.min(epsMax, hi * 1.8);
+        if (hi === lo) break;
+      }
+
+      if (!failInfo) {
+        thresholds.push(epsMax);
+        allDirs.push({ group, dir: d, epsBoundary: epsMax, escaped: false, escapeDest: baseCode });
+        continue;
+      }
+
+      // Binary search [lo, hi] to tolerance
+      let lastFail = failInfo;
+      while (hi - lo > tol) {
+        const mid = 0.5 * (lo + hi);
+        const probe = await evalAlongRay(tangents, mid);
+        if (probe.recovered) {
+          lo = mid;
+        } else {
+          hi = mid;
+          lastFail = probe;
+        }
+      }
+      const boundary = round6(0.5 * (lo + hi));
+      thresholds.push(boundary);
+      escapeDests[lastFail.groupCode] = (escapeDests[lastFail.groupCode] || 0) + 1;
+      allDirs.push({
+        group,
+        dir: d,
+        epsBoundary: boundary,
+        escaped: true,
+        escapeDest: lastFail.groupCode,
+        escapeClosureRms: lastFail.closureRms,
+        escapeClass: lastFail.responseClass,
+      });
+    }
+
+    thresholds.sort((a, b) => a - b);
+    const minV = thresholds[0];
+    const p10 = quantile(thresholds, 0.1);
+    const p50 = quantile(thresholds, 0.5);
+    const p90 = quantile(thresholds, 0.9);
+    const maxV = thresholds[thresholds.length - 1];
+    const ratio = p90 / Math.max(1e-4, p10);
+    const destStr = Object.entries(escapeDests)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `${k}:${v}`)
+      .join(', ');
+
+    console.log(
+      `${group.padEnd(9)} | ${minV.toFixed(3)} | ${p10.toFixed(3)} | ${p50.toFixed(3)} | ${p90.toFixed(3)} | ${maxV.toFixed(3)} | ${ratio.toFixed(2).padStart(7)} | ${destStr || 'none'}`
+    );
+    summary.push({
+      group,
+      directions,
+      min: round6(minV),
+      p10: round6(p10),
+      p50: round6(p50),
+      p90: round6(p90),
+      max: round6(maxV),
+      anisotropyRatio: round6(ratio),
+      escapeDestinations: escapeDests,
+    });
+  }
+
+  if (flags.out) {
+    const outDir = path.resolve(flags.out);
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(path.join(outDir, 'anisotropy-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+    writeFileSync(
+      path.join(outDir, 'anisotropy-directions.jsonl'),
+      allDirs.map((r) => JSON.stringify(r)).join('\n') + '\n',
+      'utf8'
+    );
+    console.log(`\nWrote anisotropy boundary results to ${outDir}`);
+  }
+}
+
+/**
+ * Cardinality-Changing Stability Map: R(G, k, eps, omega) across add/delete ops & optimizers (notes.md Part 2).
+ */
+async function cmdStabilityMap(flags) {
+  await ensureTf();
+  const group = flags.group || 'T';
+  const space = subgroupSpace(group);
+  const opsRaw = parseCsvStrings(
+    flags.ops,
+    ['delete:1:identity', 'delete:1:order-3', 'add:1:random-haar', 'add:1:voronoi-hole', 'add:12:subgroup-O']
+  );
+  const optimizers = parseCsvStrings(flags.optimizers, ['adam', 'lbfgs']);
+  const trials = flags.trials ? Number(flags.trials) : 5;
+  const steps = flags.steps ? Number(flags.steps) : 180;
+  const wIso = flags.wiso !== undefined ? Number(flags.wiso) : 0.5;
+  const wRep = flags.wrep !== undefined ? Number(flags.wrep) : 0.02;
+  const lr = flags.lr ? Number(flags.lr) : 0.025;
+
+  console.log(`=== Stability Map for ${group} (${space}, trials=${trials}, steps=${steps}) ===`);
+  console.log('operation              | opt   | closeRMS | rmsD  | nearD | farD  | locR | ret% | ||∇L||_max | response              | dest');
+  console.log('-----------------------+-------+----------+-------+-------+-------+------+------+------------+-----------------------+------------');
+
+  const rows = [];
+  for (const opSpec of opsRaw) {
+    const [mode, kStr = '1', detail = 'random'] = opSpec.split(':');
+    const deltaK = Math.max(1, parseInt(kStr, 10) || 1);
+
+    for (const opt of optimizers) {
+      let sumClose = 0, sumRmsD = 0, sumNear = 0, sumFar = 0, sumLoc = 0, sumRet = 0, sumGrad = 0;
+      const classCounts = {};
+      const destCounts = {};
+
+      for (let t = 0; t < trials; t++) {
+        const seed = 500 + t * 23;
+        const scenario = buildStabilityScenario({
+          baseGroup: group,
+          space,
+          mode,
+          deltaK,
+          insertStrategy: mode === 'add' ? detail : 'random-haar',
+          deleteTarget: mode === 'delete' ? detail : 'order-3',
+          epsilon: mode === 'add' && detail.startsWith('subgroup-') ? 0.15 : 0.0,
+          seed,
+          pinIdentity: false,
+        });
+        const res = await runSimulation(
+          {
+            space,
+            n: scenario.elements.length,
+            wIso,
+            wRep,
+            optimizer: opt,
+            lr,
+            pinIdentity: false,
+            seed,
+          },
+          { steps, recordEvery: 0, scenario, computeGrad: true }
+        );
+        const m = res.metrics;
+        const s = m.stability;
+        const gMax = m.stationarity?.gradNormMax ?? NaN;
+        sumClose += m.closureRms;
+        sumRmsD += s.rmsDisplacement;
+        sumNear += s.nearRmsDisplacement;
+        sumFar += s.farRmsDisplacement;
+        sumLoc += s.localizationRatio;
+        sumRet += s.neighborhoodRetention;
+        sumGrad += gMax;
+        classCounts[s.responseClass] = (classCounts[s.responseClass] || 0) + 1;
+        destCounts[m.groupCode] = (destCounts[m.groupCode] || 0) + 1;
+        rows.push({
+          group,
+          op: opSpec,
+          optimizer: opt,
+          trial: t,
+          seed,
+          closureRms: m.closureRms,
+          ...s,
+          gradNormMax: gMax,
+          convergenceStatus: classifyConvergence(0, gMax),
+          finalGroupCode: m.groupCode,
+        });
+      }
+
+      const topClass = Object.entries(classCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
+      const topDest = Object.entries(destCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
+      console.log(
+        `${opSpec.padEnd(22)} | ${opt.padEnd(5)} | ${(sumClose / trials).toFixed(6)} | ${(sumRmsD / trials).toFixed(3)} | ${(sumNear / trials).toFixed(3)} | ${(sumFar / trials).toFixed(3)} | ${(sumLoc / trials).toFixed(2).padStart(4)} | ${((sumRet / trials) * 100).toFixed(0).padStart(3)}% | ${(sumGrad / trials).toExponential(2).padStart(10)} | ${topClass.padEnd(21)} | ${topDest}`
+      );
+    }
+  }
+
+  if (flags.out) {
+    const outDir = path.resolve(flags.out);
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(
+      path.join(outDir, 'stability-map.jsonl'),
+      rows.map((r) => JSON.stringify(r)).join('\n') + '\n',
+      'utf8'
+    );
+    console.log(`\nWrote ${rows.length} stability-map rows to ${outDir}`);
+  }
+}
+
 function printHelp() {
   console.log(`Almost-Group Lab CLI (rotational-closure)
 
 Commands:
-  run       --preset <id> | --config <file.json|url> [--steps 160] [--seed S] [--out dir] [--json]
-  sweep     [--grid sweep.json] [--space so3] [--ns 12,13,20] [--wiso 0,0.5,1.0] [--steps 140] [--out dir]
-  discover  [--steps 180] [--out docs/education/recipes.json]
-  verify    [--recipes docs/education/recipes.json] [--steps N]
+  run             --preset <id> | --config <file.json|url> [--steps 160] [--seed S] [--out dir] [--json]
+  sweep           [--grid sweep.json] [--space so3] [--ns 12,13,20] [--wiso 0,0.5,1.0] [--steps 140] [--out dir]
+  discover        [--steps 180] [--out docs/education/recipes.json]
+  verify          [--recipes docs/education/recipes.json] [--steps N]
+  stationarity    [--groups C_12,D_6,T,O] [--wiso 0,0.5] [--wrep 0,0.04] [--drift-steps 50] [--out dir]
+  basin-curve     [--groups C_12,D_6,T] [--eps 0.1,0.2,0.4,0.6,0.8] [--trials 20] [--steps 160] [--out dir]
+  basin-boundary  [--groups C_12,D_6,T] [--directions 20] [--tol 0.02] [--steps 150] [--out dir]
+  stability-map   [--group T] [--ops delete:1:identity,add:1:voronoi-hole,add:12:subgroup-O] [--optimizers adam,lbfgs] [--out dir]
 `);
 }
 
@@ -856,6 +1421,14 @@ if (cmd === 'run') {
   await cmdDiscover(flags);
 } else if (cmd === 'verify') {
   await cmdVerify(flags);
+} else if (cmd === 'stationarity') {
+  await cmdStationarity(flags);
+} else if (cmd === 'basin-curve') {
+  await cmdBasinCurve(flags);
+} else if (cmd === 'basin-boundary') {
+  await cmdBasinBoundary(flags);
+} else if (cmd === 'stability-map') {
+  await cmdStabilityMap(flags);
 } else {
   printHelp();
 }

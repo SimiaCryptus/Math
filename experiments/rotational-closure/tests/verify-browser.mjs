@@ -109,13 +109,79 @@ try {
     assert.ok(res.finalRms <= res.initRms, `${presetId} closure RMS should decrease`);
   }
 
-  // 4. Verify Test-Rotation Ghost Overlay & Settings Popup toggle
+  // 4. Verify Stability Mode presets, trails, displacement metrics, and optimizer compare
+  for (const presetId of ['basin-t-perturb', 'stability-t-plus-1', 'stability-t-minus-1', 'stability-t-to-o']) {
+    const res = await page.evaluate((id) => {
+      const app = window.__almostGroupApp;
+      app.applyPreset(id);
+      const tBefore = window.tf.memory().numTensors;
+      for (let i = 0; i < 20; i++) app.trainStep(true);
+      app.trainStep(false);
+      const tAfter = window.tf.memory().numTensors;
+      return {
+        id,
+        n: app.state.elementsJS.length,
+        rms: app.state.diagnostics.closureRms,
+        response: app.state.stabilityMetrics?.responseClass,
+        rmsDisp: app.state.stabilityMetrics?.rmsDisplacement,
+        trails: app.state.stabilityTrails.length,
+        tensorDelta: tAfter - tBefore,
+      };
+    }, presetId);
+    console.log(`  Stability preset ${presetId}:`, res);
+    assert.ok(Number.isFinite(res.rms), `${presetId} rms must be finite`);
+    assert.ok(res.response, `${presetId} should compute stabilityMetrics.responseClass`);
+    assert.ok(res.trails >= 2, `${presetId} should record trajectory trails`);
+    assert.ok(res.tensorDelta <= 10, `${presetId} leaked tensors: delta=${res.tensorDelta}`);
+  }
+
+  // 5. Verify Test-Rotation Ghost Overlay & Settings Popup + Stability tab toggle
   await page.evaluate(() => window.__almostGroupApp.pinGhost(1));
   await page.click('#btn-settings');
   const popupVisible = await page.evaluate(() => !document.getElementById('settings-popup').hidden);
   assert.equal(popupVisible, true, 'Settings popup should open on click');
+  await page.click('#t-stability');
+  const stabTabVisible = await page.evaluate(() => !document.getElementById('tab-stability').hidden);
+  assert.equal(stabTabVisible, true, 'Stability settings tab should open on click');
 
-  // 5. Verify zero console/page errors
+  // Verify View tab adaptive log-scale coplanar controls & floor stats
+  await page.click('#t-view');
+  const coplOk = await page.evaluate(() => {
+    const chk = document.getElementById('cfg-coplanar');
+    const minEl = document.getElementById('cfg-coplanar-min');
+    const tolEl = document.getElementById('cfg-coplanar-tol');
+    const floorBtn = document.getElementById('btn-coplanar-floor');
+    const histEl = document.getElementById('coplanar-log-hist');
+    minEl.value = '6';
+    minEl.dispatchEvent(new Event('input'));
+    tolEl.value = '0.1';
+    tolEl.dispatchEvent(new Event('input'));
+    const tolLow = window.__almostGroupApp.state.config.coplanarTol;
+    tolEl.value = '0.9';
+    tolEl.dispatchEvent(new Event('input'));
+    const tolHigh = window.__almostGroupApp.state.config.coplanarTol;
+    floorBtn.click();
+    const tolFloor = window.__almostGroupApp.state.config.coplanarTol;
+    const axMinEl = document.getElementById('cfg-axis-min');
+    const axTolEl = document.getElementById('cfg-axis-tol');
+    axMinEl.value = '4';
+    axMinEl.dispatchEvent(new Event('input'));
+    axTolEl.value = '0.06';
+    axTolEl.dispatchEvent(new Event('input'));
+    return Boolean(
+      chk &&
+      window.__almostGroupApp.state.config.coplanarMinPts === 6 &&
+      tolLow > 0 &&
+      tolHigh > tolLow * 5 &&
+      tolFloor > 0 &&
+      histEl.children.length === 12 &&
+      window.__almostGroupApp.state.config.axisMinPlanes === 4 &&
+      window.__almostGroupApp.state.config.axisTol === 0.06
+    );
+  });
+  assert.equal(coplOk, true, 'Adaptive log-scale coplanar controls & floor histogram should work cleanly');
+
+  // 6. Verify zero console/page errors
   assert.equal(errors.length, 0, `Unexpected browser errors: ${errors.join('; ')}`);
   console.log('ALL BROWSER + TFJS VERIFICATION CHECKS PASSED!');
 } finally {

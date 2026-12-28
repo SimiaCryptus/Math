@@ -60,6 +60,8 @@ export class DiagnosticsCharts {
       this.drawMatrix(ctx, w, h, state, tab === 'cayley');
     } else if (tab === 'histogram') {
       this.drawHistogram(ctx, w, h, diag);
+    } else if (tab === 'stability') {
+      this.drawStability(ctx, w, h, state);
     } else {
       this.drawPareto(ctx, w, h, state.history || []);
     }
@@ -229,5 +231,84 @@ export class DiagnosticsCharts {
     ctx.arc(lx, ly, 4, 0, Math.PI * 2);
     ctx.fillStyle = '#facc15';
     ctx.fill();
+  }
+
+  drawStability(ctx, w, h, state) {
+    this.lastMatrixBounds = null;
+    const hist = state.history || [];
+    const pad = 14;
+    ctx.font = '10px "JetBrains Mono", monospace';
+
+    if (!state.stabilityScenario) {
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.78)';
+      ctx.fillText('Stability Mode is Off.', pad, h * 0.42);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
+      ctx.fillText('Open Settings → Stability (or pick a', pad, h * 0.54);
+      ctx.fillText('Stability preset) to track D(t).', pad, h * 0.64);
+      return;
+    }
+
+    const topH = h * 0.36;
+    const botY = topH + 22;
+    const botH = h - botY - 22;
+    const pw = w - pad * 2;
+
+    // Top subplot: Closure RMS E(t)
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.strokeRect(pad, pad + 8, pw, topH - 12);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText(`Closure RMS E(t) = ${state.diagnostics.closureRms.toFixed(4)}`, pad, pad + 5);
+
+    if (hist.length >= 2) {
+      let maxE = 0.05;
+      for (const pt of hist) if (pt.closureRms > maxE) maxE = pt.closureRms;
+      ctx.beginPath();
+      hist.forEach((pt, idx) => {
+        const x = pad + (idx / (hist.length - 1)) * pw;
+        const y = pad + 8 + (topH - 12) * (1 - pt.closureRms / maxE);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Bottom subplot: Aligned Displacement D_near(t) vs D_far(t)
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.strokeRect(pad, botY + 8, pw, botH - 8);
+    ctx.fillStyle = '#ff3b7f';
+    ctx.fillText('Near D(t)', pad, botY + 5);
+    ctx.fillStyle = '#facc15';
+    ctx.fillText('Far D(t)', pad + 72, botY + 5);
+
+    if (hist.length >= 2) {
+      let maxD = 0.1;
+      for (const pt of hist) {
+        if ((pt.nearDisp || 0) > maxD) maxD = pt.nearDisp;
+        if ((pt.farDisp || 0) > maxD) maxD = pt.farDisp;
+      }
+      const plotLine = (key, color) => {
+        ctx.beginPath();
+        hist.forEach((pt, idx) => {
+          const x = pad + (idx / (hist.length - 1)) * pw;
+          const y = botY + 8 + (botH - 8) * (1 - (pt[key] || 0) / maxD);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      };
+      plotLine('nearDisp', '#ff3b7f');
+      plotLine('farDisp', '#facc15');
+    }
+
+    const sm = state.stabilityMetrics;
+    const footer = sm
+      ? `${sm.responseClass} · ret ${(sm.neighborhoodRetention * 100).toFixed(0)}% · D=${sm.rmsDisplacement.toFixed(2)}`
+      : 'Press Start to run relaxation…';
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
+    ctx.fillText(footer, pad, h - 5);
   }
 }
