@@ -92,3 +92,7 @@
 [submodule "experiments/penrose-demo"]
 	path = experiments/penrose-demo
 	url = https://github.com/acharneski/penrose-demo.git
+[submodule "experiments/rotational-closure"]
+	path = experiments/rotational-closure
+	url = https://github.com/Simiacryptus/rotational-closure.git
+	branch = main
